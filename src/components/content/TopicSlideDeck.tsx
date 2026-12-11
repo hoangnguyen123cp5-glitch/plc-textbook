@@ -71,7 +71,7 @@ export default function TopicSlideDeck({
         if (sl.kind === 'concept') {
           list.push({
             id: `concept-${idx}`,
-            category: 'LÝ THUYẾT CỐT LÕI',
+            category: 'CORE CONCEPT',
             title: sl.title,
             kind: 'concept',
             points: sl.points,
@@ -81,7 +81,7 @@ export default function TopicSlideDeck({
         } else if (sl.kind === 'diagram') {
           list.push({
             id: `diagram-${idx}`,
-            category: 'SƠ ĐỒ KỸ THUẬT',
+            category: 'DIAGRAM',
             title: sl.title,
             kind: 'diagram',
             figure: sl.figure,
@@ -90,7 +90,7 @@ export default function TopicSlideDeck({
         } else if (sl.kind === 'practice') {
           list.push({
             id: `practice-${idx}`,
-            category: 'THỰC HÀNH CÔNG NGHIỆP',
+            category: 'PRACTICE',
             title: sl.title,
             kind: 'practice',
             steps: sl.steps,
@@ -99,8 +99,8 @@ export default function TopicSlideDeck({
         } else if (sl.kind === 'quiz') {
           list.push({
             id: `quiz-${idx}`,
-            category: 'KIỂM TRA NHANH',
-            title: sl.title || 'Kiểm Tra Nhanh Kiến Thức',
+            category: 'QUICK CHECK',
+            title: sl.title || 'Quick Check',
             kind: 'quiz',
             quizIndex: sl.questionIndex,
           });
@@ -112,7 +112,7 @@ export default function TopicSlideDeck({
         const fig = topicContent.figures && topicContent.figures[idx];
         list.push({
           id: `concept-${idx}`,
-          category: 'LÝ THUYẾT CỐT LÕI',
+          category: 'CORE CONCEPT',
           title: (sec.heading || topicContent.title).replace(/^\d+\.\d+\s*/, ''),
           kind: 'concept',
           points: sec.keyPoints,
@@ -127,7 +127,7 @@ export default function TopicSlideDeck({
           const fig = topicContent.figures[i];
           list.push({
             id: `diagram-${i}`,
-            category: 'SƠ ĐỒ HỆ THỐNG',
+            category: 'SYSTEM DIAGRAM',
             title: fig.caption,
             kind: 'diagram',
             figure: fig,
@@ -139,8 +139,8 @@ export default function TopicSlideDeck({
       (topicContent.quiz || []).forEach((_, qIdx) => {
         list.push({
           id: `quiz-${qIdx}`,
-          category: 'KIỂM TRA NHANH',
-          title: 'Kiểm Tra Nhanh Kiến Thức',
+          category: 'QUICK CHECK',
+          title: 'Quick Check',
           kind: 'quiz',
           quizIndex: qIdx,
         });
@@ -151,7 +151,7 @@ export default function TopicSlideDeck({
     if (topicContent.caseStudy) {
       list.push({
         id: 'case-study',
-        category: 'TÌNH HUỐNG HIỆN TRƯỜNG',
+        category: 'CASE STUDY',
         title: topicContent.caseStudy.title,
         kind: 'caseStudy',
         explain: topicContent.caseStudy.context,
@@ -162,8 +162,8 @@ export default function TopicSlideDeck({
     if (simulatorNode) {
       list.push({
         id: 'simulator',
-        category: 'MÔ PHỎNG TƯƠNG TÁC',
-        title: `Mô Phỏng Thực Nghiệm: ${topicContent.title}`,
+        category: 'INTERACTIVE SIMULATION',
+        title: `Simulation: ${topicContent.title}`,
         kind: 'simulator',
       });
     }
@@ -332,7 +332,7 @@ export default function TopicSlideDeck({
           </span>
           <span style={{ color: '#94a3b8' }}>—</span>
           <span style={{ color: '#475569' }}>
-            {deckMode === 'topic' ? topicContent.title : 'Tổng quan toàn chương'}
+            {deckMode === 'topic' ? topicContent.title : 'Lesson overview'}
           </span>
         </div>
 
@@ -352,7 +352,7 @@ export default function TopicSlideDeck({
                 cursor: 'pointer',
               }}
             >
-              Chuyên đề ({topicSlides.length} slide)
+              Topic ({topicSlides.length} slides)
             </button>
             <button
               onClick={() => { setDeckMode('chapter'); setCurrentSlide(0); }}
@@ -367,7 +367,7 @@ export default function TopicSlideDeck({
                 cursor: 'pointer',
               }}
             >
-              Toàn chương ({totalChapterSlides} slide)
+              Lesson ({totalChapterSlides} slides)
             </button>
           </div>
 
@@ -383,9 +383,9 @@ export default function TopicSlideDeck({
               fontWeight: 600,
               cursor: 'pointer',
             }}
-            title="Bật/tắt ghi chú giảng viên (Phím N)"
+            title="Show or hide speaker notes (N)"
           >
-            Ghi chú (N)
+            Notes (N)
           </button>
 
           <button
@@ -405,7 +405,7 @@ export default function TopicSlideDeck({
             }}
           >
             <IconList size={14} />
-            Mục lục
+            Contents
           </button>
 
           <button
@@ -421,7 +421,7 @@ export default function TopicSlideDeck({
               color: '#475569',
               cursor: 'pointer',
             }}
-            title={isFullscreen ? 'Thoát toàn màn hình' : 'Toàn màn hình (F)'}
+            title={isFullscreen ? 'Exit full screen' : 'Full screen (F)'}
           >
             {isFullscreen ? <IconMinimize2 size={14} /> : <IconMaximize2 size={14} />}
           </button>
@@ -507,7 +507,7 @@ export default function TopicSlideDeck({
                     <div
                       onClick={() => setZoomImage(activeSlide.figure!.src)}
                       style={{ width: '100%', height: '88%', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'zoom-in' }}
-                      title="Nhấp để phóng to toàn màn hình"
+                      title="Click to enlarge"
                     >
                       <img
                         src={asset(activeSlide.figure.src)}
@@ -547,7 +547,7 @@ export default function TopicSlideDeck({
                   <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '20px 22px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                     <div>
                       <span style={{ fontSize: '11.5px', fontWeight: 700, color, textTransform: 'uppercase', display: 'block', marginBottom: '8px' }}>
-                        Bối Cảnh Nhà Máy & Ứng Dụng:
+                        Plant Context & Application:
                       </span>
                       <p style={{ margin: 0, fontSize: '15px', color: '#1e293b', lineHeight: 1.65 }}>
                         {cs.context}
@@ -556,7 +556,7 @@ export default function TopicSlideDeck({
 
                     {cs.pitfall && (
                       <div style={{ marginTop: '14px', background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '12px 14px', fontSize: '13px', color: '#475569' }}>
-                        <strong style={{ color: '#0f172a' }}>Lưu ý vận hành:</strong> {cs.pitfall}
+                        <strong style={{ color: '#0f172a' }}>Operating note:</strong> {cs.pitfall}
                       </div>
                     )}
                   </div>
@@ -564,7 +564,7 @@ export default function TopicSlideDeck({
                   <div style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '18px 20px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                     <div>
                       <span style={{ fontSize: '11.5px', fontWeight: 700, color: '#0f172a', textTransform: 'uppercase', display: 'block', marginBottom: '8px' }}>
-                        Phần Cứng & Giao Tiếp Triển Khai:
+                        Hardware & Communication:
                       </span>
                       {cs.hardware && (
                         <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '13px', color: '#334155', lineHeight: 1.6, display: 'flex', flexDirection: 'column', gap: '6px' }}>
@@ -621,7 +621,7 @@ export default function TopicSlideDeck({
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '2px' }}>
                     <span style={{ width: 4, height: 16, background: color, borderRadius: 2 }} />
                     <span style={{ fontSize: '11.5px', fontWeight: 700, color, textTransform: 'uppercase' }}>
-                      {activeSlide.category} (CÂU {qIdx + 1}/{topicContent.quiz.length})
+                      {activeSlide.category} (QUESTION {qIdx + 1}/{topicContent.quiz.length})
                     </span>
                   </div>
                   <h2 style={{ fontSize: isFullscreen ? '26px' : '23px', fontWeight: 800, color: '#0f172a', margin: 0, lineHeight: 1.25 }}>
@@ -722,7 +722,7 @@ export default function TopicSlideDeck({
                           alignSelf: 'flex-start',
                         }}
                       >
-                        Xác nhận đáp án
+                        Check answer
                       </button>
                     )}
                   </div>
@@ -732,15 +732,15 @@ export default function TopicSlideDeck({
                     {isSubmitted ? (
                       <div>
                         <div style={{ fontSize: '16px', fontWeight: 800, color: isCorrect ? '#16a34a' : '#dc2626', marginBottom: '8px' }}>
-                          {isCorrect ? '✓ Đáp án chính xác!' : '✗ Chưa chính xác!'}
+                          {isCorrect ? '✓ Correct!' : '✗ Not quite.'}
                         </div>
                         <p style={{ fontSize: '14px', color: '#334155', lineHeight: 1.6, margin: 0 }}>
-                          <strong>Giải thích kỹ thuật:</strong> {q.explain}
+                          <strong>Explanation:</strong> {q.explain}
                         </p>
                       </div>
                     ) : (
                       <div style={{ color: '#64748b', fontSize: '13.5px', lineHeight: 1.6 }}>
-                        Chọn một phương án bên trái và bấm <strong>Xác nhận đáp án</strong> để kiểm tra mức độ thấu hiểu của bạn về chuyên đề này.
+                        Choose an option on the left and click <strong>Check answer</strong>.
                       </div>
                     )}
                   </div>
@@ -762,7 +762,7 @@ export default function TopicSlideDeck({
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '2px' }}>
                     <span style={{ width: 4, height: 16, background: color, borderRadius: 2 }} />
                     <span style={{ fontSize: '11.5px', fontWeight: 700, color, textTransform: 'uppercase' }}>
-                      TỔNG QUAN TOÀN CHƯƠNG · MÃ MÔN {courseCode}
+                      LESSON OVERVIEW · COURSE {courseCode}
                     </span>
                   </div>
                   <h1 style={{ fontSize: isFullscreen ? '28px' : '25px', fontWeight: 800, color: '#0f172a', margin: 0, lineHeight: 1.25 }}>
@@ -774,23 +774,23 @@ export default function TopicSlideDeck({
                   <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '20px 22px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                     <div>
                       <span style={{ fontSize: '11.5px', fontWeight: 700, color, textTransform: 'uppercase', marginBottom: '8px', display: 'block' }}>
-                        Mục Tiêu Trọng Tâm Toàn Bài:
+                        Lesson Objectives:
                       </span>
                       <p style={{ margin: 0, fontSize: '15.5px', color: '#1e293b', lineHeight: 1.65 }}>
-                        {lessonFile?.overview || 'Bài học cung cấp kiến thức nền tảng và phương pháp thực hành chuyên sâu về kỹ thuật tự động hóa với PLC.'}
+                        {lessonFile?.overview || 'This lesson covers the fundamentals and the practical methods of automation with PLCs.'}
                       </p>
                     </div>
                   </div>
 
                   <div style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '18px 20px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
                     <div style={{ fontSize: '11.5px', fontWeight: 700, color: '#0f172a', textTransform: 'uppercase', marginBottom: '10px' }}>
-                      Chuẩn Đầu Ra Môn Học (CLO):
+                      Course Learning Outcomes (CLO):
                     </div>
                     <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '13.5px', color: '#334155', lineHeight: 1.65, display: 'flex', flexDirection: 'column', gap: '6px' }}>
                       {(lessonFile?.objectives || [
-                        'Làm chủ kiến trúc phần cứng và chu trình quét của PLC S7-1200.',
-                        'Thiết kế sơ đồ đấu nối cách ly I/O chuẩn công nghiệp.',
-                        'Triển khai các khối hàm điều khiển thời gian thực qua TIA Portal.',
+                        'Explain the hardware architecture and scan cycle of the S7-1200.',
+                        'Design isolated I/O wiring to industrial practice.',
+                        'Implement real-time control blocks in TIA Portal.',
                       ]).map((obj, oIdx) => (
                         <li key={oIdx}>{obj}</li>
                       ))}
@@ -815,7 +815,7 @@ export default function TopicSlideDeck({
                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '2px' }}>
                   <span style={{ width: 4, height: 16, background: color, borderRadius: 2 }} />
                   <span style={{ fontSize: '11.5px', fontWeight: 700, color, textTransform: 'uppercase' }}>
-                    NỘI DUNG CHUYÊN ĐỀ {String(currentSlide).padStart(2, '0')} / {String(chapterTopics.length).padStart(2, '0')}
+                    TOPIC {String(currentSlide).padStart(2, '0')} / {String(chapterTopics.length).padStart(2, '0')}
                   </span>
                 </div>
                 <h2 style={{ fontSize: isFullscreen ? '26px' : '23px', fontWeight: 800, color: '#0f172a', margin: 0, lineHeight: 1.25 }}>
@@ -827,7 +827,7 @@ export default function TopicSlideDeck({
                 <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '18px 22px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                   <div>
                     <span style={{ fontSize: '11.5px', fontWeight: 700, color, textTransform: 'uppercase', display: 'block', marginBottom: '8px' }}>
-                      Khái Niệm Cốt Lõi & Nguyên Lý Hoạt Động:
+                      Core Concept:
                     </span>
                     <p style={{ margin: 0, fontSize: '15.5px', color: '#1e293b', lineHeight: 1.65 }}>
                       {chBody?.text || chTopic.summary}
@@ -837,7 +837,7 @@ export default function TopicSlideDeck({
                   {chBody?.keyPoints && chBody.keyPoints.length > 0 && (
                     <div style={{ marginTop: '12px', borderTop: '1px solid #e2e8f0', paddingTop: '10px' }}>
                       <span style={{ fontSize: '11px', fontWeight: 700, color: '#0f172a', textTransform: 'uppercase', display: 'block', marginBottom: '6px' }}>
-                        Điểm Then Chốt:
+                        Key Points:
                       </span>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                         {chBody.keyPoints.slice(0, 3).map((kp, kIdx) => (
@@ -856,7 +856,7 @@ export default function TopicSlideDeck({
                     <div
                       onClick={() => setZoomImage(chFig.src)}
                       style={{ width: '100%', height: '88%', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'zoom-in', background: '#ffffff', borderRadius: '4px', border: '1px solid #e2e8f0', overflow: 'hidden' }}
-                      title="Nhấp để phóng to toàn màn hình"
+                      title="Click to enlarge"
                     >
                       <img
                         src={asset(chFig.src)}
@@ -910,11 +910,18 @@ export default function TopicSlideDeck({
           }}
         >
           <IconChevronLeft size={16} />
-          Trang trước
+          Previous
         </button>
 
         {/* Số slide / tiến độ */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontFamily: 'Consolas, monospace', fontSize: '12px', color: '#475569' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontFamily: 'Consolas, monospace', fontSize: '13px', color: '#475569' }}>
+          {deckMode === 'topic' && (
+            <span style={{ fontWeight: 700, color: '#0f172a' }}>
+              Topic {currentIndex + 1}/{topics.length}
+            </span>
+          )}
+          {deckMode === 'topic' && <span>·</span>}
+          <span>Slide</span>
           <span style={{ fontWeight: 700, color: '#0f172a' }}>
             {String(currentSlide + 1).padStart(2, '0')}
           </span>
@@ -956,9 +963,14 @@ export default function TopicSlideDeck({
             cursor: currentSlide === currentTotalSlides - 1 && (deckMode === 'chapter' || currentIndex === topics.length - 1) ? 'not-allowed' : 'pointer',
           }}
         >
-          Trang tiếp
+          Next
           <IconChevronRight size={16} />
         </button>
+      </div>
+
+      {/* Progress bar: always visible, also when the controls are hidden */}
+      <div style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: '4px', background: '#e2e8f0', zIndex: 31 }}>
+        <div style={{ width: `${((currentSlide + 1) / Math.max(currentTotalSlides, 1)) * 100}%`, height: '100%', background: color, transition: 'width 0.25s ease' }} />
       </div>
 
       {/* ── 4. DRAWER MỤC LỤC NHẢY NHANH ── */}
@@ -988,7 +1000,7 @@ export default function TopicSlideDeck({
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', borderBottom: '1px solid #cbd5e1', paddingBottom: '12px', marginBottom: '14px' }}>
               <h3 style={{ margin: 0, fontSize: '15px', fontWeight: 700, color: '#0f172a' }}>
-                {deckMode === 'topic' ? 'Mục Lục Slide Chuyên Đề' : 'Mục Lục Toàn Chương'}
+                {deckMode === 'topic' ? 'Topic Slides' : 'Lesson Contents'}
               </h3>
               <button
                 onClick={() => setDrawerOpen(false)}
@@ -1043,7 +1055,7 @@ export default function TopicSlideDeck({
                       cursor: 'pointer',
                     }}
                   >
-                    00. Tổng quan toàn bài & CLO
+                    00. Lesson overview & CLO
                   </button>
                   {chapterTopics.map((ct, idx) => (
                     <button
@@ -1098,7 +1110,7 @@ export default function TopicSlideDeck({
         }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px' }}>
             <span style={{ fontSize: '11.5px', fontWeight: 700, color: '#0072BD', textTransform: 'uppercase' }}>
-              Ghi Chú Giảng Dạy & Lời Thoại Thuyết Minh ({topicContent.narration?.durationSec || 30}s)
+              Speaker Notes
             </span>
             <button
               onClick={() => setNotesOpen(false)}
@@ -1108,7 +1120,7 @@ export default function TopicSlideDeck({
             </button>
           </div>
           <p style={{ margin: 0, fontSize: '13.5px', color: '#334155', lineHeight: 1.6 }}>
-            {(deckMode === 'topic' && activeSlide?.explain) || topicContent.narration?.vi || topicContent.summary || 'Trình bày theo thứ tự: Đặt vấn đề thực tế ➔ Phân tích sơ đồ ➔ Rút ra nguyên lý và kiểm tra nhanh.'}
+            {(deckMode === 'topic' && activeSlide?.explain) || topicContent.summary || ''}
           </p>
         </div>
       )}
@@ -1131,7 +1143,7 @@ export default function TopicSlideDeck({
         >
           <img
             src={asset(zoomImage)}
-            alt="Sơ đồ chi tiết"
+            alt="Enlarged figure"
             style={{ maxWidth: '95%', maxHeight: '95%', objectFit: 'contain', borderRadius: '4px', boxShadow: '0 8px 32px rgba(0,0,0,0.5)' }}
           />
         </div>
