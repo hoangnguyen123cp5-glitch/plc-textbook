@@ -7,13 +7,15 @@ import { useEffect, useRef, useState } from 'react';
    branches; a branch is a series of contacts. All coils of a network are
    driven by the same result of logic operation (RLO). */
 
-type ContactKind = 'NO' | 'NC' | 'P' | 'TON' | 'TOF' | 'TP' | 'CTU';
+type ContactKind = 'NO' | 'NC' | 'P' | 'N' | 'TON' | 'TOF' | 'TP' | 'TONR' | 'CTU' | 'CTD' | 'CTUD';
 type CoilKind = '=' | 'S' | 'R';
-interface Contact { id: number; kind: ContactKind; tag: string; pt?: number; pv?: number }
-interface BoxState { et: number; cv: number; q: boolean; run: boolean; prev: boolean }
+interface Contact { id: number; kind: ContactKind; tag: string; tag2?: string; pt?: number; pv?: number }
+interface BoxState { et: number; cv: number; q: boolean; run: boolean; prev: boolean; prev2: boolean }
 type St = Record<number, BoxState>;
 interface Sim { vals: Vals; st: St }
-const BOXES: ContactKind[] = ['TON', 'TOF', 'TP', 'CTU'];
+const BOXES: ContactKind[] = ['TON', 'TOF', 'TP', 'TONR', 'CTU', 'CTD', 'CTUD'];
+const TIMERS: ContactKind[] = ['TON', 'TOF', 'TP', 'TONR'];
+const PLAIN_TIMERS: ContactKind[] = ['TON', 'TOF', 'TP'];
 const isBox = (k: ContactKind) => BOXES.includes(k);
 interface Coil { id: number; kind: CoilKind; tag: string }
 interface Network { id: number; title: string; blocks: Contact[][][]; coils: Coil[] }
@@ -64,10 +66,23 @@ function scan(prev: Sim, nets: Network[], dt: number): Sim {
           if (c.kind === 'NO') p = p && !!img[c.tag];
           else if (c.kind === 'NC') p = p && !img[c.tag];
           else {
-            const o = prev.st[c.id] || { et: 0, cv: 0, q: false, run: false, prev: false };
+            const o = prev.st[c.id] || { et: 0, cv: 0, q: false, run: false, prev: false, prev2: false };
             const b: BoxState = { ...o };
             const pt = (c.pt ?? 3) * 1000;
             if (c.kind === 'P') { const sig = !!img[c.tag]; b.q = p && sig && !o.prev; b.prev = sig; }
+            else if (c.kind === 'N') { const sig = !!img[c.tag]; b.q = p && !sig && o.prev; b.prev = sig; }
+            else if (c.kind === 'TONR') { if (p) b.et = Math.min(o.et + dt, pt); if (img[c.tag]) b.et = 0; b.q = b.et >= pt; }
+            else if (c.kind === 'CTD') {
+              if (p && !o.prev) b.cv = o.cv - 1;
+              if (img[c.tag]) b.cv = c.pv ?? 3;
+              b.q = b.cv <= 0; b.prev = p;
+            } else if (c.kind === 'CTUD') {
+              const cd = !!img[c.tag2 || 'I0.2'];
+              if (p && !o.prev) b.cv = b.cv + 1;
+              if (cd && !o.prev2) b.cv = b.cv - 1;
+              if (img[c.tag]) b.cv = 0;
+              b.q = b.cv >= (c.pv ?? 3); b.prev = p; b.prev2 = cd;
+            }
             else if (c.kind === 'TON') { if (p) { b.et = Math.min(o.et + dt, pt); b.q = b.et >= pt; } else { b.et = 0; b.q = false; } }
             else if (c.kind === 'TOF') { if (p) { b.q = true; b.et = 0; } else if (o.q) { b.et = Math.min(o.et + dt, pt); b.q = b.et < pt; } else b.et = 0; }
             else if (c.kind === 'TP') {
@@ -144,7 +159,7 @@ export default function TIALadderEditor() {
 
   const addContact = (kind: ContactKind) => {
     const n = targetNet(); if (n < 0) return;
-    const c: Contact = { id: newId(), kind, tag: kind === 'CTU' ? 'I0.3' : 'I0.2', pt: 3, pv: 3 };
+    const c: Contact = { id: newId(), kind, tag: ['CTU', 'CTD', 'CTUD', 'TONR'].includes(kind) ? 'I0.3' : 'I0.2', tag2: 'I0.2', pt: 3, pv: 3 };
     if (sel && sel.block !== undefined && sel.branch !== undefined) {
       const at = sel.el !== undefined ? sel.el + 1 : nets[n].blocks[sel.block][sel.branch].length;
       edit(d => { d[n].blocks[sel.block!][sel.branch!].splice(at, 0, c); });
@@ -190,6 +205,9 @@ export default function TIALadderEditor() {
     if (selContact) d[sel!.net].blocks[sel!.block!][sel!.branch!][sel!.el!].tag = tag;
     if (selCoil) d[sel!.net].coils[sel!.coil!].tag = tag;
   });
+  const setSelTag2 = (tag: string) => edit(d => {
+    if (selContact) d[sel!.net].blocks[sel!.block!][sel!.branch!][sel!.el!].tag2 = tag;
+  });
   const setSelNum = (key: 'pt' | 'pv', val: number) => edit(d => {
     if (selContact) d[sel!.net].blocks[sel!.block!][sel!.branch!][sel!.el!][key] = Math.max(1, Math.min(999, Math.round(val) || 1));
   });
@@ -232,10 +250,14 @@ export default function TIALadderEditor() {
         <button style={toolBtn} title="Normally open contact" onClick={() => addContact('NO')}>─┤ ├─</button>
         <button style={toolBtn} title="Normally closed contact" onClick={() => addContact('NC')}>─┤/├─</button>
         <button style={toolBtn} title="Positive edge: on for one scan when the operand changes from 0 to 1" onClick={() => addContact('P')}>─┤P├─</button>
+        <button style={toolBtn} title="Negative edge: on for one scan when the operand changes from 1 to 0" onClick={() => addContact('N')}>─┤N├─</button>
         <button style={toolBtn} title="On-delay timer" onClick={() => addContact('TON')}>TON</button>
         <button style={toolBtn} title="Off-delay timer" onClick={() => addContact('TOF')}>TOF</button>
         <button style={toolBtn} title="Pulse timer" onClick={() => addContact('TP')}>TP</button>
+        <button style={toolBtn} title="Retentive on-delay timer: time accumulates until reset" onClick={() => addContact('TONR')}>TONR</button>
         <button style={toolBtn} title="Up counter" onClick={() => addContact('CTU')}>CTU</button>
+        <button style={toolBtn} title="Down counter" onClick={() => addContact('CTD')}>CTD</button>
+        <button style={toolBtn} title="Up-down counter" onClick={() => addContact('CTUD')}>CTUD</button>
         <button style={toolBtn} title="Assignment (output coil)" onClick={() => addCoil('=')}>─( )─</button>
         <button style={toolBtn} title="Set output" onClick={() => addCoil('S')}>─(S)─</button>
         <button style={toolBtn} title="Reset output" onClick={() => addCoil('R')}>─(R)─</button>
@@ -257,8 +279,8 @@ export default function TIALadderEditor() {
         {selContact || selCoil ? (
           <>
             <strong>{selCoil ? 'Coil' : isBox(selContact!.kind) ? 'Box' : 'Contact'}</strong>
-            {!(selContact && ['TON', 'TOF', 'TP'].includes(selContact.kind)) && (
-              <label>{selContact?.kind === 'CTU' ? 'Reset (R)' : 'Operand'}&nbsp;
+            {!(selContact && PLAIN_TIMERS.includes(selContact.kind)) && (
+              <label>{selContact?.kind === 'CTD' ? 'Load (LD)' : selContact && isBox(selContact.kind) ? 'Reset (R)' : 'Operand'}&nbsp;
                 <select value={(selContact || selCoil)!.tag} onChange={e => setSelTag(e.target.value)}>
                   {(selContact ? ALL_TAGS : [...OUTPUTS, ...MEMORY]).map(t => <option key={t} value={t}>%{t} &quot;{names[t]}&quot;</option>)}
                 </select>
@@ -270,13 +292,20 @@ export default function TIALadderEditor() {
                   ? [<option key="=" value="=">Assignment ( )</option>, <option key="S" value="S">Set (S)</option>, <option key="R" value="R">Reset (R)</option>]
                   : isBox(selContact!.kind)
                     ? BOXES.map(k => <option key={k} value={k}>{k}</option>)
-                    : [<option key="NO" value="NO">Normally open</option>, <option key="NC" value="NC">Normally closed</option>, <option key="P" value="P">Positive edge (P)</option>]}
+                    : [<option key="NO" value="NO">Normally open</option>, <option key="NC" value="NC">Normally closed</option>, <option key="P" value="P">Positive edge (P)</option>, <option key="N" value="N">Negative edge (N)</option>]}
               </select>
             </label>
-            {selContact && ['TON', 'TOF', 'TP'].includes(selContact.kind) && (
+            {selContact && TIMERS.includes(selContact.kind) && (
               <label>PT (s)&nbsp;<input type="number" min={1} max={999} value={selContact.pt ?? 3} onChange={e => setSelNum('pt', Number(e.target.value))} style={{ width: 60 }} /></label>
             )}
-            {selContact?.kind === 'CTU' && (
+            {selContact?.kind === 'CTUD' && (
+              <label>Count down (CD)&nbsp;
+                <select value={selContact.tag2 || 'I0.2'} onChange={e => setSelTag2(e.target.value)}>
+                  {ALL_TAGS.map(t => <option key={t} value={t}>%{t} &quot;{names[t]}&quot;</option>)}
+                </select>
+              </label>
+            )}
+            {selContact && ['CTU', 'CTD', 'CTUD'].includes(selContact.kind) && (
               <label>PV&nbsp;<input type="number" min={1} max={999} value={selContact.pv ?? 3} onChange={e => setSelNum('pv', Number(e.target.value))} style={{ width: 60 }} /></label>
             )}
           </>
@@ -322,7 +351,8 @@ export default function TIALadderEditor() {
                                   const pick = (e: React.MouseEvent) => { e.stopPropagation(); setSel({ net: ni, block: bi, branch: ri, el: ei }); };
                                   if (isBox(c.kind)) {
                                     const bs = st[c.id];
-                                    const timer = c.kind !== 'CTU';
+                                    const timer = TIMERS.includes(c.kind);
+                                    const line3 = c.kind === 'TONR' ? `R %${c.tag}  PT ${c.pt ?? 3}s` : timer ? `PT T#${c.pt ?? 3}s` : c.kind === 'CTD' ? `LD %${c.tag}` : c.kind === 'CTUD' ? `CD %${c.tag2 || 'I0.2'}  R %${c.tag}` : `R %${c.tag}`;
                                     return (
                                       <svg key={c.id} width={132} height={ROW} onClick={pick}>
                                         {isSel && <rect x={1} y={1} width={130} height={ROW - 2} fill="rgba(10,110,209,0.08)" stroke="#0a6ed1" strokeDasharray="3 2" />}
@@ -330,9 +360,9 @@ export default function TIALadderEditor() {
                                         <line x1={0} y1={WIRE_Y} x2={22} y2={WIRE_Y} stroke={wire(inP)} strokeWidth={2} strokeDasharray={dash(inP)} />
                                         <rect x={22} y={18} width={88} height={64} fill="#f4f7fa" stroke={running && outP ? GREEN : INK} strokeWidth={1.5} />
                                         <text x={66} y={31} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={INK} fontFamily={UI}>{c.kind}</text>
-                                        <text x={27} y={WIRE_Y + 4} fontSize={10.5} fill={INK} fontFamily={UI}>{timer ? 'IN' : 'CU'}</text>
+                                        <text x={27} y={WIRE_Y + 4} fontSize={10.5} fill={INK} fontFamily={UI}>{timer ? 'IN' : c.kind === 'CTD' ? 'CD' : 'CU'}</text>
                                         <text x={105} y={WIRE_Y + 4} textAnchor="end" fontSize={10.5} fill={INK} fontFamily={UI}>Q</text>
-                                        <text x={27} y={62} fontSize={10.5} fill={INK} fontFamily={UI}>{timer ? `PT T#${c.pt ?? 3}s` : `R %${c.tag}`}</text>
+                                        <text x={27} y={62} fontSize={c.kind === 'CTUD' || c.kind === 'TONR' ? 9 : 10.5} fill={INK} fontFamily={UI}>{line3}</text>
                                         <text x={27} y={76} fontSize={10.5} fill={running ? GREEN : '#5b6875'} fontFamily="Consolas, monospace">
                                           {timer ? `ET ${(((bs?.et) ?? 0) / 1000).toFixed(1)}s` : `CV ${bs?.cv ?? 0} / PV ${c.pv ?? 3}`}
                                         </text>
@@ -348,7 +378,7 @@ export default function TIALadderEditor() {
                                       <line x1={38} y1={WIRE_Y - 12} x2={38} y2={WIRE_Y + 12} stroke={wire(outP)} strokeWidth={2.5} />
                                       <line x1={58} y1={WIRE_Y - 12} x2={58} y2={WIRE_Y + 12} stroke={wire(outP)} strokeWidth={2.5} />
                                       {c.kind === 'NC' && <line x1={42} y1={WIRE_Y + 10} x2={54} y2={WIRE_Y - 10} stroke={wire(outP)} strokeWidth={2} />}
-                                      {c.kind === 'P' && <text x={48} y={WIRE_Y + 4} textAnchor="middle" fontSize={11} fontWeight={700} fill={wire(outP)} fontFamily={UI}>P</text>}
+                                      {(c.kind === 'P' || c.kind === 'N') && <text x={48} y={WIRE_Y + 4} textAnchor="middle" fontSize={11} fontWeight={700} fill={wire(outP)} fontFamily={UI}>{c.kind}</text>}
                                       <line x1={58} y1={WIRE_Y} x2={96} y2={WIRE_Y} stroke={wire(outP)} strokeWidth={2} strokeDasharray={dash(outP)} />
                                     </svg>
                                   );
@@ -440,7 +470,7 @@ export default function TIALadderEditor() {
 
       {/* Exercises */}
       <div style={{ borderTop: '1px solid #cfd6dd', background: '#fff', padding: '8px 12px', lineHeight: 1.6, userSelect: 'text' }}>
-        <strong>Try it:</strong>  1) Run the example and press Start_PB, then Stop_PB. &nbsp;2) Add a network that lights Alarm_Lamp while the motor is <em>not</em> running. &nbsp;3) Let Sensor_1 start the motor as well: add a parallel branch. &nbsp;4) Rebuild network 1 with a Set coil and a Reset coil. &nbsp;5) Put a TON with PT 3 s in front of Run_Lamp. &nbsp;6) Count presses of Start_PB with a CTU and light Alarm_Lamp at 3; reset with Switch_1.
+        <strong>Try it:</strong>  1) Run the example and press Start_PB, then Stop_PB. &nbsp;2) Add a network that lights Alarm_Lamp while the motor is <em>not</em> running. &nbsp;3) Let Sensor_1 start the motor as well: add a parallel branch. &nbsp;4) Rebuild network 1 with a Set coil and a Reset coil. &nbsp;5) Put a TON with PT 3 s in front of Run_Lamp. &nbsp;6) Count presses of Start_PB with a CTU and light Alarm_Lamp at 3; reset with Switch_1. &nbsp;7) Use a TONR to total the running time of the motor.
       </div>
     </div>
   );

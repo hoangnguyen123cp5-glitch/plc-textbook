@@ -19,7 +19,7 @@ export default function SimulatorPage() {
       <TIALadderEditor />
 
       <p style={{ fontSize: '13px', color: '#737373', lineHeight: 1.6, marginTop: '14px' }}>
-        Instructions: contacts, positive edge, coils, set/reset, parallel branches, the timers TON, TOF and TP, and the up counter CTU.
+        Instructions: contacts, positive and negative edge, coils, set/reset, parallel branches, the timers TON, TOF, TP and TONR, and the counters CTU, CTD and CTUD.
       </p>
 
       <div style={{ marginTop: '32px', textAlign: 'center' }}>
