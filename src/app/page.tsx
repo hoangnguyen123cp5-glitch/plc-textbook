@@ -56,23 +56,11 @@ export default function Home() {
             lineHeight: 1.0,
             letterSpacing: '-0.04em',
             color: '#0a0a0a',
-            marginBottom: '20px',
+            marginBottom: '32px',
           }}>
             PLC<br />
             <span style={{ color: '#1a3a6b' }}>Programming</span>
           </h1>
-
-          <p className="anim-d2" style={{
-            fontSize: '1.05rem',
-            color: '#737373',
-            maxWidth: '520px',
-            lineHeight: 1.75,
-            marginBottom: '32px',
-            margin: '0 auto 32px',
-          }}>
-            A complete, interactive course for mastering Siemens industrial PLC programming —
-            from hardware fundamentals to full SCADA integration.
-          </p>
 
           {/* CTA */}
           <div className="anim-d3" style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginBottom: '56px', justifyContent: 'center' }}>

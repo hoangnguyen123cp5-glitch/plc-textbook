@@ -442,82 +442,41 @@ export default function TopicSlideDeck({
         {deckMode === 'topic' && activeSlide && (() => {
           // Slide 1: Concept / Lý thuyết cốt lõi
           if (activeSlide.kind === 'concept') {
+            const hasPoints = !!activeSlide.points && activeSlide.points.length > 0;
             return (
-              <div style={{ display: 'flex', flexDirection: 'column', height: '100%', justifyContent: 'space-between' }}>
-                <div style={{ borderBottom: '1px solid #cbd5e1', paddingBottom: '8px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '2px' }}>
-                    <span style={{ width: 4, height: 16, background: color, borderRadius: 2 }} />
-                    <span style={{ fontSize: '11.5px', fontWeight: 700, color, textTransform: 'uppercase' }}>
-                      {activeSlide.category}
-                    </span>
-                  </div>
-                  <h2 style={{ fontSize: isFullscreen ? '26px' : '23px', fontWeight: 800, color: '#0f172a', margin: 0, lineHeight: 1.25 }}>
-                    {activeSlide.title}
-                  </h2>
-                </div>
-
+              <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+                <h2 style={{ fontSize: isFullscreen ? '30px' : '25px', fontWeight: 800, color: '#0f172a', margin: 0, lineHeight: 1.25, paddingBottom: '10px', borderBottom: `2px solid ${color}` }}>
+                  {activeSlide.title}
+                </h2>
                 <div style={{
                   display: 'grid',
-                  gridTemplateColumns: activeSlide.figure ? '1.15fr 1fr' : (activeSlide.points?.length ? '1.1fr 1fr' : '1fr'),
-                  gap: '22px',
+                  gridTemplateColumns: activeSlide.figure ? '1.1fr 1fr' : '1fr',
+                  gap: '28px',
                   flex: 1,
-                  alignItems: 'stretch',
-                  margin: '14px 0',
+                  alignItems: 'center',
+                  margin: '18px 0 6px',
                   minHeight: 0,
                 }}>
-                  {/* Left Column: Text & Points */}
-                  <div style={{
-                    background: '#f8fafc',
-                    border: '1px solid #cbd5e1',
-                    borderRadius: '4px',
-                    padding: '18px 22px',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    justifyContent: 'space-between',
-                  }}>
-                    <div>
-                      <span style={{ fontSize: '11.5px', fontWeight: 700, color, textTransform: 'uppercase', display: 'block', marginBottom: '8px' }}>
-                        Cơ Sở Lý Thuyết & Luồng Xử Lý:
-                      </span>
-                      <p style={{ margin: 0, fontSize: '15.5px', color: '#1e293b', lineHeight: 1.65 }}>
-                        {activeSlide.explain || topicContent.summary}
-                      </p>
-                    </div>
-
-                    {activeSlide.points && activeSlide.points.length > 0 && (
-                      <div style={{ marginTop: '14px', borderTop: '1px solid #e2e8f0', paddingTop: '10px' }}>
-                        <span style={{ fontSize: '11px', fontWeight: 700, color: '#0f172a', textTransform: 'uppercase', display: 'block', marginBottom: '6px' }}>
-                          Điểm Kỹ Thuật Then Chốt:
-                        </span>
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '5px' }}>
-                          {activeSlide.points.slice(0, 4).map((pt, pIdx) => (
-                            <div key={pIdx} style={{ fontSize: '13px', color: '#334155', display: 'flex', gap: '6px', lineHeight: 1.45 }}>
-                              <span style={{ color, fontWeight: 700 }}>•</span>
-                              <span>{pt}</span>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Right Column: Figure or Cards */}
-                  {activeSlide.figure ? (
-                    <div style={{
-                      display: 'flex',
-                      flexDirection: 'column',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      background: '#f8fafc',
-                      border: '1px solid #cbd5e1',
-                      borderRadius: '4px',
-                      padding: '14px',
-                      height: '100%',
-                    }}>
+                  {hasPoints ? (
+                    <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: isFullscreen ? '20px' : '15px', alignSelf: 'start' }}>
+                      {activeSlide.points!.map((pt, pIdx) => (
+                        <li key={pIdx} style={{ fontSize: isFullscreen ? '23px' : '19px', color: '#0f172a', display: 'flex', gap: '12px', lineHeight: 1.45 }}>
+                          <span style={{ color, fontWeight: 800, flexShrink: 0 }}>•</span>
+                          <span>{pt}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p style={{ margin: 0, fontSize: '18px', color: '#1e293b', lineHeight: 1.65, alignSelf: 'start' }}>
+                      {activeSlide.explain || topicContent.summary}
+                    </p>
+                  )}
+                  {activeSlide.figure && (
+                    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '100%', minHeight: 0 }}>
                       <div
                         onClick={() => setZoomImage(activeSlide.figure!.src)}
-                        style={{ width: '100%', height: '88%', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'zoom-in', background: '#ffffff', borderRadius: '4px', border: '1px solid #e2e8f0', overflow: 'hidden' }}
-                        title="Nhấp để phóng to toàn màn hình sơ đồ"
+                        style={{ width: '100%', flex: 1, minHeight: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'zoom-in' }}
+                        title="Click to enlarge"
                       >
                         <img
                           src={asset(activeSlide.figure.src)}
@@ -525,48 +484,10 @@ export default function TopicSlideDeck({
                           style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }}
                         />
                       </div>
-                      <p style={{ fontSize: '12px', color: '#475569', marginTop: '8px', textAlign: 'center', lineHeight: 1.35, fontWeight: 500, margin: '8px 0 0 0' }}>
+                      <p style={{ fontSize: '12.5px', color: '#64748b', textAlign: 'center', lineHeight: 1.35, margin: '8px 0 0 0' }}>
                         {activeSlide.figure.caption}
                       </p>
                     </div>
-                  ) : (
-                    activeSlide.points && activeSlide.points.length > 0 && (
-                      <div style={{
-                        background: '#ffffff',
-                        border: '1px solid #cbd5e1',
-                        borderRadius: '4px',
-                        padding: '18px 20px',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        justifyContent: 'space-between',
-                      }}>
-                        <span style={{ fontSize: '11.5px', fontWeight: 700, color: '#0f172a', textTransform: 'uppercase', display: 'block', marginBottom: '10px' }}>
-                          Thông Số & Tiêu Chuẩn Thực Thi:
-                        </span>
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                          {activeSlide.points.map((pt, ptIdx) => {
-                            const parts = pt.split(':');
-                            const ptTitle = parts[0];
-                            const ptDesc = parts.slice(1).join(':').trim();
-                            return (
-                              <div key={ptIdx} style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '4px', padding: '10px 12px' }}>
-                                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '2px' }}>
-                                  <span style={{ width: 22, height: 22, borderRadius: '2px', background: color, color: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', fontWeight: 700, flexShrink: 0 }}>
-                                    {String(ptIdx + 1).padStart(2, '0')}
-                                  </span>
-                                  <strong style={{ fontSize: '13.5px', color: '#0f172a' }}>{ptTitle}</strong>
-                                </div>
-                                {ptDesc && (
-                                  <div style={{ fontSize: '12.5px', color: '#334155', paddingLeft: '30px', lineHeight: 1.5 }}>
-                                    {ptDesc}
-                                  </div>
-                                )}
-                              </div>
-                            );
-                          })}
-                        </div>
-                      </div>
-                    )
                   )}
                 </div>
               </div>
@@ -577,23 +498,15 @@ export default function TopicSlideDeck({
           if (activeSlide.kind === 'diagram') {
             return (
               <div style={{ display: 'flex', flexDirection: 'column', height: '100%', justifyContent: 'space-between' }}>
-                <div style={{ borderBottom: '1px solid #cbd5e1', paddingBottom: '8px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '2px' }}>
-                    <span style={{ width: 4, height: 16, background: color, borderRadius: 2 }} />
-                    <span style={{ fontSize: '11.5px', fontWeight: 700, color, textTransform: 'uppercase' }}>
-                      {activeSlide.category}
-                    </span>
-                  </div>
-                  <h2 style={{ fontSize: isFullscreen ? '26px' : '23px', fontWeight: 800, color: '#0f172a', margin: 0, lineHeight: 1.25 }}>
-                    {activeSlide.title}
-                  </h2>
-                </div>
+                <h2 style={{ fontSize: isFullscreen ? '30px' : '25px', fontWeight: 800, color: '#0f172a', margin: 0, lineHeight: 1.25, paddingBottom: '10px', borderBottom: `2px solid ${color}` }}>
+                  {activeSlide.title}
+                </h2>
 
                 <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', margin: '14px 0', minHeight: 0 }}>
                   {activeSlide.figure && (
                     <div
                       onClick={() => setZoomImage(activeSlide.figure!.src)}
-                      style={{ width: '100%', height: '88%', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'zoom-in', background: '#f8fafc', borderRadius: '4px', border: '1px solid #cbd5e1', padding: '16px', overflow: 'hidden' }}
+                      style={{ width: '100%', height: '88%', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'zoom-in' }}
                       title="Nhấp để phóng to toàn màn hình"
                     >
                       <img
@@ -1195,7 +1108,7 @@ export default function TopicSlideDeck({
             </button>
           </div>
           <p style={{ margin: 0, fontSize: '13.5px', color: '#334155', lineHeight: 1.6 }}>
-            {topicContent.narration?.vi || topicContent.summary || 'Trình bày theo thứ tự: Đặt vấn đề thực tế ➔ Phân tích sơ đồ ➔ Rút ra nguyên lý và kiểm tra nhanh.'}
+            {(deckMode === 'topic' && activeSlide?.explain) || topicContent.narration?.vi || topicContent.summary || 'Trình bày theo thứ tự: Đặt vấn đề thực tế ➔ Phân tích sơ đồ ➔ Rút ra nguyên lý và kiểm tra nhanh.'}
           </p>
         </div>
       )}
