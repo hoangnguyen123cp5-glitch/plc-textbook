@@ -23,8 +23,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/12-fault-diagnostics/PLC___Slide__015.png",
-      "caption": "Figure 12.1: TIA Portal Online Diagnostics Suite, Network Status Icons, and Cross-Reference Tool"
+      "src": "/images/slides/12-fault-diagnostics/PLC___Slide__009.jpeg",
+      "caption": "S7-1200 signal module with its terminal blocks and the status LEDs on the front"
     }
   ],
   "quiz": [

@@ -24,8 +24,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/09-high-speed-counting/PL___Slide_4_013.jpeg",
-      "caption": "Figure 9.5: ±10V Bipolar Analog Velocity Setpoint Interface to AC Variable Frequency Drives"
+      "src": "/images/slides/09-high-speed-counting/PLC___Slide__008.png",
+      "caption": "NORM_X and SCALE_X converting a setpoint into an integer from 0 to 27648 for the output word %QW80"
     }
   ],
   "quiz": [

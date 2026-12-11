@@ -23,8 +23,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/02-s7-1200-tia-portal/PLC___Slide__031.png",
-      "caption": "Figure 2.4: Online Wiring Verification: Hardware Status LEDs, Watch Tables, and Signal Diagnostics"
+      "src": "/images/slides/02-s7-1200-tia-portal/PLC___Slide__020.png",
+      "caption": "Physical S7-1200 CPU showing lit RUN/STOP, ERROR, and MAINT status LEDs alongside the PROFINET RJ45 port"
     }
   ],
   "caseStudy": {

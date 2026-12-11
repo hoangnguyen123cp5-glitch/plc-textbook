@@ -23,8 +23,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/09-high-speed-counting/PL___Slide_4_001.jpeg",
-      "caption": "Figure 9.1: Incremental Optical Rotary Encoder: Quadrature A/B Phase Shift & Z Index Pulse"
+      "src": "/images/slides/09-high-speed-counting/PL___Slide_4_009.jpg",
+      "caption": "Incremental rotary encoder with its shaft and connecting cable"
     }
   ],
   "quiz": [

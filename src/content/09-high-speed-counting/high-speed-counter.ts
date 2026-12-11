@@ -24,8 +24,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/09-high-speed-counting/PL___Slide_4_012.jpeg",
-      "caption": "Figure 9.2: S7-1200 High-Speed Counter (HSC) Hardware Configuration & 4x Resolution Multiplier"
+      "src": "/images/slides/09-high-speed-counting/PL___Slide_4_015.jpeg",
+      "caption": "HSC properties, Hardware inputs page with the clock, direction and reset inputs"
     }
   ],
   "quiz": [

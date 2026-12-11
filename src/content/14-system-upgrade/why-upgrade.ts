@@ -22,8 +22,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/14-system-upgrade/PLC___Slide__018.png",
-      "caption": "Figure 14.1: Automation Hardware Obsolescence Curve & Economic Total Cost of Ownership (TCO)"
+      "src": "/images/slides/14-system-upgrade/PLC___Slide__009.jpeg",
+      "caption": "SIMATIC S7-200 SMART CPU SR40 with its terminal rows and serial port"
     }
   ],
   "quiz": [

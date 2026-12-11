@@ -24,8 +24,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/13-s7-300/PLC___Slide__033.jpg",
-      "caption": "Figure 13.3: Distributed S7-300 & ET 200M Field Architecture over Purple Shielded PROFIBUS-DP"
+      "src": "/images/slides/13-s7-300/PLC___Slide__015.png",
+      "caption": "Three-dimensional view of an automated production line with conveyors and machine stations"
     }
   ],
   "quiz": [

@@ -23,8 +23,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/02-s7-1200-tia-portal/PLC___Slide__001.png",
-      "caption": "Figure 2.1: SIMATIC S7-1200 Modular Hardware Family: CPUs, Signal Boards, and Signal Modules"
+      "src": "/images/slides/02-s7-1200-tia-portal/PLC___Slide__062.png",
+      "caption": "SIMATIC S7-1200 modular rack: CP 1242-7, CM 1241, CM 1243-5 (left), CPU 1214C (center), and two SM 1223 modules (right)"
     }
   ],
   "caseStudy": {

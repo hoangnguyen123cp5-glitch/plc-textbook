@@ -24,8 +24,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/05-analog-signals/05-ana_carved_037.png",
-      "caption": "Figure 5.1: 0–10V vs 4–20mA Current Loops: Live Zero (4mA) and Industrial Noise Immunity"
+      "src": "/images/slides/05-analog-signals/05-ana_carved_034.png",
+      "caption": "Devices with analog output: thermocouple, pressure sensor, humidity sensor, analog proximity sensor"
     }
   ],
   "quiz": [

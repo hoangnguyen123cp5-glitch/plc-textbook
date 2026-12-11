@@ -23,8 +23,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/06-other-plc-brands/06-oth_carved_032.png",
-      "caption": "Figure 6.3: Handheld Programming Consoles (HPP): Keypad Mnemonics (LD, AND, OR) & Mode Selector"
+      "src": "/images/slides/06-other-plc-brands/06-oth_carved_037.png",
+      "caption": "Omron programming console with its LCD, mode selector and keypad"
     }
   ],
   "quiz": [

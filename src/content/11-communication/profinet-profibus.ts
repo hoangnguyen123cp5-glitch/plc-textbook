@@ -24,8 +24,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/diagrams/profinet-network-diagram.jpg",
-      "caption": "Figure 11.2: PROFINET Real-Time (RT/IRT) Industrial Ethernet Topology with S7-1200 & ET 200SP I/O"
+      "src": "/images/slides/11-communication/PLC___Slide__007.png",
+      "caption": "PROFINET devices connected in a star through a standard Ethernet switch"
     }
   ],
   "quiz": [

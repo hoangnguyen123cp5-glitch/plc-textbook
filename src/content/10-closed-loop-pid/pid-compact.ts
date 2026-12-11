@@ -23,8 +23,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/10-closed-loop-pid/PLC___Slide__036.png",
-      "caption": "Figure 10.2: Siemens PID_Compact Technology Object Architecture, Input_PER & Anti-Windup Clamping"
+      "src": "/images/slides/10-closed-loop-pid/PLC___Slide__022.png",
+      "caption": "PID_Compact block with a setpoint tag, %IW64 at Input_PER and %QW80 at Output_PER"
     }
   ],
   "quiz": [

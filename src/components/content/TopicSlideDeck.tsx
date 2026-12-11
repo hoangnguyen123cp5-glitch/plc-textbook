@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
+import { markTopicComplete } from '@/lib/progress';
 import { useRouter } from 'next/navigation';
 import { asset } from '@/lib/asset';
 import type { TopicContent, Slide as ContentSlide, LessonContentFile, TopicFigure } from '@/types/content';
@@ -289,6 +290,13 @@ export default function TopicSlideDeck({
   // Quiz state cho các slide quiz
   const [quizAnswers, setQuizAnswers] = useState<Record<number, number>>({});
   const [quizSubmitted, setQuizSubmitted] = useState<Record<number, boolean>>({});
+
+  // Reaching the last slide of a topic records it as completed in this browser.
+  useEffect(() => {
+    if (deckMode === 'topic' && topicSlides.length > 0 && currentSlide === topicSlides.length - 1) {
+      markTopicComplete(lessonSlug, currentTopicSlug, topics.length);
+    }
+  }, [deckMode, currentSlide, topicSlides.length, lessonSlug, currentTopicSlug, topics.length]);
 
   const activeSlide = topicSlides[currentSlide];
 

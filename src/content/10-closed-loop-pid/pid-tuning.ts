@@ -23,8 +23,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/10-closed-loop-pid/PLC___Slide__020.png",
-      "caption": "Figure 10.3: TIA Portal PID Commissioning Dashboard: Real-Time Pre-Tuning & Fine-Tuning Curves"
+      "src": "/images/slides/10-closed-loop-pid/PLC___Slide__026.png",
+      "caption": "PID parameters page with manual setting enabled: proportional gain, integration and derivative time"
     }
   ],
   "quiz": [

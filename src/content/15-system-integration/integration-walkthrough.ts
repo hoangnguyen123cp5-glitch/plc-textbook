@@ -23,8 +23,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/15-system-integration/PLC___Slide__019.jpg",
-      "caption": "Figure 15.2: Unified Engineering: Tag Database Synchronization between TIA Portal STEP 7 & WinCC"
+      "src": "/images/slides/15-system-integration/PLC___Slide__018.png",
+      "caption": "Add new block dialog with the block type Function selected"
     }
   ],
   "quiz": [

@@ -23,8 +23,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/15-system-integration/PLC___Slide__002.png",
-      "caption": "Figure 15.3: Automated Liquid Blending Plant: S7-1200, Analog Scaling, PID, HSC & KTP700 HMI"
+      "src": "/images/slides/15-system-integration/PLC___Slide__001.png",
+      "caption": "Extruder with three heating zones, each with its own PID temperature controller and setpoint"
     }
   ],
   "quiz": [

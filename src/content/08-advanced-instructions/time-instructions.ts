@@ -24,8 +24,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/08-advanced-instructions/PLC___Slide__009.jpg",
-      "caption": "Figure 8.1: High-Resolution Timestamp Calculations (TIME_TCK) & Time-of-Day Interrupts (OB10)"
+      "src": "/images/slides/08-advanced-instructions/PLC___Slide__009.png",
+      "caption": "Extended pulse timer S_PEXT as a LAD box and as an FBD box, with S, TV, R, Q, BI and BCD"
     }
   ],
   "quiz": [

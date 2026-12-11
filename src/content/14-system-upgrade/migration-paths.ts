@@ -22,8 +22,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/14-system-upgrade/PLC___Slide__002.png",
-      "caption": "Figure 14.2: Official Siemens Migration Paths: S7-200 -> S7-1200 and S7-300 -> S7-1500"
+      "src": "/images/slides/14-system-upgrade/PLC___Slide__013.png",
+      "caption": "S7-1500, S7-1200 and ET 200SP on PROFINET, connected to a PC station running WinCC"
     }
   ],
   "quiz": [

@@ -24,8 +24,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/05-analog-signals/05-ana_carved_017.png",
-      "caption": "Figure 5.2: 2-Wire (Loop-Powered) vs 4-Wire Transmitter Wiring and Shield Grounding Standards"
+      "src": "/images/slides/05-analog-signals/05-ana_carved_018.png",
+      "caption": "Sensor circuit with brown +V, white switching output, black linear output and blue 0 V wires"
     }
   ],
   "quiz": [

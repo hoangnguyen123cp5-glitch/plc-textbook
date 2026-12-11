@@ -23,8 +23,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/02-s7-1200-tia-portal/PLC___Slide__062.png",
-      "caption": "Figure 2.6: TIA Portal Project View: Device Configuration, Hardware Catalog, and Network Topology"
+      "src": "/images/slides/02-s7-1200-tia-portal/PLC___Slide__057.jpeg",
+      "caption": "TIA Portal Portal View showing numbered regions: (1) Start tasks, (2) Create/Open actions, (3) New project details, and (4) Project view toggle"
     }
   ],
   "caseStudy": {

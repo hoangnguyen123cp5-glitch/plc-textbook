@@ -24,8 +24,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/03-binary-operations/03-bin_carved_022.png",
-      "caption": "Figure 3.4: IEC Counter Function Blocks: CTU (Count Up), CTD (Count Down), and CTUD Execution"
+      "src": "/images/slides/03-binary-operations/03-bin_carved_034.png",
+      "caption": "IEC CTU counter block (SInt) showing inputs CU, R, PV and outputs Q and CV"
     }
   ],
   "quiz": [

@@ -24,8 +24,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/04-numeric-operations/04-num_carved_022.png",
-      "caption": "Figure 4.4: Mathematical Execution Blocks (ADD, SUB, MUL, DIV, MOD) and CALCULATE Formula Evaluator"
+      "src": "/images/slides/04-numeric-operations/04-num_carved_012.jpg",
+      "caption": "ADD box adding 12 in %MD1 and 14 in %MD5 and storing 26 in %MD9"
     }
   ],
   "quiz": [

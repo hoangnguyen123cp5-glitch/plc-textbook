@@ -23,8 +23,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/06-other-plc-brands/06-oth_carved_043.png",
-      "caption": "Figure 6.2: S/S Terminal Jumper Wiring & NPN Sinking vs PNP Sourcing Field Connections"
+      "src": "/images/slides/06-other-plc-brands/06-oth_carved_020.jpg",
+      "caption": "Supply terminals of two FX1S models: + and - on the DC version, L and N on the AC version"
     }
   ],
   "quiz": [

@@ -96,6 +96,7 @@ function scan(prev: Sim, nets: Network[], dt: number): Sim {
   return { vals: img, st };
 }
 
+const STORE_KEY = 'plc-textbook-ladder';
 const GREEN = '#1fa32a';
 const IDLE = '#3b6fd4';
 const INK = '#1b1b1b';
@@ -119,6 +120,22 @@ export default function TIALadderEditor() {
     const t = setInterval(() => setSim(s0 => scan(s0, nets, 100)), 100);
     return () => clearInterval(t);
   }, [running, nets]);
+
+  useEffect(() => {
+    try { window.localStorage.setItem(STORE_KEY, JSON.stringify({ nets, names })); } catch { /* storage unavailable */ }
+  }, [nets, names]);
+  const loadSaved = () => {
+    try {
+      const raw = window.localStorage.getItem(STORE_KEY + '-kept');
+      if (!raw) return;
+      const d = JSON.parse(raw) as { nets: Network[]; names: Record<string, string> };
+      setRunning(false); setSim({ vals: {}, st: {} }); setNets(d.nets); setNames(d.names); setSel(null);
+      nextId.current = Math.max(100, ...d.nets.flatMap(n => [n.id, ...n.coils.map(c => c.id), ...n.blocks.flat(2).map(c => c.id)])) + 1;
+    } catch { /* ignore a damaged entry */ }
+  };
+  const keep = () => {
+    try { window.localStorage.setItem(STORE_KEY + '-kept', JSON.stringify({ nets, names })); } catch { /* storage unavailable */ }
+  };
 
   const wire = (on: boolean) => (running ? (on ? GREEN : IDLE) : INK);
   const dash = (on: boolean) => (running && !on ? '4 3' : undefined);
@@ -227,6 +244,8 @@ export default function TIALadderEditor() {
         <button style={toolBtn} onClick={addNetwork}>+ Network</button>
         <button style={{ ...toolBtn, opacity: sel ? 1 : 0.45 }} onClick={removeSelected}>✕ Delete</button>
         <button style={toolBtn} onClick={reset}>↺ Example</button>
+        <button style={toolBtn} title="Save this program in the browser" onClick={keep}>💾 Save</button>
+        <button style={toolBtn} title="Open the program saved in this browser" onClick={loadSaved}>📂 Open saved</button>
         <span style={{ flex: 1 }} />
         <button onClick={toggleRun} style={{ ...toolBtn, fontFamily: UI, fontWeight: 700, color: '#fff', border: 'none', padding: '5px 14px', background: running ? '#c0392b' : '#1f8f2e' }}>
           {running ? '■ STOP' : '▶ Download and RUN'}

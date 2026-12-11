@@ -21,8 +21,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/01-programmable-control/PLC_Slide_1__007.jpg",
-      "caption": "Figure 1.3: Hardwired Relay Panel vs Programmable Logic Controller Hardware Architecture"
+      "src": "/images/slides/01-programmable-control/PLC_Slide_1__012.jpeg",
+      "caption": "Wiring of an S7-1200 CPU (6ES7 212-1BE40-0XB0): supply, digital inputs, relay outputs, analog input"
     }
   ],
   "caseStudy": {

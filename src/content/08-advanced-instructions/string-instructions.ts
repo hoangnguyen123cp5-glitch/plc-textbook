@@ -24,8 +24,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/08-advanced-instructions/PLC___Slide__016.jpg",
-      "caption": "Figure 8.2: ASCII String Data Architecture and Substring Manipulation (CONCAT, MID, VAL_STRG)"
+      "src": "/images/slides/08-advanced-instructions/PLC___Slide__030.png",
+      "caption": "S_CONV instruction box with the parameters EN, IN, ENO and OUT"
     }
   ],
   "quiz": [

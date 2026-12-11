@@ -24,8 +24,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/11-communication/PLC___Slide__022.png",
-      "caption": "Figure 11.1: Point-to-Point (PtP) RS485 Modbus RTU Network Architecture & MB_MASTER Function Block"
+      "src": "/images/slides/11-communication/PLC___Slide__005.jpg",
+      "caption": "Nine-pin serial connector with the RS232 signals DCD, RxD, TxD, DTR, GND, DSR, RTS, CTS and RI"
     }
   ],
   "quiz": [

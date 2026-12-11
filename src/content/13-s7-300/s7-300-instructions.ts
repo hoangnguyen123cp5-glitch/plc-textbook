@@ -24,8 +24,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/13-s7-300/PLC___Slide__016.png",
-      "caption": "Figure 13.2: Statement List (STL / AWL) Register Operations: Accumulators ACCU1/ACCU2 & Status Word"
+      "src": "/images/slides/13-s7-300/PLC___Slide__010.png",
+      "caption": "Time base coding of a timer: 00 = 10 ms, 01 = 100 ms, 10 = 1 s, 11 = 10 s"
     }
   ],
   "quiz": [

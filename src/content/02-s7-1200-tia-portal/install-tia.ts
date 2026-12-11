@@ -23,8 +23,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/02-s7-1200-tia-portal/PLC___Slide__050.png",
-      "caption": "Figure 2.5: TIA Portal Engineering Suite: STEP 7 Professional, WinCC, and ALM Licensing"
+      "src": "/images/slides/02-s7-1200-tia-portal/PLC___Slide__049.png",
+      "caption": "SIMATIC S7-1200 hardware rack paired with the TIA Portal engineering interface"
     }
   ],
   "caseStudy": {

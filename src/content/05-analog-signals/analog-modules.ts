@@ -24,8 +24,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/05-analog-signals/05-ana_carved_032.png",
-      "caption": "Figure 5.3: S7-1200 SM 1231 Analog Hardware Quantization: Raw Integer Representation (0 to 27648)"
+      "src": "/images/slides/05-analog-signals/05-ana_carved_019.png",
+      "caption": "Block diagram of an analog module: ADC for the inputs, DAC for the outputs, backplane bus interface"
     }
   ],
   "quiz": [

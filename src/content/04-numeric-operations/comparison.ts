@@ -23,8 +23,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/04-numeric-operations/04-num_carved_029.png",
-      "caption": "Figure 4.2: Relational Comparison Contact Blocks (==, <>, >=, <=) and Window Comparators in LAD"
+      "src": "/images/slides/04-numeric-operations/04-num_carved_027.png",
+      "caption": "The six comparators of the S7-1200: ==, <>, >=, <=, > and <"
     }
   ],
   "quiz": [

@@ -24,8 +24,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/07-system-design/PLC__Slide_7_003.png",
-      "caption": "Figure 7.2: Control Architecture Design: Electrical CAD Schematics & Finite State Machine States"
+      "src": "/images/slides/07-system-design/PLC__Slide_7_018.png",
+      "caption": "Flowchart symbols: input, process, output, decision, flow line, call, begin/end, connector"
     }
   ],
   "quiz": [

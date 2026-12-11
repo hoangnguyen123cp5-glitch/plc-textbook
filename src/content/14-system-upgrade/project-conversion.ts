@@ -23,8 +23,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/14-system-upgrade/PLC___Slide__014.png",
-      "caption": "Figure 14.3: TIA Portal Migration Tool Workflow: Converting Legacy STEP 7 Projects (*.s7p)"
+      "src": "/images/slides/14-system-upgrade/PLC___Slide__020.png",
+      "caption": "Migrate project form in TIA Portal with the option Include hardware configuration marked"
     }
   ],
   "quiz": [

@@ -23,8 +23,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/02-s7-1200-tia-portal/PLC___Slide__006.png",
-      "caption": "Figure 2.2: Program Processing in TIA Portal: OB1 Main Cycle, FCs, FBs, and Instance Data Blocks"
+      "src": "/images/slides/02-s7-1200-tia-portal/PLC___Slide__004.png",
+      "caption": "TIA Portal Device View showing CPU 1214C DC/DC/DC hardware configuration, project tree, and PROFINET IP settings"
     }
   ],
   "caseStudy": {

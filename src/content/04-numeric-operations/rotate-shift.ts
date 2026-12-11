@@ -24,8 +24,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/04-numeric-operations/04-num_carved_026.png",
-      "caption": "Figure 4.3: Bit-Shift (SHL/SHR) and Rotate (ROL/ROR) Registers for Conveyor Item Tracking"
+      "src": "/images/slides/04-numeric-operations/04-num_carved_006.jpg",
+      "caption": "LAD network with two parallel contacts and a coil numbered 1 to 3 in order of execution"
     }
   ],
   "quiz": [

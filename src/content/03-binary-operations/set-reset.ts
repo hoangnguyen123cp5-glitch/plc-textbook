@@ -24,8 +24,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/03-binary-operations/03-bin_carved_046.png",
-      "caption": "Figure 3.2: Set (S) and Reset (R) Dominant Latch Instructions and RS/SR Flip-Flop Blocks"
+      "src": "/images/slides/03-binary-operations/03-bin_carved_007.jpg",
+      "caption": "LAD Set -(S)- and Reset -(R)- coils alongside FBD Set (S) and Reset (R) boxes with IN and OUT"
     }
   ],
   "quiz": [

@@ -23,8 +23,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/12-fault-diagnostics/PLC___Slide__004.png",
-      "caption": "Figure 12.2: CPU Diagnostic Buffer: Timestamped Event Log & Error Organization Blocks (OB82, OB86)"
+      "src": "/images/slides/12-fault-diagnostics/PLC___Slide__008.jpeg",
+      "caption": "Go online dialog listing the accessible device with its address before the connection is made"
     }
   ],
   "quiz": [

@@ -24,8 +24,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/09-high-speed-counting/PL___Slide_4_020.jpeg",
-      "caption": "Figure 9.3: Pulse Width Modulation (PWM) Duty Cycle Control on Fast S7-1200 Transistor Outputs"
+      "src": "/images/slides/09-high-speed-counting/PL___Slide_4_022.jpeg",
+      "caption": "Pulse trains with 10, 30 and 50 percent duty cycle, with period and pulse width marked"
     }
   ],
   "quiz": [

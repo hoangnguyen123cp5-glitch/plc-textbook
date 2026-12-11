@@ -21,8 +21,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/diagrams/plc-wiring-di.jpg",
-      "caption": "Figure 1.6: Anatomical PLC Architecture: Power Supply, CPU, Backplane Bus & Discrete I/O"
+      "src": "/images/slides/01-programmable-control/PLC_Slide_1__004.png",
+      "caption": "Expansion limits: S7-200 with up to 7 modules; S7-1200 with 3 CM on the left and 8 SM on the right"
     }
   ],
   "caseStudy": {

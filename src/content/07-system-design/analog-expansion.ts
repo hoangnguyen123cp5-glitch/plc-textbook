@@ -24,8 +24,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/07-system-design/PLC__Slide_7_007.jpg",
-      "caption": "Figure 7.4: SM 1231 Analog Input Module Installation, Noise Filtering, and Shield Clamping"
+      "src": "/images/slides/07-system-design/PLC__Slide_7_016.png",
+      "caption": "Pressure transmitter sending a 4-20 mA signal to an analog input of a PLC"
     }
   ],
   "quiz": [

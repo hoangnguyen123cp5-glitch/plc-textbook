@@ -23,8 +23,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/06-other-plc-brands/06-oth_carved_039.png",
-      "caption": "Figure 6.1: Japanese Industrial PLCs: Omron CP1H and Mitsubishi MELSEC FX3U / FX5U Architecture"
+      "src": "/images/slides/06-other-plc-brands/06-oth_carved_032.png",
+      "caption": "Omron family tree: modular PLCs (CJ2), compact PLCs (CP1) and rack PLCs (CS1) with their capacities"
     }
   ],
   "quiz": [

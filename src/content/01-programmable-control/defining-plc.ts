@@ -21,8 +21,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/01-programmable-control/PLC_Slide_1__027.jpeg",
-      "caption": "Figure 1.5: NEMA Microprocessor Standards & Optoisolated Industrial Field Interfaces"
+      "src": "/images/slides/01-programmable-control/PLC_Slide_1__016.png",
+      "caption": "S7-1200 controllers with signal and communication modules mounted on a DIN rail"
     }
   ],
   "caseStudy": {

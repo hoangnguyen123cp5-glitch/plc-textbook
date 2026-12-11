@@ -24,8 +24,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/diagrams/plc-wiring-di.jpg",
-      "caption": "Figure 2.3: Industrial Field Wiring Schematic for 24VDC Digital Inputs (Sinking / Sourcing Circuits)"
+      "src": "/images/slides/02-s7-1200-tia-portal/PLC___Slide__019.jpeg",
+      "caption": "Complete power, digital input, analog input, and relay output wiring on an S7-1200"
     }
   ],
   "caseStudy": {

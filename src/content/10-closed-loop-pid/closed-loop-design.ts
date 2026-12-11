@@ -24,8 +24,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/diagrams/pid-block-diagram.jpg",
-      "caption": "Figure 10.1: Standard Industrial Closed-Loop Feedback Control Block Diagram with Disturbance Input"
+      "src": "/images/slides/10-closed-loop-pid/PLC___Slide__009.png",
+      "caption": "Closed loop: SV minus PV gives the error E for the P, I and D terms; the sum CV acts on the process"
     }
   ],
   "quiz": [

@@ -24,8 +24,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/07-system-design/PLC__Slide_7_012.png",
-      "caption": "Figure 7.1: Master I/O Schedule Development, 20% Spare Margin, and 24VDC Power Budget Sizing"
+      "src": "/images/slides/07-system-design/PLC__Slide_7_019.png",
+      "caption": "Inductive proximity switch detecting parts on a conveyor and reporting to a PLC"
     }
   ],
   "quiz": [

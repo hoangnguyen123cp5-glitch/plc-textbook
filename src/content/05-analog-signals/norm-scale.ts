@@ -23,8 +23,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/05-analog-signals/05-ana_carved_031.png",
-      "caption": "Figure 5.4: Mathematical Signal Conditioning: NORM_X Normalization & SCALE_X Engineering Units"
+      "src": "/images/slides/05-analog-signals/05-ana_carved_035.png",
+      "caption": "Pressure transmitter with zero and span adjustments for its 4-20 mA signal"
     }
   ],
   "quiz": [

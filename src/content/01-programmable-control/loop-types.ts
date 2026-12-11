@@ -22,8 +22,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/diagrams/pid-block-diagram.jpg",
-      "caption": "Figure 1.2: Feedback Loop Dynamics — Closed-Loop Negative Feedback & Disturbance Compensation"
+      "src": "/images/slides/01-programmable-control/PLC_Slide_1__035.png",
+      "caption": "Plant network: operator stations in a control room above the controllers on a PLC bus"
     }
   ],
   "caseStudy": {

@@ -24,8 +24,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/04-numeric-operations/04-num_carved_025.png",
-      "caption": "Figure 4.1: IEC Elementary Data Types (Byte, Word, Int, Real) & S7-1200 Big-Endian Memory Alignment"
+      "src": "/images/slides/04-numeric-operations/04-num_carved_002.jpg",
+      "caption": "PLC tags editor in TIA Portal with the toolbar button for retentive memory circled in red"
     }
   ],
   "quiz": [

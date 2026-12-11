@@ -22,8 +22,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/01-programmable-control/PLC_Slide_1__003.jpeg",
-      "caption": "Figure 1.9: IEC 61131-3 Standardized Languages (LAD, FBD, SCL, STL, SFC) & Block Hierarchy"
+      "src": "/images/slides/01-programmable-control/PLC_Slide_1__024.jpeg",
+      "caption": "Ladder diagram rungs with contacts and coils, labelled LAD, IEC 61131-3"
     }
   ],
   "caseStudy": {

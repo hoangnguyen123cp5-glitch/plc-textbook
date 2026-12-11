@@ -24,8 +24,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/06-other-plc-brands/06-oth_carved_038.png",
-      "caption": "Figure 6.5: Vendor-Specific Logic: MOV Blocks, Master Control Relays (MC/MCR) & Mandatory END Rung"
+      "src": "/images/slides/06-other-plc-brands/06-oth_carved_041.png",
+      "caption": "LAD example: network 1 with contacts and a coil, network 2 with move and swap boxes"
     }
   ],
   "quiz": [

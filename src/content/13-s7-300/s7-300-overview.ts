@@ -23,8 +23,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/13-s7-300/PLC___Slide__015.png",
-      "caption": "Figure 13.1: SIMATIC S7-300 Modular Rack Hardware: PS, CPU, IM 360/361, and Backplane U-Connectors"
+      "src": "/images/slides/13-s7-300/PLC___Slide__033.jpg",
+      "caption": "S7-300 station with power supply, CPU and signal modules side by side"
     }
   ],
   "quiz": [

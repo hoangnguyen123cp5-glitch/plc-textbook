@@ -21,8 +21,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/01-programmable-control/PLC_Slide_1__018.png",
-      "caption": "Figure 1.1: Automated Control System Building Blocks — Reference Input, Sensors, Controller & Actuators"
+      "src": "/images/slides/01-programmable-control/PLC_Slide_1__037.png",
+      "caption": "A PLC with its field devices: push buttons and photo sensors, lights, drive motors and pumps"
     }
   ],
   "caseStudy": {

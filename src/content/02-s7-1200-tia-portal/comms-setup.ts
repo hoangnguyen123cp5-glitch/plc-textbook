@@ -24,8 +24,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/diagrams/profinet-network-diagram.jpg",
-      "caption": "Figure 2.7: PROFINET IP Subnetting, PG/PC Interface, and Accessible Devices Discovery Scan"
+      "src": "/images/slides/02-s7-1200-tia-portal/PLC___Slide__064.jpeg",
+      "caption": "Expansion layout comparison: S7-1200 mounts up to 3 Communication Modules (CM) on the left of the CPU and up to 8 Signal Modules (SM) on the right"
     }
   ],
   "caseStudy": {

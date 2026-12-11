@@ -5,7 +5,7 @@ import React from 'react';
 
 const LessonSectionAnimation = dynamic(() => import('@/components/animations/LessonSectionAnimation'), { ssr: false });
 const S7RackExplorer = dynamic(() => import('@/components/animations/S7RackExplorer'), { ssr: false });
-const TIALadderAnimation = dynamic(() => import('@/components/animations/TIALadderAnimation'), { ssr: false });
+const TIALadderAnimation = dynamic(() => import('@/components/animations/TIALadderEditor'), { ssr: false });
 const DataTypeExplorer = dynamic(() => import('@/components/animations/LessonAnimationsNew').then(m => m.DataTypeExplorer), { ssr: false });
 const AnalogScaleAnimation = dynamic(() => import('@/components/animations/LessonAnimationsNew').then(m => m.AnalogScaleAnimation), { ssr: false });
 const FCFBVisualizer = dynamic(() => import('@/components/animations/LessonAnimationsNew').then(m => m.FCFBVisualizer), { ssr: false });

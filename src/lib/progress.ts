@@ -30,7 +30,7 @@ export function getLessonProgress(lessonSlug: string): LessonProgress {
   };
 }
 
-export function markTopicComplete(lessonSlug: string, topicSlug: string): void {
+export function markTopicComplete(lessonSlug: string, topicSlug: string, totalTopics?: number): void {
   const progress = getProgress();
   if (!progress.lessons[lessonSlug]) {
     progress.lessons[lessonSlug] = {
@@ -46,6 +46,7 @@ export function markTopicComplete(lessonSlug: string, topicSlug: string): void {
   if (!lesson.completedTopics.includes(topicSlug)) {
     lesson.completedTopics.push(topicSlug);
   }
+  if (totalTopics && lesson.completedTopics.length >= totalTopics) lesson.completed = true;
   lesson.lastVisited = new Date().toISOString();
   recalculateOverall(progress);
   saveProgress(progress);

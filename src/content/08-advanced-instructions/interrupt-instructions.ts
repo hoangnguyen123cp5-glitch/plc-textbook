@@ -24,8 +24,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/08-advanced-instructions/PLC___Slide__021.png",
-      "caption": "Figure 8.3: Asynchronous Interrupt Architecture: Hardware Edge Interrupts (OB40) & Cyclic Timers (OB30)"
+      "src": "/images/slides/08-advanced-instructions/PLC___Slide__021.jpeg",
+      "caption": "ATTACH and DETACH instruction boxes with the parameters OB_NR, EVENT, ADD and RET_VAL"
     }
   ],
   "quiz": [

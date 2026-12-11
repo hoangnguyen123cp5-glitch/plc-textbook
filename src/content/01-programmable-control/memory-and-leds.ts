@@ -24,8 +24,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/01-programmable-control/PLC_Slide_1__031.jpeg",
-      "caption": "Figure 1.7: S7-1200 Memory Organization (Load/Work/Retentive) & Front Status Diagnostic LEDs"
+      "src": "/images/slides/01-programmable-control/PLC_Slide_1__028.jpeg",
+      "caption": "CPU 1211C, 1212C and 1214C compared: memory, on-board I/O and expansion (labels in Vietnamese)"
     }
   ],
   "caseStudy": {

@@ -24,8 +24,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/09-high-speed-counting/PL___Slide_4_014.jpeg",
-      "caption": "Figure 9.4: Pulse Train Output (PTO) & PLCopen Motion Technology Objects (MC_Power, MC_MoveAbsolute)"
+      "src": "/images/slides/09-high-speed-counting/PLC___Slide__018.png",
+      "caption": "DC servo motor principle: gear assembly, motor, position sensing device and control circuit"
     }
   ],
   "quiz": [

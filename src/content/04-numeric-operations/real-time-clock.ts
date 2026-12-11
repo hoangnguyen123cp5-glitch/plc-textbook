@@ -24,8 +24,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/04-numeric-operations/04-num_carved_001.jpg",
-      "caption": "Figure 4.5: Hardware Real-Time Clock (RTC) Architecture, DTL Structure, and System Functions (RD_SYS_T)"
+      "src": "/images/slides/04-numeric-operations/04-num_carved_029.png",
+      "caption": "Table of the DTL elements with size and valid range (labels in Vietnamese)"
     }
   ],
   "quiz": [
