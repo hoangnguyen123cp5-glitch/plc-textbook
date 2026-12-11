@@ -48,24 +48,59 @@ export default {
   "slides": [
     {
       "kind": "concept",
-      "title": "Migration Paths and Tooling",
+      "title": "Two Standard Paths",
       "points": [
-        "S7-200 to S7-1200 Migration Path: No automated code converter; requires manual code re-engineering utilizing standardized IEC logic blocks",
-        "S7-300/400 to S7-1500 Migration Path: Supported by the automated TIA Migration Tool; converts hardware, tags, DBs, and standard OB/FC/FB rungs",
-        "TIA Migration Tool Software: Standalone utility executed on the computer hosting STEP 7 Classic; exports project into an intermediate '*.am19' migration file",
-        "Automated Conversion Scope: Converts standard LAD/FBD blocks, DB structures, and symbol tables; leaves complex indirect addressing for manual review",
-        "Non-Convertible Technologies: Siemens GRAPH (SFC), HiGraph, legacy communication FBs, and non-standard vendor libraries require manual recoding",
-        "ET 200M to ET 200SP / MP: High-density modular distributed I/O modules provide push-in terminal blocks and integrated PROFINET switches"
+        "S7-200 to S7-1200: from STEP 7-Micro/WIN to STEP 7 in TIA Portal",
+        "A conversion tool translates the S7-200 program",
+        "S7-300 to S7-1500: from STEP 7 V5.x to TIA Portal",
+        "The function Migrate project takes over the STEP 7 V5.x project",
+        "In both cases the result must be completed and tested by an engineer"
       ],
-      "explain": "Siemens establishes formal, well-defined hardware replacement paths and software migration tools to assist engineers during modernization. The official hardware migration matrix dictates: (1) SIMATIC S7-200 micro-controllers migrate to SIMATIC S7-1200. Because S7-200 used the proprietary STEP 7 Micro/WIN software with a unique memory architecture, there is no direct automatic project converter; applications require a structured manual rewrite using the legacy program printout and I/O list as a functional specification. (2) SIMATIC S7-300 and S7-400 systems migrate to SIMATIC S7-1500. For this path, Siemens provides the automated TIA Portal Migration Tool (or the integrated 'Migrate Project' function in TIA Portal V13 through V19). The tool parses original STEP 7 Classic projects (*.s7p), automatically converting hardware racks, symbolic tag tables, standard Data Blocks, and most Ladder/FBD logic blocks into equivalent TIA Portal objects. (3) Decentralized Periphery: Legacy ET 200M remote racks migrate to modern ET 200MP or high-density ET 200SP stations, cutting physical panel footprint by up to 50% while upgrading communication from PROFIBUS-DP to PROFINET.",
+      "explain": "Each old family has a designated successor, and the tools are built for exactly these paths. Choosing the designated path means that most of the program is carried over by the tool. Any other combination, for instance from an S7-200 directly to an S7-1500, means rewriting far more of the program by hand."
+    },
+    {
+      "kind": "concept",
+      "title": "Hardware Migration: What Has to Be Selected",
+      "points": [
+        "The CPU",
+        "The I/O modules",
+        "Process monitoring and control, including the HMI software and hardware",
+        "The communication standards",
+        "Only the CPU is converted automatically; other modules are adapted by hand"
+      ],
+      "explain": "Software tools do not choose hardware. For every module of the old station a current equivalent has to be found, with the same signals, the same number of channels and, ideally, the same terminal arrangement. The hardware configuration of a STEP 7 V5.x project can be imported into the TIA Selection Tool, which proposes replacements.",
       "figure": {
-        "src": "/images/slides/14-system-upgrade/PLC___Slide__002.png",
-        "caption": "Figure 14.2: Official Siemens Migration Paths: S7-200 -> S7-1200 and S7-300 -> S7-1500"
+        "src": "/images/slides/14-system-upgrade/PLC___Slide__013.png",
+        "caption": "S7-1500, S7-1200 and ET 200SP on PROFINET, connected to a PC station running WinCC"
       }
     },
     {
+      "kind": "concept",
+      "title": "Requirements for Converting an S7-200 Program",
+      "points": [
+        "STEP 7-Micro/WIN V4.0 SP6 or later and the conversion tool are installed",
+        "STEP 7 Basic V10.5 SP2, or STEP 7 V11 SP2 or later, is installed",
+        "The program was created in SIMATIC mode; IEC mode is not supported",
+        "The program is saved in LAD and compiles without errors",
+        "Password protection is removed; protected blocks are not converted"
+      ],
+      "explain": "The tool converts what it can read, and it reads only clean LAD programs. Preparing the old program is therefore the first step of the conversion: remove the protection, switch every block to LAD and compile until no error remains. Each problem solved in the familiar old software is one that does not have to be found in the new one."
+    },
+    {
+      "kind": "concept",
+      "title": "Checks Before Migrating a STEP 7 V5.x Project",
+      "points": [
+        "The required software packages are installed and licensed",
+        "The structure of the project is known",
+        "It is known whether the project contains WinCC or WinCC flexible parts",
+        "It is checked whether message numbers are used",
+        "The source project is consistent and can be compiled"
+      ],
+      "explain": "A migration transfers a project in the state in which it is found. Inconsistencies that the old software tolerated become errors in TIA Portal, where they are harder to trace back. An hour spent checking and cleaning the source project typically saves several hours of interpreting the migration log afterwards."
+    },
+    {
       "kind": "quiz",
-      "title": "Kiểm tra nhanh",
+      "title": "Quick Check",
       "questionIndex": 0
     }
   ],

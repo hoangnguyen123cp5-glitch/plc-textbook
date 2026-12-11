@@ -71,29 +71,45 @@ export default {
   "slides": [
     {
       "kind": "concept",
-      "title": "The PLC Scan Cycle and Process Image Tables",
+      "title": "One Scan in Four Steps",
       "points": [
-        "Phase 1 (Input Scan): Transfers instantaneous states of all physical digital inputs into the PII RAM table",
-        "Phase 2 (Program Execution): The CPU evaluates OB1 networks sequentially; ensures data consistency across the entire rung execution",
-        "Phase 3 (Housekeeping & Comms): Services background self-tests, PROFINET network stacks, and HMI polling requests",
-        "Phase 4 (Output Scan): Transfers the contents of the PIQ image table to physical relay/transistor output terminals",
-        "\"Last-Write Wins\" Principle: If a digital coil %Q0.0 is written TRUE in Network 1, but overwritten FALSE in Network 5 within the same scan, the physical output will be DE-ENERGIZED!",
-        "Immediate I/O (e.g. %I0.0:P, %Q0.0:P): Bypasses image tables to access physical hardware pins immediately, but incurs CPU scan time penalties"
+        "1. Read the physical inputs into the process image",
+        "2. Execute the program from the first to the last instruction",
+        "3. Handle communication and run the self-test",
+        "4. Transfer the output process image to the physical outputs"
       ],
-      "explain": "A PLC does not execute program code once and terminate; rather, it loops perpetually through a deterministic, real-time sequence known as the Scan Cycle. A standard scan cycle comprises 4 sequential phases: (1) Input Scan: The CPU polls all physical input terminals and snapshots their instantaneous states into the Process Image Input (PII) memory buffer; (2) Program Execution: The CPU evaluates user networks in OB1 top-to-bottom, reading exclusively from PII and storing intermediate results in local memory and the Process Image Output (PIQ); (3) Housekeeping & Diagnostics: The CPU performs internal self-tests and processes communication requests from TIA Portal and HMI panels; (4) Output Scan: The CPU writes the contents of PIQ simultaneously to the physical output hardware terminals. Because logic evaluates the PII snapshot rather than physical pins directly, transient input pulses narrower than the scan time can be completely missed by the CPU.",
-      "figure": {
-        "src": "/images/diagrams/plc-scan-cycle.jpg",
-        "caption": "Figure 1.8: Deterministic 4-Phase PLC Scan Cycle & Process Image Registers (PII / PIQ)"
-      }
+      "explain": "The CPU repeats these steps for as long as it is in RUN, typically many times per second. Nothing in the program waits: every instruction is evaluated in every scan with the values that are valid at that moment. Understanding this loop explains most behaviour that surprises beginners, such as an output that reacts one scan later than expected."
+    },
+    {
+      "kind": "concept",
+      "title": "The Process Image Keeps a Scan Consistent",
+      "points": [
+        "Inputs are copied once, at the start of the scan",
+        "During the scan the program reads the copy, not the terminals",
+        "An input that changes in mid-scan is seen only in the next scan",
+        "Outputs are written together at the end of the scan"
+      ],
+      "explain": "Without the process image, an input could be 0 in one network and 1 in the next network of the same scan, and the logic would contradict itself. Copying the inputs once guarantees that the whole program works with one consistent snapshot. The cost is a delay: the reaction to an input change can take up to two scan times."
+    },
+    {
+      "kind": "concept",
+      "title": "Signals Shorter Than a Scan Can Be Missed",
+      "points": [
+        "An input pulse must last longer than one scan to be detected reliably",
+        "Example: a 0.5 ms pulse is easily missed when the scan takes 10 ms",
+        "Fast signals are handled with high-speed counters or interrupts",
+        "Immediate I/O access reads or writes a terminal directly, bypassing the image"
+      ],
+      "explain": "The scan time sets the limit of what the cyclic program can see. Counting parts on a slow conveyor is no problem, but pulses from an encoder arrive far faster than any scan. For such signals the CPU provides hardware functions that work independently of the scan; they are the subject of a later lesson."
     },
     {
       "kind": "quiz",
-      "title": "Kiểm tra nhanh",
+      "title": "Quick Check",
       "questionIndex": 0
     },
     {
       "kind": "quiz",
-      "title": "Kiểm tra nhanh",
+      "title": "Quick Check",
       "questionIndex": 1
     }
   ],

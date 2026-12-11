@@ -49,25 +49,42 @@ export default {
   "slides": [
     {
       "kind": "concept",
-      "title": "The Automation Stack End to End",
+      "title": "The Levels of an Automated Plant",
       "points": [
-        "Level 0 (Field Level): Physical instrumentation and electrical energy actuators; 24VDC discrete, 4–20mA analog, and IO-Link protocols",
-        "Level 1 (Control Level): Industrial microprocessors (S7-1200/1500) executing deterministic real-time cyclic logic (< 10 ms cycle time)",
-        "Level 2 (Supervisory Level): Local HMI touchscreens (SIMATIC Comfort/Unified panels) and centralized SCADA platforms (WinCC Professional) for process supervision",
-        "Level 3 (MES Level): Manufacturing Execution Systems governing batch recipes, electronic batch records (EBR), and OEE production tracking",
-        "Level 4 (ERP Level): Enterprise Resource Planning systems coordinating business financials, sales orders, raw material logistics, and inventory",
-        "OPC Unified Architecture (OPC-UA): Secure, platform-independent, encrypted communication standard bridging Level 1 PLCs directly to Level 3 MES and cloud servers",
-        "Temporal Hierarchy: Milliseconds at Levels 0–1; seconds at Level 2; minutes/shifts at Level 3; days/months at Level 4"
+        "Field level: sensors and actuators on the machine",
+        "Control level: PLCs that execute the sequences and control loops",
+        "Supervisory level: HMI panels and SCADA systems for the operators",
+        "Above it: production management (MES) and business planning (ERP)",
+        "SCADA and HMI sit directly between the PLCs and the MES"
       ],
-      "explain": "Modern automated manufacturing is structured according to the international standard ANSI/ISA-95 (Enterprise-Control System Integration), which conceptualizes industrial technology as a 5-tier Automation Pyramid. Level 0 (Field Level) encompasses physical sensors (inductive proximity, 4–20mA pressure/temperature transmitters, quadrature encoders) and final control elements (solenoid valves, motor contactors, VFDs) operating with physical electrical signals. Level 1 (Control Level) consists of Programmable Logic Controllers (PLCs), PACs, and dedicated motion controllers that sample field I/O and execute deterministic logic within millisecond scan cycles. Level 2 (Supervisory Level) comprises Human-Machine Interfaces (HMI touchscreens) and Supervisory Control and Data Acquisition (SCADA) systems that provide plant-wide visualization, real-time trend archiving, recipe selection, and alarm logging for human operators. Level 3 (Manufacturing Operations Management / MES) tracks work orders, batch execution records, maintenance schedules, and Overall Equipment Effectiveness (OEE) metrics. Level 4 (Enterprise Level / ERP) integrates corporate business software (such as SAP or Oracle) managing global supply chains, customer procurement, and inventory. High-performance industrial Ethernet (PROFINET, OPC-UA) bridges these tiers seamlessly.",
-      "figure": {
-        "src": "/images/slides/15-system-integration/PLC___Slide__023.png",
-        "caption": "Figure 15.1: The ISA-95 Industrial Automation Pyramid: Field, Control, SCADA, MES, and ERP Layers"
-      }
+      "explain": "The pyramid is a map for everything covered in this course. Wiring belongs to the field level, programming to the control level, communication to the links between the levels. It also shows the direction of travel: measurements move upward and are condensed into information, while orders move downward and are broken down into commands."
+    },
+    {
+      "kind": "concept",
+      "title": "What Travels Between the Levels",
+      "points": [
+        "Field to control: signals, 24 V digital and 4-20 mA or 0-10 V analog",
+        "Control to field: switching commands, analog setpoints and pulse trains",
+        "Control to supervision: process values, states and alarms over the network",
+        "Supervision to control: setpoints, recipes and operator commands",
+        "Reaction times grow from milliseconds at the bottom to hours at the top"
+      ],
+      "explain": "Each boundary has its own technology, and each was the subject of earlier lessons: terminals and analog modules at the bottom, PROFINET above. The different time scales explain the division of work. Whatever must react within milliseconds stays in the PLC; whatever needs an overview of the whole plant is done one level higher."
+    },
+    {
+      "kind": "concept",
+      "title": "Four Technologies, One Plant",
+      "points": [
+        "Closed-loop control: PID, as in the temperature control of an extruder",
+        "High-speed counting and pulse output, as in the control of a rolling system",
+        "Analog signal processing, as in pressure control",
+        "Communication with a SCADA system that supervises the plant"
+      ],
+      "explain": "A real installation never uses only one of the techniques of this course. A single line needs temperatures held by PID, lengths measured with high-speed counters, pressures read through analog inputs and a network that reports all of it to the control room. Integration is the skill of making these parts work together in one program and one project."
     },
     {
       "kind": "quiz",
-      "title": "Kiểm tra nhanh",
+      "title": "Quick Check",
       "questionIndex": 0
     }
   ],

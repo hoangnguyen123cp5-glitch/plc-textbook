@@ -50,25 +50,47 @@ export default {
   "slides": [
     {
       "kind": "concept",
-      "title": "Real-Time Clock",
+      "title": "The DTL Data Type Holds Date and Time",
       "points": [
-        "Hardware RTC Supercapacitor: Retains clock operation and calendar advancement for typically 20 days at 25°C without external 24VDC power",
-        "DTL Structure Components: 12-byte composite tag comprising Year, Month, Day, Weekday, Hour, Minute, Second, and Nanoseconds",
-        "RD_SYS_T (Read System Time): Retrieves current UTC time from hardware RTC into a DTL tag; executed with minimal CPU overhead",
-        "RD_LOC_T (Read Local Time): Retrieves local time adjusted for configured regional time zone and daylight saving daylight shifts",
-        "WR_SYS_T (Write System Time): Updates the CPU hardware clock from an HMI input or an automated network NTP time server",
-        "Time-of-Day Interrupts (OB10): Can be scheduled to execute at exact calendar dates/times (e.g. daily at 06:00:00 for morning shift reset)",
-        "Operational Hour Logging: Measuring pump runtime hours by accumulating running seconds from the RTC into retentive double-word registers"
+        "DTL holds year, month, day, weekday, hour, minute, second and nanosecond",
+        "Year is a UInt from 1970 to 2554; month 1 to 12; day 1 to 31",
+        "Weekday runs from 1 (Sunday) to 7 (Saturday)",
+        "Nanosecond is a UDInt from 0 to 999 999 999"
       ],
-      "explain": "The S7-1200 CPU incorporates an on-board hardware Real-Time Clock (RTC) backed by a high-capacity supercapacitor that maintains current date and time for up to 20 days during complete electrical power failure. In TIA Portal, calendar and time data is represented by the DTL (Date and Time Long) structured data type, a 12-byte structure containing: Year (UInt), Month (USInt), Day (USInt), Weekday (USInt, 1=Sunday to 7=Saturday), Hour (USInt), Minute (USInt), Second (USInt), and Nanosecond (UDInt). Siemens provides system functions for clock interaction: RD_SYS_T reads Coordinated Universal Time (UTC) directly from the hardware clock; RD_LOC_T reads local time accounting for time zone offsets and daylight saving time (DST) rules; and WR_SYS_T writes a new time stamp to the hardware clock. Industrial applications utilize the RTC for automated time-of-day shift scheduling, logging production hourly totals to non-volatile memory, calculating equipment runtime hours for preventive maintenance schedules, and time-stamping fault events in diagnostic alarm logs.",
+      "explain": "The clock instructions exchange date and time as one structured value of type DTL. Each element is a separate number that the program can address by name, for example the hour or the weekday. This is what makes time-based logic simple: a schedule is nothing more than a comparison of one or two DTL elements with fixed values."
+    },
+    {
+      "kind": "diagram",
+      "title": "Structure of the DTL Data Type",
       "figure": {
-        "src": "/images/slides/04-numeric-operations/04-num_carved_001.jpg",
-        "caption": "Figure 4.5: Hardware Real-Time Clock (RTC) Architecture, DTL Structure, and System Functions (RD_SYS_T)"
-      }
+        "src": "/images/slides/04-numeric-operations/04-num_carved_029.png",
+        "caption": "Table of the DTL elements with size and valid range (labels in Vietnamese)"
+      },
+      "explain": "Read the table by rows: element, data type and size, valid range. The rows are, in order, year, month, day, weekday, hour, minute, second and nanosecond. Note that only the year and the nanosecond are wider than 8 bits."
+    },
+    {
+      "kind": "concept",
+      "title": "Three Instructions Set and Read the Clock",
+      "points": [
+        "WR_SYS_T sets the time-of-day clock with the DTL value at parameter IN",
+        "RD_SYS_T reads the current system time from the PLC",
+        "RD_LOC_T outputs the current local time of the PLC as a DTL value"
+      ],
+      "explain": "System time and local time are not the same value: local time is the system time adjusted by the time zone set in the CPU properties. For schedules that people will check against a wall clock, read the local time. Write the clock only on a deliberate command, for example from an HMI button, and never unconditionally in every scan."
+    },
+    {
+      "kind": "concept",
+      "title": "Using the Clock for Daily Schedules",
+      "points": [
+        "Switch equipment on and off at fixed times of day",
+        "The same schedule repeats every day without operator action",
+        "Compare the hour and minute read by RD_LOC_T with the programmed times"
+      ],
+      "explain": "Lighting, ventilation, pumps and heating often follow the clock rather than a process signal. Reading the local time once per scan and comparing its elements with the switching times is enough to build such a timer program. The clock keeps running during a short power interruption, so the schedule is still correct when the CPU returns to RUN."
     },
     {
       "kind": "quiz",
-      "title": "Kiểm tra nhanh",
+      "title": "Quick Check",
       "questionIndex": 0
     }
   ],

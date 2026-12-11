@@ -58,23 +58,56 @@ export default {
   "slides": [
     {
       "kind": "concept",
-      "title": "Hardwired Relay Logic versus Programmable Control",
+      "title": "Hard-Wired Control With and Without Contacts",
       "points": [
-        "Electromechanical Relay Systems: Utilize moving mechanical contacts subject to contact pitting, mechanical wear, and arc erosion after hundreds of thousands of duty cycles",
-        "Solid-State Discrete Systems: Utilize discrete transistor and IC logic gates; offers faster switching speeds but remains topologically rigid to wiring layout",
-        "Programmable Logic Controllers: Physical copper wiring terminates once at screw terminals (DI/DO); all interlocking rules reside in software code",
-        "Hardwired Engineering Workflow: Requirement → Schematic Drafting → Component Procurement → Panel Wiring → Commissioning",
-        "PLC Engineering Workflow: Requirement → Algorithm Modeling → Software Coding → CPU Download → Online Debugging"
+        "With contacts: relays, contactors and sensors wired in a fixed circuit",
+        "Without contacts: logic gates and digital ICs replace the relay contacts",
+        "Power devices such as SCRs and TRIACs switch the load in contactless designs",
+        "In both cases the wiring itself is the control function"
       ],
-      "explain": "Historically, industrial automation evolved across two distinct paradigms. Hardwired control comprises electromechanical contact logic (interposing relays, contactors, pneumatic timers) and static solid-state logic (discrete logic gates, transistor arrays, SCR/TRIAC trigger modules). In both implementations, the control sequence is physically locked into copper wiring topologies. By contrast, programmable control encapsulates the decision logic entirely within microprocessor memory addresses. This distinction fundamentally transforms engineering workflows: re-sequencing a hardwired panel requires scheduled line shutdowns, mechanical panel re-drilling, contactor additions, and labor-intensive rewiring; a PLC system retains 100% of existing field terminal wiring, requiring only software logic modification and a 10-second program download.",
+      "explain": "In a hard-wired system there is no separate place where the logic is stored. The sequence exists only as the pattern of connections between devices, so reading the function means reading the circuit diagram. This is perfectly reliable for small fixed tasks, and it is still how safety circuits and simple motor starters are frequently built."
+    },
+    {
+      "kind": "concept",
+      "title": "Five Steps of a Hard-Wired Project",
+      "points": [
+        "1. Define the process requirements",
+        "2. Design the control diagram",
+        "3. Select the circuit components",
+        "4. Wire the circuit and connect the components",
+        "5. Test run and check the circuit"
+      ],
+      "explain": "Note where the effort lies: steps 3 and 4 are manual work on physical parts, and they have to be repeated whenever step 1 changes. A new requirement late in the project sends the engineer back to the diagram and the technician back into the cabinet. The duration of a modification is therefore set by wiring time, not by thinking time."
+    },
+    {
+      "kind": "concept",
+      "title": "A New Requirement Means a New Circuit",
+      "points": [
+        "Example 1: two motors start in sequence; a second circuit stops them in sequence",
+        "Example 2: sequential start and sequential stop are required in one circuit",
+        "The combined circuit needs additional devices, such as a timing relay",
+        "Each added condition adds contacts, wires and possible wiring faults"
+      ],
+      "explain": "The two relay examples control the same two motors, yet their diagrams differ considerably. That is the practical limit of hard-wired control: complexity grows with every requirement, and so do cabinet space, cost and fault-finding time. A plant that changes its product several times a year cannot afford to rewire its machines each time."
+    },
+    {
+      "kind": "concept",
+      "title": "Programmable Control: The Wiring Stays, the Program Changes",
+      "points": [
+        "Changing the function only changes the content of the PLC memory",
+        "The external wiring of sensors and actuators is not affected",
+        "Steps: define the requirements, design the algorithm, write the program",
+        "Then download the program to the PLC and test the machine"
+      ],
+      "explain": "With a PLC the first and last steps are unchanged, but the manual steps in the middle are replaced by writing and downloading a program. A changed requirement now costs minutes at a computer instead of hours in the cabinet. The wiring is done once, to connect every sensor and actuator to a terminal, and afterwards it rarely needs to be touched.",
       "figure": {
-        "src": "/images/slides/01-programmable-control/PLC_Slide_1__007.jpg",
-        "caption": "Figure 1.3: Hardwired Relay Panel vs Programmable Logic Controller Hardware Architecture"
+        "src": "/images/slides/01-programmable-control/PLC_Slide_1__012.jpeg",
+        "caption": "Wiring of an S7-1200 CPU (6ES7 212-1BE40-0XB0): supply, digital inputs, relay outputs, analog input"
       }
     },
     {
       "kind": "quiz",
-      "title": "Kiểm tra nhanh",
+      "title": "Quick Check",
       "questionIndex": 0
     }
   ],

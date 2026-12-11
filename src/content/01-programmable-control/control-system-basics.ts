@@ -69,28 +69,50 @@ export default {
   "slides": [
     {
       "kind": "concept",
-      "title": "Fundamentals of Control Systems",
+      "title": "Two Ways to Build an Industrial Control",
       "points": [
-        "Setpoint (SP): The target or desired value the process variable must attain (e.g. 60°C, 4.0 bar, 2.5 m level)",
-        "Process Variable (PV): The actual measured physical state dynamically sampled at the plant output",
-        "Disturbance: Uncontrolled internal or external factors that perturb process equilibrium (e.g. ambient draft, voltage sag, mechanical friction)",
-        "Actuator: The physical device converting low-power electrical commands into mechanical, thermal, or fluid energy (e.g. electric motors, control valves, heating elements)",
-        "These 5 elements recur systematically across all industrial automation tiers, from discrete relay interlocks to distributed SCADA / DCS architectures"
+        "Growing demand for automation keeps changing control equipment and methods",
+        "Hard-wired control: the function is fixed by how the devices are wired",
+        "Programmable control: the function is fixed by a program held in memory",
+        "Both serve one goal: make a machine follow a required sequence"
       ],
-      "explain": "A control system manages, commands, directs, or regulates the behavior of other devices or technological processes. Scope spans from a simple household bimetallic thermostat to a sprawling chemical refinery encompassing thousands of I/O loops; however, the anatomical architecture invariably comprises 5 foundational elements: Reference Input / Setpoint (SP), Measurement Element / Sensor, Error Detector / Comparator, Controller, and Actuator (Final Control Element). Understanding these 5 building blocks allows automation engineers to clearly delineate the software domain of the PLC: the PLC functions as the controller block, receiving digitized feedback from sensors and executing logic to command physical actuators.",
+      "explain": "Every automated machine needs something that decides when each motor, valve or lamp is switched. For decades that decision was built from wires and relays; today it is usually written as a program. Knowing both approaches matters, because the questions asked of the engineer are the same in each case: what must happen, in which order, and under which conditions."
+    },
+    {
+      "kind": "concept",
+      "title": "Five Building Blocks of a Control System",
+      "points": [
+        "Setpoint (reference input): the value the process is required to reach",
+        "Sensor (measurement element): reports the actual value of the process",
+        "Comparator: forms the difference between setpoint and measured value",
+        "Controller: decides the corrective action from that difference",
+        "Actuator: turns a low-power command into motion, heat or flow"
+      ],
+      "explain": "These five blocks appear in a room thermostat and in a refinery alike; only the size differs. Naming them makes it possible to say exactly what a PLC does: it takes the place of the controller, and often of the comparator as well. Sensors and actuators stay outside the PLC and are connected to it by wires, which is why wiring and programming are taught together."
+    },
+    {
+      "kind": "concept",
+      "title": "The PLC as the Controller Between Sensors and Actuators",
+      "points": [
+        "Push buttons, switches and sensors are wired to the PLC inputs",
+        "Relay and contactor coils, lamps and valves are wired to the PLC outputs",
+        "The program links the two sides: input states decide the output states",
+        "Changing the behaviour means changing the program, not the wiring"
+      ],
+      "explain": "Seen from the machine, the PLC is a box with two rows of terminals. Everything the machine can report arrives on the input side, and everything the machine can do is switched on the output side. This picture is the mental model for the whole course: each exercise starts by listing the inputs and outputs before a single instruction is written.",
       "figure": {
-        "src": "/images/slides/01-programmable-control/PLC_Slide_1__018.png",
-        "caption": "Figure 1.1: Automated Control System Building Blocks — Reference Input, Sensors, Controller & Actuators"
+        "src": "/images/slides/01-programmable-control/PLC_Slide_1__037.png",
+        "caption": "A PLC with its field devices: push buttons and photo sensors, lights, drive motors and pumps"
       }
     },
     {
       "kind": "quiz",
-      "title": "Kiểm tra nhanh",
+      "title": "Quick Check",
       "questionIndex": 0
     },
     {
       "kind": "quiz",
-      "title": "Kiểm tra nhanh",
+      "title": "Quick Check",
       "questionIndex": 1
     }
   ],

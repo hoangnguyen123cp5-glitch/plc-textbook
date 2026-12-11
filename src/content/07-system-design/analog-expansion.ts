@@ -50,25 +50,73 @@ export default {
   "slides": [
     {
       "kind": "concept",
-      "title": "Connecting Analog Expansion Modules",
+      "title": "Analog Modules for the S7-1200",
       "points": [
-        "Analog Module Catalog: SM 1231 (4AI / 8AI, 13-bit / 16-bit), SM 1232 (2AQ / 4AQ, 14-bit), SM 1234 (4AI / 2AQ), SM 1231 RTD (Pt100/Pt1000), SM 1231 TC",
-        "Channel-by-Channel Configuration: In TIA Portal properties, each input channel is parameterized independently for Voltage (0–10V, ±10V) or Current (4–20mA, 0–20mA)",
-        "Interference Frequency Suppression: Hardware ADC integration time configured for 50 Hz or 60 Hz to reject AC line hum with >60 dB attenuation",
-        "Hardware Diagnostic Interrupts: Enable wire break and low-limit/high-limit alarms directly in hardware properties; triggers OB82 upon loop failure",
-        "Analog Output Fallback Strategy: Configure output channels to either hold last value or force to safe zero (0V / 0mA) upon CPU transitioning to STOP",
-        "RTD Temperature Measurement: Pt100/Pt1000 sensors wire directly using 2-wire, 3-wire, or 4-wire compensation; raw integer = temperature x 10 (e.g. 250 = 25.0°C)",
-        "Shield Connection: Terminate analog cable shields directly to the grounded metal shield bracket supplied with every S7-1200 analog module"
+        "Signal modules: separate modules for every S7-1200 CPU except the CPU 1211C",
+        "Signal boards: plug into the CPU where space is limited; they fit every CPU",
+        "Sensors and actuators are connected without additional amplifiers",
+        "Conversion times are very short"
       ],
-      "explain": "Analog expansion modules are installed when a process requires acquiring multi-channel continuous sensor data or generating analog commands. Available modules include the SM 1231 Analog Input module (4 AI or 8 AI with 13-bit or 16-bit resolution supporting 0–10V, ±10V, 0–20mA, or 4–20mA), the SM 1232 Analog Output module (2 AQ or 4 AQ with 14-bit resolution), the SM 1234 combo module (4 AI / 2 AQ), and specialized SM 1231 RTD and Thermocouple temperature modules. Analog modules attach to the right of the CPU via the sliding bus connector. In TIA Portal, each analog channel is configured individually in the module properties: selecting measurement type (Voltage, Current, or Thermal Sensor), measurement range, and digital interference frequency filtering (50 Hz, 60 Hz, or 400 Hz). The module firmware automatically executes analog-to-digital conversions, filtering out high-frequency electrical noise and updating process image input registers (%IW68, %IW70, etc.) on every scan. Analog output channels (%QW64, %QW66) are similarly configured for 0–10V or 4–20mA and parameterized with safe fallback states in the event of CPU STOP.",
+      "explain": "The analog inputs built into the CPU measure voltage only, and there are just two of them. A process with several transmitters, or with any 4-20 mA signal, therefore needs an analog module. Thermocouples and resistance thermometers have modules of their own, which measure these sensors directly and make a separate transmitter unnecessary.",
       "figure": {
-        "src": "/images/slides/07-system-design/PLC__Slide_7_007.jpg",
-        "caption": "Figure 7.4: SM 1231 Analog Input Module Installation, Noise Filtering, and Shield Clamping"
+        "src": "/images/slides/07-system-design/PLC__Slide_7_016.png",
+        "caption": "Pressure transmitter sending a 4-20 mA signal to an analog input of a PLC"
       }
     },
     {
+      "kind": "concept",
+      "title": "Step 1: Add the Module in the Device Configuration",
+      "points": [
+        "Double-click Device configuration in the project tree",
+        "Open the Hardware catalog on the right and find the AI or AQ folder",
+        "Select the module that matches the signal to be measured",
+        "Drag it to its slot on the rail, as for the CPU and the other modules"
+      ],
+      "explain": "The project must know the module before the program can use its channels. Select the entry whose order number matches the label of the real module exactly; a similar module with a different number is treated by the CPU as a wrong module. When the module is placed, TIA Portal assigns one input or output word to each channel.",
+      "figure": {
+        "src": "/images/slides/07-system-design/PLC__Slide_7_009.png",
+        "caption": "TIA Portal project tree with the entry Device configuration highlighted"
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Step 2: Set the Properties of Each Channel",
+      "points": [
+        "Right-click the module and choose Properties",
+        "Measurement type: voltage, current, resistance, thermocouple or RTD",
+        "Range of the connected device, for example 4-20 mA or +/-10 V",
+        "Diagnostics such as wire break can be enabled for a channel",
+        "Smoothing filters the signal and limits ripple"
+      ],
+      "explain": "An analog channel is general-purpose hardware until it is configured. Type and range must match the connected device, otherwise the raw value is wrong by a constant factor and every scaled value with it. Smoothing trades speed for calm: a strongly filtered level signal is pleasant to read but reacts late to a sudden change.",
+      "figure": {
+        "src": "/images/slides/07-system-design/PLC__Slide_7_001.png",
+        "caption": "Context menu of a module in TIA Portal with the entry Properties at the bottom"
+      }
+    },
+    {
+      "kind": "concept",
+      "title": "Check the Power Budget Before Adding Modules",
+      "points": [
+        "Every signal module draws current from the 5 V bus supply of the CPU",
+        "A CPU 1214C supplies up to 1600 mA to the modules connected to it",
+        "Add up the bus current of all modules and compare the sum with this limit",
+        "The 24 V sensor supply of the CPU is limited too: 400 mA on a CPU 1214C"
+      ],
+      "explain": "The number of free slots is not the only limit on expansion. Each module consumes bus current, and the CPU can deliver only a fixed amount. The figures are in the technical data of the CPU and of each module, and adding them up takes a minute. Two-wire transmitters fed from the sensor supply have to be counted in the same way."
+    },
+    {
+      "kind": "diagram",
+      "title": "Hardware Catalog: The Analog Input Folder",
+      "figure": {
+        "src": "/images/slides/07-system-design/PLC__Slide_7_008.png",
+        "caption": "Hardware catalog with the AI folder expanded, listing analog input modules by order number"
+      },
+      "explain": "Modules are grouped by function: DI, DQ, AI, AQ. Under AI each entry names the number of channels and the signal types, followed by the order number. The catalog shown belongs to a modular controller; for an S7-1200 the folder contains the SM 1231 modules."
+    },
+    {
       "kind": "quiz",
-      "title": "Kiểm tra nhanh",
+      "title": "Quick Check",
       "questionIndex": 0
     }
   ],

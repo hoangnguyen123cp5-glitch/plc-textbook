@@ -70,28 +70,49 @@ export default {
   "slides": [
     {
       "kind": "concept",
-      "title": "Open-Loop, Closed-Loop, and Computerised Control",
+      "title": "Open-Loop Control: No Feedback from the Process",
       "points": [
-        "Open-Loop: Simple topology, low upfront capital cost, unconditionally stable without feedback oscillation, but vulnerable to process disturbances",
-        "Closed-Loop: Automatically compensates for dynamic disturbances via continuous negative feedback loops",
-        "Control Error Formulation: e(t) = Setpoint (SP) − Process Variable (PV)",
-        "Computerised Control: Utilizes digital microprocessors running discrete-time cyclic scan algorithms",
-        "Engineering Design Rule: Closed-loop is not universally superior; for non-critical loads with predictable dynamics, open-loop remains the most cost-effective choice"
+        "The controller acts without measuring the result of its action",
+        "Example: street lights switched on at 18:00 and off at 06:00 by a time clock",
+        "Simple and low in cost, with no risk of oscillation",
+        "A disturbance, such as a dark stormy afternoon, is not corrected"
       ],
-      "explain": "In an open-loop control system, the output process variable has zero influence on the controller action. A classic example is a time-clock street lighting system: lamps turn on at 18:00 and off at 06:00 regardless of whether the sky is overcast by a severe thunderstorm or illuminated by a full moon. When the timer is replaced by a photo-conductive sensor (LDR photocell) measuring ambient light lux, the system becomes closed-loop: the measured light intensity is fed back to the comparator, dynamically switching the luminaires when lux drops below a calibrated threshold. Closed-loop systems exhibit high precision and automatic disturbance rejection, though they introduce loop complexity and potential closed-loop instability (hunting/oscillation). Computerised control refers to closed-loop architectures where digital microprocessors (such as PLCs or industrial PCs) sample process variables at discrete time intervals.",
+      "explain": "Open-loop control is adequate when the process is predictable and an error costs little. The time clock does exactly what was set, whatever the weather. Its weakness is not the hardware but the missing information: the controller never learns whether the street is actually bright or dark, so it cannot react to anything that was not foreseen."
+    },
+    {
+      "kind": "concept",
+      "title": "Closed-Loop Control: Measure, Compare, Correct",
+      "points": [
+        "A sensor feeds the measured process value back to the controller",
+        "Control error: e(t) = setpoint (SP) - process value (PV)",
+        "Example: a light sensor switches the lamps when daylight falls below a limit",
+        "Disturbances are corrected automatically; a badly tuned loop can oscillate"
+      ],
+      "explain": "Feedback turns the controller from a timer into a regulator. Because the result is measured, the system reacts to disturbances nobody planned for, which is why temperature, pressure, level and speed are almost always controlled in closed loop. The price is complexity: a loop has to be tuned, and a poorly tuned loop hunts around the setpoint instead of settling."
+    },
+    {
+      "kind": "concept",
+      "title": "Computerised Control: The Loop Runs in a Digital Processor",
+      "points": [
+        "A PLC or industrial PC takes the role of comparator and controller",
+        "The process value is sampled at discrete intervals, not continuously",
+        "Control laws are changed in software, without touching the wiring",
+        "Many loops and sequences run in one controller and share data over a network"
+      ],
+      "explain": "When the controller is a program, the same hardware can run a simple sequence today and a closed-loop algorithm tomorrow. Sampling introduces one new consideration: the controller sees the process only at the moments it reads its inputs, so the sampling interval must be short compared with how fast the process changes. This idea returns later as the scan cycle.",
       "figure": {
-        "src": "/images/diagrams/pid-block-diagram.jpg",
-        "caption": "Figure 1.2: Feedback Loop Dynamics — Closed-Loop Negative Feedback & Disturbance Compensation"
+        "src": "/images/slides/01-programmable-control/PLC_Slide_1__035.png",
+        "caption": "Plant network: operator stations in a control room above the controllers on a PLC bus"
       }
     },
     {
       "kind": "quiz",
-      "title": "Kiểm tra nhanh",
+      "title": "Quick Check",
       "questionIndex": 0
     },
     {
       "kind": "quiz",
-      "title": "Kiểm tra nhanh",
+      "title": "Quick Check",
       "questionIndex": 1
     }
   ],

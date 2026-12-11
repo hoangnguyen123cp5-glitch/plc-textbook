@@ -49,25 +49,56 @@ export default {
   "slides": [
     {
       "kind": "concept",
-      "title": "Real-World Application Case Study",
+      "title": "Extrusion: Temperature Zones Under PID Control",
       "points": [
-        "Multi-Tier System Architecture: Fully integrated S7-1200 CPU 1214C, distributed PROFINET remote I/O, VFD motor drives, and KTP700 touchscreen",
-        "High-Speed Metering: High-Speed Counter (HSC1) processes pulses from turbine flowmeters to meter precise ingredient volumes into the reactor",
-        "Continuous Level Scaling: NORM_X and SCALE_X transform 4–20mA ultrasonic transmitter readings into accurate volumetric fluid levels (0.0 to 10.0 m³)",
-        "Closed-Loop Thermal Regulation: PID_Compact Technology Object in OB30 regulates reactor temperature at 65.0°C via analog steam valve modulation",
-        "Finite State Machine Sequence: Automatic batch sequence: Tank Flushing -> Ingredient A Fill -> Ingredient B Fill -> Heating & Agitation -> Drain & Clean",
-        "Tri-Tier Safety Interlocking: Hardwired dual-channel emergency stop relay de-energizes main motor contactors; software safety rungs inhibit auto sequencing",
-        "Commissioning and Handover Dossier: Complete project delivery documentation: Master I/O Schedule, As-Built Electrical Schematics, Tag Cross-Reference, Factory Acceptance Test (FAT) protocol, and Operator Maintenance Manual"
+        "The barrel of an extruder is divided into several heating zones",
+        "Each zone has its own temperature sensor and its own heater",
+        "Each zone is controlled by its own PID temperature controller",
+        "The setpoints differ from zone to zone along the barrel"
       ],
-      "explain": "This comprehensive case study synthesizes every automation principle mastered across the course into a complete, operational industrial facility: an Automated Liquid Chemical Blending and Dispensing Plant. The process architecture comprises three raw ingredient storage tanks (Tanks A, B, and C) and a main heated jacketed mixing reactor (Tank D). The system is engineered using a Siemens S7-1200 CPU 1214C DC/DC/DC, an SM 1234 combo analog module (4 AI / 2 AQ), an SM 1221 digital expansion card, and a SIMATIC KTP700 Basic HMI panel connected via PROFINET. Continuous fluid level in Tank D is measured by an ultrasonic 4–20mA level transmitter wired to %IW64, scaled via NORM_X and SCALE_X into 0.0 to 10.0 cubic meters. Temperature in the jacketed reactor is regulated at 65.0°C by a PID_Compact Technology Object executing in Cyclic Interrupt OB30, commanding an analog modulating steam valve via %QW64. Ingredients are metered using high-speed pulse turbine flowmeters tracked via High-Speed Counters (HSC1 and HSC2). Agitator speed is controlled by an incremental encoder feedback loop driving a 3-phase motor via a variable frequency drive over PROFINET. The entire plant is governed by an automated state machine, full emergency stop interlocking, and historical recipe batch logging.",
+      "explain": "The extruder shows why closed-loop control is rarely a single loop. The zones influence one another through the material that passes through them, so each controller treats its neighbours as disturbances. In the program this means several instances of the same controller, each with its own parameters, called together in a cyclic interrupt.",
       "figure": {
-        "src": "/images/slides/15-system-integration/PLC___Slide__002.png",
-        "caption": "Figure 15.3: Automated Liquid Blending Plant: S7-1200, Analog Scaling, PID, HSC & KTP700 HMI"
+        "src": "/images/slides/15-system-integration/PLC___Slide__001.png",
+        "caption": "Extruder with three heating zones, each with its own PID temperature controller and setpoint"
       }
     },
     {
+      "kind": "concept",
+      "title": "Rolling: High-Speed Counting and Pulse Output",
+      "points": [
+        "An encoder on a roll delivers pulses in proportion to the length of material",
+        "A high-speed counter counts them independently of the scan",
+        "The reference value of the counter triggers an interrupt at the target length",
+        "Pulse outputs command the drives that feed and position the material"
+      ],
+      "explain": "In a rolling or cutting line the product moves continuously, and accuracy is a question of microseconds. The cyclic program is too slow for this, so the task is handed to the hardware functions of the CPU. The program sets them up, supplies the targets and handles the exceptions; the counting itself never passes through the scan."
+    },
+    {
+      "kind": "concept",
+      "title": "Pressure Control: Analog In, Analog Out",
+      "points": [
+        "A pressure transmitter delivers 4-20 mA to an analog input",
+        "The raw value is normalised and scaled to the pressure in engineering units",
+        "A controller compares it with the setpoint",
+        "An analog output adjusts a valve or the speed of a pump",
+        "Limit values on the measured pressure raise alarms"
+      ],
+      "explain": "A pressure loop uses the complete analog chain in both directions: measurement, scaling, control, output. It also shows why monitoring belongs with control. A transmitter with a broken wire reports a low pressure, the controller responds by opening fully, and only a check of the raw value prevents the fault from becoming an incident."
+    },
+    {
+      "kind": "concept",
+      "title": "Plant Level: Communication and SCADA",
+      "points": [
+        "The controllers of the plant exchange data over PROFINET",
+        "A SCADA system collects process values, states and alarms from them",
+        "Operators supervise the plant and enter setpoints from the control room",
+        "Time-stamped data from several controllers requires synchronised clocks"
+      ],
+      "explain": "At plant level the individual machine becomes one participant among many. What it must provide is agreed in advance: which values, which alarms, which commands it accepts. A controller that is well structured internally, with clear blocks and one consistent set of tags, is also the one that is easiest to connect to the system above it."
+    },
+    {
       "kind": "quiz",
-      "title": "Kiểm tra nhanh",
+      "title": "Quick Check",
       "questionIndex": 0
     }
   ],
