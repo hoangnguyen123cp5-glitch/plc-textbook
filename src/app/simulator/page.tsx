@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import TIALadderEditor from '@/components/animations/TIALadderEditor';
 
 export default function SimulatorPage() {
   return (
@@ -11,28 +12,15 @@ export default function SimulatorPage() {
           PLC Simulator
         </h1>
         <p style={{ fontSize: '14px', color: '#737373', lineHeight: 1.6 }}>
-          Browser-based Ladder Logic simulator — no hardware required.
+          Write a ladder program, download it to the virtual CPU and watch the signal flow — no hardware required.
         </p>
       </div>
 
-      {/* Coming soon card */}
-      <div style={{
-        padding: '64px 40px', border: '1px dashed #e5e5e5', borderRadius: '12px',
-        textAlign: 'center', background: '#fafafa',
-      }}>
-        <div style={{ fontSize: '48px', marginBottom: '16px' }}>⚡</div>
-        <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: '#0a0a0a', marginBottom: '8px' }}>
-          Simulator Coming Soon
-        </h2>
-        <p style={{ fontSize: '14px', color: '#737373', maxWidth: '400px', margin: '0 auto 24px', lineHeight: 1.6 }}>
-          Interactive Ladder Logic editor with real-time simulation of contacts, coils, timers, and counters.
-        </p>
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', justifyContent: 'center' }}>
-          {['Bit Logic', 'Timers', 'Counters', 'Set/Reset', 'Edge Detection'].map(f => (
-            <span key={f} className="tag">{f}</span>
-          ))}
-        </div>
-      </div>
+      <TIALadderEditor />
+
+      <p style={{ fontSize: '13px', color: '#737373', lineHeight: 1.6, marginTop: '14px' }}>
+        Available now: contacts, coils, set/reset and parallel branches. Timers, counters and edge detection are planned.
+      </p>
 
       <div style={{ marginTop: '32px', textAlign: 'center' }}>
         <Link href="/lessons" className="btn-primary" style={{ background: '#1a3a6b' }}>

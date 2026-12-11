@@ -1,0 +1,346 @@
+'use client';
+
+import { useEffect, useRef, useState } from 'react';
+
+/* Ladder editor and simulator styled after the TIA Portal LAD editor.
+   Model: a network is a series of blocks; a block is a set of parallel
+   branches; a branch is a series of contacts. All coils of a network are
+   driven by the same result of logic operation (RLO). */
+
+type ContactKind = 'NO' | 'NC';
+type CoilKind = '=' | 'S' | 'R';
+interface Contact { id: number; kind: ContactKind; tag: string }
+interface Coil { id: number; kind: CoilKind; tag: string }
+interface Network { id: number; title: string; blocks: Contact[][][]; coils: Coil[] }
+interface Sel { net: number; block?: number; branch?: number; el?: number; coil?: number }
+type Vals = Record<string, boolean>;
+
+const INPUTS = ['I0.0', 'I0.1', 'I0.2', 'I0.3'];
+const OUTPUTS = ['Q0.0', 'Q0.1', 'Q0.2', 'Q0.3'];
+const MEMORY = ['M0.0', 'M0.1'];
+const ALL_TAGS = [...INPUTS, ...OUTPUTS, ...MEMORY];
+const MOMENTARY = ['I0.0', 'I0.1'];
+const DEFAULT_NAMES: Record<string, string> = {
+  'I0.0': 'Start_PB', 'I0.1': 'Stop_PB', 'I0.2': 'Sensor_1', 'I0.3': 'Switch_1',
+  'Q0.0': 'Motor_Q', 'Q0.1': 'Run_Lamp', 'Q0.2': 'Valve_1', 'Q0.3': 'Alarm_Lamp',
+  'M0.0': 'Aux_1', 'M0.1': 'Aux_2',
+};
+
+const exampleProgram = (): Network[] => [
+  {
+    id: 1, title: 'Motor start-stop with seal-in contact',
+    blocks: [
+      [[{ id: 1, kind: 'NO', tag: 'I0.0' }], [{ id: 2, kind: 'NO', tag: 'Q0.0' }]],
+      [[{ id: 3, kind: 'NC', tag: 'I0.1' }]],
+    ],
+    coils: [{ id: 4, kind: '=', tag: 'Q0.0' }],
+  },
+  { id: 2, title: 'Running indicator lamp', blocks: [[[{ id: 5, kind: 'NO', tag: 'Q0.0' }]]], coils: [{ id: 6, kind: '=', tag: 'Q0.1' }] },
+];
+
+const conducts = (c: Contact, v: Vals) => (c.kind === 'NO' ? !!v[c.tag] : !v[c.tag]);
+const branchOk = (br: Contact[], v: Vals) => br.length > 0 && br.every(c => conducts(c, v));
+const blockOk = (bl: Contact[][], v: Vals) => bl.some(br => branchOk(br, v));
+const netRlo = (n: Network, v: Vals) => n.blocks.every(bl => blockOk(bl, v));
+
+function scan(prev: Vals, nets: Network[]): Vals {
+  const img: Vals = { ...prev };
+  for (const n of nets) {
+    const rlo = netRlo(n, img);
+    for (const c of n.coils) {
+      if (c.kind === '=') img[c.tag] = rlo;
+      else if (c.kind === 'S' && rlo) img[c.tag] = true;
+      else if (c.kind === 'R' && rlo) img[c.tag] = false;
+    }
+  }
+  return ALL_TAGS.some(t => !!img[t] !== !!prev[t]) ? img : prev;
+}
+
+const GREEN = '#1fa32a';
+const IDLE = '#3b6fd4';
+const INK = '#1b1b1b';
+const ROW = 66;
+const WIRE_Y = 40;
+const UI = '"Segoe UI", Tahoma, Arial, sans-serif';
+
+export default function TIALadderEditor() {
+  const [nets, setNets] = useState<Network[]>(exampleProgram);
+  const [vals, setVals] = useState<Vals>({});
+  const [names, setNames] = useState<Record<string, string>>(DEFAULT_NAMES);
+  const [running, setRunning] = useState(false);
+  const [sel, setSel] = useState<Sel | null>(null);
+  const nextId = useRef(100);
+  const newId = () => { nextId.current += 1; return nextId.current; };
+
+  useEffect(() => {
+    if (!running) return;
+    const t = setInterval(() => setVals(v => scan(v, nets)), 100);
+    return () => clearInterval(t);
+  }, [running, nets]);
+
+  const wire = (on: boolean) => (running ? (on ? GREEN : IDLE) : INK);
+  const dash = (on: boolean) => (running && !on ? '4 3' : undefined);
+  const edit = (fn: (draft: Network[]) => void) => setNets(prev => { const d: Network[] = structuredClone(prev); fn(d); return d; });
+  const targetNet = () => (sel ? sel.net : nets.length - 1);
+
+  const addContact = (kind: ContactKind) => {
+    const n = targetNet(); if (n < 0) return;
+    const c: Contact = { id: newId(), kind, tag: 'I0.2' };
+    if (sel && sel.block !== undefined && sel.branch !== undefined) {
+      const at = sel.el !== undefined ? sel.el + 1 : nets[n].blocks[sel.block][sel.branch].length;
+      edit(d => { d[n].blocks[sel.block!][sel.branch!].splice(at, 0, c); });
+      setSel({ net: n, block: sel.block, branch: sel.branch, el: at });
+    } else {
+      const b = nets[n].blocks.length;
+      edit(d => { d[n].blocks.push([[c]]); });
+      setSel({ net: n, block: b, branch: 0, el: 0 });
+    }
+  };
+  const addBranch = () => {
+    if (!sel || sel.block === undefined) return;
+    const br = nets[sel.net].blocks[sel.block].length;
+    edit(d => { d[sel.net].blocks[sel.block!].push([]); });
+    setSel({ net: sel.net, block: sel.block, branch: br });
+  };
+  const addCoil = (kind: CoilKind) => {
+    const n = targetNet(); if (n < 0) return;
+    const i = nets[n].coils.length;
+    edit(d => { d[n].coils.push({ id: newId(), kind, tag: 'Q0.2' }); });
+    setSel({ net: n, coil: i });
+  };
+  const addNetwork = () => {
+    edit(d => { d.push({ id: newId(), title: '', blocks: [], coils: [] }); });
+    setSel({ net: nets.length });
+  };
+  const removeSelected = () => {
+    if (!sel) return;
+    edit(d => {
+      const n = d[sel.net]; if (!n) return;
+      if (sel.coil !== undefined) { n.coils.splice(sel.coil, 1); return; }
+      if (sel.block === undefined || sel.branch === undefined) { d.splice(sel.net, 1); return; }
+      const bl = n.blocks[sel.block];
+      if (sel.el !== undefined) bl[sel.branch].splice(sel.el, 1); else bl.splice(sel.branch, 1);
+      for (let i = bl.length - 1; i >= 0; i--) if (bl[i].length === 0 && (sel.el !== undefined || bl.length > 1)) bl.splice(i, 1);
+      if (bl.length === 0) n.blocks.splice(sel.block, 1);
+    });
+    setSel(null);
+  };
+  const selContact = sel && sel.el !== undefined ? nets[sel.net]?.blocks[sel.block!]?.[sel.branch!]?.[sel.el] : undefined;
+  const selCoil = sel && sel.coil !== undefined ? nets[sel.net]?.coils[sel.coil] : undefined;
+  const setSelTag = (tag: string) => edit(d => {
+    if (selContact) d[sel!.net].blocks[sel!.block!][sel!.branch!][sel!.el!].tag = tag;
+    if (selCoil) d[sel!.net].coils[sel!.coil!].tag = tag;
+  });
+  const setSelKind = (k: string) => edit(d => {
+    if (selContact) d[sel!.net].blocks[sel!.block!][sel!.branch!][sel!.el!].kind = k as ContactKind;
+    if (selCoil) d[sel!.net].coils[sel!.coil!].kind = k as CoilKind;
+  });
+  const toggleRun = () => {
+    if (running) setVals(v => { const o = { ...v }; OUTPUTS.forEach(q => { o[q] = false; }); return o; });
+    setRunning(r => !r);
+  };
+  const setInput = (tag: string, on: boolean) => setVals(v => ({ ...v, [tag]: on }));
+  const reset = () => { setRunning(false); setVals({}); setNets(exampleProgram()); setNames(DEFAULT_NAMES); setSel(null); };
+
+  const label = (tag: string) => (
+    <>
+      <text x={48} y={12} textAnchor="middle" fontSize={11} fill="#0a4fb3" fontFamily={UI}>%{tag}</text>
+      <text x={48} y={25} textAnchor="middle" fontSize={11} fill={INK} fontFamily={UI}>&quot;{names[tag] || tag}&quot;</text>
+    </>
+  );
+  const selBox = (on: boolean) => on && <rect x={1} y={1} width={94} height={ROW - 2} fill="rgba(10,110,209,0.08)" stroke="#0a6ed1" strokeDasharray="3 2" />;
+
+  const toolBtn: React.CSSProperties = { border: '1px solid #b8c2cc', background: '#fdfdfd', borderRadius: 2, padding: '3px 9px', fontSize: 12.5, fontFamily: 'Consolas, monospace', cursor: 'pointer', color: INK, whiteSpace: 'nowrap' };
+  const th: React.CSSProperties = { textAlign: 'left', padding: '4px 6px', background: '#dfe6ee', borderBottom: '1px solid #b8c2cc', fontWeight: 600 };
+  const td: React.CSSProperties = { padding: '3px 6px', borderBottom: '1px solid #e6eaee' };
+
+  return (
+    <div style={{ border: '1px solid #8b99a8', fontFamily: UI, fontSize: 12.5, color: INK, background: '#f0f3f6', userSelect: 'none' }}>
+      {/* Title bar */}
+      <div style={{ background: '#4a5a6a', color: '#fff', padding: '6px 10px', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 12.5 }}>
+        <span>PLC_1 [CPU 1214C DC/DC/DC] &nbsp;▸&nbsp; Program blocks &nbsp;▸&nbsp; <strong>Main [OB1]</strong></span>
+        <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <span style={{ width: 10, height: 10, borderRadius: 5, background: running ? '#3adb4a' : '#f2b01e', display: 'inline-block' }} />
+          {running ? 'RUN — monitoring on' : 'STOP — offline'}
+        </span>
+      </div>
+
+      {/* Toolbar: instructions */}
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5, padding: '6px 8px', background: '#e8edf2', borderBottom: '1px solid #b8c2cc', alignItems: 'center' }}>
+        <button style={toolBtn} title="Normally open contact" onClick={() => addContact('NO')}>─┤ ├─</button>
+        <button style={toolBtn} title="Normally closed contact" onClick={() => addContact('NC')}>─┤/├─</button>
+        <button style={toolBtn} title="Assignment (output coil)" onClick={() => addCoil('=')}>─( )─</button>
+        <button style={toolBtn} title="Set output" onClick={() => addCoil('S')}>─(S)─</button>
+        <button style={toolBtn} title="Reset output" onClick={() => addCoil('R')}>─(R)─</button>
+        <button style={{ ...toolBtn, opacity: sel && sel.block !== undefined ? 1 : 0.45 }} title="Open a parallel branch in the selected block" onClick={addBranch}>↳ Branch</button>
+        <span style={{ width: 1, height: 20, background: '#b8c2cc', margin: '0 3px' }} />
+        <button style={toolBtn} onClick={addNetwork}>+ Network</button>
+        <button style={{ ...toolBtn, opacity: sel ? 1 : 0.45 }} onClick={removeSelected}>✕ Delete</button>
+        <button style={toolBtn} onClick={reset}>↺ Example</button>
+        <span style={{ flex: 1 }} />
+        <button onClick={toggleRun} style={{ ...toolBtn, fontFamily: UI, fontWeight: 700, color: '#fff', border: 'none', padding: '5px 14px', background: running ? '#c0392b' : '#1f8f2e' }}>
+          {running ? '■ STOP' : '▶ Download and RUN'}
+        </button>
+      </div>
+
+      {/* Properties of the selected instruction */}
+      <div style={{ display: 'flex', gap: 10, alignItems: 'center', padding: '5px 10px', background: '#f7f9fb', borderBottom: '1px solid #cfd6dd', minHeight: 30 }}>
+        {selContact || selCoil ? (
+          <>
+            <strong>{selContact ? 'Contact' : 'Coil'}</strong>
+            <label>Operand&nbsp;
+              <select value={(selContact || selCoil)!.tag} onChange={e => setSelTag(e.target.value)}>
+                {(selContact ? ALL_TAGS : [...OUTPUTS, ...MEMORY]).map(t => <option key={t} value={t}>%{t} &quot;{names[t]}&quot;</option>)}
+              </select>
+            </label>
+            <label>Type&nbsp;
+              <select value={(selContact || selCoil)!.kind} onChange={e => setSelKind(e.target.value)}>
+                {selContact
+                  ? [<option key="NO" value="NO">Normally open</option>, <option key="NC" value="NC">Normally closed</option>]
+                  : [<option key="=" value="=">Assignment ( )</option>, <option key="S" value="S">Set (S)</option>, <option key="R" value="R">Reset (R)</option>]}
+              </select>
+            </label>
+          </>
+        ) : (
+          <span style={{ color: '#5b6875' }}>Click a contact, a coil or a branch to select it, then use the instruction buttons above.</span>
+        )}
+      </div>
+
+      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'stretch' }}>
+        {/* Networks */}
+        <div style={{ flex: '3 1 560px', minWidth: 0, background: '#fff', borderRight: '1px solid #cfd6dd' }}>
+          {nets.map((n, ni) => {
+            const rlo = netRlo(n, vals);
+            let pin = true;
+            return (
+              <div key={n.id} style={{ borderBottom: '1px solid #cfd6dd' }}>
+                <div onClick={() => setSel({ net: ni })} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '4px 8px', cursor: 'pointer', background: sel?.net === ni && sel.block === undefined && sel.coil === undefined ? '#cfe2f7' : '#dfe6ee', borderBottom: '1px solid #cfd6dd' }}>
+                  <span style={{ fontSize: 10 }}>▼</span>
+                  <strong>Network {ni + 1}:</strong>
+                  <input value={n.title} placeholder="Network title" onClick={e => e.stopPropagation()} onChange={e => edit(d => { d[ni].title = e.target.value; })}
+                    style={{ flex: 1, border: 'none', background: 'transparent', fontFamily: UI, fontSize: 12.5, color: '#27496d', outline: 'none', userSelect: 'text' }} />
+                </div>
+                <div style={{ display: 'flex', alignItems: 'flex-start', padding: '8px 10px 12px', overflowX: 'auto' }}>
+                  <div style={{ width: 3, alignSelf: 'stretch', minHeight: ROW, background: running ? GREEN : INK }} />
+                  {n.blocks.map((bl, bi) => {
+                    const blockIn = pin; const out = blockIn && blockOk(bl, vals); pin = out;
+                    return (
+                      <div key={bi} style={{ display: 'flex', alignItems: 'flex-start' }}>
+                        <svg width={12} height={ROW}><line x1={0} y1={WIRE_Y} x2={12} y2={WIRE_Y} stroke={wire(blockIn)} strokeWidth={2} strokeDasharray={dash(blockIn)} /></svg>
+                        <div style={{ position: 'relative', display: 'flex', flexDirection: 'column' }}>
+                          {bl.length > 1 && <>
+                            <div style={{ position: 'absolute', left: 0, top: WIRE_Y, width: 2, height: (bl.length - 1) * ROW, background: wire(blockIn) }} />
+                            <div style={{ position: 'absolute', right: 0, top: WIRE_Y, width: 2, height: (bl.length - 1) * ROW, background: wire(out) }} />
+                          </>}
+                          {bl.map((br, ri) => {
+                            let p = blockIn;
+                            const brSel = sel?.net === ni && sel.block === bi && sel.branch === ri;
+                            return (
+                              <div key={ri} onClick={() => setSel({ net: ni, block: bi, branch: ri })} style={{ display: 'flex', height: ROW, cursor: 'pointer', background: brSel && sel?.el === undefined ? 'rgba(10,110,209,0.07)' : undefined }}>
+                                {br.map((c, ei) => {
+                                  const inP = p; const outP = inP && conducts(c, vals); p = outP;
+                                  const isSel = brSel && sel?.el === ei;
+                                  return (
+                                    <svg key={c.id} width={96} height={ROW} onClick={e => { e.stopPropagation(); setSel({ net: ni, block: bi, branch: ri, el: ei }); }}>
+                                      {selBox(isSel)}
+                                      {label(c.tag)}
+                                      <line x1={0} y1={WIRE_Y} x2={38} y2={WIRE_Y} stroke={wire(inP)} strokeWidth={2} strokeDasharray={dash(inP)} />
+                                      <line x1={38} y1={WIRE_Y - 12} x2={38} y2={WIRE_Y + 12} stroke={wire(outP)} strokeWidth={2.5} />
+                                      <line x1={58} y1={WIRE_Y - 12} x2={58} y2={WIRE_Y + 12} stroke={wire(outP)} strokeWidth={2.5} />
+                                      {c.kind === 'NC' && <line x1={42} y1={WIRE_Y + 10} x2={54} y2={WIRE_Y - 10} stroke={wire(outP)} strokeWidth={2} />}
+                                      <line x1={58} y1={WIRE_Y} x2={96} y2={WIRE_Y} stroke={wire(outP)} strokeWidth={2} strokeDasharray={dash(outP)} />
+                                    </svg>
+                                  );
+                                })}
+                                {br.length === 0 && <span style={{ alignSelf: 'center', padding: '14px 12px 0', color: '#8a96a3', fontStyle: 'italic' }}>empty branch — add a contact</span>}
+                                <div style={{ flex: 1, minWidth: 8, borderTop: `2px ${running && !p ? 'dashed' : 'solid'} ${br.length ? wire(p) : '#c5ccd3'}`, marginTop: WIRE_Y - 1 }} />
+                              </div>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    );
+                  })}
+                  <div style={{ flex: 1, minWidth: 24, borderTop: `2px ${running && !rlo ? 'dashed' : 'solid'} ${wire(rlo)}`, marginTop: WIRE_Y - 1 }} />
+                  <div style={{ position: 'relative', display: 'flex', flexDirection: 'column' }}>
+                    {n.coils.length > 1 && <div style={{ position: 'absolute', left: 0, top: WIRE_Y, width: 2, height: (n.coils.length - 1) * ROW, background: wire(rlo) }} />}
+                    {n.coils.map((c, ci) => {
+                      const isSel = sel?.net === ni && sel.coil === ci;
+                      const col = running ? (c.kind === '=' ? (rlo ? GREEN : IDLE) : (vals[c.tag] ? GREEN : IDLE)) : INK;
+                      return (
+                        <svg key={c.id} width={96} height={ROW} style={{ cursor: 'pointer' }} onClick={() => setSel({ net: ni, coil: ci })}>
+                          {selBox(isSel)}
+                          {label(c.tag)}
+                          <line x1={0} y1={WIRE_Y} x2={38} y2={WIRE_Y} stroke={wire(rlo)} strokeWidth={2} strokeDasharray={dash(rlo)} />
+                          <path d={`M44,${WIRE_Y - 12} Q34,${WIRE_Y} 44,${WIRE_Y + 12}`} fill="none" stroke={col} strokeWidth={2.5} />
+                          <path d={`M52,${WIRE_Y - 12} Q62,${WIRE_Y} 52,${WIRE_Y + 12}`} fill="none" stroke={col} strokeWidth={2.5} />
+                          {c.kind !== '=' && <text x={48} y={WIRE_Y + 4} textAnchor="middle" fontSize={11} fontWeight={700} fill={col} fontFamily={UI}>{c.kind}</text>}
+                          <line x1={58} y1={WIRE_Y} x2={96} y2={WIRE_Y} stroke={wire(rlo)} strokeWidth={2} strokeDasharray={dash(rlo)} />
+                        </svg>
+                      );
+                    })}
+                    {n.coils.length === 0 && <span style={{ padding: '30px 10px 0', color: '#8a96a3', fontStyle: 'italic' }}>no coil</span>}
+                  </div>
+                  <div style={{ width: 3, alignSelf: 'stretch', minHeight: ROW, background: INK }} />
+                </div>
+              </div>
+            );
+          })}
+          {nets.length === 0 && <div style={{ padding: 20, color: '#5b6875' }}>The block is empty. Click “+ Network” to start.</div>}
+        </div>
+
+        {/* PLC tags */}
+        <div style={{ flex: '1 1 250px', background: '#fff' }}>
+          <div style={{ padding: '5px 8px', background: '#4a5a6a', color: '#fff', fontWeight: 600 }}>PLC tags</div>
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
+            <thead><tr><th style={th}>Name</th><th style={th}>Address</th><th style={th}>Value</th></tr></thead>
+            <tbody>
+              {ALL_TAGS.map(t => (
+                <tr key={t}>
+                  <td style={td}><input value={names[t] || ''} onChange={e => setNames(nm => ({ ...nm, [t]: e.target.value.replace(/\s/g, '_') }))} style={{ width: '100%', border: 'none', background: 'transparent', fontFamily: UI, fontSize: 12, outline: 'none', userSelect: 'text' }} /></td>
+                  <td style={{ ...td, color: '#0a4fb3' }}>%{t}</td>
+                  <td style={{ ...td, fontFamily: 'Consolas, monospace', fontWeight: 700, color: vals[t] ? GREEN : '#7a8794' }}>{vals[t] ? 'TRUE' : 'FALSE'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* Simulator */}
+      <div style={{ borderTop: '1px solid #8b99a8', background: '#e8edf2', padding: '8px 10px', display: 'flex', flexWrap: 'wrap', gap: 18, alignItems: 'center' }}>
+        <strong>Simulator</strong>
+        <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
+          <span style={{ color: '#5b6875' }}>Inputs</span>
+          {INPUTS.map(t => {
+            const mom = MOMENTARY.includes(t);
+            const handlers = mom
+              ? { onPointerDown: () => setInput(t, true), onPointerUp: () => setInput(t, false), onPointerLeave: () => setInput(t, false) }
+              : { onClick: () => setInput(t, !vals[t]) };
+            return (
+              <button key={t} {...handlers} title={mom ? 'Push button: on while pressed' : 'Switch: click to toggle'}
+                style={{ ...toolBtn, fontFamily: UI, minWidth: 86, background: vals[t] ? '#d9f5dc' : '#fdfdfd', borderColor: vals[t] ? GREEN : '#b8c2cc', touchAction: 'none' }}>
+                <div style={{ fontSize: 10.5, color: '#0a4fb3' }}>%{t} {mom ? '(push)' : '(switch)'}</div>
+                <div style={{ fontWeight: 600 }}>{names[t]}</div>
+              </button>
+            );
+          })}
+        </div>
+        <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
+          <span style={{ color: '#5b6875' }}>Outputs</span>
+          {OUTPUTS.map(t => (
+            <span key={t} style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
+              <span style={{ width: 14, height: 14, borderRadius: 7, border: '1px solid #6b7783', background: vals[t] ? '#3adb4a' : '#c9d0d7', boxShadow: vals[t] ? '0 0 6px #3adb4a' : 'none' }} />
+              <span>{names[t]}</span>
+            </span>
+          ))}
+        </div>
+      </div>
+
+      {/* Exercises */}
+      <div style={{ borderTop: '1px solid #cfd6dd', background: '#fff', padding: '8px 12px', lineHeight: 1.6, userSelect: 'text' }}>
+        <strong>Try it:</strong> 1) Run the example and press Start_PB, then Stop_PB. &nbsp;2) Add a network that lights Alarm_Lamp while the motor is <em>not</em> running. &nbsp;3) Let Sensor_1 start the motor as well: add a parallel branch. &nbsp;4) Rebuild network 1 with a Set coil and a Reset coil.
+      </div>
+    </div>
+  );
+}

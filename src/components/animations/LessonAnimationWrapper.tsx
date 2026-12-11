@@ -7,6 +7,7 @@ const Lesson01InteractiveHub = dynamic(() => import('./Lesson01InteractiveHub'),
 const ScanCycleAnimation   = dynamic(() => import('./LessonAnimationsNew').then(m => m.ScanCycleAnimation),   { ssr: false });
 const S7RackExplorer       = dynamic(() => import('./S7RackExplorer'),                                        { ssr: false });
 const TIAProjectSteps      = dynamic(() => import('./LessonAnimationsNew').then(m => m.TIAProjectSteps),      { ssr: false });
+const TIALadderEditor = dynamic(() => import('./TIALadderEditor'), { ssr: false });
 const TIALadderAnimation   = dynamic(() => import('./TIALadderAnimation'),                                    { ssr: false });
 const TimerTONAnimation    = dynamic(() => import('./LessonAnimationsNew').then(m => m.TimerTONAnimation),    { ssr: false });
 const DataTypeExplorer     = dynamic(() => import('./LessonAnimationsNew').then(m => m.DataTypeExplorer),     { ssr: false });
@@ -24,7 +25,7 @@ const map: Record<string, React.ReactElement> = {
   // '01-programmable-control' animations are embedded directly into sections 1.1, 1.2, 1.3, 1.8
   '02-s7-1200-tia-portal':     <S7RackExplorer />,
   // '03-tia-portal' → đã gộp vào '02-s7-1200-tia-portal' (<TIAProjectSteps /> chưa dùng)
-  '03-binary-operations':      <TIALadderAnimation />,
+  '03-binary-operations':      <TIALadderEditor />,
   // '05-timer-counter' → đã gộp vào '03-binary-operations' (<TimerTONAnimation /> chưa dùng)
   '04-numeric-operations':     <DataTypeExplorer />,
   '08-advanced-instructions':  <FCFBVisualizer />,
