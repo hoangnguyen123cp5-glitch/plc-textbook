@@ -17,6 +17,56 @@ const BOXES: ContactKind[] = ['TON', 'TOF', 'TP', 'TONR', 'CTU', 'CTD', 'CTUD'];
 const TIMERS: ContactKind[] = ['TON', 'TOF', 'TP', 'TONR'];
 const PLAIN_TIMERS: ContactKind[] = ['TON', 'TOF', 'TP'];
 const isBox = (k: ContactKind) => BOXES.includes(k);
+type Drag = { type: 'contact'; id?: number; kind?: ContactKind } | { type: 'coil'; id?: number; kind?: CoilKind };
+const newContact = (kind: ContactKind, id: number): Contact => ({ id, kind, tag: ['CTU', 'CTD', 'CTUD', 'TONR'].includes(kind) ? 'I0.3' : 'I0.2', tag2: 'I0.2', pt: 3, pv: 3 });
+const findSel = (nets: Network[], id: number): Sel | null => {
+  for (let ni = 0; ni < nets.length; ni++) {
+    const ci = nets[ni].coils.findIndex(c => c.id === id);
+    if (ci >= 0) return { net: ni, coil: ci };
+    for (let bi = 0; bi < nets[ni].blocks.length; bi++) for (let ri = 0; ri < nets[ni].blocks[bi].length; ri++) {
+      const ei = nets[ni].blocks[bi][ri].findIndex(c => c.id === id);
+      if (ei >= 0) return { net: ni, block: bi, branch: ri, el: ei };
+    }
+  }
+  return null;
+};
+/** Move an existing instruction (drag.id) or insert a new one (drag.kind) at the target. */
+const applyDrop = (nets: Network[], drag: Drag, t: Sel, freshId: number): { nets: Network[]; id: number } | null => {
+  const d: Network[] = structuredClone(nets); const n = d[t.net]; if (!n) return null;
+  if (drag.type === 'coil') {
+    let obj: Coil; let src: Coil[] | null = null; let si = -1;
+    if (drag.id !== undefined) {
+      for (const net of d) { const i = net.coils.findIndex(c => c.id === drag.id); if (i >= 0) { src = net.coils; si = i; } }
+      if (!src) return null; obj = src[si];
+    } else obj = { id: freshId, kind: drag.kind ?? '=', tag: 'Q0.2' };
+    const at = Math.min(t.coil ?? n.coils.length, n.coils.length);
+    n.coils.splice(at, 0, obj);
+    if (src) src.splice(src === n.coils && at <= si ? si + 1 : si, 1);
+    return { nets: d, id: obj.id };
+  }
+  let obj: Contact; let sArr: Contact[] | null = null; let sBlock: Contact[][] | null = null; let sNet: Network | null = null; let si = -1;
+  if (drag.id !== undefined) {
+    for (const net of d) for (const bl of net.blocks) for (const br of bl) {
+      const i = br.findIndex(c => c.id === drag.id);
+      if (i >= 0) { sArr = br; sBlock = bl; sNet = net; si = i; }
+    }
+    if (!sArr) return null; obj = sArr[si];
+  } else obj = newContact(drag.kind ?? 'NO', freshId);
+  const arr = t.block !== undefined && t.branch !== undefined ? n.blocks[t.block]?.[t.branch] : undefined;
+  if (arr) {
+    const at = Math.min(t.el ?? arr.length, arr.length);
+    arr.splice(at, 0, obj);
+    if (sArr) sArr.splice(sArr === arr && at <= si ? si + 1 : si, 1);
+  } else {
+    n.blocks.push([[obj]]);
+    if (sArr) sArr.splice(si, 1);
+  }
+  if (sArr && sBlock && sNet && sArr.length === 0) {
+    sBlock.splice(sBlock.indexOf(sArr), 1);
+    if (sBlock.length === 0) sNet.blocks.splice(sNet.blocks.indexOf(sBlock), 1);
+  }
+  return { nets: d, id: obj.id };
+};
 interface Coil { id: number; kind: CoilKind; tag: string }
 interface Network { id: number; title: string; blocks: Contact[][][]; coils: Coil[] }
 interface Sel { net: number; block?: number; branch?: number; el?: number; coil?: number }
@@ -129,6 +179,33 @@ export default function TIALadderEditor() {
   const [sel, setSel] = useState<Sel | null>(null);
   const nextId = useRef(100);
   const newId = () => { nextId.current += 1; return nextId.current; };
+  const [drag, setDrag] = useState<Drag | null>(null);
+  const [hint, setHint] = useState<string | null>(null);
+  const dragSrc = (payload: Drag) => ({
+    draggable: true,
+    onDragStart: (e: React.DragEvent) => { e.stopPropagation(); e.dataTransfer.setData('text/plain', 'lad'); e.dataTransfer.effectAllowed = 'move'; setDrag(payload); },
+    onDragEnd: () => { setDrag(null); setHint(null); },
+  });
+  const dropAt = (t: Sel) => {
+    if (!drag) return;
+    const r = applyDrop(nets, drag, t, drag.id === undefined ? newId() : 0);
+    setDrag(null); setHint(null);
+    if (!r) return;
+    setNets(r.nets); setSel(findSel(r.nets, r.id));
+  };
+  /** Drop zone that accepts one kind of instruction; `where` maps the pointer to a target and a hint key. */
+  const dropZone = (accept: Drag['type'] | 'any', where: (e: React.DragEvent) => { t: Sel; key: string }) => ({
+    onDragOver: (e: React.DragEvent) => {
+      if (!drag || (accept !== 'any' && drag.type !== accept)) return;
+      e.preventDefault(); e.stopPropagation(); e.dataTransfer.dropEffect = 'move';
+      setHint(where(e).key);
+    },
+    onDrop: (e: React.DragEvent) => {
+      if (!drag || (accept !== 'any' && drag.type !== accept)) return;
+      e.preventDefault(); e.stopPropagation(); dropAt(where(e).t);
+    },
+  });
+  const BAR = '#0a6ed1';
 
   useEffect(() => {
     if (!running) return;
@@ -159,7 +236,7 @@ export default function TIALadderEditor() {
 
   const addContact = (kind: ContactKind) => {
     const n = targetNet(); if (n < 0) return;
-    const c: Contact = { id: newId(), kind, tag: ['CTU', 'CTD', 'CTUD', 'TONR'].includes(kind) ? 'I0.3' : 'I0.2', tag2: 'I0.2', pt: 3, pv: 3 };
+    const c = newContact(kind, newId());
     if (sel && sel.block !== undefined && sel.branch !== undefined) {
       const at = sel.el !== undefined ? sel.el + 1 : nets[n].blocks[sel.block][sel.branch].length;
       edit(d => { d[n].blocks[sel.block!][sel.branch!].splice(at, 0, c); });
@@ -247,20 +324,20 @@ export default function TIALadderEditor() {
 
       {/* Toolbar: instructions */}
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5, padding: '6px 8px', background: '#e8edf2', borderBottom: '1px solid #b8c2cc', alignItems: 'center' }}>
-        <button style={toolBtn} title="Normally open contact" onClick={() => addContact('NO')}>─┤ ├─</button>
-        <button style={toolBtn} title="Normally closed contact" onClick={() => addContact('NC')}>─┤/├─</button>
-        <button style={toolBtn} title="Positive edge: on for one scan when the operand changes from 0 to 1" onClick={() => addContact('P')}>─┤P├─</button>
-        <button style={toolBtn} title="Negative edge: on for one scan when the operand changes from 1 to 0" onClick={() => addContact('N')}>─┤N├─</button>
-        <button style={toolBtn} title="On-delay timer" onClick={() => addContact('TON')}>TON</button>
-        <button style={toolBtn} title="Off-delay timer" onClick={() => addContact('TOF')}>TOF</button>
-        <button style={toolBtn} title="Pulse timer" onClick={() => addContact('TP')}>TP</button>
-        <button style={toolBtn} title="Retentive on-delay timer: time accumulates until reset" onClick={() => addContact('TONR')}>TONR</button>
-        <button style={toolBtn} title="Up counter" onClick={() => addContact('CTU')}>CTU</button>
-        <button style={toolBtn} title="Down counter" onClick={() => addContact('CTD')}>CTD</button>
-        <button style={toolBtn} title="Up-down counter" onClick={() => addContact('CTUD')}>CTUD</button>
-        <button style={toolBtn} title="Assignment (output coil)" onClick={() => addCoil('=')}>─( )─</button>
-        <button style={toolBtn} title="Set output" onClick={() => addCoil('S')}>─(S)─</button>
-        <button style={toolBtn} title="Reset output" onClick={() => addCoil('R')}>─(R)─</button>
+        <button style={toolBtn} title="Normally open contact" {...dragSrc({ type: 'contact', kind: 'NO' })} onClick={() => addContact('NO')}>─┤ ├─</button>
+        <button style={toolBtn} title="Normally closed contact" {...dragSrc({ type: 'contact', kind: 'NC' })} onClick={() => addContact('NC')}>─┤/├─</button>
+        <button style={toolBtn} title="Positive edge: on for one scan when the operand changes from 0 to 1" {...dragSrc({ type: 'contact', kind: 'P' })} onClick={() => addContact('P')}>─┤P├─</button>
+        <button style={toolBtn} title="Negative edge: on for one scan when the operand changes from 1 to 0" {...dragSrc({ type: 'contact', kind: 'N' })} onClick={() => addContact('N')}>─┤N├─</button>
+        <button style={toolBtn} title="On-delay timer" {...dragSrc({ type: 'contact', kind: 'TON' })} onClick={() => addContact('TON')}>TON</button>
+        <button style={toolBtn} title="Off-delay timer" {...dragSrc({ type: 'contact', kind: 'TOF' })} onClick={() => addContact('TOF')}>TOF</button>
+        <button style={toolBtn} title="Pulse timer" {...dragSrc({ type: 'contact', kind: 'TP' })} onClick={() => addContact('TP')}>TP</button>
+        <button style={toolBtn} title="Retentive on-delay timer: time accumulates until reset" {...dragSrc({ type: 'contact', kind: 'TONR' })} onClick={() => addContact('TONR')}>TONR</button>
+        <button style={toolBtn} title="Up counter" {...dragSrc({ type: 'contact', kind: 'CTU' })} onClick={() => addContact('CTU')}>CTU</button>
+        <button style={toolBtn} title="Down counter" {...dragSrc({ type: 'contact', kind: 'CTD' })} onClick={() => addContact('CTD')}>CTD</button>
+        <button style={toolBtn} title="Up-down counter" {...dragSrc({ type: 'contact', kind: 'CTUD' })} onClick={() => addContact('CTUD')}>CTUD</button>
+        <button style={toolBtn} title="Assignment (output coil)" {...dragSrc({ type: 'coil', kind: '=' })} onClick={() => addCoil('=')}>─( )─</button>
+        <button style={toolBtn} title="Set output" {...dragSrc({ type: 'coil', kind: 'S' })} onClick={() => addCoil('S')}>─(S)─</button>
+        <button style={toolBtn} title="Reset output" {...dragSrc({ type: 'coil', kind: 'R' })} onClick={() => addCoil('R')}>─(R)─</button>
         <button style={{ ...toolBtn, opacity: sel && sel.block !== undefined ? 1 : 0.45 }} title="Open a parallel branch in the selected block" onClick={addBranch}>↳ Branch</button>
         <span style={{ width: 1, height: 20, background: '#b8c2cc', margin: '0 3px' }} />
         <button style={toolBtn} onClick={addNetwork}>+ Network</button>
@@ -321,7 +398,8 @@ export default function TIALadderEditor() {
             const rlo = netRlo(n, vals, st);
             let pin = true;
             return (
-              <div key={n.id} style={{ borderBottom: '1px solid #cfd6dd' }}>
+              <div key={n.id} style={{ borderBottom: '1px solid #cfd6dd', boxShadow: hint === `n:${ni}` ? `inset 0 0 0 2px ${BAR}` : undefined }}
+                {...dropZone('any', () => ({ t: { net: ni }, key: `n:${ni}` }))}>
                 <div onClick={() => setSel({ net: ni })} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '4px 8px', cursor: 'pointer', background: sel?.net === ni && sel.block === undefined && sel.coil === undefined ? '#cfe2f7' : '#dfe6ee', borderBottom: '1px solid #cfd6dd' }}>
                   <span style={{ fontSize: 10 }}>▼</span>
                   <strong>Network {ni + 1}:</strong>
@@ -344,17 +422,28 @@ export default function TIALadderEditor() {
                             let p = blockIn;
                             const brSel = sel?.net === ni && sel.block === bi && sel.branch === ri;
                             return (
-                              <div key={ri} onClick={() => setSel({ net: ni, block: bi, branch: ri })} style={{ display: 'flex', height: ROW, cursor: 'pointer', background: brSel && sel?.el === undefined ? 'rgba(10,110,209,0.07)' : undefined }}>
+                              <div key={ri} onClick={() => setSel({ net: ni, block: bi, branch: ri })}
+                                {...dropZone('contact', () => ({ t: { net: ni, block: bi, branch: ri, el: br.length }, key: `b:${ni}:${bi}:${ri}` }))}
+                                style={{ display: 'flex', height: ROW, cursor: 'pointer', background: hint === `b:${ni}:${bi}:${ri}` ? 'rgba(10,110,209,0.16)' : brSel && sel?.el === undefined ? 'rgba(10,110,209,0.07)' : undefined }}>
                                 {br.map((c, ei) => {
                                   const inP = p; const outP = inP && conducts(c, vals, st); p = outP;
                                   const isSel = brSel && sel?.el === ei;
                                   const pick = (e: React.MouseEvent) => { e.stopPropagation(); setSel({ net: ni, block: bi, branch: ri, el: ei }); };
+                                  const side = (e: React.DragEvent) => { const r = e.currentTarget.getBoundingClientRect(); return e.clientX < r.left + r.width / 2 ? 'L' : 'R'; };
+                                  const wrap = {
+                                    ...dragSrc({ type: 'contact', id: c.id }),
+                                    ...dropZone('contact', e => { const sd = side(e); return { t: { net: ni, block: bi, branch: ri, el: sd === 'L' ? ei : ei + 1 }, key: `c:${c.id}:${sd}` }; }),
+                                    style: {
+                                      cursor: 'grab', opacity: drag?.id === c.id ? 0.35 : 1,
+                                      boxShadow: hint === `c:${c.id}:L` ? `inset 3px 0 0 ${BAR}` : hint === `c:${c.id}:R` ? `inset -3px 0 0 ${BAR}` : undefined,
+                                    } as React.CSSProperties,
+                                  };
                                   if (isBox(c.kind)) {
                                     const bs = st[c.id];
                                     const timer = TIMERS.includes(c.kind);
                                     const line3 = c.kind === 'TONR' ? `R %${c.tag}  PT ${c.pt ?? 3}s` : timer ? `PT T#${c.pt ?? 3}s` : c.kind === 'CTD' ? `LD %${c.tag}` : c.kind === 'CTUD' ? `CD %${c.tag2 || 'I0.2'}  R %${c.tag}` : `R %${c.tag}`;
                                     return (
-                                      <svg key={c.id} width={132} height={ROW} onClick={pick}>
+                                      <div key={c.id} {...wrap}><svg width={132} height={ROW} style={{ display: 'block' }} onClick={pick}>
                                         {isSel && <rect x={1} y={1} width={130} height={ROW - 2} fill="rgba(10,110,209,0.08)" stroke="#0a6ed1" strokeDasharray="3 2" />}
                                         <text x={66} y={12} textAnchor="middle" fontSize={11} fill="#0a4fb3" fontFamily={UI}>%DB{c.id}</text>
                                         <line x1={0} y1={WIRE_Y} x2={22} y2={WIRE_Y} stroke={wire(inP)} strokeWidth={2} strokeDasharray={dash(inP)} />
@@ -367,11 +456,11 @@ export default function TIALadderEditor() {
                                           {timer ? `ET ${(((bs?.et) ?? 0) / 1000).toFixed(1)}s` : `CV ${bs?.cv ?? 0} / PV ${c.pv ?? 3}`}
                                         </text>
                                         <line x1={110} y1={WIRE_Y} x2={132} y2={WIRE_Y} stroke={wire(outP)} strokeWidth={2} strokeDasharray={dash(outP)} />
-                                      </svg>
+                                      </svg></div>
                                     );
                                   }
                                   return (
-                                    <svg key={c.id} width={96} height={ROW} onClick={pick}>
+                                    <div key={c.id} {...wrap}><svg width={96} height={ROW} style={{ display: 'block' }} onClick={pick}>
                                       {selBox(isSel)}
                                       {label(c.tag)}
                                       <line x1={0} y1={WIRE_Y} x2={38} y2={WIRE_Y} stroke={wire(inP)} strokeWidth={2} strokeDasharray={dash(inP)} />
@@ -380,7 +469,7 @@ export default function TIALadderEditor() {
                                       {c.kind === 'NC' && <line x1={42} y1={WIRE_Y + 10} x2={54} y2={WIRE_Y - 10} stroke={wire(outP)} strokeWidth={2} />}
                                       {(c.kind === 'P' || c.kind === 'N') && <text x={48} y={WIRE_Y + 4} textAnchor="middle" fontSize={11} fontWeight={700} fill={wire(outP)} fontFamily={UI}>{c.kind}</text>}
                                       <line x1={58} y1={WIRE_Y} x2={96} y2={WIRE_Y} stroke={wire(outP)} strokeWidth={2} strokeDasharray={dash(outP)} />
-                                    </svg>
+                                    </svg></div>
                                   );
                                 })}
                                 {br.length === 0 && <span style={{ alignSelf: 'center', padding: '14px 12px 0', color: '#8a96a3', fontStyle: 'italic' }}>empty branch — add a contact</span>}
@@ -399,7 +488,10 @@ export default function TIALadderEditor() {
                       const isSel = sel?.net === ni && sel.coil === ci;
                       const col = running ? (c.kind === '=' ? (rlo ? GREEN : IDLE) : (vals[c.tag] ? GREEN : IDLE)) : INK;
                       return (
-                        <svg key={c.id} width={96} height={ROW} style={{ cursor: 'pointer' }} onClick={() => setSel({ net: ni, coil: ci })}>
+                        <div key={c.id} {...dragSrc({ type: 'coil', id: c.id })}
+                          {...dropZone('coil', e => { const r = e.currentTarget.getBoundingClientRect(); const top = e.clientY < r.top + r.height / 2; return { t: { net: ni, coil: top ? ci : ci + 1 }, key: `k:${c.id}:${top ? 'T' : 'B'}` }; })}
+                          style={{ cursor: 'grab', opacity: drag?.id === c.id ? 0.35 : 1, boxShadow: hint === `k:${c.id}:T` ? `inset 0 3px 0 ${BAR}` : hint === `k:${c.id}:B` ? `inset 0 -3px 0 ${BAR}` : undefined }}>
+                        <svg width={96} height={ROW} style={{ display: 'block' }} onClick={() => setSel({ net: ni, coil: ci })}>
                           {selBox(isSel)}
                           {label(c.tag)}
                           <line x1={0} y1={WIRE_Y} x2={38} y2={WIRE_Y} stroke={wire(rlo)} strokeWidth={2} strokeDasharray={dash(rlo)} />
@@ -407,7 +499,7 @@ export default function TIALadderEditor() {
                           <path d={`M52,${WIRE_Y - 12} Q62,${WIRE_Y} 52,${WIRE_Y + 12}`} fill="none" stroke={col} strokeWidth={2.5} />
                           {c.kind !== '=' && <text x={48} y={WIRE_Y + 4} textAnchor="middle" fontSize={11} fontWeight={700} fill={col} fontFamily={UI}>{c.kind}</text>}
                           <line x1={58} y1={WIRE_Y} x2={96} y2={WIRE_Y} stroke={wire(rlo)} strokeWidth={2} strokeDasharray={dash(rlo)} />
-                        </svg>
+                        </svg></div>
                       );
                     })}
                     {n.coils.length === 0 && <span style={{ padding: '30px 10px 0', color: '#8a96a3', fontStyle: 'italic' }}>no coil</span>}
@@ -470,7 +562,7 @@ export default function TIALadderEditor() {
 
       {/* Exercises */}
       <div style={{ borderTop: '1px solid #cfd6dd', background: '#fff', padding: '8px 12px', lineHeight: 1.6, userSelect: 'text' }}>
-        <strong>Try it:</strong>  1) Run the example and press Start_PB, then Stop_PB. &nbsp;2) Add a network that lights Alarm_Lamp while the motor is <em>not</em> running. &nbsp;3) Let Sensor_1 start the motor as well: add a parallel branch. &nbsp;4) Rebuild network 1 with a Set coil and a Reset coil. &nbsp;5) Put a TON with PT 3 s in front of Run_Lamp. &nbsp;6) Count presses of Start_PB with a CTU and light Alarm_Lamp at 3; reset with Switch_1. &nbsp;7) Use a TONR to total the running time of the motor.
+        <strong>Drag and drop:</strong> drag an instruction to move it within a network or to another network; drag a toolbar button onto a rung to insert it there. <br /><strong>Try it:</strong>  1) Run the example and press Start_PB, then Stop_PB. &nbsp;2) Add a network that lights Alarm_Lamp while the motor is <em>not</em> running. &nbsp;3) Let Sensor_1 start the motor as well: add a parallel branch. &nbsp;4) Rebuild network 1 with a Set coil and a Reset coil. &nbsp;5) Put a TON with PT 3 s in front of Run_Lamp. &nbsp;6) Count presses of Start_PB with a CTU and light Alarm_Lamp at 3; reset with Switch_1. &nbsp;7) Use a TONR to total the running time of the motor.
       </div>
     </div>
   );
