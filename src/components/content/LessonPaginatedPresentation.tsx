@@ -40,126 +40,126 @@ interface Props {
 
 // 19 Semantically Structured Engineering Slides for "Closed-Loop Control with PID"
 const PAGES_METADATA = [
-  { id: 0, title: 'Tổng Quan & Mục Lục Bài Học', shortTitle: '01. Tổng quan', category: 'TỔNG QUAN CHƯƠNG' },
-  { id: 1, title: 'Chuẩn Đầu Ra Môn Học (CLO G3)', shortTitle: '02. Chuẩn đầu ra', category: 'CHUẨN ĐẦU RA' },
-  { id: 2, title: 'Mục Tiêu Học Tập (Phần 1: Lý Thuyết)', shortTitle: '03. Mục tiêu (1)', category: 'MỤC TIÊU HỌC TẬP' },
-  { id: 3, title: 'Mục Tiêu Học Tập (Phần 2: Kỹ Thuật)', shortTitle: '04. Mục tiêu (2)', category: 'MỤC TIÊU HỌC TẬP' },
-  { id: 4, title: 'Kiến Trúc Điều Khiển Vòng Kín Phản Hồi Âm', shortTitle: '05. Vòng kín', category: 'NGUYÊN LÝ ĐIỀU KHIỂN' },
-  { id: 5, title: 'Sơ Đồ Khối Hệ Thống Tiêu Chuẩn ISA-5.1', shortTitle: '06. Sơ đồ khối', category: 'SƠ ĐỒ HỆ THỐNG' },
-  { id: 6, title: 'Mô Hình Toán Học PID Liên Tục', shortTitle: '07. Công thức PID', category: 'MÔ HÌNH TOÁN HỌC' },
-  { id: 7, title: 'Rời Rạc Hóa & Ngắt Chu Kỳ OB30', shortTitle: '08. Rời rạc hóa', category: 'THỰC THI THỜI GIAN THỰC' },
-  { id: 8, title: 'Đối Tượng Công Nghệ Siemens PID_Compact', shortTitle: '09. PID_Compact', category: 'CẤU TRÚC PHẦN MỀM' },
-  { id: 9, title: 'Giao Tiếp Tín Hiệu: Input vs Input_PER', shortTitle: '10. Tín hiệu Analog', category: 'KỸ THUẬT ĐẤU NỐI' },
-  { id: 10, title: 'Bão Hòa Tích Phân & Khóa Kẹp Anti-Windup', shortTitle: '11. Anti-Windup', category: 'BẢO VỆ CHỐNG BÃO HÒA' },
-  { id: 11, title: 'Dò Tự Động: Pre-Tuning & Fine-Tuning', shortTitle: '12. Dò tự động', category: 'TỰ ĐỘNG HIỆU CHUẨN' },
-  { id: 12, title: 'Chế Độ Manual & Chuyển Đổi Không Giật', shortTitle: '13. Bumpless Transfer', category: 'VẬN HÀNH AN TOÀN' },
-  { id: 13, title: 'Tình Huống Nhà Máy: Lò Nhiệt Luyện Thép 850°C', shortTitle: '14. Lò nhiệt luyện', category: 'ỨNG DỤNG NHÀ MÁY' },
-  { id: 14, title: 'Bàn Mô Phỏng Tương Tác PID Lab', shortTitle: '15. Bàn mô phỏng', category: 'THỰC HÀNH MÔ PHỎNG' },
-  { id: 15, title: 'Ma Trận Chẩn Đoán Lỗi & Xử Lý Sự Cố', shortTitle: '16. Chẩn đoán lỗi', category: 'CHẨN ĐOÁN SỰ CỐ' },
-  { id: 16, title: 'Câu Hỏi Ôn Tập Củng Cố (Phần 1: Câu 01–04)', shortTitle: '17. Ôn tập (1)', category: 'CÂU HỎI ÔN TẬP' },
-  { id: 17, title: 'Câu Hỏi Ôn Tập Củng Cố (Phần 2: Câu 05–07)', shortTitle: '18. Ôn tập (2)', category: 'CÂU HỎI ÔN TẬP' },
-  { id: 18, title: 'Tổng Kết Chương & Kế Hoạch Tiếp Theo', shortTitle: '19. Tổng kết', category: 'TỔNG KẾT BÀI HỌC' },
+  { id: 0, title: 'Lesson Overview & Contents', shortTitle: '01. Overview', category: 'CHAPTER OVERVIEW' },
+  { id: 1, title: 'Course Learning Outcome (CLO G3)', shortTitle: '02. Learning outcome', category: 'LEARNING OUTCOME' },
+  { id: 2, title: 'Learning Objectives (Part 1: Theory)', shortTitle: '03. Objectives (1)', category: 'LEARNING OBJECTIVES' },
+  { id: 3, title: 'Learning Objectives (Part 2: Engineering)', shortTitle: '04. Objectives (2)', category: 'LEARNING OBJECTIVES' },
+  { id: 4, title: 'Closed-Loop Control with Negative Feedback', shortTitle: '05. Closed loop', category: 'CONTROL PRINCIPLE' },
+  { id: 5, title: 'System Block Diagram to ISA-5.1', shortTitle: '06. Block diagram', category: 'SYSTEM DIAGRAM' },
+  { id: 6, title: 'Continuous PID Mathematical Model', shortTitle: '07. PID formula', category: 'MATHEMATICAL MODEL' },
+  { id: 7, title: 'Discretisation & Cyclic Interrupt OB30', shortTitle: '08. Discretisation', category: 'REAL-TIME EXECUTION' },
+  { id: 8, title: 'The Siemens PID_Compact Technology Object', shortTitle: '09. PID_Compact', category: 'SOFTWARE STRUCTURE' },
+  { id: 9, title: 'Signal Interface: Input vs Input_PER', shortTitle: '10. Analog signals', category: 'WIRING PRACTICE' },
+  { id: 10, title: 'Integral Windup & Anti-Windup Clamping', shortTitle: '11. Anti-Windup', category: 'SATURATION PROTECTION' },
+  { id: 11, title: 'Auto-Tuning: Pre-Tuning & Fine-Tuning', shortTitle: '12. Auto-tuning', category: 'AUTOMATIC TUNING' },
+  { id: 12, title: 'Manual Mode & Bumpless Transfer', shortTitle: '13. Bumpless Transfer', category: 'SAFE OPERATION' },
+  { id: 13, title: 'Plant Case: Steel Heat-Treatment Furnace at 850°C', shortTitle: '14. Furnace case', category: 'PLANT APPLICATION' },
+  { id: 14, title: 'Interactive PID Lab Bench', shortTitle: '15. Lab bench', category: 'SIMULATION PRACTICE' },
+  { id: 15, title: 'Fault Diagnosis Matrix & Troubleshooting', shortTitle: '16. Fault diagnosis', category: 'TROUBLESHOOTING' },
+  { id: 16, title: 'Review Questions (Part 1: Questions 01–04)', shortTitle: '17. Review (1)', category: 'REVIEW QUESTIONS' },
+  { id: 17, title: 'Review Questions (Part 2: Questions 05–07)', shortTitle: '18. Review (2)', category: 'REVIEW QUESTIONS' },
+  { id: 18, title: 'Chapter Summary & Next Steps', shortTitle: '19. Summary', category: 'LESSON SUMMARY' },
 ];
 
 // Structured Lecturer Speaking Notes for All 19 Slides
 const SPEAKER_NOTES: Record<number, { cue: string; focus: string; formula?: string; tip: string }> = {
   0: {
-    cue: 'Giới thiệu tổng quan cấu trúc 19 slide chuyên sâu về điều khiển vòng kín PID trên PLC Siemens S7-1200.',
-    focus: 'Khái quát lộ trình từ mô hình lý thuyết liên tục, rời rạc hóa thời gian thực đến đối tượng công nghệ PID_Compact.',
-    tip: 'Nhắc sinh viên ghi chép các thông số Kp, Ti, Td và chu kỳ lấy mẫu Ts.',
+    cue: 'Introduce the structure of the 19 in-depth slides on closed-loop PID control with the Siemens S7-1200 PLC.',
+    focus: 'Outline the path from the continuous theoretical model, through real-time discretisation, to the PID_Compact technology object.',
+    tip: 'Remind students to note down the parameters Kp, Ti, Td and the sampling time Ts.',
   },
   1: {
-    cue: 'Nhấn mạnh chuẩn đầu ra CLO G3 theo chuẩn kiểm định ABET / CDIO của khối ngành Kỹ thuật Điều khiển.',
-    focus: 'Khả năng mô hình hóa, thiết kế thuật toán và cấu hình thực thi thời gian thực trên PLC công nghiệp.',
-    tip: 'Yêu cầu sinh viên nắm chắc điều kiện để đạt điểm A trong bài thực hành.',
+    cue: 'Stress learning outcome CLO G3, in line with ABET / CDIO accreditation for Control Engineering programmes.',
+    focus: 'The ability to model, design the algorithm and configure real-time execution on an industrial PLC.',
+    tip: 'Make sure students know what is required for an A grade in the lab exercise.',
   },
   2: {
-    cue: 'Mục tiêu lý thuyết: Nắm vững hàm truyền liên tục, vai trò của từng khâu P, I, D và cơ chế phản hồi âm.',
-    focus: 'Phân tích sai số điều khiển e(t) = SP(t) - PV(t) và ảnh hưởng của nhiễu tải d(t).',
+    cue: 'Theory objective: master the continuous transfer function, the role of each of the P, I and D terms, and negative feedback.',
+    focus: 'Analyse the control error e(t) = SP(t) - PV(t) and the effect of the load disturbance d(t).',
     formula: 'e(t) = SP(t) - PV(t)',
-    tip: 'Vẽ sơ đồ vòng hồi tiếp âm lên bảng để sinh viên định vị các luồng tín hiệu.',
+    tip: 'Draw the negative feedback loop on the board so students can locate the signal paths.',
   },
   3: {
-    cue: 'Mục tiêu kỹ thuật: Cấu hình Technology Object PID_Compact trong TIA Portal V18, gán ngắt chu kỳ OB30.',
-    focus: 'Sử dụng chân ngõ vào Input_PER (mã WORD 0..27648) để giảm tải tính toán cho CPU.',
-    tip: 'Nhấn mạnh không bao giờ gán ngắt chu kỳ nhỏ hơn thời gian thực thi của thuật toán.',
+    cue: 'Engineering objective: configure the PID_Compact technology object in TIA Portal V18 and assign cyclic interrupt OB30.',
+    focus: 'Use the Input_PER input (WORD code 0..27648) to reduce the computing load on the CPU.',
+    tip: 'Stress that the cyclic interrupt time must never be shorter than the execution time of the algorithm.',
   },
   4: {
-    cue: 'Kiến trúc điều khiển vòng kín phản hồi âm: So sánh độ nhạy với vòng hở khi xuất hiện nhiễu tải.',
-    focus: 'Mô tả đường truyền phản hồi, thời gian trễ của quá trình (Dead Time) và hằng số thời gian quán tính.',
-    tip: 'Lấy ví dụ lái xe ô tô: mắt nhìn khoảng cách (Sensor), não tính toán (PLC), chân đạp ga/phanh (Actuator).',
+    cue: 'Closed-loop architecture with negative feedback: compare its sensitivity with open loop when a load disturbance appears.',
+    focus: 'Describe the feedback path, the process dead time and the lag time constant.',
+    tip: 'Use driving a car as an example: the eyes judge the distance (sensor), the brain computes (PLC), the foot presses the accelerator or brake (actuator).',
   },
   5: {
-    cue: 'Sơ đồ khối tiêu chuẩn ISA-5.1: Hướng dẫn đọc ký hiệu thiết bị đo lường và van điều khiển trong nhà máy.',
-    focus: 'Phân biệt TT (Temperature Transmitter), TIC (Temperature Indicator Controller), TCV (Temperature Control Valve).',
-    tip: 'Nhấn mạnh đường nét đứt biểu thị tín hiệu điện 4–20 mA, đường có gạch chéo là tín hiệu khí nén.',
+    cue: 'ISA-5.1 block diagram: how to read the symbols for instruments and control valves in a plant.',
+    focus: 'Distinguish TT (Temperature Transmitter), TIC (Temperature Indicator Controller) and TCV (Temperature Control Valve).',
+    tip: 'Point out that a dashed line is a 4–20 mA electrical signal and a line with slashes is a pneumatic signal.',
   },
   6: {
-    cue: 'Mô hình toán học PID liên tục: Phân tích 3 thành phần P (tác động hiện tại), I (quá khứ), D (tương lai).',
-    focus: 'Quan hệ giữa độ lợi Kp, thời gian tích phân Ti (giây) và thời gian vi phân Td (giây).',
+    cue: 'Continuous PID model: analyse the three terms P (acts on the present), I (the past) and D (the future).',
+    focus: 'The relation between the gain Kp, the integral time Ti (seconds) and the derivative time Td (seconds).',
     formula: 'u(t) = Kp [ e(t) + (1/Ti) ∫ e(τ)dτ + Td (de(t)/dt) ]',
-    tip: 'Giải thích vì sao tăng Kp làm hệ thống nhanh hơn nhưng dễ dao động mất ổn định.',
+    tip: 'Explain why raising Kp makes the system faster but more likely to oscillate and become unstable.',
   },
   7: {
-    cue: 'Rời rạc hóa thuật toán: Vì sao bắt buộc phải gọi PID_Compact trong ngắt chu kỳ OB30 thay vì OB1?',
-    focus: 'OB1 có chu kỳ quét co giãn (jitter); nếu Ts thay đổi liên tục, khâu vi phân và tích phân số sẽ bị méo nghiêm trọng.',
+    cue: 'Discretising the algorithm: why must PID_Compact be called in cyclic interrupt OB30 and not in OB1?',
+    focus: 'OB1 has a variable scan time (jitter); if Ts keeps changing, the digital derivative and integral terms are badly distorted.',
     formula: 'Ts = const (Cyclic Interrupt OB30: 100 ms)',
-    tip: 'Đặt câu hỏi kiểm tra: Điều gì xảy ra nếu một vòng lặp FOR dài trong OB1 làm tăng scan time gấp đôi?',
+    tip: 'Ask a check question: what happens if a long FOR loop in OB1 doubles the scan time?',
   },
   8: {
-    cue: 'Cấu trúc khối công nghệ Siemens PID_Compact: Khối hàm chuẩn hóa tích hợp sẵn trong firmware S7-1200.',
-    focus: 'Cấu trúc Instance DB lưu trữ toàn bộ trạng thái thuật toán, cờ báo chế độ State và mã lỗi Error.',
-    tip: 'Hướng dẫn sinh viên cách mở Technology Objects > Add new object > PID_Compact trong TIA Portal.',
+    cue: 'Structure of the Siemens PID_Compact technology block: a standard function block built into the S7-1200 firmware.',
+    focus: 'The instance DB stores the full state of the algorithm, the State mode flag and the Error code.',
+    tip: 'Show students how to open Technology Objects > Add new object > PID_Compact in TIA Portal.',
   },
   9: {
-    cue: 'Giao tiếp tín hiệu Analog: Phân biệt giữa Input (REAL) và Input_PER (WORD 0..27648).',
-    focus: 'Input_PER tự động xử lý hàm Scale/Unscale bên trong khối, tiết kiệm bộ nhớ và chu kỳ CPU.',
-    tip: 'Lưu ý khi kiểm tra tín hiệu: 4 mA tương ứng 0 count, 20 mA tương ứng 27648 count.',
+    cue: 'Analog signal interface: the difference between Input (REAL) and Input_PER (WORD 0..27648).',
+    focus: 'Input_PER handles scaling inside the block, saving memory and CPU cycle time.',
+    tip: 'When checking the signal, note that 4 mA corresponds to 0 counts and 20 mA to 27648 counts.',
   },
   10: {
-    cue: 'Bão hòa tích phân (Integral Windup) & Cơ chế Anti-Windup: Khái niệm sống còn trong điều khiển thực tế.',
-    focus: 'Khi van mở kịch trần 100%, sai số vẫn còn làm khâu I tiếp tục tích lũy vô hạn. Bộ điều khiển bị kẹp không thể phục hồi kịp khi PV đạt SP.',
-    tip: 'Giải thích phương pháp Clamping (khóa tích phân khi u chạm trần) của PID_Compact.',
+    cue: 'Integral windup and the anti-windup mechanism: a vital concept in real control.',
+    focus: 'When the valve is fully open at 100% the error remains, so the I term keeps accumulating without limit. The controller cannot recover in time when PV reaches SP.',
+    tip: 'Explain the clamping method of PID_Compact (the integral is frozen when u reaches the limit).',
   },
   11: {
-    cue: 'Tự động dò tham số: Pre-Tuning (dò thô) và Fine-Tuning (dò tinh).',
-    focus: 'Pre-Tuning xuất bước nhảy tìm điểm uốn (Inflection Point); Fine-Tuning tạo dao động giới hạn tìm biên ổn định.',
-    tip: 'Lưu ý: Không thực hiện Pre-Tuning khi hệ thống đang vận hành tải nặng gần điểm bão hòa.',
+    cue: 'Automatic tuning: Pre-Tuning (coarse) and Fine-Tuning (fine).',
+    focus: 'Pre-Tuning applies a step and finds the inflection point; Fine-Tuning creates a limit-cycle oscillation to find the stability margin.',
+    tip: 'Note: do not run Pre-Tuning while the system is operating under heavy load close to saturation.',
   },
   12: {
-    cue: 'Chế độ Manual & Chuyển đổi không giật (Bumpless Transfer): Bảo vệ cơ khí cho van và động cơ.',
-    focus: 'Khi chuyển từ Manual sang Auto, khâu tích phân tự động nạp giá trị ngõ ra Manual hiện tại để u(t) không bị giật đột ngột.',
-    tip: 'Nhắc lại rủi ro gãy khớp nối cơ khí nếu chuyển chế độ làm van nhảy từ 20% lên 90% tức thời.',
+    cue: 'Manual mode and bumpless transfer: mechanical protection for valves and motors.',
+    focus: 'On switching from Manual to Auto, the integral term is loaded with the current manual output so that u(t) does not jump.',
+    tip: 'Recall the risk of breaking a mechanical coupling if the mode change makes the valve jump from 20% to 90% at once.',
   },
   13: {
-    cue: 'Tình huống nhà máy: Lò nhiệt luyện thép 850°C. Phân tích sự cố tụt 150°C khi mở cửa nạp phôi.',
-    focus: 'Bộ PID_Compact phát hiện sai số e(t) gia tăng và tự động tăng công suất SCR lên 95% để bù nhiệt trong 45 giây.',
-    tip: 'Liên hệ giữa công thức lý thuyết và bài toán kinh tế: hỏng một mẻ thép thiệt hại hàng trăm triệu đồng.',
+    cue: 'Plant case: a steel heat-treatment furnace at 850°C. Analyse the 150°C drop when the door is opened to load workpieces.',
+    focus: 'PID_Compact detects the growing error e(t) and raises the SCR power to 95% to restore the heat within 45 seconds.',
+    tip: 'Link the theoretical formula to the economics: one spoiled batch of steel is a very costly loss.',
   },
   14: {
-    cue: 'Bàn mô phỏng tương tác: Hướng dẫn sinh viên tương tác trực tiếp với các thanh trượt Kp, Ti, Td.',
-    focus: 'Quan sát đồ thị đáp ứng thời gian thực (Step Response), phân tích độ vọt lố (Overshoot) và thời gian xác lập (Settling Time).',
-    tip: 'Cho sinh viên thử nghiệm: Giảm Ti về 0 để quan sát hệ thống rơi vào trạng thái dao động tự do.',
+    cue: 'Interactive lab bench: guide students to work directly with the Kp, Ti and Td sliders.',
+    focus: 'Observe the real-time step response and analyse the overshoot and the settling time.',
+    tip: 'Let students experiment: reduce Ti towards 0 and watch the system fall into sustained oscillation.',
   },
   15: {
-    cue: 'Ma trận chẩn đoán sự cố: Hướng dẫn quy trình xử lý 3 lỗi kinh điển nhất của vòng lặp PID trong nhà máy.',
-    focus: '1. Dao động chu kỳ chậm (Kp quá lớn hoặc Ti quá nhỏ); 2. Không bao giờ đạt SP (bão hòa ngõ ra); 3. Lỗi đứt dây tín hiệu 4–20 mA.',
-    tip: 'Nhắc sinh viên nguyên tắc 80/20: 80% sự cố PID bắt nguồn từ đấu nối cảm biến và kẹt cơ khí van, không phải thuật toán.',
+    cue: 'Fault diagnosis matrix: the procedure for the three classic faults of a PID loop in a plant.',
+    focus: '1. Slow periodic oscillation (Kp too high or Ti too small); 2. SP is never reached (output saturated); 3. Broken 4–20 mA signal wire.',
+    tip: 'Remind students of the 80/20 rule: 80% of PID faults come from sensor wiring and sticking valves, not from the algorithm.',
   },
   16: {
-    cue: 'Phần câu hỏi ôn tập 1: Củng cố lý thuyết cốt lõi về mô hình vi tích phân và kiến trúc thời gian thực.',
-    focus: 'Yêu cầu sinh viên trả lời trực tiếp tại lớp về vai trò của từng thành phần và lý do chọn ngắt OB30.',
-    tip: 'Dành 5 phút để gọi ngẫu nhiên sinh viên tóm tắt lại ý chính.',
+    cue: 'Review questions, part 1: consolidate the core theory of the PID model and the real-time architecture.',
+    focus: 'Ask students to answer in class about the role of each term and the reason for choosing interrupt OB30.',
+    tip: 'Take 5 minutes to call on students at random to summarise the main points.',
   },
   17: {
-    cue: 'Phần câu hỏi ôn tập 2: Củng cố kiến thức vận hành, chống bão hòa tích phân và chuyển đổi không giật.',
-    focus: 'Đảm bảo sinh viên phân biệt được cơ chế Anti-Windup và Bumpless Transfer.',
-    tip: 'Nhấn mạnh câu hỏi số 05 và 07 thường xuyên xuất hiện trong đề thi kết thúc học phần.',
+    cue: 'Review questions, part 2: consolidate operation, anti-windup and bumpless transfer.',
+    focus: 'Make sure students can tell anti-windup and bumpless transfer apart.',
+    tip: 'Stress that questions 05 and 07 often appear in the final examination.',
   },
   18: {
-    cue: 'Tổng kết bài học: Đánh giá mức độ hoàn thành chuẩn đầu ra CLO G3 của sinh viên.',
-    focus: 'Khái quát toàn bộ 19 nội dung đã làm chủ và chuẩn bị chuyển tiếp sang Bài 11: Mạng truyền thông công nghiệp PROFINET.',
-    tip: 'Giao bài tập thiết kế khối PID_Compact trên TIA Portal cho đồ án môn học.',
+    cue: 'Lesson summary: assess how far students have achieved learning outcome CLO G3.',
+    focus: 'Review all 19 topics covered and prepare the move to Lesson 11: industrial communication with PROFINET.',
+    tip: 'Assign a PID_Compact design exercise in TIA Portal for the course project.',
   },
 };
 
@@ -277,9 +277,9 @@ export default function LessonPaginatedPresentation({
   };
 
   const activeNote = SPEAKER_NOTES[currentPage] || {
-    cue: 'Giảng viên phân tích chi tiết các nguyên lý kỹ thuật trên slide.',
-    focus: 'Trọng tâm bài giảng chuẩn hóa theo tiêu chuẩn công nghiệp.',
-    tip: 'Nhắc sinh viên liên hệ thực tế sản xuất.',
+    cue: 'The lecturer explains in detail the engineering principles on the slide.',
+    focus: 'Key lecture points, aligned with industrial standards.',
+    tip: 'Remind students to relate the content to real production.',
   };
 
   return (
@@ -344,7 +344,7 @@ export default function LessonPaginatedPresentation({
               textOverflow: 'ellipsis',
             }}
           >
-            {lesson.course} · BÀI {lesson.id} · {PAGES_METADATA[currentPage].category}
+            {lesson.course} · LESSON {lesson.id} · {PAGES_METADATA[currentPage].category}
           </div>
           <div
             style={{
@@ -356,7 +356,7 @@ export default function LessonPaginatedPresentation({
               textOverflow: 'ellipsis',
             }}
           >
-            Bài {lesson.id}: {lesson.title}
+            Lesson {lesson.id}: {lesson.title}
           </div>
         </div>
 
@@ -389,7 +389,7 @@ export default function LessonPaginatedPresentation({
           {/* Speaker Notes Toggle (Key: N) */}
           <button
             onClick={() => setNotesOpen((prev) => !prev)}
-            title="Bật/Tắt Ghi chú giảng viên (Phím: N)"
+            title="Show or hide the lecturer notes (key: N)"
             style={{
               padding: '5px 10px',
               borderRadius: '4px',
@@ -404,14 +404,14 @@ export default function LessonPaginatedPresentation({
               gap: '4px',
             }}
           >
-            <span>Ghi chú</span>
+            <span>Notes</span>
             <span style={{ fontSize: '10px', color: '#64748b' }}>(N)</span>
           </button>
 
           {/* Outline Button (Key: M) */}
           <button
             onClick={() => setDrawerOpen(true)}
-            title="Mở mục lục toàn bộ slide bài học (Phím: M)"
+            title="Open the list of all slides in this lesson (key: M)"
             style={{
               padding: '5px 10px',
               borderRadius: '4px',
@@ -427,13 +427,13 @@ export default function LessonPaginatedPresentation({
             }}
           >
             <IconList size={14} />
-            <span>Mục lục ({totalPages})</span>
+            <span>Contents ({totalPages})</span>
           </button>
 
           {/* Fullscreen Button (Key: F) */}
           <button
             onClick={toggleFullscreen}
-            title={isFullscreen ? 'Thu nhỏ cửa sổ (Phím: F)' : 'Toàn màn hình trình chiếu (Phím: F)'}
+            title={isFullscreen ? 'Exit full screen (key: F)' : 'Full-screen presentation (key: F)'}
             style={{
               padding: '5px 10px',
               borderRadius: '4px',
@@ -449,7 +449,7 @@ export default function LessonPaginatedPresentation({
             }}
           >
             {isFullscreen ? <IconMinimize2 size={14} /> : <IconMaximize2 size={14} />}
-            <span>{isFullscreen ? 'Thoát' : 'Toàn màn hình'}</span>
+            <span>{isFullscreen ? 'Exit' : 'Full screen'}</span>
           </button>
         </div>
       </div>
@@ -473,11 +473,11 @@ export default function LessonPaginatedPresentation({
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
               <span style={{ fontSize: '10.5px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-                GIÁO TRÌNH ĐIỀU KHIỂN LOGIC KHẢ TRÌNH PLC S7-1200 · IEC 61131-2
+                PROGRAMMABLE LOGIC CONTROL WITH THE S7-1200 PLC · IEC 61131-2
               </span>
             </div>
             <h1 style={{ fontSize: '24px', fontWeight: 800, color: '#0f172a', margin: '0 0 6px 0', lineHeight: 1.25 }}>
-              Bài {lesson.id}: {lesson.title}
+              Lesson {lesson.id}: {lesson.title}
             </h1>
             <p style={{ fontSize: '13px', color: '#475569', margin: 0, lineHeight: 1.5 }}>
               {lesson.description}
@@ -488,36 +488,36 @@ export default function LessonPaginatedPresentation({
             <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '18px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
               <div>
                 <span style={{ fontSize: '11px', fontWeight: 700, color: '#0072BD', textTransform: 'uppercase', display: 'block', marginBottom: '6px' }}>
-                  TỔNG QUAN CHUYÊN MÔN:
+                  TECHNICAL OVERVIEW:
                 </span>
                 <p style={{ margin: 0, fontSize: '12.5px', color: '#334155', lineHeight: 1.65 }}>
-                  {content?.overview || 'Thuật toán PID (Proportional-Integral-Derivative) là tiêu chuẩn vàng trong điều khiển quá trình công nghiệp, chiếm hơn 90% các vòng lặp kín trong tự động hóa. Bài học này làm chủ lý thuyết và thực hành cấu hình PID_Compact trên PLC S7-1200.'}
+                  {content?.overview || 'The PID (Proportional-Integral-Derivative) algorithm is the gold standard of industrial process control, used in more than 90% of closed loops in automation. This lesson covers the theory and the practice of configuring PID_Compact on the S7-1200 PLC.'}
                 </p>
               </div>
 
               <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                 <span style={{ fontSize: '11px', fontWeight: 600, padding: '4px 8px', borderRadius: '4px', background: '#ffffff', border: '1px solid #cbd5e1', color: '#334155' }}>
-                  Thời lượng: ~{lesson.durationMinutes} phút
+                  Duration: ~{lesson.durationMinutes} min
                 </span>
                 <span style={{ fontSize: '11px', fontWeight: 600, padding: '4px 8px', borderRadius: '4px', background: '#ffffff', border: '1px solid #cbd5e1', color: '#334155' }}>
-                  Chuẩn đầu ra: {lesson.clo}
+                  Learning outcome: {lesson.clo}
                 </span>
                 <span style={{ fontSize: '11px', fontWeight: 600, padding: '4px 8px', borderRadius: '4px', background: '#ffffff', border: '1px solid #cbd5e1', color: '#334155' }}>
-                  Thực hành: {lesson.lab}
+                  Lab: {lesson.lab}
                 </span>
               </div>
             </div>
 
             <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '18px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
               <span style={{ fontSize: '11px', fontWeight: 700, color: '#0f172a', textTransform: 'uppercase', display: 'block', marginBottom: '10px' }}>
-                CẤU TRÚC 19 TRANG BÀI HỌC:
+                STRUCTURE OF THE 19 LESSON PAGES:
               </span>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '11.5px', color: '#334155' }}>
-                <div>• <strong>01–04:</strong> Chuẩn đầu ra CLO & Mục tiêu học tập chi tiết</div>
-                <div>• <strong>05–08:</strong> Kiến trúc vòng kín, sơ đồ khối & mô hình toán học</div>
-                <div>• <strong>09–13:</strong> Cấu hình PID_Compact, Analog & Anti-Windup</div>
-                <div>• <strong>14–16:</strong> Ứng dụng lò nhiệt 850°C, Bàn mô phỏng & Sự cố</div>
-                <div>• <strong>17–19:</strong> Câu hỏi ôn tập củng cố & Tổng kết chương</div>
+                <div>• <strong>01–04:</strong> Learning outcome (CLO) and detailed learning objectives</div>
+                <div>• <strong>05–08:</strong> Closed-loop architecture, block diagram and mathematical model</div>
+                <div>• <strong>09–13:</strong> PID_Compact configuration, analog signals and anti-windup</div>
+                <div>• <strong>14–16:</strong> The 850°C furnace application, the lab bench and troubleshooting</div>
+                <div>• <strong>17–19:</strong> Review questions and chapter summary</div>
               </div>
             </div>
           </div>
@@ -529,45 +529,45 @@ export default function LessonPaginatedPresentation({
         <div style={{ display: currentPage === 1 ? 'flex' : 'none', flexDirection: 'column', height: '100%', justifyContent: 'space-between' }}>
           <div>
             <span style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
-              CHUẨN ĐẦU RA MÔN HỌC (COURSE LEARNING OUTCOMES)
+              COURSE LEARNING OUTCOMES
             </span>
             <h2 style={{ fontSize: '20px', fontWeight: 800, color: '#0f172a', margin: 0 }}>
-              Chuẩn Đầu Ra CLO G3: Điều Khiển Quá Trình Liên Tục
+              Learning Outcome CLO G3: Continuous Process Control
             </h2>
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '14px', flex: 1, alignContent: 'center', margin: '14px 0' }}>
             <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '16px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
               <div>
-                <span style={{ fontSize: '10px', fontWeight: 700, color: '#0072BD', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>MỨC ĐỘ 1: NHẬN THỨC</span>
-                <h3 style={{ fontSize: '14px', fontWeight: 700, color: '#0f172a', margin: '0 0 6px 0' }}>Hiểu Bản Chất Vòng Kín</h3>
+                <span style={{ fontSize: '10px', fontWeight: 700, color: '#0072BD', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>LEVEL 1: UNDERSTANDING</span>
+                <h3 style={{ fontSize: '14px', fontWeight: 700, color: '#0f172a', margin: '0 0 6px 0' }}>Understand the Closed Loop</h3>
                 <p style={{ margin: 0, fontSize: '12px', color: '#475569', lineHeight: 1.55 }}>
-                  Nắm vững nguyên lý phản hồi âm, cấu trúc sai số điều khiển $e(t) = SP - PV$ và phân biệt rõ rệt giữa điều khiển vòng hở và vòng kín trong môi trường có tải động.
+                  Understand the principle of negative feedback and the control error $e(t) = SP - PV$, and distinguish clearly between open-loop and closed-loop control under a changing load.
                 </p>
               </div>
-              <div style={{ marginTop: '10px', fontSize: '11px', color: '#0072BD', fontWeight: 600 }}>Tiêu chuẩn ABET CAC (1)</div>
+              <div style={{ marginTop: '10px', fontSize: '11px', color: '#0072BD', fontWeight: 600 }}>ABET CAC criterion (1)</div>
             </div>
 
             <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '16px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
               <div>
-                <span style={{ fontSize: '10px', fontWeight: 700, color: '#0072BD', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>MỨC ĐỘ 2: ỨNG DỤNG</span>
-                <h3 style={{ fontSize: '14px', fontWeight: 700, color: '#0f172a', margin: '0 0 6px 0' }}>Lập Trình PID_Compact</h3>
+                <span style={{ fontSize: '10px', fontWeight: 700, color: '#0072BD', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>LEVEL 2: APPLICATION</span>
+                <h3 style={{ fontSize: '14px', fontWeight: 700, color: '#0f172a', margin: '0 0 6px 0' }}>Program PID_Compact</h3>
                 <p style={{ margin: 0, fontSize: '12px', color: '#475569', lineHeight: 1.55 }}>
-                  Thành thạo cấu hình khối hàm công nghệ PID_Compact trong TIA Portal, gọi chuẩn xác trong ngắt chu kỳ OB30 với chu kỳ lấy mẫu bất biến $T_s = 100\text{'{ ms}'}$.
+                  Configure the PID_Compact technology function block in TIA Portal with confidence, and call it correctly in cyclic interrupt OB30 with a constant sampling time $T_s = 100\text{'{ ms}'}$.
                 </p>
               </div>
-              <div style={{ marginTop: '10px', fontSize: '11px', color: '#0072BD', fontWeight: 600 }}>Kỹ năng thực hành PLC</div>
+              <div style={{ marginTop: '10px', fontSize: '11px', color: '#0072BD', fontWeight: 600 }}>Practical PLC skills</div>
             </div>
 
             <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '16px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
               <div>
-                <span style={{ fontSize: '10px', fontWeight: 700, color: '#0072BD', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>MỨC ĐỘ 3: PHÂN TÍCH</span>
-                <h3 style={{ fontSize: '14px', fontWeight: 700, color: '#0f172a', margin: '0 0 6px 0' }}>Hiệu Chỉnh & Chẩn Đoán</h3>
+                <span style={{ fontSize: '10px', fontWeight: 700, color: '#0072BD', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>LEVEL 3: ANALYSIS</span>
+                <h3 style={{ fontSize: '14px', fontWeight: 700, color: '#0f172a', margin: '0 0 6px 0' }}>Tuning & Diagnosis</h3>
                 <p style={{ margin: 0, fontSize: '12px', color: '#475569', lineHeight: 1.55 }}>
-                  Vận dụng thuật toán tự động dò tham số Pre-Tuning và Fine-Tuning; nhận diện hiện tượng bão hòa tích phân (Integral Windup) và cấu hình khóa kẹp bảo vệ van.
+                  Apply the automatic tuning algorithms Pre-Tuning and Fine-Tuning; recognise integral windup and configure clamping to protect the valve.
                 </p>
               </div>
-              <div style={{ marginTop: '10px', fontSize: '11px', color: '#0072BD', fontWeight: 600 }}>Giải quyết sự cố thực tế</div>
+              <div style={{ marginTop: '10px', fontSize: '11px', color: '#0072BD', fontWeight: 600 }}>Solving real faults</div>
             </div>
           </div>
         </div>
@@ -578,10 +578,10 @@ export default function LessonPaginatedPresentation({
         <div style={{ display: currentPage === 2 ? 'flex' : 'none', flexDirection: 'column', height: '100%', justifyContent: 'space-between' }}>
           <div>
             <span style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
-              MỤC TIÊU HỌC TẬP (PHẦN 1: CƠ SỞ LÝ THUYẾT ĐIỀU KHIỂN)
+              LEARNING OBJECTIVES (PART 1: CONTROL THEORY)
             </span>
             <h2 style={{ fontSize: '20px', fontWeight: 800, color: '#0f172a', margin: 0 }}>
-              Nền Tảng Lý Thuyết Điều Khiển Quá Trình
+              Foundations of Process Control Theory
             </h2>
           </div>
 
@@ -589,23 +589,23 @@ export default function LessonPaginatedPresentation({
             {[
               {
                 id: '01',
-                title: 'Hệ Thống Hồi Tiếp Âm (Negative Feedback)',
-                desc: 'Phân tích cơ chế so sánh liên tục giữa giá trị đặt (Setpoint - SP) và giá trị thực tế (Process Variable - PV) để tự động triệt tiêu sai số tác động.',
+                title: 'Negative Feedback Systems',
+                desc: 'Analyse how the setpoint (SP) is compared continuously with the process variable (PV) so that the error is removed automatically.',
               },
               {
                 id: '02',
-                title: 'Vai Trò Độc Lập Của 3 Khâu P - I - D',
-                desc: 'Khâu P tác động tức thời theo biên độ sai lệch; khâu I tích lũy quá khứ để xóa sai số xác lập; khâu D dự báo xu hướng tương lai để giảm vọt lố.',
+                title: 'The Separate Roles of the P, I and D Terms',
+                desc: 'The P term acts at once in proportion to the deviation; the I term accumulates the past to remove steady-state error; the D term anticipates the trend to reduce overshoot.',
               },
               {
                 id: '03',
-                title: 'Hiện Tượng Bão Hòa Tích Phân (Windup)',
-                desc: 'Nhận thức rủi ro hư hỏng cơ khí khi chấp hành kịch trần (100%) mà khâu I vẫn tiếp tục cộng dồn, gây chậm phục hồi và vọt lố nghiêm trọng.',
+                title: 'Integral Windup',
+                desc: 'Recognise the risk of mechanical damage when the actuator is at its limit (100%) while the I term keeps accumulating, causing slow recovery and severe overshoot.',
               },
               {
                 id: '04',
-                title: 'Chu Kỳ Lấy Mẫu Thời Gian Thực (Sampling Time)',
-                desc: 'Hiểu rõ nguyên lý rời rạc hóa phương trình vi phân và điều kiện tiên quyết giữ chu kỳ lấy mẫu Ts bất biến trong hệ thống điều khiển số.',
+                title: 'Real-Time Sampling Time',
+                desc: 'Understand how the differential equation is discretised and why the sampling time Ts must stay constant in a digital control system.',
               },
             ].map((item) => (
               <div key={item.id} style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '14px 16px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
@@ -629,10 +629,10 @@ export default function LessonPaginatedPresentation({
         <div style={{ display: currentPage === 3 ? 'flex' : 'none', flexDirection: 'column', height: '100%', justifyContent: 'space-between' }}>
           <div>
             <span style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
-              MỤC TIÊU HỌC TẬP (PHẦN 2: KỸ THUẬT TRIỂN KHAI PHẦN CỨNG & TIA PORTAL)
+              LEARNING OBJECTIVES (PART 2: HARDWARE IMPLEMENTATION & TIA PORTAL)
             </span>
             <h2 style={{ fontSize: '20px', fontWeight: 800, color: '#0f172a', margin: 0 }}>
-              Kỹ Năng Kỹ Thuật Công Nghiệp Với Siemens S7-1200
+              Industrial Engineering Skills with the Siemens S7-1200
             </h2>
           </div>
 
@@ -640,23 +640,23 @@ export default function LessonPaginatedPresentation({
             {[
               {
                 id: '05',
-                title: 'Cấu Hình Technology Object PID_Compact',
-                desc: 'Khởi tạo đối tượng công nghệ, cấu hình tham số vật lý ngõ vào/ra, đặt giới hạn cảnh báo trên/dưới và liên kết chân tín hiệu.',
+                title: 'Configuring the PID_Compact Technology Object',
+                desc: 'Create the technology object, configure the physical input and output parameters, set the upper and lower warning limits and connect the signals.',
               },
               {
                 id: '06',
-                title: 'Tổ Chức Ngắt Chu Kỳ OB30 (Cyclic Interrupt)',
-                desc: 'Thiết lập khối tổ chức OB30 hoạt động với độ trễ thấp, tuyệt đối không gọi PID trong OB1 nhằm loại bỏ hoàn toàn hiện tượng méo chu kỳ quét.',
+                title: 'Organising Cyclic Interrupt OB30',
+                desc: 'Set up organisation block OB30 with low latency and never call PID in OB1, so that scan-time distortion is eliminated.',
               },
               {
                 id: '07',
-                title: 'Xử Lý Tín Hiệu Analog Chuẩn Hóa Input_PER',
-                desc: 'Đấu nối và xử lý trực tiếp tín hiệu dòng điện 4–20 mA từ cảm biến thông qua thanh ghi ngoại vi %IW64 (%IW66) với độ phân giải 16-bit.',
+                title: 'Handling the Scaled Analog Signal Input_PER',
+                desc: 'Wire and process the 4–20 mA sensor current directly through peripheral word %IW64 (%IW66) at 16-bit resolution.',
               },
               {
                 id: '08',
-                title: 'Vận Hành Dò Tự Động Pre-Tuning & Fine-Tuning',
-                desc: 'Vận hành công cụ Commissioning của TIA Portal để dò tham số tối ưu đáp ứng quá trình, đồng thời làm chủ chế độ chuyển đổi Bumpless Transfer.',
+                title: 'Running Pre-Tuning & Fine-Tuning',
+                desc: 'Use the Commissioning tool of TIA Portal to find the best parameters for the process response, and master bumpless transfer.',
               },
             ].map((item) => (
               <div key={item.id} style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '14px 16px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
@@ -680,10 +680,10 @@ export default function LessonPaginatedPresentation({
         <div style={{ display: currentPage === 4 ? 'flex' : 'none', flexDirection: 'column', height: '100%', justifyContent: 'space-between' }}>
           <div>
             <span style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
-              NGUYÊN LÝ ĐIỀU KHIỂN · KIẾN TRÚC PHẢN HỒI ÂM
+              CONTROL PRINCIPLE · NEGATIVE FEEDBACK ARCHITECTURE
             </span>
             <h2 style={{ fontSize: '20px', fontWeight: 800, color: '#0f172a', margin: 0 }}>
-              Bản Chất Điều Khiển Vòng Kín Phản Hồi Âm (Negative Feedback)
+              The Nature of Closed-Loop Control with Negative Feedback
             </h2>
           </div>
 
@@ -691,44 +691,44 @@ export default function LessonPaginatedPresentation({
             <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '18px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
               <div>
                 <span style={{ fontSize: '11px', fontWeight: 700, color: '#0072BD', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>
-                  ĐỊNH NGHĨA KỸ THUẬT:
+                  TECHNICAL DEFINITION:
                 </span>
                 <p style={{ margin: 0, fontSize: '12.5px', color: '#334155', lineHeight: 1.6 }}>
-                  Hệ thống điều khiển vòng kín là hệ thống có tín hiệu đầu ra (Process Variable - PV) được đo lường và đưa ngược về điểm trừ so sánh với tín hiệu đặt (Setpoint - SP) để tính toán sai số $e(t) = SP(t) - PV(t)$.
+                  A closed-loop control system measures its output (the process variable, PV) and feeds it back to a subtraction point, where it is compared with the setpoint (SP) to compute the error $e(t) = SP(t) - PV(t)$.
                 </p>
               </div>
 
               <div style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '12px', fontFamily: 'Consolas, monospace', fontSize: '12px', color: '#0f172a' }}>
-                <div style={{ color: '#0072BD', fontWeight: 700 }}>// Phương trình sai số điều khiển</div>
+                <div style={{ color: '#0072BD', fontWeight: 700 }}>// Control error equation</div>
                 <div>e(t) = SP(t) - PV(t)</div>
-                <div style={{ color: '#64748b', marginTop: '4px' }}>// Khi xuất hiện nhiễu tải (Disturbance d(t)):</div>
-                <div>PV_moi = PV_cu + d(t) ➔ e(t) thay đổi ➔ u(t) tự động bù</div>
+                <div style={{ color: '#64748b', marginTop: '4px' }}>// When a load disturbance d(t) appears:</div>
+                <div>PV_new = PV_old + d(t) ➔ e(t) changes ➔ u(t) compensates automatically</div>
               </div>
 
               <div style={{ fontSize: '11.5px', color: '#475569', lineHeight: 1.5 }}>
-                Khác biệt căn bản với vòng hở: Vòng hở hoàn toàn mù trước tải động và trôi dạt thông số. Vòng kín liên tục tự hiệu chỉnh để giữ sai số xác lập tiến về 0.
+                The basic difference from open loop: an open loop is blind to load changes and parameter drift. A closed loop corrects itself continuously to drive the steady-state error to 0.
               </div>
             </div>
 
             <div style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '16px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
               <span style={{ fontSize: '11px', fontWeight: 700, color: '#0f172a', textTransform: 'uppercase', marginBottom: '10px' }}>
-                5 THÀNH PHẦN VẬT LÝ CỦA VÒNG LẶP:
+                THE 5 PHYSICAL PARTS OF THE LOOP:
               </span>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '12px' }}>
                 <div style={{ padding: '8px 10px', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '4px' }}>
-                  <strong>1. Điểm đặt (SP):</strong> Giá trị mục tiêu mong muốn từ HMI / SCADA.
+                  <strong>1. Setpoint (SP):</strong> The desired target value from the HMI / SCADA.
                 </div>
                 <div style={{ padding: '8px 10px', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '4px' }}>
-                  <strong>2. Điểm so sánh (Σ):</strong> Mạch trừ tính toán sai số $e(t) = SP - PV$.
+                  <strong>2. Comparison point (Σ):</strong> The subtraction that computes the error $e(t) = SP - PV$.
                 </div>
                 <div style={{ padding: '8px 10px', background: '#eff6ff', border: '1px solid #0072BD', borderRadius: '4px', color: '#0072BD', fontWeight: 600 }}>
-                  <strong>3. Bộ điều khiển (PLC):</strong> Khối thuật toán PID xử lý số thực trong OB30.
+                  <strong>3. Controller (PLC):</strong> The PID algorithm block working with real numbers in OB30.
                 </div>
                 <div style={{ padding: '8px 10px', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '4px' }}>
-                  <strong>4. Cơ cấu chấp hành:</strong> Van điều khiển khí nén, biến tần VFD, bộ gia nhiệt thyristor SCR.
+                  <strong>4. Actuator:</strong> Pneumatic control valve, VFD drive, SCR thyristor heater controller.
                 </div>
                 <div style={{ padding: '8px 10px', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '4px' }}>
-                  <strong>5. Cảm biến đo lường:</strong> Can nhiệt PT100, cảm biến áp suất 4–20 mA gửi tín hiệu về.
+                  <strong>5. Sensor:</strong> PT100 temperature probe or 4–20 mA pressure transmitter sending the signal back.
                 </div>
               </div>
             </div>
@@ -741,10 +741,10 @@ export default function LessonPaginatedPresentation({
         <div style={{ display: currentPage === 5 ? 'flex' : 'none', flexDirection: 'column', height: '100%', justifyContent: 'space-between' }}>
           <div>
             <span style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
-              SƠ ĐỒ HỆ THỐNG · TIÊU CHUẨN KỸ THUẬT QUỐC TẾ
+              SYSTEM DIAGRAM · INTERNATIONAL ENGINEERING STANDARD
             </span>
             <h2 style={{ fontSize: '20px', fontWeight: 800, color: '#0f172a', margin: 0 }}>
-              Sơ Đồ Khối Vòng Điều Khiển Theo Tiêu Chuẩn ISA-5.1
+              Control Loop Block Diagram to ISA-5.1
             </h2>
           </div>
 
@@ -753,35 +753,35 @@ export default function LessonPaginatedPresentation({
               <div
                 onClick={() => setZoomImage('pid_block_diagram_1786878015688.jpg')}
                 style={{ width: '100%', height: '280px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'zoom-in', background: '#ffffff', borderRadius: '4px', border: '1px solid #cbd5e1', overflow: 'hidden' }}
-                title="Nhấp để phóng to toàn màn hình sơ đồ khối"
+                title="Click to enlarge the block diagram to full screen"
               >
                 <img
                   src={asset('pid_block_diagram_1786878015688.jpg')}
-                  alt="Sơ đồ khối PID theo tiêu chuẩn ISA-5.1"
+                  alt="PID block diagram to ISA-5.1"
                   style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }}
                 />
               </div>
               <span style={{ fontSize: '11px', color: '#64748b', marginTop: '8px', fontStyle: 'italic' }}>
-                Hình 10.1: Sơ đồ khối vòng điều khiển kín với điểm đặt, khâu hiệu chỉnh và đối tượng quá trình
+                Figure 10.1: Block diagram of a closed control loop with setpoint, controller and process
               </span>
             </div>
 
             <div style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '18px', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '10px' }}>
               <span style={{ fontSize: '11px', fontWeight: 700, color: '#0f172a', textTransform: 'uppercase' }}>
-                QUY CHUẨN KÝ HIỆU ISA-5.1:
+                ISA-5.1 SYMBOL CONVENTIONS:
               </span>
               <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '12px', color: '#334155' }}>
                 <div style={{ padding: '6px 8px', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '4px' }}>
-                  <strong>TT (Temperature Transmitter):</strong> Cảm biến kiêm bộ chuyển đổi tín hiệu nhiệt độ chuẩn 4–20 mA.
+                  <strong>TT (Temperature Transmitter):</strong> Sensor and transmitter giving a standard 4–20 mA temperature signal.
                 </div>
                 <div style={{ padding: '6px 8px', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '4px' }}>
-                  <strong>TIC (Temperature Indicator Controller):</strong> Bộ điều khiển và hiển thị nhiệt độ (chính là PLC S7-1200).
+                  <strong>TIC (Temperature Indicator Controller):</strong> Controls and displays the temperature (here the S7-1200 PLC).
                 </div>
                 <div style={{ padding: '6px 8px', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '4px' }}>
-                  <strong>TY (I/P Converter):</strong> Bộ chuyển đổi tín hiệu điện áp/dòng điện sang áp suất khí nén (Current to Pressure).
+                  <strong>TY (I/P Converter):</strong> Converts the electrical current signal to pneumatic pressure (current to pressure).
                 </div>
                 <div style={{ padding: '6px 8px', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '4px' }}>
-                  <strong>TCV (Temperature Control Valve):</strong> Van điều khiển điều tiết lưu lượng môi chất cấp nhiệt.
+                  <strong>TCV (Temperature Control Valve):</strong> Control valve that regulates the flow of the heating medium.
                 </div>
               </div>
             </div>
@@ -794,10 +794,10 @@ export default function LessonPaginatedPresentation({
         <div style={{ display: currentPage === 6 ? 'flex' : 'none', flexDirection: 'column', height: '100%', justifyContent: 'space-between' }}>
           <div>
             <span style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
-              MÔ HÌNH TOÁN HỌC · DẠNG LIÊN TỤC TIÊU CHUẨN
+              MATHEMATICAL MODEL · STANDARD CONTINUOUS FORM
             </span>
             <h2 style={{ fontSize: '20px', fontWeight: 800, color: '#0f172a', margin: 0 }}>
-              Phương Trình Vi Tích Phân Tỷ Lệ PID Liên Tục
+              The Continuous PID Equation
             </h2>
           </div>
 
@@ -805,39 +805,39 @@ export default function LessonPaginatedPresentation({
             <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '18px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
               <div>
                 <span style={{ fontSize: '11px', fontWeight: 700, color: '#0072BD', textTransform: 'uppercase', display: 'block', marginBottom: '6px' }}>
-                  PHƯƠNG TRÌNH DẠNG TƯƠNG TÁC (IDEAL / STANDARD PID):
+                  IDEAL (STANDARD) FORM OF THE PID EQUATION:
                 </span>
                 <div style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '14px', fontFamily: 'Consolas, monospace', fontSize: '13.5px', color: '#0f172a', fontWeight: 700, marginBottom: '10px' }}>
                   u(t) = K_p · [ e(t) + (1 / T_i) · ∫ e(τ) dτ + T_d · (de(t) / dt) ]
                 </div>
                 <p style={{ margin: 0, fontSize: '12px', color: '#475569', lineHeight: 1.6 }}>
-                  Trong đó: $K_p$ là độ lợi tỷ lệ (Proportional Gain); $T_i$ là thời gian tích phân (Integral Time, giây); $T_d$ là thời gian vi phân (Derivative Time, giây).
+                  Where: $K_p$ is the proportional gain; $T_i$ is the integral time (seconds); $T_d$ is the derivative time (seconds).
                 </p>
               </div>
 
               <div style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '12px', fontSize: '11.5px', color: '#334155' }}>
-                <strong>Dạng song song tương đương (Parallel Form):</strong><br />
-                $u(t) = K_p \cdot e(t) + K_i \cdot \int e(\tau)d\tau + K_d \cdot \frac{'{de(t)}'}{'{dt}'}$ với $K_i = \frac{'{K_p}'}{'{T_i}'}$ và $K_d = K_p \cdot T_d$.
+                <strong>Equivalent parallel form:</strong><br />
+                $u(t) = K_p \cdot e(t) + K_i \cdot \int e(\tau)d\tau + K_d \cdot \frac{'{de(t)}'}{'{dt}'}$ with $K_i = \frac{'{K_p}'}{'{T_i}'}$ and $K_d = K_p \cdot T_d$.
               </div>
             </div>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', justifyContent: 'center' }}>
               <div style={{ background: '#eff6ff', border: '1px solid #0072BD', borderRadius: '4px', padding: '12px' }}>
-                <strong style={{ fontSize: '12.5px', color: '#0072BD' }}>Khâu P (Proportional):</strong>
+                <strong style={{ fontSize: '12.5px', color: '#0072BD' }}>P term (Proportional):</strong>
                 <p style={{ margin: '4px 0 0 0', fontSize: '11.5px', color: '#334155', lineHeight: 1.5 }}>
-                  Phản ứng tức thời theo độ lớn sai lệch. Tăng $K_p$ giúp rút ngắn thời gian đáp ứng nhưng nếu quá lớn sẽ gây dao động mất ổn định.
+                  Reacts at once to the size of the deviation. Raising $K_p$ shortens the response time, but too high a value causes oscillation and instability.
                 </p>
               </div>
               <div style={{ background: '#f0fdf4', border: '1px solid #86efac', borderRadius: '4px', padding: '12px' }}>
-                <strong style={{ fontSize: '12.5px', color: '#15803d' }}>Khâu I (Integral):</strong>
+                <strong style={{ fontSize: '12.5px', color: '#15803d' }}>I term (Integral):</strong>
                 <p style={{ margin: '4px 0 0 0', fontSize: '11.5px', color: '#334155', lineHeight: 1.5 }}>
-                  Cộng dồn sai số theo thời gian. Triệt tiêu hoàn toàn sai số xác lập tĩnh ($e_{'{ss}'} = 0$). Giảm $T_i$ làm tăng tốc độ xóa sai số.
+                  Accumulates the error over time. Removes the steady-state error completely ($e_{'{ss}'} = 0$). Reducing $T_i$ removes the error faster.
                 </p>
               </div>
               <div style={{ background: '#fffbeb', border: '1px solid #fde68a', borderRadius: '4px', padding: '12px' }}>
-                <strong style={{ fontSize: '12.5px', color: '#b45309' }}>Khâu D (Derivative):</strong>
+                <strong style={{ fontSize: '12.5px', color: '#b45309' }}>D term (Derivative):</strong>
                 <p style={{ margin: '4px 0 0 0', fontSize: '11.5px', color: '#334155', lineHeight: 1.5 }}>
-                  Phản ứng theo tốc độ thay đổi sai số để hãm đà tăng, dập tắt dao động và giảm vọt lố. Rất nhạy cảm với nhiễu ngõ vào.
+                  Reacts to the rate of change of the error to slow the rise, damp oscillation and reduce overshoot. Very sensitive to input noise.
                 </p>
               </div>
             </div>
@@ -850,10 +850,10 @@ export default function LessonPaginatedPresentation({
         <div style={{ display: currentPage === 7 ? 'flex' : 'none', flexDirection: 'column', height: '100%', justifyContent: 'space-between' }}>
           <div>
             <span style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
-              THỰC THI THỜI GIAN THỰC · RỜI RẠC HÓA THUẬT TOÁN
+              REAL-TIME EXECUTION · DISCRETISING THE ALGORITHM
             </span>
             <h2 style={{ fontSize: '20px', fontWeight: 800, color: '#0f172a', margin: 0 }}>
-              Rời Rạc Hóa Phương Trình & Ngắt Chu Kỳ OB30
+              Discretising the Equation & Cyclic Interrupt OB30
             </h2>
           </div>
 
@@ -861,38 +861,38 @@ export default function LessonPaginatedPresentation({
             <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '18px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
               <div>
                 <span style={{ fontSize: '11px', fontWeight: 700, color: '#0072BD', textTransform: 'uppercase', display: 'block', marginBottom: '6px' }}>
-                  CÔNG THỨC RỜI RẠC VỊ TRÍ (POSITIONAL FORM):
+                  POSITIONAL DISCRETE FORM:
                 </span>
                 <div style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '12px', fontFamily: 'Consolas, monospace', fontSize: '12.5px', color: '#0f172a', lineHeight: 1.6, marginBottom: '10px' }}>
                   u[k] = K_p · e[k] + (K_p · T_s / T_i) · ∑ e[i] + (K_p · T_d / T_s) · (e[k] - e[k-1])
                 </div>
                 <p style={{ margin: 0, fontSize: '12px', color: '#475569', lineHeight: 1.6 }}>
-                  Trong đó: $k$ là bước lấy mẫu hiện tại; $T_s$ là chu kỳ lấy mẫu bất biến (Sampling Time); tích phân được xấp xỉ bằng hình chữ nhật hoặc hình thang; vi phân bằng sai phân lùi.
+                  Where: $k$ is the current sample; $T_s$ is the constant sampling time; the integral is approximated by rectangles or trapezoids; the derivative by a backward difference.
                 </p>
               </div>
 
               <div style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '12px', fontSize: '11.5px', color: '#334155' }}>
-                <strong>Dạng gia lượng (Velocity Form):</strong><br />
+                <strong>Incremental (velocity) form:</strong><br />
                 $\Delta u[k] = u[k] - u[k-1] = q_0 \cdot e[k] + q_1 \cdot e[k-1] + q_2 \cdot e[k-2]$.<br />
-                Ưu điểm: Tránh được cú sốc khi chuyển chế độ Manual sang Auto và tự nhiên ngăn ngừa bão hòa tích phân.
+                Advantage: avoids a bump when switching from Manual to Auto and naturally limits integral windup.
               </div>
             </div>
 
             <div style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '18px', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '10px' }}>
               <div style={{ fontSize: '11px', fontWeight: 700, color: '#0072BD', textTransform: 'uppercase' }}>
-                VÌ SAO BẮT BUỘC PHẢI GỌI TRONG OB30?
+                WHY MUST IT BE CALLED IN OB30?
               </div>
               <div style={{ fontSize: '12px', color: '#334155', lineHeight: 1.6 }}>
-                Khối tổ chức OB1 chạy với chu kỳ biến động (Scan Time Jitter từ vài ms đến hàng chục ms tùy thuộc số lượng logic thực thi). Nếu gọi hàm PID trong OB1, $T_s$ bị biến thiên liên tục, dẫn đến:
+                Organisation block OB1 runs with a varying cycle (scan time jitter from a few ms to tens of ms, depending on how much logic is executed). If PID is called in OB1, $T_s$ varies continuously, which leads to:
               </div>
               <div style={{ padding: '8px 10px', background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', fontSize: '11.5px', color: '#b91c1c' }}>
-                • Sai số tích phân bị phóng đại hoặc suy giảm bất thường.
+                • The integral error being amplified or reduced irregularly.
               </div>
               <div style={{ padding: '8px 10px', background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', fontSize: '11.5px', color: '#b91c1c' }}>
-                • Khâu vi phân sinh ra các gai đột biến do mẫu số $\Delta t$ không đều.
+                • The derivative term producing spikes because the denominator $\Delta t$ is uneven.
               </div>
               <div style={{ fontSize: '11.5px', color: '#15803d', fontWeight: 600 }}>
-                ➔ OB30 ngắt cứng CPU định kỳ chính xác từng micro-giây, đảm bảo $T_s$ luôn bất biến.
+                ➔ OB30 interrupts the CPU at a fixed, precise period, so $T_s$ stays constant.
               </div>
             </div>
           </div>
@@ -904,49 +904,49 @@ export default function LessonPaginatedPresentation({
         <div style={{ display: currentPage === 8 ? 'flex' : 'none', flexDirection: 'column', height: '100%', justifyContent: 'space-between' }}>
           <div>
             <span style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
-              CẤU TRÚC PHẦN MỀM · SIEMENS TIA PORTAL V18
+              SOFTWARE STRUCTURE · SIEMENS TIA PORTAL V18
             </span>
             <h2 style={{ fontSize: '20px', fontWeight: 800, color: '#0f172a', margin: 0 }}>
-              Đối Tượng Công Nghệ Siemens PID_Compact
+              The Siemens PID_Compact Technology Object
             </h2>
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '14px', flex: 1, alignContent: 'center', margin: '14px 0' }}>
             <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '16px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
               <div>
-                <span style={{ fontSize: '10px', fontWeight: 700, color: '#0072BD', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>NHÓM NGÕ VÀO (INPUTS)</span>
+                <span style={{ fontSize: '10px', fontWeight: 700, color: '#0072BD', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>INPUTS</span>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '12px', color: '#334155' }}>
-                  <div>• <strong>Setpoint (REAL):</strong> Giá trị điểm đặt mong muốn.</div>
-                  <div>• <strong>Input (REAL):</strong> Giá trị đo lường đã scale (0.0–100.0%).</div>
-                  <div>• <strong>Input_PER (WORD):</strong> Giá trị đọc thẳng từ ngõ vào analog (%IW64).</div>
-                  <div>• <strong>ManualEnable (BOOL):</strong> Cờ kích hoạt điều khiển bằng tay.</div>
-                  <div>• <strong>ManualValue (REAL):</strong> Giá trị ngõ ra khi ở chế độ tay.</div>
+                  <div>• <strong>Setpoint (REAL):</strong> The desired setpoint value.</div>
+                  <div>• <strong>Input (REAL):</strong> The measured value, already scaled (0.0–100.0%).</div>
+                  <div>• <strong>Input_PER (WORD):</strong> The value read directly from the analog input (%IW64).</div>
+                  <div>• <strong>ManualEnable (BOOL):</strong> Flag that enables manual control.</div>
+                  <div>• <strong>ManualValue (REAL):</strong> The output value in manual mode.</div>
                 </div>
               </div>
             </div>
 
             <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '16px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
               <div>
-                <span style={{ fontSize: '10px', fontWeight: 700, color: '#0072BD', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>NHÓM NGÕ RA (OUTPUTS)</span>
+                <span style={{ fontSize: '10px', fontWeight: 700, color: '#0072BD', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>OUTPUTS</span>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '12px', color: '#334155' }}>
-                  <div>• <strong>Output (REAL):</strong> Giá trị điều khiển chuẩn hóa (0.0–100.0%).</div>
-                  <div>• <strong>Output_PER (WORD):</strong> Giá trị xuất thẳng ra thanh ghi analog (%QW64).</div>
-                  <div>• <strong>Output_PWM (BOOL):</strong> Tín hiệu xung điều chế độ rộng cho relay bán dẫn.</div>
-                  <div>• <strong>State (INT):</strong> Trạng thái vận hành hiện tại (0..4).</div>
-                  <div>• <strong>Error (BOOL):</strong> Cờ báo lỗi của khối điều khiển.</div>
+                  <div>• <strong>Output (REAL):</strong> The normalised control value (0.0–100.0%).</div>
+                  <div>• <strong>Output_PER (WORD):</strong> The value written directly to the analog output word (%QW64).</div>
+                  <div>• <strong>Output_PWM (BOOL):</strong> Pulse-width modulated signal for a solid-state relay.</div>
+                  <div>• <strong>State (INT):</strong> The current operating state (0..4).</div>
+                  <div>• <strong>Error (BOOL):</strong> Error flag of the control block.</div>
                 </div>
               </div>
             </div>
 
             <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '16px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
               <div>
-                <span style={{ fontSize: '10px', fontWeight: 700, color: '#0072BD', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>CÁC CHẾ ĐỘ VẬN HÀNH (STATE)</span>
+                <span style={{ fontSize: '10px', fontWeight: 700, color: '#0072BD', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>OPERATING MODES (STATE)</span>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '12px', color: '#334155' }}>
-                  <div>• <strong>State = 0 (Inactive):</strong> Khối hàm dừng hoạt động.</div>
-                  <div>• <strong>State = 1 (Pre-Tuning):</strong> Đang chạy quy trình dò thô.</div>
-                  <div>• <strong>State = 2 (Fine-Tuning):</strong> Đang chạy quy trình dò tinh.</div>
-                  <div>• <strong>State = 3 (Automatic):</strong> Điều khiển tự động kín bình thường.</div>
-                  <div>• <strong>State = 4 (Manual):</strong> Điều khiển mở trực tiếp bằng tay.</div>
+                  <div>• <strong>State = 0 (Inactive):</strong> The block is not operating.</div>
+                  <div>• <strong>State = 1 (Pre-Tuning):</strong> Coarse tuning is running.</div>
+                  <div>• <strong>State = 2 (Fine-Tuning):</strong> Fine tuning is running.</div>
+                  <div>• <strong>State = 3 (Automatic):</strong> Normal automatic closed-loop control.</div>
+                  <div>• <strong>State = 4 (Manual):</strong> Direct open-loop control by hand.</div>
                 </div>
               </div>
             </div>
@@ -959,10 +959,10 @@ export default function LessonPaginatedPresentation({
         <div style={{ display: currentPage === 9 ? 'flex' : 'none', flexDirection: 'column', height: '100%', justifyContent: 'space-between' }}>
           <div>
             <span style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
-              KỸ THUẬT ĐẤU NỐI & XỬ LÝ TÍN HIỆU ANALOG
+              WIRING PRACTICE & ANALOG SIGNAL HANDLING
             </span>
             <h2 style={{ fontSize: '20px', fontWeight: 800, color: '#0f172a', margin: 0 }}>
-              Giao Tiếp Tín Hiệu: Input vs Input_PER
+              Signal Interface: Input vs Input_PER
             </h2>
           </div>
 
@@ -970,34 +970,34 @@ export default function LessonPaginatedPresentation({
             <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '18px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
               <div>
                 <span style={{ fontSize: '11px', fontWeight: 700, color: '#0072BD', textTransform: 'uppercase', display: 'block', marginBottom: '6px' }}>
-                  KÊNH INPUT_PER (KHUYÊN DÙNG TRONG CÔNG NGHIỆP):
+                  THE INPUT_PER CHANNEL (RECOMMENDED IN INDUSTRY):
                 </span>
                 <div style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '12px', fontFamily: 'Consolas, monospace', fontSize: '12.5px', color: '#0f172a', marginBottom: '10px' }}>
-                  Input_PER := %IW64; // Dải giá trị thô: 0..27648
+                  Input_PER := %IW64; // Raw value range: 0..27648
                 </div>
                 <p style={{ margin: 0, fontSize: '12px', color: '#475569', lineHeight: 1.6 }}>
-                  Đọc trực tiếp mã thô từ module ADC SM1231. Khối PID_Compact tự động thực hiện việc chuyển đổi tỷ lệ dựa trên dải đo vật lý đã cấu hình trong phần cứng (ví dụ: 0 count = 0°C, 27648 count = 1000°C).
+                  Reads the raw code directly from the SM1231 ADC module. PID_Compact scales it automatically using the physical range configured for the hardware (for example: 0 counts = 0°C, 27648 counts = 1000°C).
                 </p>
               </div>
               <div style={{ padding: '8px 10px', background: '#f0fdf4', border: '1px solid #86efac', borderRadius: '4px', fontSize: '11.5px', color: '#166534', fontWeight: 600 }}>
-                Ưu điểm: Không tốn thêm lệnh NORM_X và SCALE_X, tiết kiệm chu kỳ quét CPU.
+                Advantage: no extra NORM_X and SCALE_X instructions, which saves CPU scan time.
               </div>
             </div>
 
             <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '18px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
               <div>
                 <span style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', display: 'block', marginBottom: '6px' }}>
-                  KÊNH INPUT (SỐ THỰC REAL ĐÃ QUA XỬ LÝ):
+                  THE INPUT CHANNEL (A PROCESSED REAL VALUE):
                 </span>
                 <div style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '12px', fontFamily: 'Consolas, monospace', fontSize: '12.5px', color: '#0f172a', marginBottom: '10px' }}>
-                  Input := #NhietDo_Thuc; // Dải giá trị thực: 0.0..1000.0 °C
+                  Input := #Temp_Actual; // Real value range: 0.0..1000.0 °C
                 </div>
                 <p style={{ margin: 0, fontSize: '12px', color: '#475569', lineHeight: 1.6 }}>
-                  Sử dụng khi tín hiệu đo lường nhận về qua mạng truyền thông PROFINET / Modbus TCP, hoặc tín hiệu đo đã được tính toán qua các khối lọc số trung bình động (Moving Average Filter) trước khi đưa vào bộ điều khiển.
+                  Used when the measured value arrives over PROFINET / Modbus TCP, or when it has already been processed by a digital filter such as a moving average before it reaches the controller.
                 </p>
               </div>
               <div style={{ padding: '8px 10px', background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '4px', fontSize: '11.5px', color: '#1d4ed8', fontWeight: 600 }}>
-                Lưu ý: Chỉ được chọn 1 trong 2 kênh (Input hoặc Input_PER) trong cấu hình khối.
+                Note: only one of the two channels (Input or Input_PER) can be selected in the block configuration.
               </div>
             </div>
           </div>
@@ -1009,10 +1009,10 @@ export default function LessonPaginatedPresentation({
         <div style={{ display: currentPage === 10 ? 'flex' : 'none', flexDirection: 'column', height: '100%', justifyContent: 'space-between' }}>
           <div>
             <span style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
-              BẢO VỆ CHỐNG BÃO HÒA · KHÓA KẸP ANTI-WINDUP
+              SATURATION PROTECTION · ANTI-WINDUP CLAMPING
             </span>
             <h2 style={{ fontSize: '20px', fontWeight: 800, color: '#0f172a', margin: 0 }}>
-              Bão Hòa Tích Phân & Cơ Chế Khóa Kẹp Anti-Windup
+              Integral Windup & the Anti-Windup Clamping Mechanism
             </h2>
           </div>
 
@@ -1020,13 +1020,13 @@ export default function LessonPaginatedPresentation({
             <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '18px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
               <div>
                 <span style={{ fontSize: '11px', fontWeight: 700, color: '#b91c1c', textTransform: 'uppercase', display: 'block', marginBottom: '6px' }}>
-                  CƠ CHẾ PHÁT SINH BÃO HÒA (INTEGRAL WINDUP):
+                  HOW INTEGRAL WINDUP ARISES:
                 </span>
                 <p style={{ margin: 0, fontSize: '12px', color: '#334155', lineHeight: 1.6 }}>
-                  Khi hệ thống khởi động hoặc thay đổi điểm đặt lớn, sai số $e(t)$ tồn tại kéo dài. Cơ cấu chấp hành (van) nhanh chóng đạt giới hạn vật lý tối đa ($u = 100\%$). Do van không thể mở thêm, sai số không thể giảm ngay. Khâu tích phân vẫn tiếp tục cộng dồn, đẩy giá trị toán học của khâu I lên $200\%, 500\%$.
+                  When the system starts or the setpoint changes by a large amount, the error $e(t)$ persists. The actuator (valve) quickly reaches its physical maximum ($u = 100\%$). Because the valve cannot open further, the error cannot fall at once. The integral term keeps accumulating and its mathematical value climbs to $200\%, 500\%$.
                 </p>
                 <div style={{ marginTop: '10px', padding: '8px 10px', background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '4px', fontSize: '11.5px', color: '#b91c1c' }}>
-                  Hậu quả: Khi PV vượt qua SP, khâu I mất nhiều thời gian để xả lượng tích lũy dư thừa, khiến van vẫn mở toang và tạo độ vọt lố khổng lồ, gây hư hại sản phẩm nhiệt luyện.
+                  Consequence: when PV passes SP, the I term needs a long time to unwind the excess, so the valve stays wide open and causes a very large overshoot that damages the heat-treated product.
                 </div>
               </div>
             </div>
@@ -1034,17 +1034,17 @@ export default function LessonPaginatedPresentation({
             <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '18px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
               <div>
                 <span style={{ fontSize: '11px', fontWeight: 700, color: '#15803d', textTransform: 'uppercase', display: 'block', marginBottom: '6px' }}>
-                  GIẢI PHÁP KHÓA KẸP (CLAMPING ANTI-WINDUP) CỦA SIEMENS:
+                  THE SIEMENS CLAMPING (ANTI-WINDUP) SOLUTION:
                 </span>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '12px', color: '#334155' }}>
                   <div style={{ padding: '8px', background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '4px' }}>
-                    <strong>1. Kiểm tra giới hạn bão hòa:</strong> So sánh tín hiệu điều khiển chưa bão hòa $u_{'{unsat}'}$ với ngưỡng trên $U_{'{max}'} = 100\%$ và ngưỡng dưới $U_{'{min}'} = 0\%$.
+                    <strong>1. Check the saturation limits:</strong> Compare the unsaturated control signal $u_{'{unsat}'}$ with the upper limit $U_{'{max}'} = 100\%$ and the lower limit $U_{'{min}'} = 0\%$.
                   </div>
                   <div style={{ padding: '8px', background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '4px' }}>
-                    <strong>2. Khóa tích phân có điều kiện:</strong> Nếu $u \ge U_{'{max}'}$ và $e(t) &gt; 0$ (sai số làm tăng thêm), đóng băng khâu tích phân, không cho cộng thêm: $\frac{'{d}'}{'{dt}'}I(t) = 0$.
+                    <strong>2. Conditional integral freeze:</strong> If $u \ge U_{'{max}'}$ and $e(t) &gt; 0$ (the error would increase it further), freeze the integral term so that nothing more is added: $\frac{'{d}'}{'{dt}'}I(t) = 0$.
                   </div>
                   <div style={{ padding: '8px', background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '4px' }}>
-                    <strong>3. Xả tức thì:</strong> Ngay khi sai số đổi dấu ($e(t) &lt; 0$), khâu tích phân được mở khóa ngay lập tức để kéo van đóng lại kịp thời.
+                    <strong>3. Immediate release:</strong> As soon as the error changes sign ($e(t) &lt; 0$), the integral term is released at once so that the valve closes in time.
                   </div>
                 </div>
               </div>
@@ -1058,10 +1058,10 @@ export default function LessonPaginatedPresentation({
         <div style={{ display: currentPage === 11 ? 'flex' : 'none', flexDirection: 'column', height: '100%', justifyContent: 'space-between' }}>
           <div>
             <span style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
-              TỰ ĐỘNG HIỆU CHUẨN · THUẬT TOÁN DÒ TỐI ƯU CỦA SIEMENS
+              AUTOMATIC TUNING · THE SIEMENS OPTIMISATION ALGORITHMS
             </span>
             <h2 style={{ fontSize: '20px', fontWeight: 800, color: '#0f172a', margin: 0 }}>
-              Dò Tự Động: Pre-Tuning vs Fine-Tuning
+              Auto-Tuning: Pre-Tuning vs Fine-Tuning
             </h2>
           </div>
 
@@ -1070,16 +1070,16 @@ export default function LessonPaginatedPresentation({
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '6px' }}>
                   <span style={{ fontSize: '11px', fontWeight: 700, color: '#0072BD', textTransform: 'uppercase' }}>
-                    PRE-TUNING (DÒ THÔ / DÒ BAN ĐẦU):
+                    PRE-TUNING (COARSE / INITIAL TUNING):
                   </span>
                 </div>
-                <h3 style={{ fontSize: '14px', fontWeight: 700, color: '#0f172a', margin: '0 0 6px 0' }}>Nguyên Lý Bước Nhảy Đáp Ứng Quá Trình</h3>
+                <h3 style={{ fontSize: '14px', fontWeight: 700, color: '#0f172a', margin: '0 0 6px 0' }}>Process Step-Response Principle</h3>
                 <p style={{ margin: 0, fontSize: '12px', color: '#475569', lineHeight: 1.6 }}>
-                  Áp dụng khi hệ thống chưa có bộ thông số ban đầu và đang ở gần điểm cân bằng nguội. Khối hàm phát bước nhảy công suất ngõ ra (Step Excitation), ghi nhận đường cong phản ứng nhiệt, xác định độ trễ thời gian chết ($L$) và độ dốc điểm uốn ($R$) để tính toán bộ thông số khởi đầu $K_p, T_i, T_d$.
+                  Used when the system has no initial parameters and is close to its cold equilibrium. The block applies a step change of output power, records the thermal response curve, and determines the dead time ($L$) and the slope at the inflection point ($R$) to calculate the starting parameters $K_p, T_i, T_d$.
                 </p>
               </div>
               <div style={{ padding: '8px 10px', background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '4px', fontSize: '11.5px', color: '#0072BD', fontWeight: 600 }}>
-                Điều kiện: Sai số ban đầu $|SP - PV| &gt; 30\%$ dải đo và hệ thống đang ổn định tĩnh.
+                Conditions: an initial error $|SP - PV| &gt; 30\%$ of the range, and a system that is steady.
               </div>
             </div>
 
@@ -1087,16 +1087,16 @@ export default function LessonPaginatedPresentation({
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '6px' }}>
                   <span style={{ fontSize: '11px', fontWeight: 700, color: '#0072BD', textTransform: 'uppercase' }}>
-                    FINE-TUNING (DÒ TINH / TỐI ƯU HÓA):
+                    FINE-TUNING (FINE / OPTIMISING):
                   </span>
                 </div>
-                <h3 style={{ fontSize: '14px', fontWeight: 700, color: '#0f172a', margin: '0 0 6px 0' }}>Nguyên Lý Dao Động Giới Hạn Relay</h3>
+                <h3 style={{ fontSize: '14px', fontWeight: 700, color: '#0f172a', margin: '0 0 6px 0' }}>Relay Limit-Cycle Principle</h3>
                 <p style={{ margin: 0, fontSize: '12px', color: '#475569', lineHeight: 1.6 }}>
-                  Áp dụng khi hệ thống đã vận hành gần điểm làm việc đặt SP. Thuật toán tạo ra dao động nhỏ có biên độ khống chế xung quanh điểm đặt (Limit Cycle Oscillation) nhằm đo chu kỳ dao động tới hạn $T_u$ và biên độ đáp ứng, từ đó tinh chỉnh tối ưu hóa để triệt tiêu dao động dư.
+                  Used when the system is already running close to the setpoint SP. The algorithm creates a small, amplitude-limited oscillation around the setpoint (a limit cycle) to measure the ultimate period $T_u$ and the response amplitude, and then refines the parameters to remove residual oscillation.
                 </p>
               </div>
               <div style={{ padding: '8px 10px', background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '4px', fontSize: '11.5px', color: '#15803d', fontWeight: 600 }}>
-                Kết quả: Giảm độ vọt lố xuống &lt; 5%, tối ưu hóa thời gian xác lập Settling Time.
+                Result: overshoot reduced to &lt; 5% and a shorter settling time.
               </div>
             </div>
           </div>
@@ -1108,10 +1108,10 @@ export default function LessonPaginatedPresentation({
         <div style={{ display: currentPage === 12 ? 'flex' : 'none', flexDirection: 'column', height: '100%', justifyContent: 'space-between' }}>
           <div>
             <span style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
-              VẬN HÀNH AN TOÀN · CHUYỂN ĐỔI CHẾ ĐỘ
+              SAFE OPERATION · CHANGING MODES
             </span>
             <h2 style={{ fontSize: '20px', fontWeight: 800, color: '#0f172a', margin: 0 }}>
-              Chế Độ Manual & Chuyển Đổi Không Giật (Bumpless Transfer)
+              Manual Mode & Bumpless Transfer
             </h2>
           </div>
 
@@ -1119,31 +1119,31 @@ export default function LessonPaginatedPresentation({
             <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '18px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
               <div>
                 <span style={{ fontSize: '11px', fontWeight: 700, color: '#0072BD', textTransform: 'uppercase', display: 'block', marginBottom: '6px' }}>
-                  ĐỊNH NGHĨA BUMPLESS TRANSFER:
+                  DEFINITION OF BUMPLESS TRANSFER:
                 </span>
                 <p style={{ margin: 0, fontSize: '12.5px', color: '#334155', lineHeight: 1.65 }}>
-                  Bumpless Transfer là cơ chế bảo vệ đảm bảo ngõ ra điều khiển $u(t)$ chuyển tiếp liên tục, trơn tru, không bị nhảy bước đột ngột (step jump) khi người vận hành chuyển chế độ giữa Manual (tay) và Automatic (tự động).
+                  Bumpless transfer is a protective mechanism that keeps the control output $u(t)$ continuous and smooth, with no step jump, when the operator switches between Manual and Automatic.
                 </p>
               </div>
 
               <div style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '12px', fontSize: '12px', color: '#0f172a' }}>
-                <strong style={{ color: '#b91c1c' }}>Hậu quả nếu KHÔNG CÓ Bumpless Transfer:</strong><br />
-                Giả sử đang mở tay ở 45%. Khi chuyển sang Auto, nếu sai số đang lớn, thuật toán PID có thể lập tức phóng $u$ lên 90%, gây giật cơ khí, đứt khớp nối van hoặc quá dòng biến tần.
+                <strong style={{ color: '#b91c1c' }}>What happens WITHOUT bumpless transfer:</strong><br />
+                Suppose the valve is held manually at 45%. On switching to Auto with a large error, the PID algorithm could drive $u$ to 90% at once, causing a mechanical shock, a broken valve coupling or a drive overcurrent.
               </div>
             </div>
 
             <div style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '18px', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '10px' }}>
               <span style={{ fontSize: '11px', fontWeight: 700, color: '#0072BD', textTransform: 'uppercase' }}>
-                CƠ CHẾ THỰC THI TRONG PID_COMPACT:
+                HOW PID_COMPACT IMPLEMENTS IT:
               </span>
               <div style={{ padding: '8px 10px', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '4px', fontSize: '11.5px', color: '#334155' }}>
-                <strong>Auto sang Manual:</strong> Giá trị biến $ManualValue$ tự động được nạp bằng giá trị ngõ ra $Output$ hiện tại.
+                <strong>Auto to Manual:</strong> $ManualValue$ is loaded automatically with the current $Output$ value.
               </div>
               <div style={{ padding: '8px 10px', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '4px', fontSize: '11.5px', color: '#334155' }}>
-                <strong>Manual sang Auto:</strong> Khâu tích phân $I(t)$ lập tức được khởi tạo lại bằng chính giá trị $ManualValue$ trừ đi thành phần tỷ lệ $K_p \cdot e(t_0)$.
+                <strong>Manual to Auto:</strong> The integral term $I(t)$ is re-initialised at once to $ManualValue$ minus the proportional part $K_p \cdot e(t_0)$.
               </div>
               <div style={{ fontSize: '11.5px', color: '#15803d', fontWeight: 600 }}>
-                ➔ Kết quả: Tại thời điểm chuyển mạch $t_0$, ngõ ra $u(t_0^+) = u(t_0^-)$, độ nhảy bước bằng đúng 0.
+                ➔ Result: at the switching instant $t_0$, the output $u(t_0^+) = u(t_0^-)$, so the step is exactly 0.
               </div>
             </div>
           </div>
@@ -1155,10 +1155,10 @@ export default function LessonPaginatedPresentation({
         <div style={{ display: currentPage === 13 ? 'flex' : 'none', flexDirection: 'column', height: '100%', justifyContent: 'space-between' }}>
           <div>
             <span style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
-              ỨNG DỤNG NHÀ MÁY THỰC TẾ · KỸ THUẬT NHIỆT LUYỆN
+              REAL PLANT APPLICATION · HEAT TREATMENT
             </span>
             <h2 style={{ fontSize: '20px', fontWeight: 800, color: '#0f172a', margin: 0 }}>
-              Tình Huống Nhà Máy: Lò Nhiệt Luyện Thép 850°C
+              Plant Case: Steel Heat-Treatment Furnace at 850°C
             </h2>
           </div>
 
@@ -1166,41 +1166,41 @@ export default function LessonPaginatedPresentation({
             <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '18px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
               <div>
                 <span style={{ fontSize: '11px', fontWeight: 700, color: '#0072BD', textTransform: 'uppercase', display: 'block', marginBottom: '6px' }}>
-                  BỐI CẢNH DÂY CHUYỀN SẢN XUẤT:
+                  THE PRODUCTION LINE:
                 </span>
                 <p style={{ margin: 0, fontSize: '12px', color: '#334155', lineHeight: 1.6 }}>
-                  Lò nhiệt luyện thép tôi cao tần yêu cầu duy trì ổn định nhiệt độ tại $850^\circ\text{'{C}'} \pm 2^\circ\text{'{C}'}$. Khi công nhân mở cửa lò đưa mẻ phôi thép nguội vào, nhiệt độ tức thời bị tụt hơn $150^\circ\text{'{C}'}$. Nếu sử dụng điều khiển vòng hở, phôi bị khuyết tật giòn gãy, gây tổn thất hàng trăm triệu đồng mỗi ca.
+                  A steel hardening furnace must hold a stable temperature of $850^\circ\text{'{C}'} \pm 2^\circ\text{'{C}'}$. When an operator opens the door to load a batch of cold workpieces, the temperature drops at once by more than $150^\circ\text{'{C}'}$. With open-loop control the workpieces become brittle and crack, which is a very costly loss on every shift.
                 </p>
               </div>
 
               <div style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '12px' }}>
                 <span style={{ fontSize: '10.5px', fontWeight: 700, color: '#0072BD', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>
-                  GIẢI PHÁP VỚI SIEMENS S7-1200 CPU 1214C:
+                  THE SOLUTION WITH A SIEMENS S7-1200 CPU 1214C:
                 </span>
                 <div style={{ fontSize: '11.5px', color: '#334155', lineHeight: 1.5 }}>
-                  Can nhiệt Type K vỏ bọc Inconel gửi tín hiệu 4–20 mA về trạm PLC. Khối PID_Compact trong ngắt OB30 (100 ms) phát hiện độ lệch và nâng công suất bộ kích thyristor SCR lên 95% chỉ sau 2.5 giây, kéo nhiệt độ hồi phục về 850°C trong vòng 45 giây mà không hề gây vọt lố quá 852°C.
+                  An Inconel-sheathed type K thermocouple sends a 4–20 mA signal to the PLC. PID_Compact in interrupt OB30 (100 ms) detects the deviation and raises the SCR thyristor power to 95% after only 2.5 seconds, bringing the temperature back to 850°C within 45 seconds without overshooting beyond 852°C.
                 </div>
               </div>
             </div>
 
             <div style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '18px', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '8px' }}>
               <span style={{ fontSize: '11px', fontWeight: 700, color: '#0f172a', textTransform: 'uppercase' }}>
-                THÔNG SỐ VẬN HÀNH THỰC TẾ:
+                ACTUAL OPERATING PARAMETERS:
               </span>
               <div style={{ padding: '8px 10px', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '4px', fontSize: '11.5px' }}>
                 • <strong>Setpoint (SP):</strong> 850.0 °C
               </div>
               <div style={{ padding: '8px 10px', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '4px', fontSize: '11.5px' }}>
-                • <strong>Độ lợi tỷ lệ Kp:</strong> 4.85
+                • <strong>Proportional gain Kp:</strong> 4.85
               </div>
               <div style={{ padding: '8px 10px', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '4px', fontSize: '11.5px' }}>
-                • <strong>Thời gian tích phân Ti:</strong> 42.0 giây
+                • <strong>Integral time Ti:</strong> 42.0 s
               </div>
               <div style={{ padding: '8px 10px', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '4px', fontSize: '11.5px' }}>
-                • <strong>Thời gian vi phân Td:</strong> 8.5 giây (có bộ lọc nhiễu 0.8s)
+                • <strong>Derivative time Td:</strong> 8.5 s (with a 0.8 s noise filter)
               </div>
               <div style={{ padding: '8px 10px', background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '4px', fontSize: '11.5px', color: '#1d4ed8', fontWeight: 600 }}>
-                • <strong>Độ vọt lố thực tế:</strong> &lt; 1.8 °C (đạt yêu cầu kỹ thuật &lt; 2°C)
+                • <strong>Actual overshoot:</strong> &lt; 1.8 °C (meets the requirement of &lt; 2°C)
               </div>
             </div>
           </div>
@@ -1212,10 +1212,10 @@ export default function LessonPaginatedPresentation({
         <div style={{ display: currentPage === 14 ? 'flex' : 'none', flexDirection: 'column', height: '100%', justifyContent: 'space-between' }}>
           <div>
             <span style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
-              THỰC HÀNH MÔ PHỎNG TƯƠNG TÁC · MATLAB / SIMULINK MODEL
+              INTERACTIVE SIMULATION PRACTICE · MATLAB / SIMULINK MODEL
             </span>
             <h2 style={{ fontSize: '20px', fontWeight: 800, color: '#0f172a', margin: 0 }}>
-              Bàn Mô Phỏng Tương Tác: Hiệu Chỉnh Đáp Ứng Bước PID
+              Interactive Lab Bench: Tuning the PID Step Response
             </h2>
           </div>
 
@@ -1232,50 +1232,50 @@ export default function LessonPaginatedPresentation({
         <div style={{ display: currentPage === 15 ? 'flex' : 'none', flexDirection: 'column', height: '100%', justifyContent: 'space-between' }}>
           <div>
             <span style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
-              CHẨN ĐOÁN LỖI HIỆN TRƯỜNG · KHẮC PHỤC SỰ CỐ
+              FIELD FAULT DIAGNOSIS · TROUBLESHOOTING
             </span>
             <h2 style={{ fontSize: '20px', fontWeight: 800, color: '#0f172a', margin: 0 }}>
-              Ma Trận Chẩn Đoán Lỗi Vòng Điều Khiển PID Công Nghiệp
+              Fault Diagnosis Matrix for Industrial PID Loops
             </h2>
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '14px', flex: 1, alignContent: 'center', margin: '14px 0' }}>
             <div style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '16px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
               <div>
-                <span style={{ fontSize: '10px', fontWeight: 700, color: '#b91c1c', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>SỰ CỐ 1</span>
-                <h3 style={{ fontSize: '13.5px', fontWeight: 700, color: '#0f172a', margin: '0 0 6px 0' }}>Dao Động Tuần Hoàn Liên Tục</h3>
+                <span style={{ fontSize: '10px', fontWeight: 700, color: '#b91c1c', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>FAULT 1</span>
+                <h3 style={{ fontSize: '13.5px', fontWeight: 700, color: '#0f172a', margin: '0 0 6px 0' }}>Sustained Periodic Oscillation</h3>
                 <p style={{ margin: 0, fontSize: '11.5px', color: '#475569', lineHeight: 1.5 }}>
-                  Nhiệt độ dao động hình sin quanh điểm đặt không dập tắt. Nguyên nhân: Hệ số $K_p$ quá cao hoặc thời gian tích phân $T_i$ quá nhỏ làm hệ rơi vào biên giới ổn định.
+                  The temperature oscillates as a sine wave around the setpoint and does not die away. Cause: $K_p$ is too high or the integral time $T_i$ is too small, which puts the system at the edge of stability.
                 </p>
               </div>
               <div style={{ marginTop: '10px', padding: '6px 8px', background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', fontSize: '11px', color: '#0072BD', fontWeight: 600 }}>
-                Xử lý: Giảm Kp 30–50% hoặc tăng gấp đôi Ti.
+                Remedy: reduce Kp by 30–50% or double Ti.
               </div>
             </div>
 
             <div style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '16px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
               <div>
-                <span style={{ fontSize: '10px', fontWeight: 700, color: '#b45309', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>SỰ CỐ 2</span>
-                <h3 style={{ fontSize: '13.5px', fontWeight: 700, color: '#0f172a', margin: '0 0 6px 0' }}>Không Đạt Điểm Đặt (Offset Lớn)</h3>
+                <span style={{ fontSize: '10px', fontWeight: 700, color: '#b45309', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>FAULT 2</span>
+                <h3 style={{ fontSize: '13.5px', fontWeight: 700, color: '#0f172a', margin: '0 0 6px 0' }}>Setpoint Not Reached (Large Offset)</h3>
                 <p style={{ margin: 0, fontSize: '11.5px', color: '#475569', lineHeight: 1.5 }}>
-                  Hệ thống dừng ở 780°C dù đặt 850°C. Nguyên nhân: Công suất nguồn cấp không đủ, hoặc khâu tích phân bị tắt, hoặc van bị giới hạn cơ khí không mở hết hành trình.
+                  The system settles at 780°C although the setpoint is 850°C. Cause: the supply power is insufficient, the integral term is switched off, or the valve is mechanically limited and cannot open fully.
                 </p>
               </div>
               <div style={{ marginTop: '10px', padding: '6px 8px', background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', fontSize: '11px', color: '#0072BD', fontWeight: 600 }}>
-                Xử lý: Kiểm tra ngõ ra u, mở rộng giới hạn OutputUpperLimit.
+                Remedy: check the output u and widen OutputUpperLimit.
               </div>
             </div>
 
             <div style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '16px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
               <div>
-                <span style={{ fontSize: '10px', fontWeight: 700, color: '#0072BD', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>SỰ CỐ 3</span>
-                <h3 style={{ fontSize: '13.5px', fontWeight: 700, color: '#0f172a', margin: '0 0 6px 0' }}>Lỗi Ngắt Dây Cảm Biến 4–20 mA</h3>
+                <span style={{ fontSize: '10px', fontWeight: 700, color: '#0072BD', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>FAULT 3</span>
+                <h3 style={{ fontSize: '13.5px', fontWeight: 700, color: '#0f172a', margin: '0 0 6px 0' }}>Broken 4–20 mA Sensor Wire</h3>
                 <p style={{ margin: 0, fontSize: '11.5px', color: '#475569', lineHeight: 1.5 }}>
-                  Khối PID_Compact báo lỗi Error = TRUE, cờ State chuyển sang 0. Nguyên nhân: Dòng đo tụt xuống dưới 3.6 mA (dây tín hiệu analog bị đứt hoặc lỏng vít kẹp terminal).
+                  PID_Compact reports Error = TRUE and State changes to 0. Cause: the measured current falls below 3.6 mA (the analog signal wire is broken or a terminal screw is loose).
                 </p>
               </div>
               <div style={{ marginTop: '10px', padding: '6px 8px', background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', fontSize: '11px', color: '#15803d', fontWeight: 600 }}>
-                Xử lý: Kiểm tra điện trở vòng lặp, thay thế bộ chuyển đổi TT.
+                Remedy: check the loop resistance and replace the TT transmitter.
               </div>
             </div>
           </div>
@@ -1287,19 +1287,19 @@ export default function LessonPaginatedPresentation({
         <div style={{ display: currentPage === 16 ? 'flex' : 'none', flexDirection: 'column', height: '100%', justifyContent: 'space-between' }}>
           <div>
             <span style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
-              CÂU HỎI CỦNG CỐ & ÔN TẬP CUỐI CHƯƠNG (PHẦN 1: CÂU 01–04)
+              END-OF-CHAPTER REVIEW QUESTIONS (PART 1: QUESTIONS 01–04)
             </span>
             <h2 style={{ fontSize: '20px', fontWeight: 800, color: '#0f172a', margin: 0 }}>
-              Câu Hỏi Lý Thuyết & Cấu Trúc Khối Lệnh
+              Questions on Theory & Block Structure
             </h2>
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px', flex: 1, alignContent: 'center', margin: '10px 0' }}>
             {[
-              { id: '01', q: 'Giải thích vai trò độc lập của Kp, Ti, Td trong vòng lặp kín.', note: 'P tạo tốc độ, I triệt tiêu sai số xác lập, D giảm độ vọt lố.' },
-              { id: '02', q: 'Vì sao điều khiển tỷ lệ P thuần túy luôn để lại sai số xác lập?', note: 'Vì khi e = 0, đầu ra u = 0, van bị đóng và không giữ được tải.' },
-              { id: '03', q: 'Giải thích vì sao PID_Compact bắt buộc phải gọi trong OB30 thay vì OB1?', note: 'Bảo đảm chu kỳ lấy mẫu Ts bất biến, không bị méo sai phân/tích phân.' },
-              { id: '04', q: 'Phân biệt ngõ vào Input và Input_PER trên khối PID_Compact.', note: 'Input_PER nhận trực tiếp mã WORD từ ADC; Input nhận số thực REAL.' },
+              { id: '01', q: 'Explain the separate roles of Kp, Ti and Td in a closed loop.', note: 'P gives speed, I removes steady-state error, D reduces overshoot.' },
+              { id: '02', q: 'Why does pure proportional control always leave a steady-state error?', note: 'Because when e = 0 the output u = 0, so the valve closes and cannot hold the load.' },
+              { id: '03', q: 'Explain why PID_Compact must be called in OB30 and not in OB1.', note: 'It keeps the sampling time Ts constant, so the difference and the integral are not distorted.' },
+              { id: '04', q: 'Distinguish the Input and Input_PER inputs of the PID_Compact block.', note: 'Input_PER takes the WORD code directly from the ADC; Input takes a REAL number.' },
             ].map((item) => (
               <div key={item.id} style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '14px 16px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                 <div style={{ display: 'flex', gap: '8px' }}>
@@ -1311,7 +1311,7 @@ export default function LessonPaginatedPresentation({
                   </div>
                 </div>
                 <div style={{ marginTop: '8px', fontSize: '11px', color: '#475569', fontStyle: 'italic', borderTop: '1px solid #e2e8f0', paddingTop: '6px' }}>
-                  [TRỌNG TÂM ÔN THI]: {item.note}
+                  [EXAM FOCUS]: {item.note}
                 </div>
               </div>
             ))}
@@ -1324,18 +1324,18 @@ export default function LessonPaginatedPresentation({
         <div style={{ display: currentPage === 17 ? 'flex' : 'none', flexDirection: 'column', height: '100%', justifyContent: 'space-between' }}>
           <div>
             <span style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
-              CÂU HỎI CỦNG CỐ & ÔN TẬP CUỐI CHƯƠNG (PHẦN 2: CÂU 05–07)
+              END-OF-CHAPTER REVIEW QUESTIONS (PART 2: QUESTIONS 05–07)
             </span>
             <h2 style={{ fontSize: '20px', fontWeight: 800, color: '#0f172a', margin: 0 }}>
-              Câu Hỏi Vận Hành, Dò Tự Động & An Toàn
+              Questions on Operation, Auto-Tuning & Safety
             </h2>
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px', flex: 1, alignContent: 'center', margin: '10px 0' }}>
             {[
-              { id: '05', q: 'Hiện tượng Integral Windup là gì và ảnh hưởng thế nào đến van điều khiển?', note: 'Khâu I dồn kịch trần khi chấp hành bão hòa, gây vọt lố dữ dội khi qua điểm đặt.' },
-              { id: '06', q: 'Nêu sự khác biệt kỹ thuật giữa Pre-Tuning và Fine-Tuning trong TIA Portal.', note: 'Pre-Tuning phát bước nhảy tìm điểm uốn; Fine-Tuning tạo dao động rơ-le tinh chỉnh.' },
-              { id: '07', q: 'Định nghĩa Bumpless Transfer và vì sao nó là tính năng an toàn thiết yếu?', note: 'Chuyển Manual sang Auto mượt mà, gán tích phân bằng đầu ra tay để tránh sốc cơ khí.' },
+              { id: '05', q: 'What is integral windup and how does it affect the control valve?', note: 'The I term winds up while the actuator is saturated, causing a violent overshoot past the setpoint.' },
+              { id: '06', q: 'State the technical difference between Pre-Tuning and Fine-Tuning in TIA Portal.', note: 'Pre-Tuning applies a step to find the inflection point; Fine-Tuning uses a relay oscillation to refine.' },
+              { id: '07', q: 'Define bumpless transfer and explain why it is an essential safety feature.', note: 'A smooth change from Manual to Auto: the integral is set from the manual output to avoid mechanical shock.' },
             ].map((item) => (
               <div key={item.id} style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '14px 16px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                 <div>
@@ -1349,7 +1349,7 @@ export default function LessonPaginatedPresentation({
                   </div>
                 </div>
                 <div style={{ marginTop: '8px', fontSize: '10.5px', color: '#475569', fontStyle: 'italic', borderTop: '1px solid #e2e8f0', paddingTop: '6px' }}>
-                  [TRỌNG TÂM ÔN THI]: {item.note}
+                  [EXAM FOCUS]: {item.note}
                 </div>
               </div>
             ))}
@@ -1362,10 +1362,10 @@ export default function LessonPaginatedPresentation({
         <div style={{ display: currentPage === 18 ? 'flex' : 'none', flexDirection: 'column', height: '100%', justifyContent: 'space-between' }}>
           <div>
             <span style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
-              TỔNG KẾT BÀI HỌC & LỘ TRÌNH KẾ TIẾP (COURSE ROADMAP)
+              LESSON SUMMARY & COURSE ROADMAP
             </span>
             <h2 style={{ fontSize: '20px', fontWeight: 800, color: '#0f172a', margin: 0 }}>
-              Hoàn Thành Bài 10: Closed-Loop Control with PID
+              Lesson 10 Complete: Closed-Loop Control with PID
             </h2>
           </div>
 
@@ -1373,28 +1373,28 @@ export default function LessonPaginatedPresentation({
             <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '18px 22px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
               <div>
                 <span style={{ fontSize: '11px', fontWeight: 700, color: '#15803d', textTransform: 'uppercase', display: 'block', marginBottom: '6px' }}>
-                  CHUẨN ĐẦU RA ĐÃ KIỂM CHỨNG (CLO G3):
+                  LEARNING OUTCOME VERIFIED (CLO G3):
                 </span>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '12px', color: '#334155', lineHeight: 1.6 }}>
-                  <div>• Làm chủ mô hình vi tích phân tỷ lệ PID liên tục và rời rạc.</div>
-                  <div>• Thành thạo cấu hình khối Technology Object PID_Compact trong TIA Portal.</div>
-                  <div>• Gán ngắt chu kỳ OB30 chính xác, kiểm soát lấy mẫu thời gian thực.</div>
-                  <div>• Tự động dò tham số Kp, Ti, Td bằng Pre-Tuning và Fine-Tuning.</div>
+                  <div>• Master the continuous and the discrete PID model.</div>
+                  <div>• Configure the PID_Compact technology object in TIA Portal with confidence.</div>
+                  <div>• Assign cyclic interrupt OB30 correctly and control real-time sampling.</div>
+                  <div>• Tune Kp, Ti and Td automatically with Pre-Tuning and Fine-Tuning.</div>
                 </div>
               </div>
 
               <div style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '8px 12px', fontSize: '11.5px', color: '#15803d', fontWeight: 700 }}>
-                TRẠNG THÁI: ĐÃ HOÀN THÀNH {totalPages} TRANG BÀI GIẢNG (100%)
+                STATUS: ALL {totalPages} LESSON PAGES COMPLETED (100%)
               </div>
             </div>
 
             <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '18px 22px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
               <div>
                 <div style={{ fontSize: '11px', fontWeight: 700, color: '#0f172a', textTransform: 'uppercase', marginBottom: '6px' }}>
-                  LỘ TRÌNH KẾ TIẾP:
+                  NEXT ON THE ROADMAP:
                 </div>
                 <div style={{ fontSize: '12px', color: '#475569', lineHeight: 1.6, marginBottom: '10px' }}>
-                  Chuyển tiếp sang <strong>Bài 11: Communication Protocols</strong> để làm chủ mạng truyền thông công nghiệp PROFINET RT và Modbus RTU trên cổng RS485!
+                  Move on to <strong>Lesson 11: Communication Protocols</strong> to master the industrial networks PROFINET RT and Modbus RTU on the RS485 port.
                 </div>
               </div>
 
@@ -1415,7 +1415,7 @@ export default function LessonPaginatedPresentation({
                     textDecoration: 'none',
                   }}
                 >
-                  <span>Chuyển sang Bài 11: {nextLesson.title}</span>
+                  <span>Go to Lesson 11: {nextLesson.title}</span>
                   <IconChevronRight size={16} />
                 </Link>
               )}
@@ -1468,20 +1468,20 @@ export default function LessonPaginatedPresentation({
           }}
         >
           <IconChevronLeft size={14} />
-          <span>Trang trước</span>
+          <span>Previous</span>
         </button>
 
         {/* Center: Progress Counter & Micro Dots */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
           <span style={{ fontSize: '11.5px', fontWeight: 700, color: isFullscreen ? '#38bdf8' : '#0072BD', fontFamily: 'Consolas, monospace' }}>
-            Trang {String(currentPage + 1).padStart(2, '0')} / {totalPages}
+            Page {String(currentPage + 1).padStart(2, '0')} / {totalPages}
           </span>
           <div style={{ display: 'flex', alignItems: 'center', gap: '3px' }}>
             {Array.from({ length: totalPages }).map((_, idx) => (
               <button
                 key={idx}
                 onClick={() => setCurrentPage(idx)}
-                title={`Chuyển đến trang ${idx + 1}: ${PAGES_METADATA[idx].shortTitle}`}
+                title={`Go to page ${idx + 1}: ${PAGES_METADATA[idx].shortTitle}`}
                 style={{
                   width: idx === currentPage ? 14 : 3,
                   height: 4,
@@ -1514,7 +1514,7 @@ export default function LessonPaginatedPresentation({
             gap: '4px',
           }}
         >
-          <span>Trang tiếp</span>
+          <span>Next</span>
           <IconChevronRight size={14} />
         </button>
       </div>
@@ -1548,10 +1548,10 @@ export default function LessonPaginatedPresentation({
           >
             <div>
               <div style={{ fontSize: '10.5px', fontWeight: 700, color: '#0072BD', textTransform: 'uppercase' }}>
-                MỤC LỤC TRÌNH CHIẾU
+                SLIDE CONTENTS
               </div>
               <div style={{ fontSize: '12.5px', fontWeight: 700, color: '#0f172a' }}>
-                {totalPages} Trang Nội Dung
+                {totalPages} Content Pages
               </div>
             </div>
             <button
@@ -1641,7 +1641,7 @@ export default function LessonPaginatedPresentation({
         >
           <div style={{ padding: '14px 18px', borderBottom: '1px solid #cbd5e1', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#f8fafc' }}>
             <div>
-              <div style={{ fontSize: '10.5px', fontWeight: 700, color: '#0072BD', textTransform: 'uppercase' }}>Ghi Chú Giảng Viên</div>
+              <div style={{ fontSize: '10.5px', fontWeight: 700, color: '#0072BD', textTransform: 'uppercase' }}>Lecturer Notes</div>
               <div style={{ fontSize: '12px', fontWeight: 700, color: '#0f172a' }}>Slide {currentPage + 1}: {PAGES_METADATA[currentPage].shortTitle}</div>
             </div>
             <button
@@ -1655,7 +1655,7 @@ export default function LessonPaginatedPresentation({
           <div style={{ flex: 1, overflowY: 'auto', padding: '16px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
             <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '12px 14px' }}>
               <div style={{ fontSize: '11px', fontWeight: 700, color: '#0072BD', textTransform: 'uppercase', marginBottom: '6px' }}>
-                Gợi Ý Giảng Giải (Speaking Cue):
+                Speaking Cue:
               </div>
               <p style={{ margin: 0, fontSize: '12px', color: '#334155', lineHeight: 1.6 }}>
                 {activeNote.cue}
@@ -1664,7 +1664,7 @@ export default function LessonPaginatedPresentation({
 
             <div style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '12px 14px' }}>
               <div style={{ fontSize: '11px', fontWeight: 700, color: '#0f172a', textTransform: 'uppercase', marginBottom: '6px' }}>
-                Trọng Tâm Bài Giảng:
+                Key Lecture Points:
               </div>
               <div style={{ fontSize: '11.5px', color: '#475569', lineHeight: 1.55 }}>
                 {activeNote.focus}
@@ -1674,7 +1674,7 @@ export default function LessonPaginatedPresentation({
             {activeNote.formula && (
               <div style={{ background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '4px', padding: '12px 14px' }}>
                 <div style={{ fontSize: '10.5px', fontWeight: 700, color: '#1e40af', textTransform: 'uppercase', marginBottom: '4px' }}>
-                  Công Thức Trọng Yếu:
+                  Key Formula:
                 </div>
                 <div style={{ fontFamily: 'Consolas, monospace', fontSize: '12px', fontWeight: 700, color: '#1e3a8a' }}>
                   {activeNote.formula}
@@ -1684,7 +1684,7 @@ export default function LessonPaginatedPresentation({
 
             <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '12px 14px' }}>
               <div style={{ fontSize: '11px', fontWeight: 700, color: '#15803d', textTransform: 'uppercase', marginBottom: '4px' }}>
-                Mẹo Giảng Dạy & Lưu Ý:
+                Teaching Tips & Notes:
               </div>
               <div style={{ fontSize: '11.5px', color: '#334155', lineHeight: 1.5 }}>
                 {activeNote.tip}
@@ -1693,16 +1693,16 @@ export default function LessonPaginatedPresentation({
 
             <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '12px 14px' }}>
               <div style={{ fontSize: '11px', fontWeight: 700, color: '#0f172a', textTransform: 'uppercase', marginBottom: '6px' }}>
-                Bảng Phím Tắt Trình Chiếu:
+                Presentation Shortcuts:
               </div>
               <div style={{ fontSize: '11px', color: '#475569', lineHeight: 1.6 }}>
-                <div>• <strong>Space / →:</strong> Chuyển sang slide tiếp theo</div>
-                <div>• <strong>←:</strong> Lùi lại slide trước</div>
-                <div>• <strong>Home / End:</strong> Về slide đầu / cuối</div>
-                <div>• <strong>F:</strong> Bật / tắt chế độ toàn màn hình</div>
-                <div>• <strong>N:</strong> Ẩn / hiện bảng ghi chú này</div>
-                <div>• <strong>M:</strong> Mở mục lục slide</div>
-                <div>• <strong>Esc:</strong> Đóng cửa sổ / Thoát toàn màn hình</div>
+                <div>• <strong>Space / →:</strong> Next slide</div>
+                <div>• <strong>←:</strong> Previous slide</div>
+                <div>• <strong>Home / End:</strong> First / last slide</div>
+                <div>• <strong>F:</strong> Full screen on / off</div>
+                <div>• <strong>N:</strong> Show / hide these notes</div>
+                <div>• <strong>M:</strong> Open the slide contents</div>
+                <div>• <strong>Esc:</strong> Close the window / leave full screen</div>
               </div>
             </div>
           </div>
@@ -1749,12 +1749,12 @@ export default function LessonPaginatedPresentation({
                   color: '#0f172a',
                 }}
               >
-                Đóng (Esc) ✕
+                Close (Esc) ✕
               </button>
             </div>
             <img
               src={asset(zoomImage)}
-              alt="Sơ đồ kỹ thuật phóng to"
+              alt="Enlarged technical diagram"
               style={{ maxWidth: '100%', maxHeight: '80vh', objectFit: 'contain' }}
             />
           </div>
