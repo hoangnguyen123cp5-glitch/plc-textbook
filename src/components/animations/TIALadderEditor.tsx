@@ -95,6 +95,31 @@ const exampleProgram = (): Network[] => [
   { id: 2, title: 'Running indicator lamp', blocks: [[[{ id: 5, kind: 'NO', tag: 'Q0.0' }]]], coils: [{ id: 6, kind: '=', tag: 'Q0.1' }] },
 ];
 
+const NO = (id: number, tag: string): Contact => ({ id, kind: 'NO', tag });
+const NC = (id: number, tag: string): Contact => ({ id, kind: 'NC', tag });
+const EXAMPLES: { name: string; build: () => Network[] }[] = [
+  { name: 'Motor start-stop (seal-in)', build: exampleProgram },
+  { name: 'Start-stop with Set / Reset', build: () => [
+    { id: 1, title: 'Start sets the motor', blocks: [[[NO(1, 'I0.0')]]], coils: [{ id: 2, kind: 'S', tag: 'Q0.0' }] },
+    { id: 3, title: 'Stop resets the motor (placed last, so Stop wins)', blocks: [[[NO(4, 'I0.1')]]], coils: [{ id: 5, kind: 'R', tag: 'Q0.0' }] },
+    { id: 6, title: 'Running indicator lamp', blocks: [[[NO(7, 'Q0.0')]]], coils: [{ id: 8, kind: '=', tag: 'Q0.1' }] },
+  ] },
+  { name: 'Interlock: two outputs never on together', build: () => [
+    { id: 1, title: 'Output A: Start_PB starts it, blocked while Valve_1 is on', blocks: [[[NO(1, 'I0.0')], [NO(2, 'Q0.0')]], [[NC(3, 'I0.1')]], [[NC(4, 'Q0.2')]]], coils: [{ id: 5, kind: '=', tag: 'Q0.0' }] },
+    { id: 6, title: 'Output B: Sensor_1 starts it, blocked while Motor_Q is on', blocks: [[[NO(7, 'I0.2')], [NO(8, 'Q0.2')]], [[NC(9, 'I0.1')]], [[NC(10, 'Q0.0')]]], coils: [{ id: 11, kind: '=', tag: 'Q0.2' }] },
+  ] },
+  { name: 'Delayed start with TON (3 s)', build: () => [
+    { id: 1, title: 'Run request with seal-in', blocks: [[[NO(1, 'I0.0')], [NO(2, 'M0.0')]], [[NC(3, 'I0.1')]]], coils: [{ id: 4, kind: '=', tag: 'M0.0' }] },
+    { id: 5, title: 'Motor starts 3 s after the request', blocks: [[[NO(6, 'M0.0'), { id: 7, kind: 'TON', tag: 'I0.2', pt: 3 }]]], coils: [{ id: 8, kind: '=', tag: 'Q0.0' }] },
+    { id: 9, title: 'Lamp shows the pending request', blocks: [[[NO(10, 'M0.0')]]], coils: [{ id: 11, kind: '=', tag: 'Q0.1' }] },
+  ] },
+  { name: 'Count 3 products, then stop the conveyor', build: () => [
+    { id: 1, title: 'Conveyor runs until the batch is complete', blocks: [[[NO(1, 'I0.0')], [NO(2, 'Q0.0')]], [[NC(3, 'I0.1')]], [[NC(4, 'M0.0')]]], coils: [{ id: 5, kind: '=', tag: 'Q0.0' }] },
+    { id: 6, title: 'Sensor_1 counts products; Switch_1 resets the counter', blocks: [[[NO(7, 'I0.2'), { id: 8, kind: 'CTU', tag: 'I0.3', pv: 3 }]]], coils: [{ id: 9, kind: '=', tag: 'M0.0' }] },
+    { id: 10, title: 'Batch complete', blocks: [[[NO(11, 'M0.0')]]], coils: [{ id: 12, kind: '=', tag: 'Q0.3' }] },
+  ] },
+];
+
 const conducts = (c: Contact, v: Vals, st: St) =>
   c.kind === 'NO' ? !!v[c.tag] : c.kind === 'NC' ? !v[c.tag] : !!st[c.id]?.q;
 const branchOk = (br: Contact[], v: Vals, st: St) => br.length > 0 && br.every(c => conducts(c, v, st));
@@ -297,7 +322,7 @@ export default function TIALadderEditor() {
     setRunning(r => !r);
   };
   const setInput = (tag: string, on: boolean) => setVals(v => ({ ...v, [tag]: on }));
-  const reset = () => { setRunning(false); setSim({ vals: {}, st: {} }); setNets(exampleProgram()); setNames(DEFAULT_NAMES); setSel(null); };
+  const loadExample = (i: number) => { const ex = EXAMPLES[i]; if (!ex) return; setRunning(false); setSim({ vals: {}, st: {} }); setNets(ex.build()); setNames(DEFAULT_NAMES); setSel(null); };
 
   const label = (tag: string) => (
     <>
@@ -342,7 +367,11 @@ export default function TIALadderEditor() {
         <span style={{ width: 1, height: 20, background: '#b8c2cc', margin: '0 3px' }} />
         <button style={toolBtn} onClick={addNetwork}>+ Network</button>
         <button style={{ ...toolBtn, opacity: sel ? 1 : 0.45 }} onClick={removeSelected}>✕ Delete</button>
-        <button style={toolBtn} onClick={reset}>↺ Example</button>
+        <select style={{ ...toolBtn, maxWidth: 150 }} value="" title="Replace the program with a ready-made example" aria-label="Load an example program"
+          onChange={e => { if (e.target.value !== '') loadExample(Number(e.target.value)); }}>
+          <option value="">↺ Examples…</option>
+          {EXAMPLES.map((ex, i) => <option key={ex.name} value={i}>{ex.name}</option>)}
+        </select>
         <button style={toolBtn} title="Save this program in the browser" onClick={keep}>💾 Save</button>
         <button style={toolBtn} title="Open the program saved in this browser" onClick={loadSaved}>📂 Open saved</button>
         <span style={{ flex: 1 }} />

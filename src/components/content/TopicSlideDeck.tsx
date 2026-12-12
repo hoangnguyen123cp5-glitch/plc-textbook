@@ -300,14 +300,29 @@ export default function TopicSlideDeck({
 
   const activeSlide = topicSlides[currentSlide];
 
+  // Fit the deck to the space under the site header, and switch to a stacked layout on narrow screens.
+  const [fit, setFit] = useState({ top: 64, narrow: false });
+  useEffect(() => {
+    const measure = () => {
+      const el = slideRef.current;
+      const top = el ? Math.max(0, Math.round(el.getBoundingClientRect().top + window.scrollY)) : 64;
+      const narrow = window.innerWidth < 760;
+      setFit(f => (f.top === top && f.narrow === narrow ? f : { top, narrow }));
+    };
+    const id = window.requestAnimationFrame(measure);
+    window.addEventListener('resize', measure);
+    return () => { window.cancelAnimationFrame(id); window.removeEventListener('resize', measure); };
+  }, []);
+  const narrow = fit.narrow;
+
   return (
     <div
       ref={slideRef}
       onMouseMove={showControlsTemporarily}
       style={{
         width: '100%',
-        height: isFullscreen ? '100vh' : 'calc(100vh - 64px)',
-        minHeight: '600px',
+        height: isFullscreen ? '100vh' : `calc(100dvh - ${fit.top}px)`,
+        minHeight: narrow ? '480px' : '560px',
         background: '#ffffff',
         display: 'flex',
         flexDirection: 'column',
@@ -324,13 +339,14 @@ export default function TopicSlideDeck({
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
-        padding: '0 18px',
+        padding: narrow ? '0 8px' : '0 18px',
+        gap: '8px',
         fontSize: '13px',
         color: '#334155',
         flexShrink: 0,
         zIndex: 20,
       }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+        <div style={{ display: narrow ? 'none' : 'flex', alignItems: 'center', gap: '12px', minWidth: 0, overflow: 'hidden', whiteSpace: 'nowrap' }}>
           <span style={{ fontFamily: 'Consolas, monospace', fontWeight: 700, color: '#0072BD', fontSize: '12px' }}>
             {courseCode}
           </span>
@@ -344,7 +360,7 @@ export default function TopicSlideDeck({
           </span>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: narrow ? '5px' : '8px', flexShrink: 0, marginLeft: narrow ? 'auto' : undefined, marginRight: narrow ? 'auto' : undefined }}>
           {/* Chuyển chế độ: Chuyên đề / Toàn chương */}
           <div style={{ display: 'flex', background: '#e2e8f0', borderRadius: '4px', padding: '2px', gap: '2px' }}>
             <button
@@ -360,7 +376,7 @@ export default function TopicSlideDeck({
                 cursor: 'pointer',
               }}
             >
-              Topic ({topicSlides.length} slides)
+              {narrow ? 'Topic' : `Topic (${topicSlides.length} slides)`}
             </button>
             <button
               onClick={() => { setDeckMode('chapter'); setCurrentSlide(0); }}
@@ -375,7 +391,7 @@ export default function TopicSlideDeck({
                 cursor: 'pointer',
               }}
             >
-              Lesson ({totalChapterSlides} slides)
+              {narrow ? 'Lesson' : `Lesson (${totalChapterSlides} slides)`}
             </button>
           </div>
 
@@ -393,7 +409,7 @@ export default function TopicSlideDeck({
             }}
             title="Show or hide speaker notes (N)"
           >
-            Notes (N)
+            {narrow ? 'Notes' : 'Notes (N)'}
           </button>
 
           <button
@@ -439,8 +455,9 @@ export default function TopicSlideDeck({
       {/* ── 2. KHÔNG GIAN NỘI DUNG SLIDE (16:9 VIEWPORT CANVAS) ── */}
       <div style={{
         flex: 1,
-        padding: isFullscreen ? '28px 48px 72px 48px' : '20px 32px 64px 32px',
-        overflow: 'hidden',
+        padding: isFullscreen ? '28px 48px 72px 48px' : narrow ? '14px 16px 64px 16px' : '20px 32px 64px 32px',
+        overflowX: 'hidden',
+        overflowY: narrow ? 'auto' : 'hidden',
         display: 'flex',
         flexDirection: 'column',
         position: 'relative',
@@ -452,23 +469,23 @@ export default function TopicSlideDeck({
           if (activeSlide.kind === 'concept') {
             const hasPoints = !!activeSlide.points && activeSlide.points.length > 0;
             return (
-              <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
-                <h2 style={{ fontSize: isFullscreen ? '30px' : '25px', fontWeight: 800, color: '#0f172a', margin: 0, lineHeight: 1.25, paddingBottom: '10px', borderBottom: `2px solid ${color}` }}>
+              <div style={{ display: 'flex', flexDirection: 'column', height: narrow ? 'auto' : '100%' }}>
+                <h2 style={{ fontSize: isFullscreen ? '30px' : narrow ? '20px' : '25px', fontWeight: 800, color: '#0f172a', margin: 0, lineHeight: 1.25, paddingBottom: '10px', borderBottom: `2px solid ${color}` }}>
                   {activeSlide.title}
                 </h2>
                 <div style={{
                   display: 'grid',
-                  gridTemplateColumns: activeSlide.figure ? '1.1fr 1fr' : '1fr',
-                  gap: '28px',
-                  flex: 1,
-                  alignItems: 'center',
+                  gridTemplateColumns: activeSlide.figure && !narrow ? '1.1fr 1fr' : '1fr',
+                  gap: narrow ? '16px' : '28px',
+                  flex: narrow ? 'none' : 1,
+                  alignItems: narrow ? 'start' : 'center',
                   margin: '18px 0 6px',
                   minHeight: 0,
                 }}>
                   {hasPoints ? (
                     <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: isFullscreen ? '20px' : '15px', alignSelf: 'start' }}>
                       {activeSlide.points!.map((pt, pIdx) => (
-                        <li key={pIdx} style={{ fontSize: isFullscreen ? '23px' : '19px', color: '#0f172a', display: 'flex', gap: '12px', lineHeight: 1.45 }}>
+                        <li key={pIdx} style={{ fontSize: isFullscreen ? '23px' : narrow ? '16px' : '19px', color: '#0f172a', display: 'flex', gap: '12px', lineHeight: 1.45 }}>
                           <span style={{ color, fontWeight: 800, flexShrink: 0 }}>•</span>
                           <span>{pt}</span>
                         </li>
@@ -480,10 +497,10 @@ export default function TopicSlideDeck({
                     </p>
                   )}
                   {activeSlide.figure && (
-                    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '100%', minHeight: 0 }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: narrow ? 'auto' : '100%', minHeight: 0 }}>
                       <div
                         onClick={() => setZoomImage(activeSlide.figure!.src)}
-                        style={{ width: '100%', flex: 1, minHeight: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'zoom-in' }}
+                        style={{ width: '100%', flex: narrow ? 'none' : 1, height: narrow ? '230px' : undefined, minHeight: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'zoom-in' }}
                         title="Click to enlarge"
                       >
                         <img
@@ -551,7 +568,7 @@ export default function TopicSlideDeck({
                   </h2>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: '22px', flex: 1, alignItems: 'stretch', margin: '14px 0', minHeight: 0 }}>
+                <div style={{ display: 'grid', gridTemplateColumns: narrow ? '1fr' : ('1.2fr 1fr'), gap: '22px', flex: 1, alignItems: 'stretch', margin: '14px 0', minHeight: 0 }}>
                   <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '20px 22px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                     <div>
                       <span style={{ fontSize: '11.5px', fontWeight: 700, color, textTransform: 'uppercase', display: 'block', marginBottom: '8px' }}>
@@ -637,7 +654,7 @@ export default function TopicSlideDeck({
                   </h2>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: '22px', flex: 1, alignItems: 'stretch', margin: '14px 0', minHeight: 0 }}>
+                <div style={{ display: 'grid', gridTemplateColumns: narrow ? '1fr' : ('1.2fr 1fr'), gap: '22px', flex: 1, alignItems: 'stretch', margin: '14px 0', minHeight: 0 }}>
                   {/* Left: Options */}
                   <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '20px 22px', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '10px' }}>
                     {q.options.map((opt, oIdx) => {
@@ -778,7 +795,7 @@ export default function TopicSlideDeck({
                   </h1>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: '22px', flex: 1, alignItems: 'stretch', margin: '14px 0', minHeight: 0 }}>
+                <div style={{ display: 'grid', gridTemplateColumns: narrow ? '1fr' : ('1.2fr 1fr'), gap: '22px', flex: 1, alignItems: 'stretch', margin: '14px 0', minHeight: 0 }}>
                   <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '20px 22px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                     <div>
                       <span style={{ fontSize: '11.5px', fontWeight: 700, color, textTransform: 'uppercase', marginBottom: '8px', display: 'block' }}>
@@ -831,7 +848,7 @@ export default function TopicSlideDeck({
                 </h2>
               </div>
 
-              <div style={{ display: 'grid', gridTemplateColumns: chFig ? '1.15fr 1fr' : '1fr', gap: '22px', flex: 1, alignItems: 'stretch', margin: '14px 0', minHeight: 0 }}>
+              <div style={{ display: 'grid', gridTemplateColumns: narrow ? '1fr' : (chFig ? '1.15fr 1fr' : '1fr'), gap: '22px', flex: 1, alignItems: 'stretch', margin: '14px 0', minHeight: 0 }}>
                 <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '18px 22px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                   <div>
                     <span style={{ fontSize: '11.5px', fontWeight: 700, color, textTransform: 'uppercase', display: 'block', marginBottom: '8px' }}>
@@ -895,7 +912,7 @@ export default function TopicSlideDeck({
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
-        padding: '0 20px',
+        padding: narrow ? '0 8px' : '0 20px',
         opacity: showControls ? 1 : 0,
         transition: 'opacity 0.25s ease',
         zIndex: 30,
@@ -923,12 +940,12 @@ export default function TopicSlideDeck({
 
         {/* Số slide / tiến độ */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontFamily: 'Consolas, monospace', fontSize: '13px', color: '#475569' }}>
-          {deckMode === 'topic' && (
+          {deckMode === 'topic' && !narrow && (
             <span style={{ fontWeight: 700, color: '#0f172a' }}>
               Topic {currentIndex + 1}/{topics.length}
             </span>
           )}
-          {deckMode === 'topic' && <span>·</span>}
+          {deckMode === 'topic' && !narrow && <span>·</span>}
           <span>Slide</span>
           <span style={{ fontWeight: 700, color: '#0f172a' }}>
             {String(currentSlide + 1).padStart(2, '0')}
@@ -936,7 +953,7 @@ export default function TopicSlideDeck({
           <span>/</span>
           <span>{String(currentTotalSlides).padStart(2, '0')}</span>
 
-          <div style={{ display: 'flex', gap: '4px', marginLeft: '8px' }}>
+          <div style={{ display: narrow ? 'none' : 'flex', gap: '4px', marginLeft: '8px' }}>
             {Array.from({ length: currentTotalSlides }).map((_, i) => (
               <span
                 key={i}
