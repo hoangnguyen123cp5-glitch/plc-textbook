@@ -188,7 +188,7 @@ export default function LessonsLayout({ children }: { children: React.ReactNode 
         >
           <div
             className={
-              pathname.split('/').filter(Boolean).length >= 3
+              pathname.split('/').filter(Boolean).length >= 3 || pathname.startsWith('/simulator')
                 ? 'lesson-col-wide'
                 : 'lesson-col'
             }

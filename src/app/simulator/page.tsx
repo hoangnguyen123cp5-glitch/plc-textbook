@@ -3,7 +3,7 @@ import TIALadderEditor from '@/components/animations/TIALadderEditor';
 
 export default function SimulatorPage() {
   return (
-    <div>
+    <div style={{ maxWidth: '1180px', margin: '0 auto' }}>
       <div style={{ marginBottom: '32px' }}>
         <p style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.1em', color: '#a3a3a3', textTransform: 'uppercase', marginBottom: '8px' }}>
           Interactive Tool
