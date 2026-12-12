@@ -7,18 +7,35 @@ import { useEffect, useRef, useState } from 'react';
    branches; a branch is a series of contacts. All coils of a network are
    driven by the same result of logic operation (RLO). */
 
-type ContactKind = 'NO' | 'NC' | 'P' | 'N' | 'TON' | 'TOF' | 'TP' | 'TONR' | 'CTU' | 'CTD' | 'CTUD';
+type ContactKind = 'NO' | 'NC' | 'P' | 'N' | 'TON' | 'TOF' | 'TP' | 'TONR' | 'CTU' | 'CTD' | 'CTUD' | 'CMP' | 'MOVE' | 'ADD' | 'SUB' | 'MUL' | 'DIV';
 type CoilKind = '=' | 'S' | 'R';
-interface Contact { id: number; kind: ContactKind; tag: string; tag2?: string; pt?: number; pv?: number }
+/* Numeric instructions use a, b (a word tag such as MW10, or an integer constant), out (a word tag) and op (compare operator). */
+interface Contact { id: number; kind: ContactKind; tag: string; tag2?: string; pt?: number; pv?: number; a?: string; b?: string; out?: string; op?: string }
 interface BoxState { et: number; cv: number; q: boolean; run: boolean; prev: boolean; prev2: boolean }
 type St = Record<number, BoxState>;
-interface Sim { vals: Vals; st: St }
+type Words = Record<string, number>;
+interface Sim { vals: Vals; st: St; words?: Words }
 const BOXES: ContactKind[] = ['TON', 'TOF', 'TP', 'TONR', 'CTU', 'CTD', 'CTUD'];
 const TIMERS: ContactKind[] = ['TON', 'TOF', 'TP', 'TONR'];
 const PLAIN_TIMERS: ContactKind[] = ['TON', 'TOF', 'TP'];
 const isBox = (k: ContactKind) => BOXES.includes(k);
+const MATH: ContactKind[] = ['ADD', 'SUB', 'MUL', 'DIV'];
+const MATH_SIGN: Record<string, string> = { ADD: '+', SUB: '−', MUL: '×', DIV: '÷' };
+const CMP_OPS = ['==', '<>', '>', '>=', '<', '<='];
+const WORDS = ['MW10', 'MW12', 'MW14', 'MW16'];
+const isNum = (k: ContactKind) => k === 'CMP' || k === 'MOVE' || MATH.includes(k);
+const isWord = (x?: string) => !!x && WORDS.includes(x);
+const int16 = (x: number) => { const t = Math.trunc(Number.isFinite(x) ? x : 0); return ((((t + 32768) % 65536) + 65536) % 65536) - 32768; };
+const numVal = (x: string | undefined, w: Words) => (isWord(x) ? w[x as string] ?? 0 : int16(parseInt(x ?? '0', 10) || 0));
+const compare = (op: string | undefined, a: number, b: number) =>
+  op === '<>' ? a !== b : op === '>' ? a > b : op === '>=' ? a >= b : op === '<' ? a < b : op === '<=' ? a <= b : a === b;
 type Drag = { type: 'contact'; id?: number; kind?: ContactKind } | { type: 'coil'; id?: number; kind?: CoilKind };
-const newContact = (kind: ContactKind, id: number): Contact => ({ id, kind, tag: ['CTU', 'CTD', 'CTUD', 'TONR'].includes(kind) ? 'I0.3' : 'I0.2', tag2: 'I0.2', pt: 3, pv: 3 });
+const newContact = (kind: ContactKind, id: number): Contact =>
+  kind === 'CMP' ? { id, kind, tag: '', op: '==', a: 'MW10', b: '0' }
+    : kind === 'MOVE' ? { id, kind, tag: '', a: '0', out: 'MW10' }
+      : MATH.includes(kind) ? { id, kind, tag: '', a: 'MW12', b: '1', out: 'MW12' }
+        : newPlain(kind, id);
+const newPlain = (kind: ContactKind, id: number): Contact => ({ id, kind, tag: ['CTU', 'CTD', 'CTUD', 'TONR'].includes(kind) ? 'I0.3' : 'I0.2', tag2: 'I0.2', pt: 3, pv: 3 });
 const findSel = (nets: Network[], id: number): Sel | null => {
   for (let ni = 0; ni < nets.length; ni++) {
     const ci = nets[ni].coils.findIndex(c => c.id === id);
@@ -81,6 +98,7 @@ const DEFAULT_NAMES: Record<string, string> = {
   'I0.0': 'Start_PB', 'I0.1': 'Stop_PB', 'I0.2': 'Sensor_1', 'I0.3': 'Switch_1',
   'Q0.0': 'Motor_Q', 'Q0.1': 'Run_Lamp', 'Q0.2': 'Valve_1', 'Q0.3': 'Alarm_Lamp',
   'M0.0': 'Aux_1', 'M0.1': 'Aux_2',
+  'MW10': 'Step', 'MW12': 'Count', 'MW14': 'Value_1', 'MW16': 'Value_2',
 };
 
 const exampleProgram = (): Network[] => [
@@ -118,6 +136,19 @@ const EXAMPLES: { name: string; build: () => Network[] }[] = [
     { id: 6, title: 'Sensor_1 counts products; Switch_1 resets the counter', blocks: [[[NO(7, 'I0.2'), { id: 8, kind: 'CTU', tag: 'I0.3', pv: 3 }]]], coils: [{ id: 9, kind: '=', tag: 'M0.0' }] },
     { id: 10, title: 'Batch complete', blocks: [[[NO(11, 'M0.0')]]], coils: [{ id: 12, kind: '=', tag: 'Q0.3' }] },
   ] },
+  { name: 'Step sequence with MOVE and compare', build: () => [
+    { id: 1, title: 'Idle (Step 0): Start_PB starts the sequence', blocks: [[[{ id: 1, kind: 'CMP', tag: '', op: '==', a: 'MW10', b: '0' }, NO(2, 'I0.0'), { id: 3, kind: 'MOVE', tag: '', a: '1', out: 'MW10' }]]], coils: [] },
+    { id: 4, title: 'Step 1 lasts 3 s, then Step 2', blocks: [[[{ id: 5, kind: 'CMP', tag: '', op: '==', a: 'MW10', b: '1' }, { id: 6, kind: 'TON', tag: 'I0.2', pt: 3 }, { id: 7, kind: 'MOVE', tag: '', a: '2', out: 'MW10' }]]], coils: [] },
+    { id: 8, title: 'Step 2 lasts 3 s, then back to idle', blocks: [[[{ id: 9, kind: 'CMP', tag: '', op: '==', a: 'MW10', b: '2' }, { id: 10, kind: 'TON', tag: 'I0.2', pt: 3 }, { id: 11, kind: 'MOVE', tag: '', a: '0', out: 'MW10' }]]], coils: [] },
+    { id: 12, title: 'Stop_PB aborts the sequence', blocks: [[[NO(13, 'I0.1'), { id: 14, kind: 'MOVE', tag: '', a: '0', out: 'MW10' }]]], coils: [] },
+    { id: 15, title: 'Step 1 output', blocks: [[[{ id: 16, kind: 'CMP', tag: '', op: '==', a: 'MW10', b: '1' }]]], coils: [{ id: 17, kind: '=', tag: 'Q0.0' }] },
+    { id: 18, title: 'Step 2 output', blocks: [[[{ id: 19, kind: 'CMP', tag: '', op: '==', a: 'MW10', b: '2' }]]], coils: [{ id: 20, kind: '=', tag: 'Q0.2' }] },
+  ] },
+  { name: 'Count with ADD, alarm with compare', build: () => [
+    { id: 1, title: 'Each rising edge of Sensor_1 adds 1 to Count', blocks: [[[{ id: 1, kind: 'P', tag: 'I0.2' }, { id: 2, kind: 'ADD', tag: '', a: 'MW12', b: '1', out: 'MW12' }]]], coils: [] },
+    { id: 3, title: 'Alarm when Count reaches 5', blocks: [[[{ id: 4, kind: 'CMP', tag: '', op: '>=', a: 'MW12', b: '5' }]]], coils: [{ id: 5, kind: '=', tag: 'Q0.3' }] },
+    { id: 6, title: 'Switch_1 clears Count', blocks: [[[NO(7, 'I0.3'), { id: 8, kind: 'MOVE', tag: '', a: '0', out: 'MW12' }]]], coils: [] },
+  ] },
 ];
 
 const conducts = (c: Contact, v: Vals, st: St) =>
@@ -130,6 +161,7 @@ const netRlo = (n: Network, v: Vals, st: St) => n.blocks.every(bl => blockOk(bl,
    state that reaches them, then their output Q passes the signal on. */
 function scan(prev: Sim, nets: Network[], dt: number): Sim {
   const img: Vals = { ...prev.vals };
+  const w: Words = { ...(prev.words || {}) };
   const st: St = {};
   for (const n of nets) {
     let pin = true;
@@ -144,7 +176,15 @@ function scan(prev: Sim, nets: Network[], dt: number): Sim {
             const o = prev.st[c.id] || { et: 0, cv: 0, q: false, run: false, prev: false, prev2: false };
             const b: BoxState = { ...o };
             const pt = (c.pt ?? 3) * 1000;
-            if (c.kind === 'P') { const sig = !!img[c.tag]; b.q = p && sig && !o.prev; b.prev = sig; }
+            if (c.kind === 'CMP') b.q = p && compare(c.op, numVal(c.a, w), numVal(c.b, w));
+            else if (c.kind === 'MOVE') { if (p && isWord(c.out)) w[c.out as string] = numVal(c.a, w); b.q = p; }
+            else if (MATH.includes(c.kind)) {
+              const x = numVal(c.a, w); const y = numVal(c.b, w);
+              const ok = !(c.kind === 'DIV' && y === 0);
+              if (p && ok && isWord(c.out)) w[c.out as string] = int16(c.kind === 'ADD' ? x + y : c.kind === 'SUB' ? x - y : c.kind === 'MUL' ? x * y : x / y);
+              b.q = p && ok;
+            }
+            else if (c.kind === 'P') { const sig = !!img[c.tag]; b.q = p && sig && !o.prev; b.prev = sig; }
             else if (c.kind === 'N') { const sig = !!img[c.tag]; b.q = p && !sig && o.prev; b.prev = sig; }
             else if (c.kind === 'TONR') { if (p) b.et = Math.min(o.et + dt, pt); if (img[c.tag]) b.et = 0; b.q = b.et >= pt; }
             else if (c.kind === 'CTD') {
@@ -183,7 +223,7 @@ function scan(prev: Sim, nets: Network[], dt: number): Sim {
       else if (c.kind === 'R' && pin) img[c.tag] = false;
     }
   }
-  return { vals: img, st };
+  return { vals: img, st, words: w };
 }
 
 const STORE_KEY = 'plc-textbook-ladder';
@@ -199,6 +239,8 @@ export default function TIALadderEditor() {
   const [sim, setSim] = useState<Sim>({ vals: {}, st: {} });
   const vals = sim.vals; const st = sim.st;
   const setVals = (fn: (v: Vals) => Vals) => setSim(s0 => ({ ...s0, vals: fn(s0.vals) }));
+  const words: Words = sim.words || {};
+  const setWord = (tag: string, val: number) => setSim(s0 => ({ ...s0, words: { ...(s0.words || {}), [tag]: int16(val) } }));
   const [names, setNames] = useState<Record<string, string>>(DEFAULT_NAMES);
   const [running, setRunning] = useState(false);
   const [sel, setSel] = useState<Sel | null>(null);
@@ -310,6 +352,13 @@ export default function TIALadderEditor() {
   const setSelTag2 = (tag: string) => edit(d => {
     if (selContact) d[sel!.net].blocks[sel!.block!][sel!.branch!][sel!.el!].tag2 = tag;
   });
+  const setSelField = (key: 'a' | 'b' | 'out' | 'op', val: string) => edit(d => {
+    if (!selContact) return;
+    const c = d[sel!.net].blocks[sel!.block!][sel!.branch!][sel!.el!];
+    if (key === 'a' || key === 'b') { const t = val.trim().toUpperCase(); c[key] = isWord(t) ? t : String(int16(parseInt(t, 10) || 0)); }
+    else c[key] = val;
+  });
+  const opd = (x?: string) => (isWord(x) ? names[x as string] || (x as string) : String(numVal(x, {})));
   const setSelNum = (key: 'pt' | 'pv', val: number) => edit(d => {
     if (selContact) d[sel!.net].blocks[sel!.block!][sel!.branch!][sel!.el!][key] = Math.max(1, Math.min(999, Math.round(val) || 1));
   });
@@ -360,6 +409,12 @@ export default function TIALadderEditor() {
         <button style={toolBtn} title="Up counter" {...dragSrc({ type: 'contact', kind: 'CTU' })} onClick={() => addContact('CTU')}>CTU</button>
         <button style={toolBtn} title="Down counter" {...dragSrc({ type: 'contact', kind: 'CTD' })} onClick={() => addContact('CTD')}>CTD</button>
         <button style={toolBtn} title="Up-down counter" {...dragSrc({ type: 'contact', kind: 'CTUD' })} onClick={() => addContact('CTUD')}>CTUD</button>
+        <button style={toolBtn} title="Compare two integers; conducts when the comparison is true" {...dragSrc({ type: 'contact', kind: 'CMP' })} onClick={() => addContact('CMP')}>CMP</button>
+        <button style={toolBtn} title="Copy a value to a word tag while the input is on" {...dragSrc({ type: 'contact', kind: 'MOVE' })} onClick={() => addContact('MOVE')}>MOVE</button>
+        <button style={toolBtn} title="Add two integers" {...dragSrc({ type: 'contact', kind: 'ADD' })} onClick={() => addContact('ADD')}>ADD</button>
+        <button style={toolBtn} title="Subtract" {...dragSrc({ type: 'contact', kind: 'SUB' })} onClick={() => addContact('SUB')}>SUB</button>
+        <button style={toolBtn} title="Multiply" {...dragSrc({ type: 'contact', kind: 'MUL' })} onClick={() => addContact('MUL')}>MUL</button>
+        <button style={toolBtn} title="Divide (integer division; no result when dividing by zero)" {...dragSrc({ type: 'contact', kind: 'DIV' })} onClick={() => addContact('DIV')}>DIV</button>
         <button style={toolBtn} title="Assignment (output coil)" {...dragSrc({ type: 'coil', kind: '=' })} onClick={() => addCoil('=')}>─( )─</button>
         <button style={toolBtn} title="Set output" {...dragSrc({ type: 'coil', kind: 'S' })} onClick={() => addCoil('S')}>─(S)─</button>
         <button style={toolBtn} title="Reset output" {...dragSrc({ type: 'coil', kind: 'R' })} onClick={() => addCoil('R')}>─(R)─</button>
@@ -381,8 +436,27 @@ export default function TIALadderEditor() {
       </div>
 
       {/* Properties of the selected instruction */}
-      <div style={{ display: 'flex', gap: 10, alignItems: 'center', padding: '5px 10px', background: '#f7f9fb', borderBottom: '1px solid #cfd6dd', minHeight: 30 }}>
-        {selContact || selCoil ? (
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px 10px', alignItems: 'center', padding: '5px 10px', background: '#f7f9fb', borderBottom: '1px solid #cfd6dd', minHeight: 30 }}>
+        {selContact && isNum(selContact.kind) ? (
+          <>
+            <datalist id="lad-words">{WORDS.map(t => <option key={t} value={t}>{names[t]}</option>)}</datalist>
+            <strong>{selContact.kind === 'CMP' ? 'Compare (Int)' : selContact.kind === 'MOVE' ? 'MOVE' : 'Math (Int)'}</strong>
+            <label>{selContact.kind === 'MOVE' ? 'IN' : 'IN1'}&nbsp;<input key={`a${selContact.id}${selContact.a}`} list="lad-words" defaultValue={selContact.a} onBlur={e => setSelField('a', e.target.value)} onKeyDown={e => { if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); }} style={{ width: 70 }} /></label>
+            {selContact.kind === 'CMP' && (
+              <select aria-label="Comparison" value={selContact.op || '=='} onChange={e => setSelField('op', e.target.value)}>{CMP_OPS.map(o => <option key={o} value={o}>{o}</option>)}</select>
+            )}
+            {MATH.includes(selContact.kind) && (
+              <select aria-label="Operation" value={selContact.kind} onChange={e => setSelKind(e.target.value)}>{MATH.map(k => <option key={k} value={k}>{k}</option>)}</select>
+            )}
+            {selContact.kind !== 'MOVE' && (
+              <label>IN2&nbsp;<input key={`b${selContact.id}${selContact.b}`} list="lad-words" defaultValue={selContact.b} onBlur={e => setSelField('b', e.target.value)} onKeyDown={e => { if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); }} style={{ width: 70 }} /></label>
+            )}
+            {selContact.kind !== 'CMP' && (
+              <label>OUT&nbsp;<select value={selContact.out || 'MW10'} onChange={e => setSelField('out', e.target.value)}>{WORDS.map(t => <option key={t} value={t}>%{t} &quot;{names[t]}&quot;</option>)}</select></label>
+            )}
+            <span style={{ color: '#5b6875' }}>Type a word tag (MW10–MW16) or a number.</span>
+          </>
+        ) : selContact || selCoil ? (
           <>
             <strong>{selCoil ? 'Coil' : isBox(selContact!.kind) ? 'Box' : 'Contact'}</strong>
             {!(selContact && PLAIN_TIMERS.includes(selContact.kind)) && (
@@ -467,6 +541,37 @@ export default function TIALadderEditor() {
                                       boxShadow: hint === `c:${c.id}:L` ? `inset 3px 0 0 ${BAR}` : hint === `c:${c.id}:R` ? `inset -3px 0 0 ${BAR}` : undefined,
                                     } as React.CSSProperties,
                                   };
+                                  if (c.kind === 'CMP') {
+                                    return (
+                                      <div key={c.id} {...wrap}><svg width={96} height={ROW} style={{ display: 'block' }} onClick={pick}>
+                                        {selBox(isSel)}
+                                        <text x={48} y={25} textAnchor="middle" fontSize={11} fill={INK} fontFamily={UI}>{opd(c.a)}{running && isWord(c.a) ? ` (${numVal(c.a, words)})` : ''}</text>
+                                        <line x1={0} y1={WIRE_Y} x2={32} y2={WIRE_Y} stroke={wire(inP)} strokeWidth={2} strokeDasharray={dash(inP)} />
+                                        <line x1={32} y1={WIRE_Y - 12} x2={32} y2={WIRE_Y + 12} stroke={wire(outP)} strokeWidth={2.5} />
+                                        <line x1={64} y1={WIRE_Y - 12} x2={64} y2={WIRE_Y + 12} stroke={wire(outP)} strokeWidth={2.5} />
+                                        <text x={48} y={WIRE_Y} textAnchor="middle" fontSize={14} fontWeight={700} fill={wire(outP)} fontFamily="Consolas, 'Courier New', monospace">{c.op || '=='}</text>
+                                        <text x={48} y={WIRE_Y + 11} textAnchor="middle" fontSize={8.5} fill="#5b6875" fontFamily={UI}>Int</text>
+                                        <line x1={64} y1={WIRE_Y} x2={96} y2={WIRE_Y} stroke={wire(outP)} strokeWidth={2} strokeDasharray={dash(outP)} />
+                                        <text x={48} y={WIRE_Y + 30} textAnchor="middle" fontSize={11} fill={INK} fontFamily={UI}>{opd(c.b)}{running && isWord(c.b) ? ` (${numVal(c.b, words)})` : ''}</text>
+                                      </svg></div>
+                                    );
+                                  }
+                                  if (isNum(c.kind)) {
+                                    const expr = c.kind === 'MOVE' ? `IN  ${opd(c.a)}` : `${opd(c.a)} ${MATH_SIGN[c.kind]} ${opd(c.b)}`;
+                                    return (
+                                      <div key={c.id} {...wrap}><svg width={132} height={ROW} style={{ display: 'block' }} onClick={pick}>
+                                        {isSel && <rect x={1} y={1} width={130} height={ROW - 2} fill="rgba(10,110,209,0.08)" stroke="#0a6ed1" strokeDasharray="3 2" />}
+                                        <line x1={0} y1={WIRE_Y} x2={18} y2={WIRE_Y} stroke={wire(inP)} strokeWidth={2} strokeDasharray={dash(inP)} />
+                                        <rect x={18} y={18} width={96} height={64} fill="#f4f7fa" stroke={running && outP ? GREEN : INK} strokeWidth={1.5} />
+                                        <text x={66} y={31} textAnchor="middle" fontSize={11.5} fontWeight={700} fill={INK} fontFamily={UI}>{c.kind}{c.kind === 'MOVE' ? '' : ' Int'}</text>
+                                        <text x={22} y={WIRE_Y + 4} fontSize={10} fill={INK} fontFamily={UI}>EN</text>
+                                        <text x={110} y={WIRE_Y + 4} textAnchor="end" fontSize={10} fill={INK} fontFamily={UI}>ENO</text>
+                                        <text x={22} y={62} fontSize={9.5} fill={INK} fontFamily={UI}>{expr}</text>
+                                        <text x={22} y={76} fontSize={9.5} fill={running ? GREEN : '#0a4fb3'} fontFamily={UI}>→ {opd(c.out)}{running ? ` = ${numVal(c.out, words)}` : ''}</text>
+                                        <line x1={114} y1={WIRE_Y} x2={132} y2={WIRE_Y} stroke={wire(outP)} strokeWidth={2} strokeDasharray={dash(outP)} />
+                                      </svg></div>
+                                    );
+                                  }
                                   if (isBox(c.kind)) {
                                     const bs = st[c.id];
                                     const timer = TIMERS.includes(c.kind);
@@ -554,6 +659,13 @@ export default function TIALadderEditor() {
                   <td style={{ ...td, fontFamily: 'Consolas, monospace', fontWeight: 700, color: vals[t] ? GREEN : '#7a8794' }}>{vals[t] ? 'TRUE' : 'FALSE'}</td>
                 </tr>
               ))}
+              {WORDS.map(t => (
+                <tr key={t}>
+                  <td style={td}><input value={names[t] || ''} aria-label={`Name of ${t}`} onChange={e => setNames(nm => ({ ...nm, [t]: e.target.value.replace(/\s/g, '_') }))} style={{ width: '100%', border: 'none', background: 'transparent', fontFamily: UI, fontSize: 12, color: INK, outline: 'none' }} /></td>
+                  <td style={{ ...td, color: '#0a4fb3' }}>%{t} <span style={{ color: '#7a8794' }}>Int</span></td>
+                  <td style={td}><input type="number" aria-label={`Value of ${t}`} title="Modify value" value={words[t] ?? 0} onChange={e => setWord(t, Number(e.target.value))} style={{ width: 70, fontFamily: 'Consolas, monospace', fontWeight: 700, color: running ? GREEN : '#7a8794', border: '1px solid #d0d7de', borderRadius: 2, padding: '0 3px' }} /></td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
@@ -591,7 +703,7 @@ export default function TIALadderEditor() {
 
       {/* Exercises */}
       <div style={{ borderTop: '1px solid #cfd6dd', background: '#fff', padding: '8px 12px', lineHeight: 1.6, userSelect: 'text' }}>
-        <strong>Drag and drop:</strong> drag an instruction to move it within a network or to another network; drag a toolbar button onto a rung to insert it there. <br /><strong>Try it:</strong>  1) Run the example and press Start_PB, then Stop_PB. &nbsp;2) Add a network that lights Alarm_Lamp while the motor is <em>not</em> running. &nbsp;3) Let Sensor_1 start the motor as well: add a parallel branch. &nbsp;4) Rebuild network 1 with a Set coil and a Reset coil. &nbsp;5) Put a TON with PT 3 s in front of Run_Lamp. &nbsp;6) Count presses of Start_PB with a CTU and light Alarm_Lamp at 3; reset with Switch_1. &nbsp;7) Use a TONR to total the running time of the motor.
+        <strong>Drag and drop:</strong> drag an instruction to move it within a network or to another network; drag a toolbar button onto a rung to insert it there. <br /><strong>Try it:</strong>  1) Run the example and press Start_PB, then Stop_PB. &nbsp;2) Add a network that lights Alarm_Lamp while the motor is <em>not</em> running. &nbsp;3) Let Sensor_1 start the motor as well: add a parallel branch. &nbsp;4) Rebuild network 1 with a Set coil and a Reset coil. &nbsp;5) Put a TON with PT 3 s in front of Run_Lamp. &nbsp;6) Count presses of Start_PB with a CTU and light Alarm_Lamp at 3; reset with Switch_1. &nbsp;7) Use a TONR to total the running time of the motor. &nbsp;8) Load “Count with ADD”, then remove the P contact and watch Count run away: ADD executes on every scan while its input is on.
       </div>
     </div>
   );
