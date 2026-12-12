@@ -496,7 +496,7 @@ export default function TIALadderEditor() {
 
       <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'stretch' }}>
         {/* Networks */}
-        <div style={{ flex: '3 1 560px', minWidth: 0, background: '#fff', borderRight: '1px solid #cfd6dd' }}>
+        <div style={{ flex: '4 1 430px', minWidth: 0, background: '#fff', borderRight: '1px solid #cfd6dd' }}>
           {nets.map((n, ni) => {
             const rlo = netRlo(n, vals, st);
             let pin = true;
@@ -510,13 +510,13 @@ export default function TIALadderEditor() {
                     style={{ flex: 1, border: 'none', background: 'transparent', fontFamily: UI, fontSize: 12.5, color: '#27496d', outline: 'none', userSelect: 'text' }} />
                 </div>
                 <div style={{ display: 'flex', alignItems: 'flex-start', padding: '8px 10px 12px', overflowX: 'auto' }}>
-                  <div style={{ width: 3, alignSelf: 'stretch', minHeight: ROW, background: running ? GREEN : INK }} />
+                  <div style={{ width: 3, flexShrink: 0, alignSelf: 'stretch', minHeight: ROW, background: running ? GREEN : INK }} />
                   {n.blocks.map((bl, bi) => {
                     const blockIn = pin; const out = blockIn && blockOk(bl, vals, st); pin = out;
                     return (
-                      <div key={bi} style={{ display: 'flex', alignItems: 'flex-start' }}>
+                      <div key={bi} style={{ display: 'flex', alignItems: 'flex-start', flexShrink: 0 }}>
                         <svg width={12} height={ROW}><line x1={0} y1={WIRE_Y} x2={12} y2={WIRE_Y} stroke={wire(blockIn)} strokeWidth={2} strokeDasharray={dash(blockIn)} /></svg>
-                        <div style={{ position: 'relative', display: 'flex', flexDirection: 'column' }}>
+                        <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', flexShrink: 0 }}>
                           {bl.length > 1 && <>
                             <div style={{ position: 'absolute', left: 0, top: WIRE_Y, width: 2, height: (bl.length - 1) * ROW, background: wire(blockIn) }} />
                             <div style={{ position: 'absolute', right: 0, top: WIRE_Y, width: 2, height: (bl.length - 1) * ROW, background: wire(out) }} />
@@ -537,7 +537,7 @@ export default function TIALadderEditor() {
                                     ...dragSrc({ type: 'contact', id: c.id }),
                                     ...dropZone('contact', e => { const sd = side(e); return { t: { net: ni, block: bi, branch: ri, el: sd === 'L' ? ei : ei + 1 }, key: `c:${c.id}:${sd}` }; }),
                                     style: {
-                                      cursor: 'grab', opacity: drag?.id === c.id ? 0.35 : 1,
+                                      cursor: 'grab', flexShrink: 0, opacity: drag?.id === c.id ? 0.35 : 1,
                                       boxShadow: hint === `c:${c.id}:L` ? `inset 3px 0 0 ${BAR}` : hint === `c:${c.id}:R` ? `inset -3px 0 0 ${BAR}` : undefined,
                                     } as React.CSSProperties,
                                   };
@@ -616,7 +616,7 @@ export default function TIALadderEditor() {
                     );
                   })}
                   <div style={{ flex: 1, minWidth: 24, borderTop: `2px ${running && !rlo ? 'dashed' : 'solid'} ${wire(rlo)}`, marginTop: WIRE_Y - 1 }} />
-                  <div style={{ position: 'relative', display: 'flex', flexDirection: 'column' }}>
+                  <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', flexShrink: 0 }}>
                     {n.coils.length > 1 && <div style={{ position: 'absolute', left: 0, top: WIRE_Y, width: 2, height: (n.coils.length - 1) * ROW, background: wire(rlo) }} />}
                     {n.coils.map((c, ci) => {
                       const isSel = sel?.net === ni && sel.coil === ci;
@@ -636,9 +636,9 @@ export default function TIALadderEditor() {
                         </svg></div>
                       );
                     })}
-                    {n.coils.length === 0 && <span style={{ padding: '30px 10px 0', color: '#8a96a3', fontStyle: 'italic' }}>no coil</span>}
+                    {n.coils.length === 0 && <span style={{ padding: '30px 10px 0', color: '#8a96a3', fontStyle: 'italic', whiteSpace: 'nowrap' }}>no coil</span>}
                   </div>
-                  <div style={{ width: 3, alignSelf: 'stretch', minHeight: ROW, background: INK }} />
+                  <div style={{ width: 3, flexShrink: 0, alignSelf: 'stretch', minHeight: ROW, background: INK }} />
                 </div>
               </div>
             );
@@ -647,10 +647,10 @@ export default function TIALadderEditor() {
         </div>
 
         {/* PLC tags */}
-        <div style={{ flex: '1 1 250px', background: '#fff' }}>
+        <div style={{ flex: '1 1 250px', minWidth: 0, background: '#fff' }}>
           <div style={{ padding: '5px 8px', background: '#4a5a6a', color: '#fff', fontWeight: 600 }}>PLC tags</div>
-          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12 }}>
-            <thead><tr><th style={th}>Name</th><th style={th}>Address</th><th style={th}>Value</th></tr></thead>
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 12, tableLayout: 'fixed' }}>
+            <thead><tr><th style={th}>Name</th><th style={{ ...th, width: 84 }}>Address</th><th style={{ ...th, width: 66 }}>Value</th></tr></thead>
             <tbody>
               {ALL_TAGS.map(t => (
                 <tr key={t}>
@@ -663,7 +663,7 @@ export default function TIALadderEditor() {
                 <tr key={t}>
                   <td style={td}><input value={names[t] || ''} aria-label={`Name of ${t}`} onChange={e => setNames(nm => ({ ...nm, [t]: e.target.value.replace(/\s/g, '_') }))} style={{ width: '100%', border: 'none', background: 'transparent', fontFamily: UI, fontSize: 12, color: INK, outline: 'none' }} /></td>
                   <td style={{ ...td, color: '#0a4fb3' }}>%{t} <span style={{ color: '#7a8794' }}>Int</span></td>
-                  <td style={td}><input type="number" aria-label={`Value of ${t}`} title="Modify value" value={words[t] ?? 0} onChange={e => setWord(t, Number(e.target.value))} style={{ width: 70, fontFamily: 'Consolas, monospace', fontWeight: 700, color: running ? GREEN : '#7a8794', border: '1px solid #d0d7de', borderRadius: 2, padding: '0 3px' }} /></td>
+                  <td style={td}><input type="number" aria-label={`Value of ${t}`} title="Modify value" value={words[t] ?? 0} onChange={e => setWord(t, Number(e.target.value))} style={{ width: '100%', boxSizing: 'border-box', fontFamily: 'Consolas, monospace', fontWeight: 700, color: running ? GREEN : '#7a8794', border: '1px solid #d0d7de', borderRadius: 2, padding: '0 3px' }} /></td>
                 </tr>
               ))}
             </tbody>
