@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import { asset } from '@/lib/asset';
+import { markLessonComplete } from '@/lib/progress';
 import { PIDVisualizer } from '@/components/animations/LessonAnimationsNew';
 import {
   IconChevronLeft,
@@ -28,6 +29,7 @@ interface Props {
     icon: string;
     durationMinutes: number;
     totalTopics: number;
+    topics?: { slug: string }[];
   };
   content?: {
     overview: string;
@@ -188,6 +190,15 @@ export default function LessonPaginatedPresentation({
   const handleNext = useCallback(() => {
     if (currentPage < totalPages - 1) setCurrentPage((prev) => prev + 1);
   }, [currentPage, totalPages]);
+
+  // Reaching the last page completes the lesson and all of its topics, so the
+  // sidebar, stepper and module counts agree with the lesson's "completed" flag.
+  const topicSlugsKey = (lesson.topics || []).map((t) => t.slug).join('|');
+  useEffect(() => {
+    if (currentPage === totalPages - 1) {
+      markLessonComplete(lesson.slug, topicSlugsKey ? topicSlugsKey.split('|') : []);
+    }
+  }, [currentPage, totalPages, lesson.slug, topicSlugsKey]);
 
   // Auto-hiding navigation bar in presentation/fullscreen mode
   const resetHideTimer = useCallback(() => {

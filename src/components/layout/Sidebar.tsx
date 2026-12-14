@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { lessons } from '@/lib/lessons';
+import { useProgress } from '@/hooks/useProgress';
 
 interface SidebarProps {
   isOpen: boolean;
@@ -20,7 +21,9 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
     );
   };
 
-  const isCompleted = (id: string) => false; // Mock completion check
+  const progress = useProgress();
+  const isCompleted = (lessonSlug: string, topicSlug: string) =>
+    !!progress.lessons[lessonSlug]?.completedTopics?.includes(topicSlug);
 
   return (
     <>
@@ -74,7 +77,7 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
                     {lesson.topics.map((topic) => {
                       const topicHref = `/lessons/${lesson.slug}/${topic.slug}`;
                       const isTopicActive = pathname === topicHref;
-                      const topicCompleted = isCompleted(topic.slug);
+                      const topicCompleted = isCompleted(lesson.slug, topic.slug);
                       
                       return (
                         <Link 

@@ -1,6 +1,7 @@
 // Topic viewer page: /lessons/[slug]/[topic]
 import { notFound } from 'next/navigation';
 import { getLessonBySlug, lessons } from '@/lib/lessons';
+import { getModuleForLessonId } from '@/lib/progress';
 import { getLesson, getTopic } from '@/content';
 import TopicAnimationWrapper from '@/components/animations/TopicAnimationWrapper';
 import TopicSlideDeck from '@/components/content/TopicSlideDeck';
@@ -57,6 +58,17 @@ export default async function TopicPage({
 
   const lessonFile = getLesson(slug);
   const color = getCategoryColor(lesson.id);
+  const nextLessonObj = lessons.find((l) => l.id === lesson.id + 1);
+  const currentModule = getModuleForLessonId(lesson.id);
+  const moduleLessons = lessons
+    .filter((l) => (currentModule.lessonIds as readonly number[]).includes(l.id))
+    .map((l) => ({
+      id: l.id,
+      slug: l.slug,
+      title: l.title,
+      totalTopics: l.totalTopics,
+      firstTopicSlug: l.topics[0]?.slug,
+    }));
 
   const simulatorNode = (
     <TopicAnimationWrapper
@@ -71,6 +83,7 @@ export default async function TopicPage({
     <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column' }}>
       {/* ── 100% PURE SLIDE PRESENTATION DECK (NO SCROLLING) ── */}
       <TopicSlideDeck
+        lessonId={lesson.id}
         lessonSlug={lesson.slug}
         lessonTitle={lesson.title}
         courseCode={lesson.course}
@@ -81,6 +94,22 @@ export default async function TopicPage({
         topics={lesson.topics}
         currentIndex={topicIndex}
         simulatorNode={simulatorNode}
+        moduleInfo={{
+          id: currentModule.id,
+          label: currentModule.label,
+          shortLabel: currentModule.shortLabel,
+          lessons: moduleLessons,
+        }}
+        nextLesson={
+          nextLessonObj
+            ? {
+                id: nextLessonObj.id,
+                slug: nextLessonObj.slug,
+                title: nextLessonObj.title,
+                firstTopicSlug: nextLessonObj.topics[0]?.slug,
+              }
+            : undefined
+        }
       />
     </div>
   );

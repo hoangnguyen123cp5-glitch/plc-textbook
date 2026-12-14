@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import SiteNav, { NAV_HEIGHT } from '@/components/layout/SiteNav';
 import { lessons } from '@/lib/lessons';
+import { COURSE_MODULES } from '@/lib/progress';
+import { useProgress } from '@/hooks/useProgress';
 
 /*
  * Layout khoá học = nav + sidebar mục lục + cột nội dung.
@@ -28,6 +30,7 @@ function getCategoryColor(id: number) {
 export default function LessonsLayout({ children }: { children: React.ReactNode }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const pathname = usePathname();
+  const progress = useProgress();
 
   // Đổi bài thì đóng ngăn kéo — trên tablet/điện thoại người dùng bấm một bài
   // xong sẽ muốn thấy nội dung ngay, không phải tự tay đóng menu.
@@ -88,79 +91,186 @@ export default function LessonsLayout({ children }: { children: React.ReactNode 
             Từ 1080px trở lên: nằm trong dòng chảy, luôn hiện.
             Dưới 1080px: ngăn kéo cố định, trượt vào theo data-open. */}
         <aside className="lesson-sidebar" data-open={drawerOpen} aria-label="Course Curriculum">
-          <div style={{ padding: '16px 12px' }}>
-            <p
-              style={{
-                fontSize: '10px',
-                fontWeight: 700,
-                letterSpacing: '0.1em',
-                color: '#a3a3a3',
-                textTransform: 'uppercase',
-                padding: '4px 12px',
-                marginBottom: '8px',
-              }}
-            >
-              Course Content
-            </p>
-            {lessons.map((lesson) => {
-              const isActive = pathname.includes(`/lessons/${lesson.slug}`);
-              const color = getCategoryColor(lesson.id);
+          <div style={{ padding: '14px 12px 24px' }}>
+            {COURSE_MODULES.map((mod) => {
+              const modLessons = lessons.filter((l) => (mod.lessonIds as readonly number[]).includes(l.id));
+              const doneLessonsCount = modLessons.filter((l) => {
+                const lp = progress.lessons[l.slug];
+                return !!(lp?.completed || (l.totalTopics > 0 && (lp?.completedTopics?.length || 0) >= l.totalTopics));
+              }).length;
+              const isModDone = modLessons.length > 0 && doneLessonsCount >= modLessons.length;
+
               return (
-                <Link
-                  key={lesson.id}
-                  href={`/lessons/${lesson.slug}`}
-                  aria-current={isActive ? 'page' : undefined}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '10px',
-                    padding: '9px 12px',
-                    borderRadius: '8px',
-                    textDecoration: 'none',
-                    marginBottom: '2px',
-                    background: isActive ? '#f0f4ff' : 'transparent',
-                    transition: 'background 0.15s',
-                  }}
-                  onMouseEnter={(e) => {
-                    if (!isActive) e.currentTarget.style.background = '#f5f5f5';
-                  }}
-                  onMouseLeave={(e) => {
-                    if (!isActive) e.currentTarget.style.background = 'transparent';
-                  }}
-                >
-                  <span
+                <div key={mod.id} style={{ marginBottom: '14px' }}>
+                  {/* Module Header with Completion Status */}
+                  <div
                     style={{
-                      width: 3,
-                      height: 20,
-                      borderRadius: 99,
-                      background: isActive ? color : '#e5e5e5',
-                      flexShrink: 0,
-                      transition: 'background 0.15s',
-                    }}
-                  />
-                  <span
-                    style={{
-                      fontSize: '11px',
-                      fontWeight: 600,
-                      color: '#d4d4d4',
-                      minWidth: '18px',
-                      fontVariantNumeric: 'tabular-nums',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      padding: '5px 10px',
+                      marginBottom: '4px',
+                      borderRadius: '6px',
+                      background: isModDone ? '#f0fdf4' : 'transparent',
                     }}
                   >
-                    {String(lesson.id).padStart(2, '0')}
-                  </span>
-                  <span
-                    style={{
-                      fontSize: '13px',
-                      fontWeight: isActive ? 600 : 450,
-                      color: isActive ? '#1a3a6b' : '#525252',
-                      lineHeight: 1.3,
-                      flex: 1,
-                    }}
-                  >
-                    {lesson.title}
-                  </span>
-                </Link>
+                    <span
+                      style={{
+                        fontSize: '10px',
+                        fontWeight: 800,
+                        letterSpacing: '0.07em',
+                        color: isModDone ? '#15803d' : mod.color,
+                        textTransform: 'uppercase',
+                      }}
+                    >
+                      {mod.label}
+                    </span>
+                    <span
+                      style={{
+                        fontSize: '10px',
+                        fontWeight: 800,
+                        color: isModDone ? '#ffffff' : '#64748b',
+                        background: isModDone ? '#16a34a' : '#f1f5f9',
+                        padding: '1px 6px',
+                        borderRadius: '999px',
+                      }}
+                    >
+                      {isModDone ? '✓ Done' : `${doneLessonsCount}/${modLessons.length}`}
+                    </span>
+                  </div>
+
+                  {modLessons.map((lesson) => {
+                    const isActive =
+                      pathname === `/lessons/${lesson.slug}` ||
+                      pathname.startsWith(`/lessons/${lesson.slug}/`);
+                    const color = getCategoryColor(lesson.id);
+                    const lp = progress.lessons[lesson.slug];
+                    const completedTopics = lp?.completedTopics || [];
+                    const doneCount = lesson.topics.filter((t) => completedTopics.includes(t.slug)).length;
+                    const isLessonDone = !!(
+                      lp?.completed ||
+                      (lesson.totalTopics > 0 && doneCount >= lesson.totalTopics)
+                    );
+
+                    return (
+                      <div key={lesson.id} style={{ marginBottom: '2px' }}>
+                        <Link
+                          href={`/lessons/${lesson.slug}`}
+                          aria-current={isActive ? 'page' : undefined}
+                          style={{
+                            display: 'flex',
+                            alignItems: 'center',
+                            gap: '9px',
+                            padding: '8px 10px',
+                            borderRadius: '8px',
+                            textDecoration: 'none',
+                            background: isActive ? '#f0f4ff' : 'transparent',
+                            transition: 'background 0.15s',
+                          }}
+                          onMouseEnter={(e) => {
+                            if (!isActive) e.currentTarget.style.background = '#f5f5f5';
+                          }}
+                          onMouseLeave={(e) => {
+                            if (!isActive) e.currentTarget.style.background = 'transparent';
+                          }}
+                        >
+                          <span
+                            style={{
+                              width: 3,
+                              height: 18,
+                              borderRadius: 99,
+                              background: isLessonDone ? '#16a34a' : isActive ? color : '#e5e5e5',
+                              flexShrink: 0,
+                              transition: 'background 0.15s',
+                            }}
+                          />
+                          <span
+                            style={{
+                              fontSize: '11px',
+                              fontWeight: 700,
+                              color: isLessonDone ? '#16a34a' : '#a3a3a3',
+                              minWidth: '18px',
+                              fontVariantNumeric: 'tabular-nums',
+                            }}
+                          >
+                            {isLessonDone ? '✓' : String(lesson.id).padStart(2, '0')}
+                          </span>
+                          <span
+                            style={{
+                              fontSize: '12.5px',
+                              fontWeight: isActive ? 700 : 500,
+                              color: isActive ? '#1a3a6b' : '#404040',
+                              lineHeight: 1.3,
+                              flex: 1,
+                            }}
+                          >
+                            {lesson.title}
+                          </span>
+                          {doneCount > 0 && !isLessonDone && (
+                            <span
+                              style={{
+                                fontSize: '10px',
+                                fontWeight: 700,
+                                color: color,
+                                background: `${color}12`,
+                                padding: '1px 5px',
+                                borderRadius: '4px',
+                                flexShrink: 0,
+                              }}
+                            >
+                              {doneCount}/{lesson.totalTopics}
+                            </span>
+                          )}
+                        </Link>
+
+                        {/* Expanded Continuous Topic Rail for Active Lesson */}
+                        {isActive && lesson.topics.length > 0 && (
+                          <div
+                            style={{
+                              margin: '3px 0 6px 22px',
+                              paddingLeft: '10px',
+                              borderLeft: '1.5px solid #e2e8f0',
+                              display: 'flex',
+                              flexDirection: 'column',
+                              gap: '2px',
+                            }}
+                          >
+                            {lesson.topics.map((topic) => {
+                              const tHref = `/lessons/${lesson.slug}/${topic.slug}`;
+                              const isTopicCurr = pathname === tHref || pathname === `${tHref}/`;
+                              const isTopicDone = completedTopics.includes(topic.slug);
+                              return (
+                                <Link
+                                  key={topic.slug}
+                                  href={tHref}
+                                  style={{
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    gap: '7px',
+                                    padding: '5px 8px',
+                                    borderRadius: '6px',
+                                    textDecoration: 'none',
+                                    background: isTopicCurr ? `${color}12` : 'transparent',
+                                    color: isTopicCurr ? color : isTopicDone ? '#15803d' : '#64748b',
+                                    fontSize: '11.5px',
+                                    fontWeight: isTopicCurr || isTopicDone ? 700 : 500,
+                                  }}
+                                >
+                                  <span style={{ fontSize: '10px', flexShrink: 0 }}>
+                                    {isTopicDone ? '✓' : isTopicCurr ? '●' : '○'}
+                                  </span>
+                                  <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                                    {topic.title}
+                                  </span>
+                                </Link>
+                              );
+                            })}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
               );
             })}
           </div>

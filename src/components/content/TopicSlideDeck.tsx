@@ -1,7 +1,9 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
+import Link from 'next/link';
 import { markTopicComplete } from '@/lib/progress';
+import { useProgress } from '@/hooks/useProgress';
 import { useRouter } from 'next/navigation';
 import { asset } from '@/lib/asset';
 import type { TopicContent, Slide as ContentSlide, LessonContentFile, TopicFigure } from '@/types/content';
@@ -18,7 +20,7 @@ export interface DeckSlide {
   id: string;
   category: string;
   title: string;
-  kind: 'concept' | 'diagram' | 'practice' | 'caseStudy' | 'simulator' | 'quiz';
+  kind: 'concept' | 'diagram' | 'practice' | 'caseStudy' | 'simulator' | 'quiz' | 'milestone';
   points?: string[];
   figure?: TopicFigure;
   explain?: string;
@@ -27,6 +29,7 @@ export interface DeckSlide {
 }
 
 interface Props {
+  lessonId?: number;
   lessonSlug: string;
   lessonTitle: string;
   courseCode: string;
@@ -37,9 +40,17 @@ interface Props {
   topics: { slug: string; title: string; number?: string }[];
   currentIndex: number;
   simulatorNode?: React.ReactNode;
+  moduleInfo?: {
+    id: number;
+    label: string;
+    shortLabel: string;
+    lessons: { id: number; slug: string; title: string; totalTopics: number; firstTopicSlug?: string }[];
+  };
+  nextLesson?: { id: number; slug: string; title: string; firstTopicSlug?: string };
 }
 
 export default function TopicSlideDeck({
+  lessonId,
   lessonSlug,
   lessonTitle,
   courseCode,
@@ -50,6 +61,8 @@ export default function TopicSlideDeck({
   topics,
   currentIndex,
   simulatorNode,
+  moduleInfo,
+  nextLesson,
 }: Props) {
   const router = useRouter();
   const slideRef = useRef<HTMLDivElement>(null);
@@ -169,8 +182,18 @@ export default function TopicSlideDeck({
       });
     }
 
+    // 5. Cột mốc hoàn thành bài học / Module ở cuối chuyên đề cuối cùng
+    if (currentIndex === topics.length - 1) {
+      list.push({
+        id: 'lesson-milestone',
+        category: 'LESSON & MODULE MILESTONE',
+        title: `Completed: ${lessonTitle}`,
+        kind: 'milestone',
+      });
+    }
+
     return list;
-  }, [topicContent, simulatorNode]);
+  }, [topicContent, simulatorNode, currentIndex, topics.length, lessonTitle]);
 
   // Danh sách chuyên đề cho Chế độ Toàn chương
   const chapterTopics = useMemo(() => {
@@ -219,13 +242,29 @@ export default function TopicSlideDeck({
     }
   }, [currentSlide, deckMode, currentIndex, lessonSlug, topics, router]);
 
+  const progress = useProgress();
+  const completedTopics = progress.lessons[lessonSlug]?.completedTopics || [];
+  const completedCount = topics.filter((t) => completedTopics.includes(t.slug)).length;
+  const isLessonComplete = topics.length > 0 && completedCount >= topics.length;
+
   const handleNext = useCallback(() => {
     if (currentSlide < currentTotalSlides - 1) {
       setCurrentSlide(prev => prev + 1);
     } else if (deckMode === 'topic' && currentIndex < topics.length - 1) {
+      markTopicComplete(lessonSlug, currentTopicSlug, topics.length);
       router.push(`/lessons/${lessonSlug}/${topics[currentIndex + 1].slug}`);
+    } else if (deckMode === 'topic' && currentIndex === topics.length - 1) {
+      markTopicComplete(lessonSlug, currentTopicSlug, topics.length);
+      if (nextLesson) {
+        const nextHref = nextLesson.firstTopicSlug
+          ? `/lessons/${nextLesson.slug}/${nextLesson.firstTopicSlug}`
+          : `/lessons/${nextLesson.slug}`;
+        router.push(nextHref);
+      } else {
+        router.push(`/lessons/${lessonSlug}`);
+      }
     }
-  }, [currentSlide, currentTotalSlides, deckMode, currentIndex, topics, lessonSlug, router]);
+  }, [currentSlide, currentTotalSlides, deckMode, currentIndex, topics, lessonSlug, currentTopicSlug, nextLesson, router]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -291,14 +330,29 @@ export default function TopicSlideDeck({
   const [quizAnswers, setQuizAnswers] = useState<Record<number, number>>({});
   const [quizSubmitted, setQuizSubmitted] = useState<Record<number, boolean>>({});
 
-  // Reaching the last slide of a topic records it as completed in this browser.
+  const lastContentSlideIdx =
+    topicSlides[topicSlides.length - 1]?.kind === 'milestone'
+      ? Math.max(0, topicSlides.length - 2)
+      : topicSlides.length - 1;
+
+  // Reaching the last content slide of a topic records it as completed in this browser.
   useEffect(() => {
-    if (deckMode === 'topic' && topicSlides.length > 0 && currentSlide === topicSlides.length - 1) {
+    if (deckMode === 'topic' && topicSlides.length > 0 && currentSlide >= lastContentSlideIdx) {
       markTopicComplete(lessonSlug, currentTopicSlug, topics.length);
     }
-  }, [deckMode, currentSlide, topicSlides.length, lessonSlug, currentTopicSlug, topics.length]);
+  }, [deckMode, currentSlide, lastContentSlideIdx, topicSlides.length, lessonSlug, currentTopicSlug, topics.length]);
 
   const activeSlide = topicSlides[currentSlide];
+
+  // Scroll the stepper (not the page) so the active pill is visible on narrow screens.
+  const stepperRef = useRef<HTMLDivElement>(null);
+  const activeKind = activeSlide?.kind;
+  useEffect(() => {
+    const box = stepperRef.current;
+    const pill = box?.querySelector<HTMLElement>('[data-active="true"]');
+    if (!box || !pill) return;
+    box.scrollLeft = pill.offsetLeft - (box.clientWidth - pill.offsetWidth) / 2;
+  }, [currentIndex, activeKind]);
 
   // Fit the deck to the space under the site header, and switch to a stacked layout on narrow screens.
   const [fit, setFit] = useState({ top: 64, narrow: false });
@@ -451,6 +505,182 @@ export default function TopicSlideDeck({
           </button>
         </div>
       </div>
+
+      {/* ── 1B. THANH LỘ TRÌNH XUYÊN SUỐT (CONTINUOUS LESSON & MODULE STEPPER) ── */}
+      {deckMode === 'topic' && topics.length > 0 && (
+        <div style={{
+          minHeight: '38px',
+          background: isLessonComplete ? '#f0fdf4' : '#ffffff',
+          borderBottom: `1px solid ${isLessonComplete ? '#bbf7d0' : '#e2e8f0'}`,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          padding: narrow ? '4px 8px' : '4px 18px',
+          gap: '10px',
+          flexShrink: 0,
+          zIndex: 19,
+        }}>
+          {/* Stepper pills */}
+          <div ref={stepperRef} style={{
+            position: 'relative',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '4px',
+            overflowX: 'auto',
+            scrollbarWidth: 'none',
+            flex: 1,
+            minWidth: 0,
+            padding: '2px 0',
+          }}>
+            {moduleInfo && !narrow && (
+              <Link
+                href={`/lessons/${lessonSlug}`}
+                title="Back to Lesson Overview"
+                style={{
+                  fontSize: '10.5px',
+                  fontWeight: 800,
+                  color: color,
+                  background: `${color}12`,
+                  border: `1px solid ${color}30`,
+                  padding: '3px 8px',
+                  borderRadius: '4px',
+                  textDecoration: 'none',
+                  whiteSpace: 'nowrap',
+                  flexShrink: 0,
+                  marginRight: '4px',
+                }}
+              >
+                {moduleInfo.shortLabel.toUpperCase()}{lessonId ? ` · L${String(lessonId).padStart(2, '0')}` : ''}
+              </Link>
+            )}
+
+            {topics.map((t, idx) => {
+              const isCurr = idx === currentIndex && activeSlide?.kind !== 'milestone';
+              const isDone = completedTopics.includes(t.slug);
+              const numMatch = t.title.match(/^(\d+\.\d+)/);
+              const shortNum = numMatch ? numMatch[1] : `${idx + 1}`;
+              const cleanTitle = t.title.replace(/^\d+\.\d+\s*/, '');
+
+              return (
+                <React.Fragment key={t.slug}>
+                  {idx > 0 && (
+                    <span style={{
+                      width: '10px',
+                      height: '2px',
+                      background: isDone ? '#86efac' : '#e2e8f0',
+                      flexShrink: 0,
+                    }} />
+                  )}
+                  <button
+                    data-active={isCurr ? 'true' : undefined}
+                    onClick={() => {
+                      if (idx === currentIndex) {
+                        setCurrentSlide(0);
+                      } else {
+                        router.push(`/lessons/${lessonSlug}/${t.slug}`);
+                      }
+                    }}
+                    title={t.title}
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      gap: '5px',
+                      padding: isCurr ? '3px 10px' : '3px 7px',
+                      borderRadius: '999px',
+                      border: isCurr
+                        ? `1.5px solid ${color}`
+                        : isDone
+                        ? '1px solid #86efac'
+                        : '1px solid #cbd5e1',
+                      background: isCurr
+                        ? color
+                        : isDone
+                        ? '#dcfce7'
+                        : '#f8fafc',
+                      color: isCurr
+                        ? '#ffffff'
+                        : isDone
+                        ? '#15803d'
+                        : '#64748b',
+                      fontSize: '11.5px',
+                      fontWeight: isCurr || isDone ? 700 : 600,
+                      cursor: 'pointer',
+                      whiteSpace: 'nowrap',
+                      flexShrink: 0,
+                      transition: 'all 0.15s ease',
+                    }}
+                  >
+                    <span>{isDone && !isCurr ? '✓' : isCurr ? '●' : '○'}</span>
+                    <span>{shortNum}</span>
+                    {isCurr && !narrow && (
+                      <span style={{ maxWidth: '170px', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                        {cleanTitle}
+                      </span>
+                    )}
+                  </button>
+                </React.Fragment>
+              );
+            })}
+
+            {/* Final Milestone Pill */}
+            <span style={{ width: '10px', height: '2px', background: isLessonComplete ? '#16a34a' : '#e2e8f0', flexShrink: 0 }} />
+            <button
+              onClick={() => {
+                if (currentIndex === topics.length - 1) {
+                  setCurrentSlide(topicSlides.length - 1);
+                } else {
+                  router.push(`/lessons/${lessonSlug}`);
+                }
+              }}
+              title="Lesson Completion Milestone"
+              data-active={activeSlide?.kind === 'milestone' ? 'true' : undefined}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '4px',
+                padding: '3px 9px',
+                borderRadius: '999px',
+                border: activeSlide?.kind === 'milestone'
+                  ? '1.5px solid #15803d'
+                  : isLessonComplete
+                  ? '1px solid #16a34a'
+                  : '1px dashed #cbd5e1',
+                background: activeSlide?.kind === 'milestone' || isLessonComplete ? '#16a34a' : '#f8fafc',
+                color: activeSlide?.kind === 'milestone' || isLessonComplete ? '#ffffff' : '#94a3b8',
+                fontSize: '11px',
+                fontWeight: 700,
+                cursor: 'pointer',
+                whiteSpace: 'nowrap',
+                flexShrink: 0,
+              }}
+            >
+              <span>🏁</span>
+              {!narrow && <span>{isLessonComplete ? 'Lesson Done' : 'Finish'}</span>}
+            </button>
+          </div>
+
+          {/* Right Live Completion Badge */}
+          <div style={{
+            display: 'flex',
+            alignItems: 'center',
+            gap: '6px',
+            fontSize: '11.5px',
+            fontWeight: 700,
+            color: isLessonComplete ? '#15803d' : '#334155',
+            background: isLessonComplete ? '#dcfce7' : '#f1f5f9',
+            border: `1px solid ${isLessonComplete ? '#86efac' : '#cbd5e1'}`,
+            padding: '3px 10px',
+            borderRadius: '999px',
+            whiteSpace: 'nowrap',
+            flexShrink: 0,
+          }}>
+            <span>{isLessonComplete ? '✓' : '📊'}</span>
+            <span>
+              {completedCount}/{topics.length} {narrow ? '' : isLessonComplete ? 'Completed!' : 'done'}
+            </span>
+          </div>
+        </div>
+      )}
 
       {/* ── 2. KHÔNG GIAN NỘI DUNG SLIDE (16:9 VIEWPORT CANVAS) ── */}
       <div style={{
@@ -752,7 +982,7 @@ export default function TopicSlideDeck({
                     )}
                   </div>
 
-                  {/* Right: Explanation */}
+                    {/* Right: Explanation */}
                   <div style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '20px 22px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
                     {isSubmitted ? (
                       <div>
@@ -769,6 +999,304 @@ export default function TopicSlideDeck({
                       </div>
                     )}
                   </div>
+                </div>
+              </div>
+            );
+          }
+
+          // Slide Practice (nếu có)
+          if (activeSlide.kind === 'practice') {
+            return (
+              <div style={{ display: 'flex', flexDirection: 'column', height: '100%', justifyContent: 'space-between' }}>
+                <h2 style={{ fontSize: isFullscreen ? '28px' : '24px', fontWeight: 800, color: '#0f172a', margin: 0, paddingBottom: '10px', borderBottom: `2px solid ${color}` }}>
+                  {activeSlide.title}
+                </h2>
+                <div style={{ flex: 1, margin: '18px 0', display: 'flex', flexDirection: 'column', gap: '12px', overflowY: 'auto' }}>
+                  {(activeSlide.steps || []).map((st, sIdx) => (
+                    <div key={sIdx} style={{ display: 'flex', gap: '12px', alignItems: 'flex-start', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '6px', padding: '12px 16px', fontSize: '16px', color: '#0f172a' }}>
+                      <span style={{ width: 24, height: 24, borderRadius: '50%', background: color, color: '#fff', fontWeight: 800, fontSize: '12px', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                        {sIdx + 1}
+                      </span>
+                      <span style={{ lineHeight: 1.5 }}>{st}</span>
+                    </div>
+                  ))}
+                  {activeSlide.explain && (
+                    <p style={{ fontSize: '15px', color: '#475569', lineHeight: 1.6, margin: '6px 0 0 0' }}>{activeSlide.explain}</p>
+                  )}
+                </div>
+              </div>
+            );
+          }
+
+          // Slide 6: Cột mốc hoàn thành Bài học & Module (Lesson / Module Completion Milestone)
+          if (activeSlide.kind === 'milestone') {
+            const modLessons = moduleInfo?.lessons || [];
+            const modCompletedLessons = modLessons.filter((ml) => {
+              if (ml.slug === lessonSlug) return isLessonComplete;
+              const lp = progress.lessons[ml.slug];
+              return !!(lp?.completed || (ml.totalTopics > 0 && (lp?.completedTopics?.length || 0) >= ml.totalTopics));
+            });
+            const isEntireModuleDone = modLessons.length > 0 && modCompletedLessons.length >= modLessons.length;
+            const missingTopics = topics.filter((t) => !completedTopics.includes(t.slug));
+            const firstMissing = missingTopics[0];
+            const missingNums = missingTopics
+              .map((t, i) => t.title.match(/^(\d+\.\d+)/)?.[1] || `${topics.indexOf(t) + 1 || i + 1}`)
+              .join(', ');
+
+            return (
+              <div style={{ display: 'flex', flexDirection: 'column', height: '100%', justifyContent: 'space-between', overflowY: 'auto', gap: '16px' }}>
+                {/* Celebration Header */}
+                <div style={{
+                  background: !isLessonComplete
+                    ? 'linear-gradient(135deg, #fffbeb 0%, #f8fafc 100%)'
+                    : isEntireModuleDone
+                    ? 'linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%)'
+                    : 'linear-gradient(135deg, #f0fdf4 0%, #f8fafc 100%)',
+                  border: `1.5px solid ${!isLessonComplete ? '#fcd34d' : isEntireModuleDone ? '#16a34a' : '#86efac'}`,
+                  borderRadius: '12px',
+                  padding: narrow ? '16px' : '22px 28px',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  flexWrap: 'wrap',
+                  gap: '16px',
+                }}>
+                  <div>
+                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: isLessonComplete ? '#16a34a' : '#b45309', color: '#ffffff', fontSize: '11px', fontWeight: 800, letterSpacing: '0.06em', textTransform: 'uppercase', padding: '4px 10px', borderRadius: '999px', marginBottom: '8px' }}>
+                      <span>{!isLessonComplete ? '🏁 FINISH LINE' : isEntireModuleDone ? '🏆 MODULE COMPLETED' : '🎉 LESSON COMPLETED'}</span>
+                      <span>·</span>
+                      <span>{completedCount} / {topics.length} TOPICS</span>
+                    </div>
+                    <h2 style={{ fontSize: isFullscreen ? '28px' : '22px', fontWeight: 800, color: '#0f172a', margin: '0 0 4px 0' }}>
+                      {!isLessonComplete
+                        ? `Almost there: ${completedCount} of ${topics.length} topics done`
+                        : isEntireModuleDone && moduleInfo
+                        ? `Congratulations! You finished ${moduleInfo.label}!`
+                        : `You completed ${lessonId ? `Lesson ${String(lessonId).padStart(2, '0')}: ` : ''}${lessonTitle}!`}
+                    </h2>
+                    <p style={{ fontSize: '14px', color: '#334155', margin: 0 }}>
+                      {!isLessonComplete
+                        ? `Finish topic${missingTopics.length > 1 ? 's' : ''} ${missingNums} to complete ${lessonId ? `Lesson ${String(lessonId).padStart(2, '0')}` : 'this lesson'}.`
+                        : isEntireModuleDone
+                        ? 'Every lesson and topic in this module is now marked complete. You are ready to advance to the next module!'
+                        : `All ${topics.length} topics in this lesson are checked off. Keep your momentum going with the next lesson below.`}
+                    </p>
+                  </div>
+
+                  <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                    {!isLessonComplete && firstMissing ? (
+                      <Link
+                        href={`/lessons/${lessonSlug}/${firstMissing.slug}`}
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '8px',
+                          background: color,
+                          color: '#ffffff',
+                          fontWeight: 800,
+                          fontSize: '14px',
+                          padding: '12px 20px',
+                          borderRadius: '8px',
+                          textDecoration: 'none',
+                        }}
+                      >
+                        <span>▶ Go to {firstMissing.title.match(/^(\d+\.\d+)/)?.[1] || 'next topic'}</span>
+                        <span>➔</span>
+                      </Link>
+                    ) : nextLesson ? (
+                      <Link
+                        href={nextLesson.firstTopicSlug ? `/lessons/${nextLesson.slug}/${nextLesson.firstTopicSlug}` : `/lessons/${nextLesson.slug}`}
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '8px',
+                          background: '#16a34a',
+                          color: '#ffffff',
+                          fontWeight: 800,
+                          fontSize: '14px',
+                          padding: '12px 20px',
+                          borderRadius: '8px',
+                          textDecoration: 'none',
+                          boxShadow: '0 4px 12px rgba(22, 163, 74, 0.25)',
+                        }}
+                      >
+                        <span>▶ Continue to Lesson {String(nextLesson.id).padStart(2, '0')}: {nextLesson.title}</span>
+                        <span>➔</span>
+                      </Link>
+                    ) : (
+                      <Link
+                        href="/progress"
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '8px',
+                          background: '#16a34a',
+                          color: '#ffffff',
+                          fontWeight: 800,
+                          fontSize: '14px',
+                          padding: '12px 20px',
+                          borderRadius: '8px',
+                          textDecoration: 'none',
+                        }}
+                      >
+                        <span>🏆 View Full Course Progress</span>
+                        <span>➔</span>
+                      </Link>
+                    )}
+                    <Link
+                      href={`/lessons/${lessonSlug}`}
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        padding: '12px 16px',
+                        borderRadius: '8px',
+                        border: '1px solid #cbd5e1',
+                        background: '#ffffff',
+                        color: '#334155',
+                        fontSize: '13px',
+                        fontWeight: 700,
+                        textDecoration: 'none',
+                      }}
+                    >
+                      Lesson Overview
+                    </Link>
+                  </div>
+                </div>
+
+                {/* Two-column Checklist: Topics in this Lesson + Module Roadmap */}
+                <div style={{ display: 'grid', gridTemplateColumns: narrow || !moduleInfo ? 'minmax(0, 1fr)' : 'minmax(0, 1.25fr) minmax(0, 1fr)', gap: '18px', ...(narrow ? { flexShrink: 0 } : { flex: 1, minHeight: 0 }) }}>
+                  {/* Topics Checklist */}
+                  <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '16px 18px', overflowY: narrow ? 'visible' : 'auto', minWidth: 0 }}>
+                    <div style={{ fontSize: '12px', fontWeight: 800, color: '#0f172a', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '10px' }}>
+                      Topics Mastered ({completedCount}/{topics.length})
+                    </div>
+                    <div style={{ display: 'grid', gridTemplateColumns: topics.length > 5 && !narrow ? '1fr 1fr' : '1fr', gap: '8px' }}>
+                      {topics.map((t, idx) => {
+                        const done = completedTopics.includes(t.slug);
+                        return (
+                          <button
+                            key={t.slug}
+                            onClick={() => router.push(`/lessons/${lessonSlug}/${t.slug}`)}
+                            style={{
+                              display: 'flex',
+                              alignItems: 'center',
+                              gap: '8px',
+                              padding: '8px 10px',
+                              borderRadius: '6px',
+                              border: `1px solid ${done ? '#bbf7d0' : '#e2e8f0'}`,
+                              background: done ? '#f0fdf4' : '#f8fafc',
+                              color: '#0f172a',
+                              fontSize: '12.5px',
+                              fontWeight: 600,
+                              textAlign: 'left',
+                              cursor: 'pointer',
+                            }}
+                          >
+                            <span style={{
+                              width: 18,
+                              height: 18,
+                              borderRadius: '50%',
+                              background: done ? '#16a34a' : '#cbd5e1',
+                              color: '#ffffff',
+                              fontSize: '11px',
+                              fontWeight: 800,
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              flexShrink: 0,
+                            }}>
+                              {done ? '✓' : idx + 1}
+                            </span>
+                            <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{t.title}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Module Roadmap Status */}
+                  {moduleInfo && (
+                    <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '16px 18px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', minWidth: 0 }}>
+                      <div>
+                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '4px 10px', marginBottom: '10px' }}>
+                          <span style={{ fontSize: '12px', fontWeight: 800, color: color, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                            {moduleInfo.label}
+                          </span>
+                          <span style={{ fontSize: '11.5px', fontWeight: 800, color: isEntireModuleDone ? '#16a34a' : '#475569' }}>
+                            {modCompletedLessons.length} / {modLessons.length} Lessons Done
+                          </span>
+                        </div>
+
+                        {/* Module bar */}
+                        <div style={{ height: '8px', background: '#e2e8f0', borderRadius: '999px', overflow: 'hidden', marginBottom: '14px' }}>
+                          <div style={{
+                            height: '100%',
+                            width: `${Math.round((modCompletedLessons.length / Math.max(1, modLessons.length)) * 100)}%`,
+                            background: isEntireModuleDone ? '#16a34a' : color,
+                            transition: 'width 0.3s ease',
+                          }} />
+                        </div>
+
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
+                          {modLessons.map((ml) => {
+                            const mlProg = progress.lessons[ml.slug];
+                            const mlDoneCount = ml.slug === lessonSlug ? completedCount : (mlProg?.completedTopics?.length || 0);
+                            const mlDone = ml.slug === lessonSlug
+                              ? isLessonComplete
+                              : !!(mlProg?.completed || (ml.totalTopics > 0 && mlDoneCount >= ml.totalTopics));
+
+                            return (
+                              <Link
+                                key={ml.slug}
+                                href={ml.firstTopicSlug ? `/lessons/${ml.slug}/${ml.firstTopicSlug}` : `/lessons/${ml.slug}`}
+                                style={{
+                                  display: 'flex',
+                                  alignItems: 'center',
+                                  justifyContent: 'space-between',
+                                  gap: '10px',
+                                  padding: '9px 12px',
+                                  borderRadius: '8px',
+                                  background: '#ffffff',
+                                  border: `1px solid ${mlDone ? '#86efac' : ml.slug === lessonSlug ? color : '#e2e8f0'}`,
+                                  textDecoration: 'none',
+                                }}
+                              >
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
+                                  <span style={{
+                                    width: 20,
+                                    height: 20,
+                                    borderRadius: '50%',
+                                    background: mlDone ? '#16a34a' : '#e2e8f0',
+                                    color: mlDone ? '#ffffff' : '#475569',
+                                    fontSize: '11px',
+                                    fontWeight: 800,
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    flexShrink: 0,
+                                  }}>
+                                    {mlDone ? '✓' : ml.id}
+                                  </span>
+                                  <span style={{ fontSize: '13px', fontWeight: 700, color: '#0f172a', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                                    Lesson {String(ml.id).padStart(2, '0')}: {ml.title}
+                                  </span>
+                                </div>
+                                <span style={{ fontSize: '11px', fontWeight: 700, color: mlDone ? '#16a34a' : '#64748b', flexShrink: 0 }}>
+                                  {mlDone ? '✓ Done' : `${Math.min(mlDoneCount, ml.totalTopics)}/${ml.totalTopics}`}
+                                </span>
+                              </Link>
+                            );
+                          })}
+                        </div>
+                      </div>
+
+                      <div style={{ fontSize: '12px', color: '#64748b', marginTop: '12px', paddingTop: '10px', borderTop: '1px solid #e2e8f0' }}>
+                        {isEntireModuleDone
+                          ? `✓ ${moduleInfo.shortLabel} is 100% complete!`
+                          : `${modLessons.length - modCompletedLessons.length} more lesson(s) left to complete ${moduleInfo.shortLabel}.`}
+                      </div>
+                    </div>
+                  )}
                 </div>
               </div>
             );
@@ -971,26 +1499,55 @@ export default function TopicSlideDeck({
           </div>
         </div>
 
-        <button
-          onClick={handleNext}
-          disabled={currentSlide === currentTotalSlides - 1 && (deckMode === 'chapter' || currentIndex === topics.length - 1)}
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '6px',
-            padding: '6px 14px',
-            borderRadius: '3px',
-            border: 'none',
-            background: currentSlide === currentTotalSlides - 1 && (deckMode === 'chapter' || currentIndex === topics.length - 1) ? '#cbd5e1' : color,
-            color: '#ffffff',
-            fontSize: '12.5px',
-            fontWeight: 700,
-            cursor: currentSlide === currentTotalSlides - 1 && (deckMode === 'chapter' || currentIndex === topics.length - 1) ? 'not-allowed' : 'pointer',
-          }}
-        >
-          Next
-          <IconChevronRight size={16} />
-        </button>
+        {(() => {
+          const isAtEndOfCurrentTopic = deckMode === 'topic' && currentSlide === currentTotalSlides - 1;
+          const isPreMilestoneOnLastTopic =
+            deckMode === 'topic' &&
+            currentIndex === topics.length - 1 &&
+            topicSlides[topicSlides.length - 1]?.kind === 'milestone' &&
+            currentSlide === topicSlides.length - 2;
+          const isChapterEnd = deckMode === 'chapter' && currentSlide === currentTotalSlides - 1;
+
+          let btnLabel = 'Next';
+          let btnBg = color;
+          if (isChapterEnd) {
+            btnBg = '#cbd5e1';
+          } else if (isPreMilestoneOnLastTopic) {
+            btnLabel = narrow ? 'Finish' : '🏁 Finish Lesson';
+            btnBg = '#16a34a';
+          } else if (isAtEndOfCurrentTopic && currentIndex < topics.length - 1) {
+            const nextNum = topics[currentIndex + 1].title.match(/^(\d+\.\d+)/)?.[1] || `Topic ${currentIndex + 2}`;
+            btnLabel = narrow ? `Next ${nextNum}` : `✓ Done · Next: ${nextNum}`;
+            btnBg = '#16a34a';
+          } else if (isAtEndOfCurrentTopic && currentIndex === topics.length - 1) {
+            btnLabel = nextLesson ? (narrow ? `Lesson ${nextLesson.id}` : `Next: Lesson ${String(nextLesson.id).padStart(2, '0')}`) : 'Overview';
+            btnBg = '#16a34a';
+          }
+
+          return (
+            <button
+              onClick={handleNext}
+              disabled={isChapterEnd}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: '6px',
+                padding: '6px 14px',
+                borderRadius: '4px',
+                border: 'none',
+                background: btnBg,
+                color: '#ffffff',
+                fontSize: '12.5px',
+                fontWeight: 700,
+                cursor: isChapterEnd ? 'not-allowed' : 'pointer',
+                transition: 'background 0.15s ease',
+              }}
+            >
+              {btnLabel}
+              <IconChevronRight size={16} />
+            </button>
+          );
+        })()}
       </div>
 
       {/* Progress bar: always visible, also when the controls are hidden */}

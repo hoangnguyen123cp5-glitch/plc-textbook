@@ -1,12 +1,14 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { getLessonBySlug, lessons } from '@/lib/lessons';
+import { getModuleForLessonId } from '@/lib/progress';
 import { lessonContent } from '@/data/lesson-content';
 import LessonMathBlock from '@/components/ui/LessonMathBlock';
 import LessonDownloads from '@/components/content/LessonDownloads';
 import LessonVideo from '@/components/content/LessonVideo';
 import LessonAnimationWrapper from '@/components/animations/LessonAnimationWrapper';
 import LessonPaginatedPresentation from '@/components/content/LessonPaginatedPresentation';
+import LessonTopicsTracker, { LessonHeroLaunchCard } from '@/components/content/LessonTopicsTracker';
 
 function getCategoryColor(id: number) {
   if (id <= 3)  return '#1a3a6b';
@@ -30,6 +32,24 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
   const nextLesson = lessons.find(l => l.id === lesson.id + 1);
   const c = lessonContent[lesson.slug];
   const firstTopicSlug = lesson.topics[0]?.slug;
+  const currentModule = getModuleForLessonId(lesson.id);
+  const moduleLessons = lessons
+    .filter((l) => (currentModule.lessonIds as readonly number[]).includes(l.id))
+    .map((l) => ({
+      id: l.id,
+      slug: l.slug,
+      title: l.title,
+      totalTopics: l.totalTopics,
+      firstTopicSlug: l.topics[0]?.slug,
+    }));
+  const nextLessonSummary = nextLesson
+    ? {
+        id: nextLesson.id,
+        slug: nextLesson.slug,
+        title: nextLesson.title,
+        firstTopicSlug: nextLesson.topics[0]?.slug,
+      }
+    : undefined;
 
   if (slug === '10-closed-loop-pid') {
     return (
@@ -45,12 +65,14 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
   return (
     <div style={{ maxWidth: '1100px', margin: '0 auto', paddingBottom: '60px' }}>
       {/* Breadcrumb */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '20px', fontSize: '13px', color: '#64748b' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '20px', fontSize: '13px', color: '#64748b', flexWrap: 'wrap' }}>
         <Link href="/lessons" style={{ color: '#64748b', textDecoration: 'none', fontWeight: 500 }} className="nav-link">
           Course lessons
         </Link>
         <span>/</span>
-        <span style={{ color: '#0f172a', fontWeight: 600 }}>Lesson {lesson.id}</span>
+        <span style={{ color: color, fontWeight: 700 }}>{currentModule.label}</span>
+        <span>/</span>
+        <span style={{ color: '#0f172a', fontWeight: 600 }}>Lesson {String(lesson.id).padStart(2, '0')}</span>
       </div>
 
       {/* Hero Presentation Header */}
@@ -82,50 +104,17 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
             </p>
           </div>
 
-          {/* Quick Launch CTA Card */}
+          {/* Quick Launch CTA Card (Live Progress Aware) */}
           {firstTopicSlug && (
-            <div style={{
-              background: '#f8fafc',
-              border: `1.5px solid ${color}40`,
-              borderRadius: '12px',
-              padding: '20px 24px',
-              minWidth: '280px',
-              maxWidth: '340px',
-              flex: '1',
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'center',
-            }}>
-              <div style={{ fontSize: '11px', fontWeight: 800, color: color, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '6px' }}>
-                Lecture slides
-              </div>
-              <div style={{ fontSize: '13px', color: '#334155', marginBottom: '14px', lineHeight: 1.5 }}>
-                Slides with key points, diagrams and a quick check for each topic.
-              </div>
-              <Link
-                href={`/lessons/${lesson.slug}/${firstTopicSlug}`}
-                style={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  gap: '8px',
-                  background: color,
-                  color: '#ffffff',
-                  fontWeight: 700,
-                  fontSize: '14px',
-                  padding: '12px 18px',
-                  borderRadius: '8px',
-                  textDecoration: 'none',
-                  boxShadow: `0 4px 12px ${color}33`,
-                  transition: 'all 0.2s',
-                }}
-              >
-                <span>▶ Start with slide 1</span>
-                <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
-                </svg>
-              </Link>
-            </div>
+            <LessonHeroLaunchCard
+              lessonId={lesson.id}
+              lessonSlug={lesson.slug}
+              color={color}
+              topics={lesson.topics}
+              moduleShortLabel={currentModule.shortLabel}
+              moduleLessons={moduleLessons}
+              nextLesson={nextLessonSummary}
+            />
           )}
         </div>
 
@@ -228,89 +217,18 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
         )}
       </div>
 
-      {/* Topics in this Lesson (Slide Decks Directory) */}
-      <div style={{ marginBottom: '32px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px', flexWrap: 'wrap', gap: '10px' }}>
-          <div>
-            <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0f172a', margin: '0 0 4px 0' }}>
-              Topics
-            </h2>
-            <p style={{ fontSize: '13px', color: '#64748b', margin: 0 }}>
-              Each topic has its own slide deck: key points, diagrams and a quick check.
-            </p>
-          </div>
-          {firstTopicSlug && (
-            <Link
-              href={`/lessons/${lesson.slug}/${firstTopicSlug}`}
-              style={{
-                fontSize: '12.5px',
-                fontWeight: 700,
-                color: color,
-                textDecoration: 'none',
-                display: 'flex',
-                alignItems: 'center',
-                gap: '4px',
-              }}
-            >
-              <span>View all slides</span>
-              <span>➔</span>
-            </Link>
-          )}
-        </div>
-
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '14px' }}>
-          {lesson.topics.map((topic, i) => (
-            <Link
-              key={topic.slug}
-              href={`/lessons/${lesson.slug}/${topic.slug}`}
-              style={{
-                background: '#ffffff',
-                border: '1px solid #e2e8f0',
-                borderRadius: '12px',
-                padding: '18px 20px',
-                textDecoration: 'none',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-                transition: 'all 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
-                boxShadow: '0 2px 4px rgba(0,0,0,0.02)',
-              }}
-              className="topic-card-hover"
-            >
-              <div>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
-                  <span style={{
-                    fontSize: '11px',
-                    fontWeight: 800,
-                    color: color,
-                    background: `${color}14`,
-                    padding: '3px 8px',
-                    borderRadius: '6px',
-                  }}>
-                    TOPIC {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <span style={{ fontSize: '11.5px', color: '#64748b', fontWeight: 600 }}>
-                    ⏱️ ~{topic.durationMinutes} min
-                  </span>
-                </div>
-                <h3 style={{ fontSize: '15px', fontWeight: 700, color: '#0f172a', margin: '0 0 10px 0', lineHeight: 1.4 }}>
-                  {topic.title}
-                </h3>
-              </div>
-
-              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '12px', borderTop: '1px solid #f1f5f9' }}>
-                <span style={{ fontSize: '11px', color: '#16a34a', fontWeight: 600, display: 'flex', alignItems: 'center', gap: '4px' }}>
-                  <span>✓</span> Slides & quick check
-                </span>
-                <span style={{ fontSize: '12px', fontWeight: 700, color: color, display: 'flex', alignItems: 'center', gap: '4px' }}>
-                  <span>Open</span>
-                  <span>➔</span>
-                </span>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </div>
+      {/* Topics in this Lesson (Live Progress Tracker & Continuous Flow Directory) */}
+      <LessonTopicsTracker
+        lessonId={lesson.id}
+        lessonSlug={lesson.slug}
+        lessonTitle={lesson.title}
+        color={color}
+        topics={lesson.topics}
+        moduleLabel={currentModule.label}
+        moduleShortLabel={currentModule.shortLabel}
+        moduleLessons={moduleLessons}
+        nextLesson={nextLessonSummary}
+      />
 
       {/* Video & Software Downloads */}
       <div style={{ marginBottom: '28px' }}>

@@ -3,19 +3,69 @@ import { ProgressData, LessonProgress, defaultProgress } from '@/types/progress'
 const STORAGE_KEY = 'plc-textbook-progress';
 
 export function getProgress(): ProgressData {
-  if (typeof window === 'undefined') return defaultProgress;
+  // Always return a fresh copy: callers mutate the result before saving it,
+  // and the shared defaultProgress must stay empty.
+  if (typeof window === 'undefined') return structuredClone(defaultProgress);
   try {
     const stored = localStorage.getItem(STORAGE_KEY);
-    if (!stored) return defaultProgress;
+    if (!stored) return structuredClone(defaultProgress);
     return JSON.parse(stored) as ProgressData;
   } catch {
-    return defaultProgress;
+    return structuredClone(defaultProgress);
   }
 }
+
+export const COURSE_MODULES = [
+  { id: 1, label: 'Module 1 — Foundation', shortLabel: 'Module 1', lessonIds: [1, 2, 3], color: '#1a3a6b', bg: '#f0f4ff' },
+  { id: 2, label: 'Module 2 — Programming', shortLabel: 'Module 2', lessonIds: [4, 5, 6, 7], color: '#c9a227', bg: '#fffbeb' },
+  { id: 3, label: 'Module 3 — Signals & Control', shortLabel: 'Module 3', lessonIds: [8, 9, 10], color: '#dc2626', bg: '#fff5f5' },
+  { id: 4, label: 'Module 4 — Networks & HMI', shortLabel: 'Module 4', lessonIds: [11, 12, 13, 14], color: '#7c3aed', bg: '#faf5ff' },
+  { id: 5, label: 'Module 5 — Capstone', shortLabel: 'Module 5', lessonIds: [15], color: '#16a34a', bg: '#f0fdf4' },
+] as const;
+
+export function getModuleForLessonId(lessonId: number) {
+  return COURSE_MODULES.find((m) => (m.lessonIds as readonly number[]).includes(lessonId)) || COURSE_MODULES[0];
+}
+
+export const PROGRESS_UPDATED_EVENT = 'plc-progress-updated';
 
 export function saveProgress(data: ProgressData): void {
   if (typeof window === 'undefined') return;
   localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  window.dispatchEvent(new CustomEvent(PROGRESS_UPDATED_EVENT));
+}
+
+export function subscribeProgress(onChange: () => void): () => void {
+  if (typeof window === 'undefined') return () => {};
+  const handler = () => onChange();
+  window.addEventListener(PROGRESS_UPDATED_EVENT, handler);
+  window.addEventListener('storage', handler);
+  return () => {
+    window.removeEventListener(PROGRESS_UPDATED_EVENT, handler);
+    window.removeEventListener('storage', handler);
+  };
+}
+
+export function markLessonComplete(lessonSlug: string, allTopicSlugs: string[] = []): void {
+  const progress = getProgress();
+  if (!progress.lessons[lessonSlug]) {
+    progress.lessons[lessonSlug] = {
+      completed: false,
+      completedTopics: [],
+      quizScore: null,
+      quizTotal: null,
+      lastVisited: new Date().toISOString(),
+      timeSpentMinutes: 0,
+    };
+  }
+  const lesson = progress.lessons[lessonSlug];
+  for (const ts of allTopicSlugs) {
+    if (!lesson.completedTopics.includes(ts)) lesson.completedTopics.push(ts);
+  }
+  lesson.completed = true;
+  lesson.lastVisited = new Date().toISOString();
+  recalculateOverall(progress);
+  saveProgress(progress);
 }
 
 export function getLessonProgress(lessonSlug: string): LessonProgress {
