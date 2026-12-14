@@ -1479,39 +1479,6 @@ export default function TopicSlideDeck({
           Previous
         </button>
 
-        {/* Số slide / tiến độ */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontFamily: 'Consolas, monospace', fontSize: '13px', color: '#475569' }}>
-          {deckMode === 'topic' && !narrow && (
-            <span style={{ fontWeight: 700, color: '#0f172a' }}>
-              Topic {currentIndex + 1}/{topics.length}
-            </span>
-          )}
-          {deckMode === 'topic' && !narrow && <span>·</span>}
-          <span>Slide</span>
-          <span style={{ fontWeight: 700, color: '#0f172a' }}>
-            {String(currentSlide + 1).padStart(2, '0')}
-          </span>
-          <span>/</span>
-          <span>{String(currentTotalSlides).padStart(2, '0')}</span>
-
-          <div style={{ display: narrow ? 'none' : 'flex', gap: '4px', marginLeft: '8px' }}>
-            {Array.from({ length: currentTotalSlides }).map((_, i) => (
-              <span
-                key={i}
-                onClick={() => setCurrentSlide(i)}
-                style={{
-                  width: i === currentSlide ? 16 : 6,
-                  height: 6,
-                  borderRadius: 3,
-                  background: i === currentSlide ? color : '#cbd5e1',
-                  cursor: 'pointer',
-                  transition: 'all 0.2s ease',
-                }}
-              />
-            ))}
-          </div>
-        </div>
-
         {(() => {
           const isAtEndOfCurrentTopic = deckMode === 'topic' && currentSlide === currentTotalSlides - 1;
           const isPreMilestoneOnLastTopic =

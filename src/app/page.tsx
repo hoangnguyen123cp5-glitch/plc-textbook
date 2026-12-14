@@ -40,15 +40,6 @@ export default function Home() {
       <section style={{ paddingTop: '110px', paddingBottom: '72px' }}>
         <div style={{ maxWidth: '860px', margin: '0 auto', padding: '0 24px', textAlign: 'center' }}>
 
-          {/* Badges */}
-          <div className="animate-fade-up" style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '24px', justifyContent: 'center' }}>
-            <span className="tag" style={{ borderColor: '#1a3a6b33', color: '#1a3a6b' }}>
-              <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#16a34a', display: 'inline-block' }} />
-              VNU-IS · International School
-            </span>
-            <span className="tag">Siemens S7-1200/1500 · TIA Portal V19</span>
-          </div>
-
           {/* Heading */}
           <h1 className="anim-d1" style={{
             fontSize: 'clamp(2.75rem, 6vw, 5.5rem)',
@@ -83,7 +74,7 @@ export default function Home() {
           }}>
             {[
               { n: '15',            label: 'Lessons' },
-              { n: `${totalTopics}+`, label: 'Video Topics' },
+              { n: `${totalTopics}`, label: 'Topics' },
               { n: `${hours}h`,     label: 'Content' },
               { n: '6',             label: 'Lab Sessions' },
             ].map((s, i) => (
@@ -99,43 +90,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── COURSE PREVIEW ── */}
-      <section style={{ background: '#fafafa', borderTop: '1px solid #f0f0f0', padding: '72px 24px' }}>
-        <div style={{ maxWidth: '860px', margin: '0 auto' }}>
-          <p style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.1em', color: '#a3a3a3', textTransform: 'uppercase', marginBottom: '12px' }}>
-            Course Highlights
-          </p>
-          <h2 style={{ fontSize: 'clamp(1.4rem, 3vw, 2rem)', fontWeight: 800, letterSpacing: '-0.03em', color: '#0a0a0a', marginBottom: '28px', lineHeight: 1.2 }}>
-            What You Will Master
-          </h2>
-
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: '16px' }}>
-            {[
-              { icon: '🏭', title: 'Industrial Hardware', desc: 'S7-1200/1500 CPUs, digital & analog I/O modules, PROFINET wiring, and 24VDC power budgeting' },
-              { icon: '⚡', title: 'Ladder & SCL Programming', desc: 'Binary logic, timers, counters, data types, PID control, and IEC 61131-3 structured text' },
-              { icon: '📊', title: 'Analog & Motion Control', desc: '4–20mA signal conditioning, NORM_X/SCALE_X, high-speed counters, PWM, and PLCopen motion' },
-              { icon: '🌐', title: 'Networks & Diagnostics', desc: 'PROFINET/PROFIBUS, Modbus RTU, watch tables, diagnostic buffer, and HMI/SCADA integration' },
-              { icon: '🛠️', title: 'TIA Portal Mastery', desc: 'Project setup, hardware configuration, online debugging, PID commissioning, and system migration' },
-              { icon: '🏆', title: 'Capstone Integration', desc: 'Full automation stack: PLC + HMI + SCADA with a real-world blending plant case study' },
-            ].map((item) => (
-              <div key={item.title} style={{
-                padding: '20px',
-                background: '#ffffff',
-                border: '1px solid #e5e5e5',
-                borderRadius: '10px',
-                display: 'flex',
-                flexDirection: 'column',
-                gap: '8px',
-              }}>
-                <span style={{ fontSize: '24px' }}>{item.icon}</span>
-                <h3 style={{ fontSize: '14px', fontWeight: 700, color: '#0a0a0a', margin: 0 }}>{item.title}</h3>
-                <p style={{ fontSize: '13px', color: '#737373', lineHeight: 1.6, margin: 0 }}>{item.desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ── CURRICULUM ── */}
       <section style={{ padding: '72px 24px', borderTop: '1px solid #f0f0f0' }}>
         <div style={{ maxWidth: '860px', margin: '0 auto' }}>
@@ -145,7 +99,7 @@ export default function Home() {
                 Full Curriculum
               </p>
               <h2 style={{ fontSize: 'clamp(1.4rem, 3vw, 2rem)', fontWeight: 800, letterSpacing: '-0.03em', color: '#0a0a0a', lineHeight: 1.1 }}>
-                15 Lessons · {totalTopics}+ Topics
+                15 Lessons · {totalTopics} Topics
               </h2>
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', maxWidth: '340px', justifyContent: 'flex-end' }}>
