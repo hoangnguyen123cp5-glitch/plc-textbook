@@ -355,13 +355,14 @@ export default function TopicSlideDeck({
   }, [currentIndex, activeKind]);
 
   // Fit the deck to the space under the site header, and switch to a stacked layout on narrow screens.
-  const [fit, setFit] = useState({ top: 64, narrow: false });
+  const [fit, setFit] = useState({ top: 64, narrow: false, wide: true });
   useEffect(() => {
     const measure = () => {
       const el = slideRef.current;
       const top = el ? Math.max(0, Math.round(el.getBoundingClientRect().top + window.scrollY)) : 64;
       const narrow = window.innerWidth < 760;
-      setFit(f => (f.top === top && f.narrow === narrow ? f : { top, narrow }));
+      const wide = window.innerWidth >= 1240;
+      setFit(f => (f.top === top && f.narrow === narrow && f.wide === wide ? f : { top, narrow, wide }));
     };
     const id = window.requestAnimationFrame(measure);
     window.addEventListener('resize', measure);
@@ -369,158 +370,11 @@ export default function TopicSlideDeck({
   }, []);
   const narrow = fit.narrow;
 
-  return (
-    <div
-      ref={slideRef}
-      onMouseMove={showControlsTemporarily}
-      style={{
-        width: '100%',
-        height: isFullscreen ? '100vh' : `calc(100dvh - ${fit.top}px)`,
-        minHeight: narrow ? '480px' : '560px',
-        background: '#ffffff',
-        display: 'flex',
-        flexDirection: 'column',
-        position: 'relative',
-        overflow: 'hidden',
-        fontFamily: 'Be Vietnam Pro, system-ui, -apple-system, sans-serif',
-      }}
-    >
-      {/* ── 1. THANH CÔNG CỤ TRÊN (ENGINEERING TOOLBAR) ── */}
-      <div style={{
-        height: '46px',
-        borderBottom: '1px solid #cbd5e1',
-        background: '#f8fafc',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        padding: narrow ? '0 8px' : '0 18px',
-        gap: '8px',
-        fontSize: '13px',
-        color: '#334155',
-        flexShrink: 0,
-        zIndex: 20,
-      }}>
-        <div style={{ display: narrow ? 'none' : 'flex', alignItems: 'center', gap: '12px', minWidth: 0, overflow: 'hidden', whiteSpace: 'nowrap' }}>
-          <span style={{ fontFamily: 'Consolas, monospace', fontWeight: 700, color: '#0072BD', fontSize: '12px' }}>
-            {courseCode}
-          </span>
-          <span style={{ color: '#94a3b8' }}>/</span>
-          <span style={{ fontWeight: 600, color: '#0f172a' }}>
-            {lessonTitle}
-          </span>
-          <span style={{ color: '#94a3b8' }}>—</span>
-          <span style={{ color: '#475569' }}>
-            {deckMode === 'topic' ? topicContent.title : 'Lesson overview'}
-          </span>
-        </div>
-
-        <div style={{ display: 'flex', alignItems: 'center', gap: narrow ? '5px' : '8px', flexShrink: 0, marginLeft: narrow ? 'auto' : undefined, marginRight: narrow ? 'auto' : undefined }}>
-          {/* Chuyển chế độ: Chuyên đề / Toàn chương */}
-          <div style={{ display: 'flex', background: '#e2e8f0', borderRadius: '4px', padding: '2px', gap: '2px' }}>
-            <button
-              onClick={() => { setDeckMode('topic'); setCurrentSlide(0); }}
-              style={{
-                padding: '4px 10px',
-                borderRadius: '3px',
-                border: 'none',
-                background: deckMode === 'topic' ? '#ffffff' : 'transparent',
-                color: deckMode === 'topic' ? '#0072BD' : '#64748b',
-                fontWeight: deckMode === 'topic' ? 700 : 500,
-                fontSize: '12px',
-                cursor: 'pointer',
-              }}
-            >
-              {narrow ? 'Topic' : `Topic (${topicSlides.length} slides)`}
-            </button>
-            <button
-              onClick={() => { setDeckMode('chapter'); setCurrentSlide(0); }}
-              style={{
-                padding: '4px 10px',
-                borderRadius: '3px',
-                border: 'none',
-                background: deckMode === 'chapter' ? '#ffffff' : 'transparent',
-                color: deckMode === 'chapter' ? '#0072BD' : '#64748b',
-                fontWeight: deckMode === 'chapter' ? 700 : 500,
-                fontSize: '12px',
-                cursor: 'pointer',
-              }}
-            >
-              {narrow ? 'Lesson' : `Lesson (${totalChapterSlides} slides)`}
-            </button>
-          </div>
-
-          <button
-            onClick={() => setNotesOpen(prev => !prev)}
-            style={{
-              padding: '4px 10px',
-              borderRadius: '3px',
-              border: '1px solid #cbd5e1',
-              background: notesOpen ? '#eff6ff' : '#ffffff',
-              color: notesOpen ? '#0072BD' : '#475569',
-              fontSize: '12px',
-              fontWeight: 600,
-              cursor: 'pointer',
-            }}
-            title="Show or hide speaker notes (N)"
-          >
-            {narrow ? 'Notes' : 'Notes (N)'}
-          </button>
-
-          <button
-            onClick={() => setDrawerOpen(true)}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '4px',
-              padding: '4px 10px',
-              borderRadius: '3px',
-              border: '1px solid #cbd5e1',
-              background: '#ffffff',
-              color: '#475569',
-              fontSize: '12px',
-              fontWeight: 600,
-              cursor: 'pointer',
-            }}
-          >
-            <IconList size={14} />
-            Contents
-          </button>
-
-          <button
-            onClick={toggleFullscreen}
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: '4px',
-              padding: '4px 8px',
-              borderRadius: '3px',
-              border: '1px solid #cbd5e1',
-              background: '#ffffff',
-              color: '#475569',
-              cursor: 'pointer',
-            }}
-            title={isFullscreen ? 'Exit full screen' : 'Full screen (F)'}
-          >
-            {isFullscreen ? <IconMinimize2 size={14} /> : <IconMaximize2 size={14} />}
-          </button>
-        </div>
-      </div>
-
-      {/* ── 1B. THANH LỘ TRÌNH XUYÊN SUỐT (CONTINUOUS LESSON & MODULE STEPPER) ── */}
-      {deckMode === 'topic' && topics.length > 0 && (
-        <div style={{
-          minHeight: '38px',
-          background: isLessonComplete ? '#f0fdf4' : '#ffffff',
-          borderBottom: `1px solid ${isLessonComplete ? '#bbf7d0' : '#e2e8f0'}`,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          padding: narrow ? '4px 8px' : '4px 18px',
-          gap: '10px',
-          flexShrink: 0,
-          zIndex: 19,
-        }}>
-          {/* Stepper pills */}
+  // Topic mode on wide screens (>= 1240px, enough for the 9-topic Lesson 1): the stepper replaces the breadcrumb inside the toolbar
+  // (module chip = course/lesson, current pill = topic title), so there is one bar, not two.
+  // Narrower screens keep the stepper on its own row, where it has room.
+  const inlineStepper = deckMode === 'topic' && topics.length > 0 && fit.wide;
+  const stepperPills = (
           <div ref={stepperRef} style={{
             position: 'relative',
             display: 'flex',
@@ -535,7 +389,7 @@ export default function TopicSlideDeck({
             {moduleInfo && !narrow && (
               <Link
                 href={`/lessons/${lessonSlug}`}
-                title="Back to Lesson Overview"
+                title={`${courseCode} · ${lessonTitle} — back to lesson overview`}
                 style={{
                   fontSize: '10.5px',
                   fontWeight: 800,
@@ -565,7 +419,7 @@ export default function TopicSlideDeck({
                 <React.Fragment key={t.slug}>
                   {idx > 0 && (
                     <span style={{
-                      width: '10px',
+                      width: '6px',
                       height: '2px',
                       background: isDone ? '#86efac' : '#e2e8f0',
                       flexShrink: 0,
@@ -610,10 +464,10 @@ export default function TopicSlideDeck({
                       transition: 'all 0.15s ease',
                     }}
                   >
-                    <span>{isDone && !isCurr ? '✓' : isCurr ? '●' : '○'}</span>
+                    {(isDone || isCurr) && <span>{isCurr ? '●' : '✓'}</span>}
                     <span>{shortNum}</span>
                     {isCurr && !narrow && (
-                      <span style={{ maxWidth: '170px', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                      <span style={{ maxWidth: inlineStepper ? '130px' : '170px', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                         {cleanTitle}
                       </span>
                     )}
@@ -623,7 +477,7 @@ export default function TopicSlideDeck({
             })}
 
             {/* Final Milestone Pill */}
-            <span style={{ width: '10px', height: '2px', background: isLessonComplete ? '#16a34a' : '#e2e8f0', flexShrink: 0 }} />
+            <span style={{ width: '6px', height: '2px', background: isLessonComplete ? '#16a34a' : '#e2e8f0', flexShrink: 0 }} />
             <button
               onClick={() => {
                 if (currentIndex === topics.length - 1) {
@@ -655,9 +509,168 @@ export default function TopicSlideDeck({
               }}
             >
               <span>🏁</span>
-              {!narrow && <span>{isLessonComplete ? 'Lesson Done' : 'Finish'}</span>}
+              {!narrow && <span>{isLessonComplete ? 'Lesson Done' : inlineStepper ? `Finish · ${completedCount}/${topics.length}` : 'Finish'}</span>}
             </button>
           </div>
+  );
+
+  return (
+    <div
+      ref={slideRef}
+      onMouseMove={showControlsTemporarily}
+      style={{
+        width: '100%',
+        height: isFullscreen ? '100vh' : `calc(100dvh - ${fit.top}px)`,
+        minHeight: narrow ? '480px' : '560px',
+        background: '#ffffff',
+        display: 'flex',
+        flexDirection: 'column',
+        position: 'relative',
+        overflow: 'hidden',
+        fontFamily: 'Be Vietnam Pro, system-ui, -apple-system, sans-serif',
+      }}
+    >
+      {/* ── 1. THANH CÔNG CỤ TRÊN (ENGINEERING TOOLBAR) ── */}
+      <div style={{
+        height: '46px',
+        borderBottom: '1px solid #cbd5e1',
+        background: '#f8fafc',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        padding: narrow ? '0 8px' : '0 18px',
+        gap: '8px',
+        fontSize: '13px',
+        color: '#334155',
+        flexShrink: 0,
+        zIndex: 20,
+      }}>
+        {inlineStepper ? stepperPills : !narrow && deckMode === 'topic' && topics.length > 0 ? (
+          // Stepper sits on its own row below, and it already names the module, lesson and topic.
+          <div style={{ flex: 1 }} />
+        ) : (
+        <div style={{ display: narrow ? 'none' : 'flex', alignItems: 'center', gap: '12px', minWidth: 0, overflow: 'hidden', whiteSpace: 'nowrap' }}>
+          <span style={{ fontFamily: 'Consolas, monospace', fontWeight: 700, color: '#0072BD', fontSize: '12px' }}>
+            {courseCode}
+          </span>
+          <span style={{ color: '#94a3b8' }}>/</span>
+          <span style={{ fontWeight: 600, color: '#0f172a' }}>
+            {lessonTitle}
+          </span>
+          <span style={{ color: '#94a3b8' }}>—</span>
+          <span style={{ color: '#475569' }}>
+            {deckMode === 'topic' ? topicContent.title : 'Lesson overview'}
+          </span>
+        </div>
+        )}
+
+        <div style={{ display: 'flex', alignItems: 'center', gap: narrow ? '5px' : '8px', flexShrink: 0, marginLeft: narrow ? 'auto' : undefined, marginRight: narrow ? 'auto' : undefined }}>
+          {/* Chuyển chế độ: Chuyên đề / Toàn chương */}
+          <div style={{ display: 'flex', background: '#e2e8f0', borderRadius: '4px', padding: '2px', gap: '2px' }}>
+            <button
+              onClick={() => { setDeckMode('topic'); setCurrentSlide(0); }}
+              style={{
+                padding: '4px 10px',
+                borderRadius: '3px',
+                border: 'none',
+                background: deckMode === 'topic' ? '#ffffff' : 'transparent',
+                color: deckMode === 'topic' ? '#0072BD' : '#64748b',
+                fontWeight: deckMode === 'topic' ? 700 : 500,
+                fontSize: '12px',
+                cursor: 'pointer',
+              }}
+            >
+              {narrow ? 'Topic' : inlineStepper ? `Topic (${topicSlides.length})` : `Topic (${topicSlides.length} slides)`}
+            </button>
+            <button
+              onClick={() => { setDeckMode('chapter'); setCurrentSlide(0); }}
+              style={{
+                padding: '4px 10px',
+                borderRadius: '3px',
+                border: 'none',
+                background: deckMode === 'chapter' ? '#ffffff' : 'transparent',
+                color: deckMode === 'chapter' ? '#0072BD' : '#64748b',
+                fontWeight: deckMode === 'chapter' ? 700 : 500,
+                fontSize: '12px',
+                cursor: 'pointer',
+              }}
+            >
+              {narrow ? 'Lesson' : inlineStepper ? `Lesson (${totalChapterSlides})` : `Lesson (${totalChapterSlides} slides)`}
+            </button>
+          </div>
+
+          <button
+            onClick={() => setNotesOpen(prev => !prev)}
+            style={{
+              padding: '4px 10px',
+              borderRadius: '3px',
+              border: '1px solid #cbd5e1',
+              background: notesOpen ? '#eff6ff' : '#ffffff',
+              color: notesOpen ? '#0072BD' : '#475569',
+              fontSize: '12px',
+              fontWeight: 600,
+              cursor: 'pointer',
+            }}
+            title="Show or hide speaker notes (N)"
+          >
+            {narrow || inlineStepper ? 'Notes' : 'Notes (N)'}
+          </button>
+
+          <button
+            onClick={() => setDrawerOpen(true)}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '4px',
+              padding: '4px 10px',
+              borderRadius: '3px',
+              border: '1px solid #cbd5e1',
+              background: '#ffffff',
+              color: '#475569',
+              fontSize: '12px',
+              fontWeight: 600,
+              cursor: 'pointer',
+            }}
+          >
+            <IconList size={14} />
+            Contents
+          </button>
+
+          <button
+            onClick={toggleFullscreen}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: '4px',
+              padding: '4px 8px',
+              borderRadius: '3px',
+              border: '1px solid #cbd5e1',
+              background: '#ffffff',
+              color: '#475569',
+              cursor: 'pointer',
+            }}
+            title={isFullscreen ? 'Exit full screen' : 'Full screen (F)'}
+          >
+            {isFullscreen ? <IconMinimize2 size={14} /> : <IconMaximize2 size={14} />}
+          </button>
+        </div>
+      </div>
+
+      {/* ── 1B. Hàng lộ trình riêng chỉ dùng trên màn hình hẹp; màn rộng thì stepper nằm ngay trong thanh công cụ ── */}
+      {deckMode === 'topic' && topics.length > 0 && !inlineStepper && (
+        <div style={{
+          minHeight: '38px',
+          background: isLessonComplete ? '#f0fdf4' : '#ffffff',
+          borderBottom: `1px solid ${isLessonComplete ? '#bbf7d0' : '#e2e8f0'}`,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          padding: narrow ? '4px 8px' : '4px 18px',
+          gap: '10px',
+          flexShrink: 0,
+          zIndex: 19,
+        }}>
+          {stepperPills}
 
           {/* Right Live Completion Badge */}
           <div style={{
