@@ -45,7 +45,7 @@ export default function LessonAnimationWrapper({ slug }: { slug: string }) {
   return (
     <div style={{ marginBottom: '28px' }}>
       <p style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.1em', color: '#a3a3a3', textTransform: 'uppercase', marginBottom: '12px' }}>
-        🎬 Interactive Demo
+        Interactive Demo
       </p>
       {anim}
     </div>

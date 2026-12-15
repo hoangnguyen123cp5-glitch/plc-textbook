@@ -84,8 +84,7 @@ export default function PLCBrandTranslator() {
     }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px', flexWrap: 'wrap', gap: '8px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <span style={{ fontSize: '18px' }}>🌏</span>
-          <h4 style={{ margin: 0, fontSize: '14px', fontWeight: 700, color: '#0f172a' }}>
+                    <h4 style={{ margin: 0, fontSize: '14px', fontWeight: 700, color: '#0f172a' }}>
             Multi-Brand PLC Syntax & Addressing Cross-Translator
           </h4>
         </div>
@@ -159,7 +158,7 @@ export default function PLCBrandTranslator() {
 
       {/* Engineering notes callout */}
       <div style={{ background: '#f8fafc', borderLeft: '3px solid #0284c7', padding: '10px 14px', borderRadius: '0 6px 6px 0', fontSize: '12.5px', color: '#334155', lineHeight: 1.5 }}>
-        💡 <strong>Engineering Rule:</strong> {selected.notes}
+        <strong>Engineering Rule:</strong> {selected.notes}
       </div>
     </div>
   );

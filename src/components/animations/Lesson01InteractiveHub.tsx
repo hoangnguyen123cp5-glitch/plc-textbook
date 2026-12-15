@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Lamp from '@/components/ui/Lamp';
 
 /* ═════════════════════════════════════════════════════════════════════════
    L01 — Interactive Engineering Hub: Programmable Control Fundamentals
@@ -47,7 +48,7 @@ export default function Lesson01InteractiveHub() {
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              <span>🔄</span> Scan Cycle
+              Scan Cycle
             </button>
             <button
               onClick={() => setActiveTab('loop')}
@@ -57,7 +58,7 @@ export default function Lesson01InteractiveHub() {
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              <span>🔁</span> Open vs Closed Loop
+              Open vs Closed Loop
             </button>
             <button
               onClick={() => setActiveTab('relay')}
@@ -67,7 +68,7 @@ export default function Lesson01InteractiveHub() {
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              <span>⚡</span> Relay vs PLC
+              Relay vs PLC
             </button>
             <button
               onClick={() => setActiveTab('hw')}
@@ -77,7 +78,7 @@ export default function Lesson01InteractiveHub() {
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              <span>🖥️</span> Architecture & LEDs
+              Architecture & LEDs
             </button>
             <button
               onClick={() => setActiveTab('languages')}
@@ -87,7 +88,7 @@ export default function Lesson01InteractiveHub() {
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              <span>📝</span> IEC Languages
+              IEC Languages
             </button>
           </div>
         </div>
@@ -283,7 +284,7 @@ function ScanCycleSimulator() {
         <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs">
           <div className="flex items-center justify-between border-b border-slate-100 pb-2 mb-3">
             <h4 className="text-xs font-bold uppercase tracking-wider text-slate-700 m-0 flex items-center gap-1.5">
-              <span>🔌</span> 1. Field Input Devices
+              1. Field Input Devices
             </h4>
             <span className="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 rounded font-mono">
               Field Inputs
@@ -350,7 +351,7 @@ function ScanCycleSimulator() {
           <div className="mt-4 pt-3 border-t border-slate-200">
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs font-bold text-blue-700 flex items-center gap-1">
-                <span>📸</span> Process Image Input (PII Memory)
+                Process Image Input (PII Memory)
               </span>
               <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded ${phase === 0 ? 'bg-blue-600 text-white animate-pulse' : 'bg-slate-100 text-slate-600'}`}>
                 {phase === 0 ? 'Sampling Inputs' : 'Snapshot Locked'}
@@ -376,7 +377,7 @@ function ScanCycleSimulator() {
         }`}>
           <div className="flex items-center justify-between border-b border-slate-100 pb-2 mb-3">
             <h4 className="text-xs font-bold uppercase tracking-wider text-slate-700 m-0 flex items-center gap-1.5">
-              <span>🧠</span> 2. Central Processing Unit (OB1)
+              2. Central Processing Unit (OB1)
             </h4>
             <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${phase === 1 ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600'}`}>
               {phase === 1 ? 'Executing' : 'Idle'}
@@ -440,7 +441,7 @@ function ScanCycleSimulator() {
           <div className="mt-4 pt-3 border-t border-slate-200">
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs font-bold text-emerald-700 flex items-center gap-1">
-                <span>📝</span> Process Image Output (PIQ Buffer)
+                Process Image Output (PIQ Buffer)
               </span>
               <span className="text-[10px] text-slate-500">Awaiting terminal write</span>
             </div>
@@ -459,7 +460,7 @@ function ScanCycleSimulator() {
         <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs">
           <div className="flex items-center justify-between border-b border-slate-100 pb-2 mb-3">
             <h4 className="text-xs font-bold uppercase tracking-wider text-slate-700 m-0 flex items-center gap-1.5">
-              <span>💡</span> 3. Physical Actuators
+              3. Physical Actuators
             </h4>
             <span className={`text-[10px] font-bold px-2 py-0.5 rounded ${phase === 3 ? 'bg-rose-600 text-white animate-pulse' : 'bg-slate-100 text-slate-600'}`}>
               {phase === 3 ? 'Updating DO' : 'Outputs Latched'}
@@ -473,7 +474,7 @@ function ScanCycleSimulator() {
             }`}>
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <span className={`text-2xl ${physicalMotor ? 'animate-spin' : ''}`}>⚙️</span>
+                  <Lamp on={physicalMotor} color="#16a34a" size={14} />
                   <div>
                     <div className="text-xs font-bold text-slate-800">CONVEYOR MOTOR (Q0.0)</div>
                     <div className="text-[11px] text-slate-500">3-Phase 380VAC Contactor</div>
@@ -493,7 +494,7 @@ function ScanCycleSimulator() {
             }`}>
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <span className="text-2xl">{physicalAlarm ? '🚨' : '⚪'}</span>
+                  <Lamp on={physicalAlarm} color="#dc2626" size={14} />
                   <div>
                     <div className="text-xs font-bold text-slate-800">WARNING TOWER LIGHT (Q0.1)</div>
                     <div className="text-[11px] text-slate-500">24VDC Strobe & Siren</div>
@@ -509,7 +510,7 @@ function ScanCycleSimulator() {
 
             {/* Lesson Takeaway Card */}
             <div className="p-3 bg-amber-50/70 border border-amber-200 rounded-lg text-xs text-amber-900 leading-relaxed">
-              <strong className="block text-amber-950 font-bold mb-1">💡 Key Scan Cycle Takeaway:</strong>
+              <strong className="block text-amber-950 font-bold mb-1">Key Scan Cycle Takeaway:</strong>
               If you press and release the <strong>START</strong> button extremely fast while the CPU is executing Phase 2, the PLC will only catch the input when it loops back to <strong>Phase 1</strong> in the next cycle!
             </div>
           </div>
@@ -600,7 +601,7 @@ function ControlLoopSimulator() {
         {/* Setpoint & Disturbance */}
         <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs">
           <h4 className="text-xs font-bold uppercase tracking-wider text-slate-700 mb-3 flex items-center gap-1.5">
-            <span>🎯</span> Setpoint & Disturbance
+            Setpoint & Disturbance
           </h4>
 
           <div className="space-y-4">
@@ -629,7 +630,7 @@ function ControlLoopSimulator() {
                     : 'bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200'
                 }`}
               >
-                <span>{disturbance ? '❄️ OVEN DOOR OPEN (Cold Draft 12°C)' : '🚪 Oven Door Closed'}</span>
+                <span>{disturbance ? 'OVEN DOOR OPEN (Cold Draft 12°C)' : 'Oven Door Closed'}</span>
               </button>
               <p className="text-[11px] text-slate-500 mt-1">
                 Click to see how each control topology reacts when an unexpected disturbance occurs!
@@ -641,7 +642,7 @@ function ControlLoopSimulator() {
         {/* Live Gauges */}
         <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between">
           <h4 className="text-xs font-bold uppercase tracking-wider text-slate-700 mb-2 flex items-center gap-1.5">
-            <span>🌡️</span> Actual Temperature (PV)
+            Actual Temperature (PV)
           </h4>
 
           <div className="text-center my-auto py-2">
@@ -664,15 +665,15 @@ function ControlLoopSimulator() {
 
           <div className="text-[11px] text-slate-500 bg-slate-50 p-2 rounded border border-slate-100">
             {isClosedLoop
-              ? '✅ Thermocouple sensor feeds actual temperature back to the comparator.'
-              : '❌ No feedback sensor — the controller has no knowledge of actual temperature.'}
+              ? 'Thermocouple sensor feeds actual temperature back to the comparator.'
+              : 'No feedback sensor — the controller has no knowledge of actual temperature.'}
           </div>
         </div>
 
         {/* Controller Output */}
         <div className="bg-white p-4 rounded-xl border border-slate-200 shadow-xs flex flex-col justify-between">
           <h4 className="text-xs font-bold uppercase tracking-wider text-slate-700 mb-2 flex items-center gap-1.5">
-            <span>⚡</span> Heating Command (MV)
+            Heating Command (MV)
           </h4>
 
           <div className="text-center my-auto py-2">
@@ -757,7 +758,7 @@ function ControlLoopSimulator() {
             {/* Disturbance Arrow */}
             <line x1="552" y1="10" x2="552" y2="35" stroke={disturbance ? '#dc2626' : '#94a3b8'} strokeWidth="2" strokeDasharray="3 3" />
             <text x="552" y="8" fontSize="9" fontWeight="bold" textAnchor="middle" fill={disturbance ? '#dc2626' : '#64748b'}>
-              {disturbance ? '⚠️ Disturbance: Cold Draft' : 'Disturbance'}
+              {disturbance ? 'Disturbance: Cold Draft' : 'Disturbance'}
             </text>
 
             {/* Feedback Loop */}
@@ -780,7 +781,7 @@ function ControlLoopSimulator() {
                 <line x1="635" y1="135" x2="150" y2="135" stroke="#94a3b8" strokeWidth="1.5" strokeDasharray="4 4" />
                 <line x1="150" y1="135" x2="150" y2="88" stroke="#94a3b8" strokeWidth="1.5" strokeDasharray="4 4" />
                 <text x="390" y="130" fontSize="10" fontWeight="bold" fill="#dc2626" textAnchor="middle">
-                  ❌ NO FEEDBACK PATH
+                  NO FEEDBACK PATH
                 </text>
               </g>
             )}
@@ -824,7 +825,7 @@ function RelayVsPlcComparison() {
                 : 'bg-blue-600 text-white hover:bg-blue-700'
             }`}
           >
-            {requirementChanged ? '↺ Revert to Initial Spec' : '⚡ Request Engineering Change'}
+            {requirementChanged ? '↺ Revert to Initial Spec' : 'Request Engineering Change'}
           </button>
         </div>
       </div>
@@ -836,8 +837,7 @@ function RelayVsPlcComparison() {
           <div>
             <div className="flex items-center justify-between pb-3 border-b border-slate-200 mb-4">
               <div className="flex items-center gap-2">
-                <span className="text-xl">🗄️</span>
-                <div>
+                                <div>
                   <h4 className="text-sm font-bold text-slate-900 m-0">1. Hardwired Relay Cabinet</h4>
                   <span className="text-[11px] text-slate-500">Electromechanical timers & contactors</span>
                 </div>
@@ -852,7 +852,7 @@ function RelayVsPlcComparison() {
               {requirementChanged ? (
                 <div className="space-y-2 text-rose-700 bg-rose-50 p-2.5 rounded border border-rose-200 text-[11px]">
                   <div className="font-bold flex items-center gap-1.5">
-                    <span>🛑</span> MANDATORY SHUTDOWN & PHYSICAL REWIRING:
+                    MANDATORY SHUTDOWN & PHYSICAL REWIRING:
                   </div>
                   <div>• Purchase: 1 OFF-delay pneumatic timer + 2 auxiliary ice-cube relays.</div>
                   <div>• Remove 14 existing terminal ferrules, install new wire ducts.</div>
@@ -881,8 +881,7 @@ function RelayVsPlcComparison() {
           <div>
             <div className="flex items-center justify-between pb-3 border-b border-slate-200 mb-4">
               <div className="flex items-center gap-2">
-                <span className="text-xl">💻</span>
-                <div>
+                                <div>
                   <h4 className="text-sm font-bold text-blue-950 m-0">2. Programmable Controller (PLC)</h4>
                   <span className="text-[11px] text-blue-700 font-medium">Logic Resides in Software Memory</span>
                 </div>
@@ -897,7 +896,7 @@ function RelayVsPlcComparison() {
               {requirementChanged ? (
                 <div className="space-y-2 text-emerald-800 bg-emerald-50 p-2.5 rounded border border-emerald-200 text-[11px]">
                   <div className="font-bold flex items-center gap-1.5">
-                    <span>⚡</span> FIELD WIRING UNTOUCHED (100% PRESERVED):
+                    FIELD WIRING UNTOUCHED (100% PRESERVED):
                   </div>
                   <div>• No physical rewiring required!</div>
                   <div>• Open TIA Portal, insert a TOF timer block into OB1.</div>
@@ -998,7 +997,7 @@ function HardwareAndLedExplorer() {
               cpuMode === 'run' ? 'bg-emerald-600 text-white shadow-xs' : 'bg-white border border-slate-300 text-slate-700'
             }`}
           >
-            🟢 RUN (Normal)
+            <Lamp color="#16a34a" size={8} /> RUN (Normal)
           </button>
           <button
             onClick={() => setCpuMode('stop')}
@@ -1006,7 +1005,7 @@ function HardwareAndLedExplorer() {
               cpuMode === 'stop' ? 'bg-amber-500 text-white shadow-xs' : 'bg-white border border-slate-300 text-slate-700'
             }`}
           >
-            🟡 STOP (Halted)
+            <Lamp color="#eab308" size={8} /> STOP (Halted)
           </button>
           <button
             onClick={() => setCpuMode('error')}
@@ -1014,7 +1013,7 @@ function HardwareAndLedExplorer() {
               cpuMode === 'error' ? 'bg-rose-600 text-white shadow-xs animate-pulse' : 'bg-white border border-slate-300 text-slate-700'
             }`}
           >
-            🔴 ERROR (Fault)
+            <Lamp color="#dc2626" size={8} /> ERROR (Fault)
           </button>
           <button
             onClick={() => setCpuMode('maint')}
@@ -1022,7 +1021,7 @@ function HardwareAndLedExplorer() {
               cpuMode === 'maint' ? 'bg-amber-600 text-white shadow-xs' : 'bg-white border border-slate-300 text-slate-700'
             }`}
           >
-            🟠 MAINT (Maintenance)
+            <Lamp color="#f97316" size={8} /> MAINT (Maintenance)
           </button>
         </div>
       </div>
@@ -1101,22 +1100,22 @@ function HardwareAndLedExplorer() {
             <strong className="text-slate-900 block mb-1">Diagnostic Meaning of Current LED Pattern:</strong>
             {cpuMode === 'run' && (
               <p className="text-emerald-800 m-0">
-                🟢 <strong>RUN (Solid Green):</strong> The CPU is actively executing the OB1 user program. Field outputs are updated cyclically.
+                <Lamp color="#16a34a" size={8} /> <strong>RUN (Solid Green):</strong> The CPU is actively executing the OB1 user program. Field outputs are updated cyclically.
               </p>
             )}
             {cpuMode === 'stop' && (
               <p className="text-amber-800 m-0">
-                🟡 <strong>STOP (Solid Yellow):</strong> The CPU is halted. All digital and analog outputs are forced into a safe de-energized state (0V).
+                <Lamp color="#eab308" size={8} /> <strong>STOP (Solid Yellow):</strong> The CPU is halted. All digital and analog outputs are forced into a safe de-energized state (0V).
               </p>
             )}
             {cpuMode === 'error' && (
               <p className="text-rose-800 m-0">
-                🔴 <strong>ERROR (Flashing Red):</strong> Hardware fault, wire break, expansion module timeout, or fatal programming error (e.g. divide-by-zero). Open TIA Portal <em>Diagnostic Buffer</em> to read the event timestamp!
+                <Lamp color="#dc2626" size={8} /> <strong>ERROR (Flashing Red):</strong> Hardware fault, wire break, expansion module timeout, or fatal programming error (e.g. divide-by-zero). Open TIA Portal <em>Diagnostic Buffer</em> to read the event timestamp!
               </p>
             )}
             {cpuMode === 'maint' && (
               <p className="text-amber-800 m-0">
-                🟠 <strong>MAINT (Solid Yellow):</strong> Maintenance demanded, RTC backup capacitor discharged, or unformatted Memory Card detected.
+                <Lamp color="#f97316" size={8} /> <strong>MAINT (Solid Yellow):</strong> Maintenance demanded, RTC backup capacitor discharged, or unformatted Memory Card detected.
               </p>
             )}
           </div>
@@ -1154,7 +1153,7 @@ function HardwareAndLedExplorer() {
           </div>
 
           <div className="mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-500">
-            💡 Click on other sections on the interactive CPU illustration to inspect!
+            Click on other sections on the interactive CPU illustration to inspect!
           </div>
         </div>
       </div>

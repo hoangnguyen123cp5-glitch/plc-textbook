@@ -347,7 +347,7 @@ function Section1_2LoopAnimation() {
               transition: 'all 0.15s ease',
             }}
           >
-            💡 Municipal Lighting
+            Municipal Lighting
           </button>
           <button
             onClick={() => setActiveScenario('oven')}
@@ -363,7 +363,7 @@ function Section1_2LoopAnimation() {
               transition: 'all 0.15s ease',
             }}
           >
-            🔥 Industrial Metallurgy Furnace
+            Industrial Metallurgy Furnace
           </button>
         </div>
       </div>
@@ -422,7 +422,7 @@ function StreetLightScenario() {
             textAlign: 'center',
           }}
         >
-          📡 Closed-Loop Mode (LDR Lux Sensor Feedback)
+          Closed-Loop Mode (LDR Lux Sensor Feedback)
         </button>
       </div>
 
@@ -459,7 +459,7 @@ function StreetLightScenario() {
               marginBottom: '12px',
             }}
           >
-            {isStormy ? '⛈️ Disturbance: Sudden Thunderstorm (Sky Darkens)' : '☀️ Weather: Normal Clear Daylight'}
+            {isStormy ? 'Disturbance: Sudden Thunderstorm (Sky Darkens)' : 'Weather: Normal Clear Daylight'}
           </button>
 
           {/* Lamp Visual Graphic */}
@@ -486,7 +486,7 @@ function StreetLightScenario() {
               boxShadow: lampState ? '0 0 24px rgba(234,179,8,0.5)' : 'none',
               transition: 'all 0.3s ease',
             }}>
-              {lampState ? '💡' : '⚪'}
+              {lampState ? 'ON' : 'OFF'}
             </div>
             <span style={{ fontSize: '12px', fontWeight: 800, marginTop: '8px', color: lampState ? '#16a34a' : '#64748b' }}>
               Lamp State: {lampState ? 'ENERGIZED (ON)' : 'DE-ENERGIZED (OFF)'}
@@ -536,12 +536,12 @@ function StreetLightScenario() {
           }}>
             {!isClosedLoop ? (
               isStormy && timeHour < 18 ? (
-                <span>❌ <strong>Open-Loop Limitation:</strong> Thunderstorm plunges the street into darkness during daytime, but timer logic remains blind until 18:00 ➔ Hazardous blackout!</span>
+                <span><strong>Open-Loop Limitation:</strong> Thunderstorm plunges the street into darkness during daytime, but timer logic remains blind until 18:00 ➔ Hazardous blackout!</span>
               ) : (
-                <span>⚠️ <strong>Open-Loop Architecture:</strong> Executes rigid schedule regardless of environmental changes. Cannot sense or reject unmodelled disturbances.</span>
+                <span><strong>Open-Loop Architecture:</strong> Executes rigid schedule regardless of environmental changes. Cannot sense or reject unmodelled disturbances.</span>
               )
             ) : (
-              <span>✅ <strong>Closed-Loop Advantage:</strong> LDR lux sensor detects ambient light dropping below 60 Lux ➔ PLC immediately energizes the streetlights to reject disturbance!</span>
+              <span><strong>Closed-Loop Advantage:</strong> LDR lux sensor detects ambient light dropping below 60 Lux ➔ PLC immediately energizes the streetlights to reject disturbance!</span>
             )}
           </div>
         </div>
@@ -583,7 +583,7 @@ function HeatingOvenScenario() {
             textAlign: 'center',
           }}
         >
-          ⚡ Open-Loop: Fixed 50% Heating Power
+          Open-Loop: Fixed 50% Heating Power
         </button>
         <button
           onClick={() => setIsClosedLoop(true)}
@@ -599,7 +599,7 @@ function HeatingOvenScenario() {
             textAlign: 'center',
           }}
         >
-          📡 Closed-Loop: PT100 Sensor + PID Algorithm
+          Closed-Loop: PT100 Sensor + PID Algorithm
         </button>
       </div>
 
@@ -621,7 +621,7 @@ function HeatingOvenScenario() {
               marginBottom: '12px',
             }}
           >
-            {doorOpen ? '🚪 Oven Door OPEN (Cold Draft Thermal Inrush)' : '🚪 Oven Door CLOSED (Optimal Enclosure Insulation)'}
+            {doorOpen ? 'Oven Door OPEN (Cold Draft Thermal Inrush)' : 'Oven Door CLOSED (Optimal Enclosure Insulation)'}
           </button>
 
           <div style={{
@@ -688,12 +688,12 @@ function HeatingOvenScenario() {
           }}>
             {!isClosedLoop ? (
               doorOpen ? (
-                <span>❌ <strong>Open-Loop Collapse:</strong> Temperature falls drastically to {temperature}°C because static 50% power cannot compensate for cold draft heat losses!</span>
+                <span><strong>Open-Loop Collapse:</strong> Temperature falls drastically to {temperature}°C because static 50% power cannot compensate for cold draft heat losses!</span>
               ) : (
-                <span>⚠️ <strong>Open-Loop Limitation:</strong> No feedback measurement. Mains voltage sag or ambient chills produce permanent steady-state temperature offsets.</span>
+                <span><strong>Open-Loop Limitation:</strong> No feedback measurement. Mains voltage sag or ambient chills produce permanent steady-state temperature offsets.</span>
               )
             ) : (
-              <span>🎯 <strong>Closed-Loop PID Response:</strong> PT100 senses the temperature drop ➔ PLC increases drive to 95%, swiftly restoring process temperature to 60.0°C!</span>
+              <span><strong>Closed-Loop PID Response:</strong> PT100 senses the temperature drop ➔ PLC increases drive to 95%, swiftly restoring process temperature to 60.0°C!</span>
             )}
           </div>
         </div>
@@ -748,7 +748,7 @@ function Section1_3RelayVsPlcMiniAnimation() {
             transition: 'all 0.15s ease',
           }}
         >
-          {testingChange ? '🔄 Reset Specification Baseline' : '⚡ Simulate Engineering Spec Change'}
+          {testingChange ? 'Reset Specification Baseline' : 'Simulate Engineering Spec Change'}
         </button>
       </div>
 
@@ -762,7 +762,7 @@ function Section1_3RelayVsPlcMiniAnimation() {
           padding: '16px',
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 800, color: '#b45309', marginBottom: '10px', fontSize: '13.5px' }}>
-            <span>🗄️</span> Hardwired Relay Control Panel
+            Hardwired Relay Control Panel
           </div>
           <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '12.5px', color: '#78350f', lineHeight: 1.7, display: 'flex', flexDirection: 'column', gap: '4px' }}>
             <li>• <strong>Logic Interconnection:</strong> Rigid point-to-point copper wiring between coils and mechanical contacts.</li>
@@ -780,7 +780,7 @@ function Section1_3RelayVsPlcMiniAnimation() {
               fontSize: '11.5px',
               lineHeight: 1.5,
             }}>
-              ⚠️ <strong>Impact of Spec Change:</strong> Full plant shutdown required, drilling enclosure, unstringing bundles, rewiring ➔ <strong>6–8 hours downtime</strong>, high risk of human wiring mistakes!
+              <strong>Impact of Spec Change:</strong> Full plant shutdown required, drilling enclosure, unstringing bundles, rewiring ➔ <strong>6–8 hours downtime</strong>, high risk of human wiring mistakes!
             </div>
           )}
         </div>
@@ -793,7 +793,7 @@ function Section1_3RelayVsPlcMiniAnimation() {
           padding: '16px',
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 800, color: '#1d4ed8', marginBottom: '10px', fontSize: '13.5px' }}>
-            <span>💻</span> Siemens SIMATIC S7-1200 PLC System
+            Siemens SIMATIC S7-1200 PLC System
           </div>
           <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '12.5px', color: '#1e3a8a', lineHeight: 1.7, display: 'flex', flexDirection: 'column', gap: '4px' }}>
             <li>• <strong>Logic Interconnection:</strong> Software algorithm executed in CPU RAM/work memory (OB1 cyclic evaluation).</li>
@@ -811,7 +811,7 @@ function Section1_3RelayVsPlcMiniAnimation() {
               fontSize: '11.5px',
               lineHeight: 1.5,
             }}>
-              ✅ <strong>Impact of Spec Change:</strong> Simply open TIA Portal, modify Ladder / SCL networks, and download to PLC in <strong>5 seconds</strong> ➔ Zero physical rewiring required!
+              <strong>Impact of Spec Change:</strong> Simply open TIA Portal, modify Ladder / SCL networks, and download to PLC in <strong>5 seconds</strong> ➔ Zero physical rewiring required!
             </div>
           )}
         </div>
@@ -833,28 +833,28 @@ function Section1_8ScanCycleMiniAnimation() {
       title: 'Read Inputs',
       mem: 'DI ➔ PII',
       desc: 'CPU scans all physical input channels simultaneously and snapshots their states into the Process Image Input (PII) table.',
-      icon: '📥',
+      icon: 'IN',
     },
     {
       num: 2,
       title: 'Execute Logic',
       mem: 'OB1 Evaluation',
       desc: 'CPU executes user program networks sequentially from top to bottom, evaluating rung logic based on static PII values.',
-      icon: '⚙️',
+      icon: 'OB1',
     },
     {
       num: 3,
       title: 'Comms & Diagnostics',
       mem: 'Comms & Diag',
       desc: 'CPU services PROFINET network exchanges, updates HMI graphic tags, and executes internal hardware self-diagnostics.',
-      icon: '🛡️',
+      icon: 'DIAG',
     },
     {
       num: 4,
       title: 'Write Outputs',
       mem: 'PIQ ➔ DO',
       desc: 'CPU copies the entire Process Image Output (PIQ) table to the physical output drivers (relays/transistors) concurrently.',
-      icon: '📤',
+      icon: 'OUT',
     },
   ];
 
@@ -958,7 +958,7 @@ function Section1_8ScanCycleMiniAnimation() {
                 transition: 'all 0.15s ease',
               }}
             >
-              <span style={{ fontSize: '20px', marginBottom: '4px' }}>{p.icon}</span>
+              <span style={{ fontSize: '11px', fontWeight: 800, color: '#0284c7', marginBottom: '4px' }}>{p.icon}</span>
               <span style={{ fontSize: '12px', fontWeight: 800, color: isCurrent ? '#0f172a' : '#334155', lineHeight: 1.2 }}>
                 {p.num}. {p.title}
               </span>

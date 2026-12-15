@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
+import Lamp from '@/components/ui/Lamp';
 
 /* ─────────────────────────────────────────────
    L02 — Moved to ./S7RackExplorer.tsx
@@ -14,19 +15,19 @@ export function TIAProjectSteps() {
   const [step, setStep] = useState(0);
 
   const steps = [
-    { icon: '📁', title: 'Create New Project', color: '#1a3a6b', detail: 'File → New Project → Enter project name → Select directory path → Click Create', tip: 'Use alphanumeric naming without spaces or special characters (e.g., Motor_Control_v1).' },
-    { icon: '🖥️', title: 'Add Device (CPU)', color: '#3b82f6', detail: 'Add new device → Controllers → SIMATIC S7-1200 → CPU 1214C DC/DC/DC → Add', tip: 'Select the exact Article Number (MLFB) matching your lab hardware (e.g., 6ES7 214-1AG40-0XB0).' },
-    { icon: '⚙️', title: 'Hardware Configuration', color: '#f59e0b', detail: 'Device Configuration → Drag expansion modules into rack slots → Assign IP address & subnet', tip: 'Default S7-1200 IP is 192.168.0.1. Verify that your engineering PC is on the same subnet.' },
-    { icon: '🏷️', title: 'Define Tags (Tag Table)', color: '#8b5cf6', detail: 'PLC tags → Default tag table → Enter symbolic tag name, data type, and absolute address', tip: 'Always use meaningful symbolic identifiers like Motor_Start instead of raw addresses like %M0.0.' },
-    { icon: '📝', title: 'Program Organization (OB1)', color: '#16a34a', detail: 'Program blocks → Main (OB1) → Add networks → Implement ladder logic (LAD/FBD/SCL)', tip: 'Isolate distinct control functions into dedicated networks and provide clear rung comments.' },
-    { icon: '🔨', title: 'Compile & Download', color: '#ef4444', detail: 'Compile (Ctrl+Shift+B) → Verify 0 errors → Download to device (Ctrl+D) → Switch to RUN', tip: 'Always perform a full rebuild before downloading. Examine all warnings closely.' },
-    { icon: '👁️', title: 'Monitor & Commission', color: '#0891b2', detail: 'Go Online → Monitor all (glasses icon) → Observe live ladder status → Open Watch Table', tip: 'Use Watch Tables for controlled signal verification. Exercise extreme care when forcing physical outputs!' },
+    { title: 'Create New Project', color: '#1a3a6b', detail: 'File → New Project → Enter project name → Select directory path → Click Create', tip: 'Use alphanumeric naming without spaces or special characters (e.g., Motor_Control_v1).' },
+    { title: 'Add Device (CPU)', color: '#3b82f6', detail: 'Add new device → Controllers → SIMATIC S7-1200 → CPU 1214C DC/DC/DC → Add', tip: 'Select the exact Article Number (MLFB) matching your lab hardware (e.g., 6ES7 214-1AG40-0XB0).' },
+    { title: 'Hardware Configuration', color: '#f59e0b', detail: 'Device Configuration → Drag expansion modules into rack slots → Assign IP address & subnet', tip: 'Default S7-1200 IP is 192.168.0.1. Verify that your engineering PC is on the same subnet.' },
+    { title: 'Define Tags (Tag Table)', color: '#8b5cf6', detail: 'PLC tags → Default tag table → Enter symbolic tag name, data type, and absolute address', tip: 'Always use meaningful symbolic identifiers like Motor_Start instead of raw addresses like %M0.0.' },
+    { title: 'Program Organization (OB1)', color: '#16a34a', detail: 'Program blocks → Main (OB1) → Add networks → Implement ladder logic (LAD/FBD/SCL)', tip: 'Isolate distinct control functions into dedicated networks and provide clear rung comments.' },
+    { title: 'Compile & Download', color: '#ef4444', detail: 'Compile (Ctrl+Shift+B) → Verify 0 errors → Download to device (Ctrl+D) → Switch to RUN', tip: 'Always perform a full rebuild before downloading. Examine all warnings closely.' },
+    { title: 'Monitor & Commission', color: '#0891b2', detail: 'Go Online → Monitor all (glasses icon) → Observe live ladder status → Open Watch Table', tip: 'Use Watch Tables for controlled signal verification. Exercise extreme care when forcing physical outputs!' },
   ];
 
   return (
     <div style={{ background: '#fafafa', border: '1px solid #e5e5e5', borderRadius: '12px', padding: '24px', marginBottom: '16px' }}>
       <div style={{ fontSize: '13px', fontWeight: 700, color: '#737373', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '16px' }}>
-        💻 TIA Portal Engineering Workflow
+        TIA Portal Engineering Workflow
       </div>
 
       {/* Step progress bar */}
@@ -34,7 +35,6 @@ export function TIAProjectSteps() {
         {steps.map((s, i) => (
           <button key={i} onClick={() => setStep(i)}
             style={{ flex: 1, minWidth: '36px', padding: '8px 4px', borderRadius: '8px', border: 'none', background: i === step ? s.color : i < step ? `${s.color}44` : '#e5e5e5', cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px', transition: 'all 0.2s' }}>
-            <span style={{ fontSize: '16px' }}>{s.icon}</span>
             <span style={{ fontSize: '9px', fontWeight: 700, color: i === step ? '#fff' : i < step ? s.color : '#9ca3af' }}>{i + 1}</span>
           </button>
         ))}
@@ -43,7 +43,6 @@ export function TIAProjectSteps() {
       {/* Current step detail */}
       <div style={{ background: `${steps[step].color}10`, border: `1px solid ${steps[step].color}33`, borderRadius: '10px', padding: '18px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '10px' }}>
-          <span style={{ fontSize: '32px' }}>{steps[step].icon}</span>
           <div>
             <div style={{ fontSize: '11px', color: steps[step].color, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em' }}>Step {step + 1} of {steps.length}</div>
             <div style={{ fontSize: '16px', fontWeight: 800, color: '#0a0a0a' }}>{steps[step].title}</div>
@@ -51,7 +50,7 @@ export function TIAProjectSteps() {
         </div>
         <div style={{ fontSize: '13px', color: '#374151', marginBottom: '10px', fontFamily: 'monospace', background: '#fff', padding: '10px 14px', borderRadius: '8px', border: '1px solid #e5e5e5' }}>{steps[step].detail}</div>
         <div style={{ fontSize: '12px', color: steps[step].color, background: `${steps[step].color}10`, padding: '8px 12px', borderRadius: '8px', fontWeight: 500 }}>
-          💡 {steps[step].tip}
+          {steps[step].tip}
         </div>
       </div>
 
@@ -92,7 +91,7 @@ export function DataTypeExplorer() {
   return (
     <div style={{ background: '#fafafa', border: '1px solid #e5e5e5', borderRadius: '12px', padding: '24px', marginBottom: '16px' }}>
       <div style={{ fontSize: '13px', fontWeight: 700, color: '#737373', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '16px' }}>
-        🔢 Data Types & Arithmetic Overflow Simulator
+        Data Types & Arithmetic Overflow Simulator
       </div>
 
       {/* Type bars */}
@@ -108,7 +107,7 @@ export function DataTypeExplorer() {
                 <div style={{ height: '100%', width: `${pct}%`, background: overflow ? '#ef4444' : t.color, borderRadius: '4px', transition: 'width 0.2s' }} />
               </div>
               <span style={{ fontSize: '11px', fontWeight: 700, minWidth: '80px', textAlign: 'right', color: overflow ? '#ef4444' : t.color }}>
-                {overflow ? '⚠️ OVERFLOW' : (t.name === 'REAL' ? result.toFixed(1) : result)}
+                {overflow ? 'OVERFLOW' : (t.name === 'REAL' ? result.toFixed(1) : result)}
               </span>
             </div>
           );
@@ -130,7 +129,7 @@ export function DataTypeExplorer() {
           <span style={{ fontSize: '18px', fontWeight: 800, color: '#1a3a6b' }}>{result.toLocaleString()}</span>
         </div>
         <div style={{ fontSize: '11px', color: '#9ca3af', marginTop: '8px' }}>
-          Test large arithmetic operands to observe data type limit saturation and overflow (highlighted in red ⚠️).
+          Test large arithmetic operands to observe data type limit saturation and overflow (highlighted in red ).
         </div>
       </div>
     </div>
@@ -153,7 +152,7 @@ export function FCFBVisualizer() {
   return (
     <div style={{ background: '#fafafa', border: '1px solid #e5e5e5', borderRadius: '12px', padding: '24px', marginBottom: '16px' }}>
       <div style={{ fontSize: '13px', fontWeight: 700, color: '#737373', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '16px' }}>
-        🧩 FC vs FB — Execution & Memory Architecture
+        FC vs FB — Execution & Memory Architecture
       </div>
 
       {/* Toggle */}
@@ -161,7 +160,7 @@ export function FCFBVisualizer() {
         {(['fc', 'fb'] as const).map(m => (
           <button key={m} onClick={() => { setMode(m); setCall(0); setStaticVal(0); }}
             style={{ flex: 1, padding: '10px', borderRadius: '8px', border: 'none', background: mode === m ? (m === 'fc' ? '#3b82f6' : '#f59e0b') : '#f0f0f0', color: mode === m ? '#fff' : '#374151', fontWeight: 700, fontSize: '14px', cursor: 'pointer', transition: 'all 0.2s' }}>
-            {m === 'fc' ? '⚡ FC — Function' : '🗃️ FB — Function Block'}
+            {m === 'fc' ? 'FC — Function' : 'FB — Function Block'}
           </button>
         ))}
       </div>
@@ -169,7 +168,7 @@ export function FCFBVisualizer() {
       {/* Memory blocks */}
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginBottom: '16px' }}>
         <div style={{ background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '10px', padding: '14px' }}>
-          <div style={{ fontSize: '11px', fontWeight: 700, color: '#3b82f6', marginBottom: '8px' }}>📥 INPUT / TEMP</div>
+          <div style={{ fontSize: '11px', fontWeight: 700, color: '#3b82f6', marginBottom: '8px' }}>INPUT / TEMP</div>
           <div style={{ fontSize: '13px', color: '#374151' }}>Execution Calls: <strong>{call}</strong></div>
           <div style={{ fontSize: '12px', color: '#9ca3af', marginTop: '4px' }}>Temporary memory — cleared upon block exit</div>
           <div style={{ marginTop: '8px', height: '8px', background: '#bfdbfe', borderRadius: '4px', overflow: 'hidden' }}>
@@ -179,7 +178,7 @@ export function FCFBVisualizer() {
 
         <div style={{ background: mode === 'fb' ? '#fffbeb' : '#f9fafb', border: `1px solid ${mode === 'fb' ? '#fde68a' : '#e5e5e5'}`, borderRadius: '10px', padding: '14px', transition: 'all 0.3s' }}>
           <div style={{ fontSize: '11px', fontWeight: 700, color: mode === 'fb' ? '#f59e0b' : '#9ca3af', marginBottom: '8px' }}>
-            {mode === 'fb' ? '💾 STATIC (Instance DB)' : '🚫 STATIC (None)'}
+            {mode === 'fb' ? 'STATIC (Instance DB)' : 'STATIC (None)'}
           </div>
           {mode === 'fb' ? (
             <>
@@ -202,8 +201,8 @@ export function FCFBVisualizer() {
 
       <div style={{ marginTop: '12px', fontSize: '13px', color: '#374151', padding: '10px 14px', background: '#f9fafb', borderRadius: '8px', borderLeft: `3px solid ${mode === 'fc' ? '#3b82f6' : '#f59e0b'}` }}>
         {mode === 'fc'
-          ? '⚡ FC: Stateless calculation block — does not retain variable states between calls.'
-          : '🗃️ FB: Stateful block with an Instance DB — retains all static variables across consecutive cycles.'}
+          ? 'FC: Stateless calculation block — does not retain variable states between calls.'
+          : 'FB: Stateful block with an Instance DB — retains all static variables across consecutive cycles.'}
       </div>
     </div>
   );
@@ -220,7 +219,7 @@ export function PWMVisualizer() {
   return (
     <div style={{ background: '#fafafa', border: '1px solid #e5e5e5', borderRadius: '12px', padding: '24px', marginBottom: '16px' }}>
       <div style={{ fontSize: '13px', fontWeight: 700, color: '#737373', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '16px' }}>
-        ⚙️ PWM — Pulse Width Modulation Visualizer
+        PWM — Pulse Width Modulation Visualizer
       </div>
 
       {/* Controls */}
@@ -411,17 +410,17 @@ export function ProfinetDemo() {
   }, [running]);
 
   const devices = [
-    { id: 0, label: 'SCADA PC', icon: '🖥️', color: '#8b5cf6', x: 50, y: 10 },
-    { id: 1, label: 'PLC S7-1200', icon: '🟦', color: '#1a3a6b', x: 50, y: 45 },
-    { id: 2, label: 'HMI KTP700', icon: '📱', color: '#f59e0b', x: 10, y: 80 },
-    { id: 3, label: 'ET200SP I/O', icon: '🔌', color: '#16a34a', x: 90, y: 80 },
+    { id: 0, label: 'SCADA PC', icon: 'PC', color: '#8b5cf6', x: 50, y: 10 },
+    { id: 1, label: 'PLC S7-1200', icon: 'PLC', color: '#1a3a6b', x: 50, y: 45 },
+    { id: 2, label: 'HMI KTP700', icon: 'HMI', color: '#f59e0b', x: 10, y: 80 },
+    { id: 3, label: 'ET200SP I/O', icon: 'I/O', color: '#16a34a', x: 90, y: 80 },
   ];
 
   return (
     <div style={{ background: '#fafafa', border: '1px solid #e5e5e5', borderRadius: '12px', padding: '24px', marginBottom: '16px' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
         <span style={{ fontSize: '13px', fontWeight: 700, color: '#737373', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
-          🌐 PROFINET Network — Real-Time IO Simulation
+          PROFINET Network — Real-Time IO Simulation
         </span>
         <button onClick={() => setRunning(r => !r)}
           style={{ fontSize: '12px', padding: '4px 12px', borderRadius: '6px', border: '1px solid #e5e5e5', background: running ? '#fee2e2' : '#dcfce7', color: running ? '#dc2626' : '#16a34a', cursor: 'pointer', fontWeight: 600 }}>
@@ -442,7 +441,7 @@ export function ProfinetDemo() {
         {devices.map(d => (
           <div key={d.id} onClick={() => setActive(active === d.id ? null : d.id)}
             style={{ position: 'absolute', left: `${d.x}%`, top: `${d.y}%`, transform: 'translate(-50%,-50%)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '3px', cursor: 'pointer' }}>
-            <div style={{ width: 44, height: 44, borderRadius: '12px', background: active === d.id ? d.color : `${d.color}22`, border: `2px solid ${d.color}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '20px', boxShadow: running ? `0 0 8px ${d.color}55` : 'none', transition: 'all 0.3s' }}>
+            <div style={{ width: 44, height: 44, borderRadius: '12px', background: active === d.id ? d.color : `${d.color}22`, border: `2px solid ${d.color}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', fontWeight: 800, color: active === d.id ? '#fff' : d.color, boxShadow: running ? `0 0 8px ${d.color}55` : 'none', transition: 'all 0.3s' }}>
               {d.icon}
             </div>
             <span style={{ fontSize: '9px', fontWeight: 700, color: d.color, whiteSpace: 'nowrap', background: '#fff', padding: '1px 4px', borderRadius: '4px' }}>{d.label}</span>
@@ -482,7 +481,7 @@ export function HMIScreenBuilder() {
   return (
     <div style={{ background: '#fafafa', border: '1px solid #e5e5e5', borderRadius: '12px', padding: '24px', marginBottom: '16px' }}>
       <div style={{ fontSize: '13px', fontWeight: 700, color: '#737373', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '16px' }}>
-        🖥️ HMI Simulator — Operator Interface Mockup
+        HMI Simulator — Operator Interface Mockup
       </div>
 
       {/* HMI Screen (Industrial Light Style) */}
@@ -496,7 +495,7 @@ export function HMIScreenBuilder() {
         {/* Alarm banner */}
         {showAlarm && (
           <div style={{ background: '#fef2f2', border: '1px solid #f87171', borderRadius: '6px', padding: '8px 12px', marginBottom: '12px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <span style={{ color: '#991b1b', fontSize: '12px', fontWeight: 700 }}>⚠️ WARNING: Safe temperature limit exceeded — {temp}°C {'>'} 90°C</span>
+            <span style={{ color: '#991b1b', fontSize: '12px', fontWeight: 700 }}>WARNING: Safe temperature limit exceeded — {temp}°C {'>'} 90°C</span>
             <button onClick={() => setShowAlarm(false)} style={{ background: '#ffffff', border: '1px solid #ef4444', color: '#b91c1c', padding: '3px 10px', borderRadius: '4px', cursor: 'pointer', fontSize: '11px', fontWeight: 700 }}>ACK</button>
           </div>
         )}
@@ -504,14 +503,14 @@ export function HMIScreenBuilder() {
         {/* Process values */}
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px', marginBottom: '14px' }}>
           <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '12px', boxShadow: '0 1px 2px rgba(0,0,0,0.03)' }}>
-            <div style={{ color: '#0284c7', fontSize: '11px', fontWeight: 700, marginBottom: '4px' }}>🌡️ TEMPERATURE (PV)</div>
+            <div style={{ color: '#0284c7', fontSize: '11px', fontWeight: 700, marginBottom: '4px' }}>TEMPERATURE (PV)</div>
             <div style={{ color: temp > 90 ? '#dc2626' : '#15803d', fontSize: '28px', fontWeight: 800 }}>{temp}°C</div>
             <div style={{ height: '6px', background: '#e2e8f0', borderRadius: '3px', marginTop: '6px' }}>
               <div style={{ height: '100%', width: `${temp}%`, background: temp > 90 ? '#dc2626' : '#16a34a', borderRadius: '3px', transition: 'width 0.3s' }} />
             </div>
           </div>
           <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '8px', padding: '12px', boxShadow: '0 1px 2px rgba(0,0,0,0.03)' }}>
-            <div style={{ color: '#0284c7', fontSize: '11px', fontWeight: 700, marginBottom: '4px' }}>💧 LIQUID LEVEL (PV)</div>
+            <div style={{ color: '#0284c7', fontSize: '11px', fontWeight: 700, marginBottom: '4px' }}>LIQUID LEVEL (PV)</div>
             <div style={{ color: level < 20 ? '#dc2626' : '#0284c7', fontSize: '28px', fontWeight: 800 }}>{level}%</div>
             <div style={{ height: '6px', background: '#e2e8f0', borderRadius: '3px', marginTop: '6px' }}>
               <div style={{ height: '100%', width: `${level}%`, background: '#0284c7', borderRadius: '3px', transition: 'width 0.3s' }} />
@@ -523,11 +522,11 @@ export function HMIScreenBuilder() {
         <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
           <button onClick={() => setMotorOn(m => !m)}
             style={{ flex: 1, padding: '10px 8px', borderRadius: '8px', border: `2px solid ${motorOn ? '#16a34a' : '#cbd5e1'}`, background: motorOn ? '#dcfce7' : '#ffffff', color: motorOn ? '#15803d' : '#475569', fontWeight: 700, fontSize: '12px', cursor: 'pointer', transition: 'all 0.2s', boxShadow: motorOn ? '0 1px 3px rgba(22,163,74,0.2)' : 'none' }}>
-            {motorOn ? '🟢' : '⚪'} MOTOR {motorOn ? 'RUNNING' : 'STOP'}
+            <Lamp on={motorOn} color="#16a34a" size={8} /> MOTOR {motorOn ? 'RUNNING' : 'STOP'}
           </button>
           <button onClick={() => setPump(p => !p)}
             style={{ flex: 1, padding: '10px 8px', borderRadius: '8px', border: `2px solid ${pump ? '#16a34a' : '#cbd5e1'}`, background: pump ? '#dcfce7' : '#ffffff', color: pump ? '#15803d' : '#475569', fontWeight: 700, fontSize: '12px', cursor: 'pointer', transition: 'all 0.2s', boxShadow: pump ? '0 1px 3px rgba(22,163,74,0.2)' : 'none' }}>
-            {pump ? '🟢' : '⚪'} PUMP {pump ? 'RUNNING' : 'STOP'}
+            <Lamp on={pump} color="#16a34a" size={8} /> PUMP {pump ? 'RUNNING' : 'STOP'}
           </button>
         </div>
       </div>
@@ -555,24 +554,23 @@ export function SCADAPyramid() {
   const [selected, setSelected] = useState<number | null>(null);
 
   const levels = [
-    { label: 'ERP / MES', sub: 'SAP, Oracle — Enterprise Management', color: '#8b5cf6', w: 100, icon: '🏢', detail: 'Production scheduling, material resource planning, KPI reporting, and ERP integration via OPC UA and REST APIs.' },
-    { label: 'SCADA', sub: 'WinCC, Ignition — Plant-Wide Supervision', color: '#ef4444', w: 80, icon: '📡', detail: 'Centralized supervision, long-term historical trending, alarm management, and multi-station plant dispatching.' },
-    { label: 'HMI', sub: 'KTP700, TP1500 — Operator Interface', color: '#f59e0b', w: 60, icon: '🖥️', detail: 'Local touchscreen panel for machine control, parameter adjustment, manual override, and immediate fault visualization.' },
-    { label: 'PLC / DCS', sub: 'S7-1200 / S7-1500 — Real-Time Control', color: '#3b82f6', w: 70, icon: '🟦', detail: 'Deterministic cyclic execution of interlocks, PID loops, motion commands, and I/O image updates.' },
-    { label: 'Field Devices', sub: 'Sensors, Motors, Valves — Physical Layer', color: '#16a34a', w: 100, icon: '⚙️', detail: 'Physical instrumentation (RTDs, pressure transmitters, flowmeters) and prime movers (motors, VFDs, pneumatic valves).' },
+    { label: 'ERP / MES', sub: 'SAP, Oracle — Enterprise Management', color: '#8b5cf6', w: 100, detail: 'Production scheduling, material resource planning, KPI reporting, and ERP integration via OPC UA and REST APIs.' },
+    { label: 'SCADA', sub: 'WinCC, Ignition — Plant-Wide Supervision', color: '#ef4444', w: 80, detail: 'Centralized supervision, long-term historical trending, alarm management, and multi-station plant dispatching.' },
+    { label: 'HMI', sub: 'KTP700, TP1500 — Operator Interface', color: '#f59e0b', w: 60, detail: 'Local touchscreen panel for machine control, parameter adjustment, manual override, and immediate fault visualization.' },
+    { label: 'PLC / DCS', sub: 'S7-1200 / S7-1500 — Real-Time Control', color: '#3b82f6', w: 70, detail: 'Deterministic cyclic execution of interlocks, PID loops, motion commands, and I/O image updates.' },
+    { label: 'Field Devices', sub: 'Sensors, Motors, Valves — Physical Layer', color: '#16a34a', w: 100, detail: 'Physical instrumentation (RTDs, pressure transmitters, flowmeters) and prime movers (motors, VFDs, pneumatic valves).' },
   ];
 
   return (
     <div style={{ background: '#fafafa', border: '1px solid #e5e5e5', borderRadius: '12px', padding: '24px', marginBottom: '16px' }}>
       <div style={{ fontSize: '13px', fontWeight: 700, color: '#737373', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '16px' }}>
-        📡 Automation Hierarchy Pyramid (ISA-95) — Click to Inspect
+        Automation Hierarchy Pyramid (ISA-95) — Click to Inspect
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', marginBottom: '16px' }}>
         {levels.map((lv, i) => (
           <button key={i} onClick={() => setSelected(selected === i ? null : i)}
             style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 16px', borderRadius: '8px', border: `2px solid ${selected === i ? lv.color : 'transparent'}`, background: selected === i ? `${lv.color}15` : '#fff', cursor: 'pointer', width: `${lv.w}%`, margin: '0 auto', transition: 'all 0.2s', boxShadow: selected === i ? `0 0 0 3px ${lv.color}33` : '0 1px 3px #0001' }}>
-            <span style={{ fontSize: '20px', flexShrink: 0 }}>{lv.icon}</span>
             <div style={{ flex: 1, textAlign: 'left' }}>
               <div style={{ fontWeight: 700, fontSize: '13px', color: lv.color }}>{lv.label}</div>
               <div style={{ fontSize: '11px', color: '#9ca3af' }}>{lv.sub}</div>
@@ -584,7 +582,7 @@ export function SCADAPyramid() {
 
       {selected !== null && (
         <div style={{ background: `${levels[selected].color}10`, border: `1px solid ${levels[selected].color}33`, borderRadius: '10px', padding: '14px 16px', fontSize: '13px', color: '#374151', lineHeight: 1.7 }}>
-          <strong style={{ color: levels[selected].color }}>{levels[selected].icon} {levels[selected].label}</strong><br />
+          <strong style={{ color: levels[selected].color }}>{levels[selected].label}</strong><br />
           {levels[selected].detail}
         </div>
       )}
@@ -630,7 +628,7 @@ export function DiagnosticPanel() {
   return (
     <div style={{ background: '#fafafa', border: '1px solid #e5e5e5', borderRadius: '12px', padding: '24px', marginBottom: '16px' }}>
       <div style={{ fontSize: '13px', fontWeight: 700, color: '#737373', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '16px' }}>
-        🔍 S7-1200 CPU Status LEDs & Fault Diagnostics
+        S7-1200 CPU Status LEDs & Fault Diagnostics
       </div>
 
       {/* Scenario selector */}
@@ -665,7 +663,7 @@ export function DiagnosticPanel() {
       </div>
 
       <div style={{ fontSize: '13px', color: '#374151', padding: '12px 14px', background: '#f0f9ff', borderRadius: '8px', borderLeft: '3px solid #3b82f6', lineHeight: 1.7 }}>
-        🔎 {sc.desc}
+        {sc.desc}
       </div>
     </div>
   );
@@ -680,14 +678,14 @@ export function CapstoneArchitecture() {
   const toggle = (id: string) => setChecked(c => c.includes(id) ? c.filter(x => x !== id) : [...c, id]);
 
   const components = [
-    { id: 'plc', label: 'PLC S7-1200', icon: '🟦', color: '#1a3a6b', required: true },
-    { id: 'hmi', label: 'HMI KTP700', icon: '🖥️', color: '#f59e0b', required: true },
-    { id: 'di', label: 'DI Sensors', icon: '📥', color: '#3b82f6', required: true },
-    { id: 'do', label: 'DO Actuators', icon: '📤', color: '#ef4444', required: true },
-    { id: 'ai', label: 'AI Sensors (4–20mA)', icon: '📊', color: '#16a34a', required: false },
-    { id: 'ao', label: 'AO — VFD Inverter (0–10V)', icon: '🎛️', color: '#8b5cf6', required: false },
-    { id: 'scada', label: 'SCADA Host PC', icon: '📡', color: '#0891b2', required: false },
-    { id: 'safety', label: 'Emergency Stop (E-Stop)', icon: '🔴', color: '#dc2626', required: false },
+    { id: 'plc', label: 'PLC S7-1200', color: '#1a3a6b', required: true },
+    { id: 'hmi', label: 'HMI KTP700', color: '#f59e0b', required: true },
+    { id: 'di', label: 'DI Sensors', color: '#3b82f6', required: true },
+    { id: 'do', label: 'DO Actuators', color: '#ef4444', required: true },
+    { id: 'ai', label: 'AI Sensors (4–20mA)', color: '#16a34a', required: false },
+    { id: 'ao', label: 'AO — VFD Inverter (0–10V)', color: '#8b5cf6', required: false },
+    { id: 'scada', label: 'SCADA Host PC', color: '#0891b2', required: false },
+    { id: 'safety', label: 'Emergency Stop (E-Stop)', color: '#dc2626', required: false },
   ];
 
   const score = checked.length;
@@ -696,11 +694,11 @@ export function CapstoneArchitecture() {
   return (
     <div style={{ background: '#fafafa', border: '1px solid #e5e5e5', borderRadius: '12px', padding: '24px', marginBottom: '16px' }}>
       <div style={{ fontSize: '13px', fontWeight: 700, color: '#737373', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '16px' }}>
-        🏆 Capstone — System Architecture Designer
+        Capstone — System Architecture Designer
       </div>
 
       <p style={{ fontSize: '13px', color: '#374151', marginBottom: '16px' }}>
-        Select the components required for your automation project. Mandatory (✔) components are critical for core system operation.
+        Select the components required for your automation project. Mandatory components are critical for core system operation.
       </p>
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '16px' }}>
@@ -709,10 +707,9 @@ export function CapstoneArchitecture() {
           return (
             <button key={c.id} onClick={() => toggle(c.id)}
               style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 14px', borderRadius: '10px', border: `2px solid ${on ? c.color : '#e5e5e5'}`, background: on ? `${c.color}12` : '#fff', cursor: 'pointer', textAlign: 'left', transition: 'all 0.2s', boxShadow: on ? `0 0 0 3px ${c.color}22` : 'none' }}>
-              <span style={{ fontSize: '20px' }}>{c.icon}</span>
               <div style={{ flex: 1 }}>
                 <div style={{ fontSize: '12px', fontWeight: 700, color: on ? c.color : '#374151' }}>{c.label}</div>
-                {c.required && <div style={{ fontSize: '10px', color: '#ef4444', fontWeight: 600 }}>Mandatory ✔</div>}
+                {c.required && <div style={{ fontSize: '10px', color: '#ef4444', fontWeight: 600 }}>Mandatory</div>}
               </div>
               <div style={{ width: 20, height: 20, borderRadius: '4px', border: `2px solid ${on ? c.color : '#d1d5db'}`, background: on ? c.color : 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, transition: 'all 0.2s' }}>
                 {on && <span style={{ color: '#fff', fontSize: '12px', lineHeight: 1 }}>✓</span>}
@@ -726,11 +723,11 @@ export function CapstoneArchitecture() {
       <div style={{ padding: '14px 16px', background: hasAll ? '#f0fdf4' : '#fff7ed', border: `1px solid ${hasAll ? '#bbf7d0' : '#fed7aa'}`, borderRadius: '10px' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <span style={{ fontWeight: 700, fontSize: '14px', color: hasAll ? '#15803d' : '#c2410c' }}>
-            {hasAll ? '✅ All mandatory architecture components selected!' : '⚠️ Missing mandatory components'}
+            {hasAll ? 'All mandatory architecture components selected!' : 'Missing mandatory components'}
           </span>
           <span style={{ fontSize: '14px', fontWeight: 800, color: '#374151' }}>{score} / {components.length} components</span>
         </div>
-        {score >= 6 && <div style={{ marginTop: '6px', fontSize: '13px', color: '#16a34a' }}>🎉 Complete functional architecture! Ready for commissioning.</div>}
+        {score >= 6 && <div style={{ marginTop: '6px', fontSize: '13px', color: '#16a34a' }}>Complete functional architecture! Ready for commissioning.</div>}
       </div>
     </div>
   );
@@ -744,10 +741,10 @@ export function ScanCycleAnimation() {
   const [running, setRunning] = useState(true);
 
   const steps = [
-    { label: 'Read Inputs', sub: 'The CPU copies every DI and AI into the process image (PII)', color: '#3b82f6', icon: '📥' },
-    { label: 'Execute Program', sub: 'The CPU executes each network of OB1 cyclically', color: '#16a34a', icon: '⚙️' },
-    { label: 'Housekeeping', sub: 'The CPU performs diagnostic checks and services communication', color: '#f59e0b', icon: '🔍' },
-    { label: 'Write Outputs', sub: 'The CPU transfers PIQ states to physical DO and AO modules', color: '#ef4444', icon: '📤' },
+    { label: 'Read Inputs', sub: 'The CPU copies every DI and AI into the process image (PII)', color: '#3b82f6', icon: 'IN' },
+    { label: 'Execute Program', sub: 'The CPU executes each network of OB1 cyclically', color: '#16a34a', icon: 'OB1' },
+    { label: 'Housekeeping', sub: 'The CPU performs diagnostic checks and services communication', color: '#f59e0b', icon: 'DIAG' },
+    { label: 'Write Outputs', sub: 'The CPU transfers PIQ states to physical DO and AO modules', color: '#ef4444', icon: 'OUT' },
   ];
 
   useEffect(() => {
@@ -759,22 +756,21 @@ export function ScanCycleAnimation() {
   return (
     <div style={{ background: '#fafafa', border: '1px solid #e5e5e5', borderRadius: '12px', padding: '24px', marginBottom: '16px' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-        <span style={{ fontSize: '13px', fontWeight: 700, color: '#737373', textTransform: 'uppercase', letterSpacing: '0.08em' }}>🎬 PLC Scan Cycle — Simulation</span>
+        <span style={{ fontSize: '13px', fontWeight: 700, color: '#737373', textTransform: 'uppercase', letterSpacing: '0.08em' }}>PLC Scan Cycle — Simulation</span>
         <button onClick={() => setRunning(r => !r)} style={{ fontSize: '12px', padding: '4px 12px', borderRadius: '6px', border: '1px solid #e5e5e5', background: running ? '#fee2e2' : '#dcfce7', color: running ? '#dc2626' : '#16a34a', cursor: 'pointer', fontWeight: 600 }}>
           {running ? '⏸ Pause' : '▶ Play'}
         </button>
       </div>
       <div style={{ position: 'relative', width: '220px', height: '220px', margin: '0 auto 20px' }}>
         <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column' }}>
-          <div style={{ fontSize: '28px' }}>🖥️</div>
-          <div style={{ fontSize: '11px', fontWeight: 700, color: '#737373' }}>CPU</div>
+          <div style={{ fontSize: '14px', fontWeight: 800, color: '#0f172a' }}>CPU</div>
         </div>
         {steps.map((step, i) => {
           const angle = (i / steps.length) * 2 * Math.PI - Math.PI / 2;
           const r = 88; const x = 110 + r * Math.cos(angle); const y = 110 + r * Math.sin(angle);
           const isActive = active === i;
           return (
-            <div key={i} onClick={() => { setRunning(false); setActive(i); }} style={{ position: 'absolute', left: x - 32, top: y - 32, width: 64, height: 64, borderRadius: '50%', background: isActive ? step.color : '#fff', border: `2px solid ${isActive ? step.color : '#e5e5e5'}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '22px', cursor: 'pointer', transition: 'all 0.35s ease', boxShadow: isActive ? `0 0 0 4px ${step.color}33` : 'none', transform: isActive ? 'scale(1.1)' : 'scale(1)' }}>
+            <div key={i} onClick={() => { setRunning(false); setActive(i); }} style={{ position: 'absolute', left: x - 32, top: y - 32, width: 64, height: 64, borderRadius: '50%', background: isActive ? step.color : '#fff', border: `2px solid ${isActive ? step.color : '#e5e5e5'}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '12px', fontWeight: 800, color: isActive ? '#fff' : step.color, cursor: 'pointer', transition: 'all 0.35s ease', boxShadow: isActive ? `0 0 0 4px ${step.color}33` : 'none', transform: isActive ? 'scale(1.1)' : 'scale(1)' }}>
               {step.icon}
             </div>
           );
@@ -807,7 +803,7 @@ export function StartStopAnimation() {
 
   return (
     <div style={{ background: '#fafafa', border: '1px solid #e5e5e5', borderRadius: '12px', padding: '24px', marginBottom: '16px' }}>
-      <div style={{ fontSize: '13px', fontWeight: 700, color: '#737373', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '20px' }}>🪜 Start-Stop Motor Control — Interactive LAD</div>
+      <div style={{ fontSize: '13px', fontWeight: 700, color: '#737373', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '20px' }}>Start-Stop Motor Control — Interactive LAD</div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 0, background: '#fff', border: '1px solid #e5e5e5', borderRadius: '10px', padding: '20px', marginBottom: '16px', overflowX: 'auto' }}>
         <div style={{ width: 6, height: 80, background: '#374151', borderRadius: '3px', flexShrink: 0 }} />
         <div style={{ height: 3, background: '#374151', flex: 1, minWidth: 12 }} />
@@ -847,7 +843,7 @@ export function StartStopAnimation() {
         <button onMouseDown={handleStop}  style={{ padding: '10px 24px', borderRadius: '8px', border: '2px solid #ef4444', background: stopPressed  ? '#ef4444' : '#fff1f2', color: stopPressed  ? '#fff' : '#ef4444', fontWeight: 700, fontSize: '14px', cursor: 'pointer', transition: 'all 0.15s' }}>■ STOP (I0.1)</button>
       </div>
       <div style={{ textAlign: 'center', padding: '12px', background: motor ? '#f0fdf4' : '#fafafa', border: `1px solid ${motor ? '#bbf7d0' : '#e5e5e5'}`, borderRadius: '8px', transition: 'all 0.3s' }}>
-        <span style={{ fontSize: '24px' }}>{motor ? '🟢' : '🔴'}</span>
+        <Lamp color={motor ? '#16a34a' : '#dc2626'} size={14} />
         <span style={{ marginLeft: '10px', fontWeight: 700, fontSize: '14px', color: motor ? '#16a34a' : '#ef4444' }}>MOTOR: {motor ? 'RUNNING (Q0.0 = 1)' : 'STOPPED (Q0.0 = 0)'}</span>
       </div>
     </div>
@@ -901,7 +897,7 @@ export function TimerTONAnimation() {
         {tick === 0 && '⏳ Click "Run Test" to simulate TON timer'}
         {tick > 0 && !inOn && '⏳ IN = 0 — Timer input de-energized'}
         {inOn && !qOn && `⏱️ IN = 1 — Timing: ET = ${et * 80}ms, ${(PT - et) * 80}ms remaining...`}
-        {qOn && '✅ ET ≥ PT → Q = 1 — Output contact energized!'}
+        {qOn && 'ET ≥ PT → Q = 1 — Output contact energized!'}
         {tick === TOTAL && ' (Completed)'}
       </div>
     </div>
@@ -919,7 +915,7 @@ export function AnalogScaleAnimation() {
 
   return (
     <div style={{ background: '#fafafa', border: '1px solid #e5e5e5', borderRadius: '12px', padding: '24px', marginBottom: '16px' }}>
-      <div style={{ fontSize: '13px', fontWeight: 700, color: '#737373', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '20px' }}>🌡️ NORM_X / SCALE_X — Interactive Calculator</div>
+      <div style={{ fontSize: '13px', fontWeight: 700, color: '#737373', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '20px' }}>NORM_X / SCALE_X — Interactive Calculator</div>
       <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px' }}>
         <span style={{ fontSize: '13px', fontWeight: 600 }}>Raw AI Value (AIW64)</span>
         <span style={{ fontSize: '14px', fontWeight: 800, color: '#1a3a6b' }}>{raw}</span>

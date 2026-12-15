@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Lamp from '@/components/ui/Lamp';
 
 /* ─────────────────────────────────────────────
    1. PLC Scan Cycle Animation
@@ -10,10 +11,10 @@ export function ScanCycleAnimation() {
   const [running, setRunning] = useState(true);
 
   const steps = [
-    { label: 'Read Inputs', sub: 'CPU copies all physical DI and AI states into PII', color: '#3b82f6', icon: '📥' },
-    { label: 'Execute Program', sub: 'CPU executes user logic networks in OB1 cyclically', color: '#16a34a', icon: '⚙️' },
-    { label: 'Internal Diagnostics', sub: 'CPU tests internal integrity, handles comms & interrupts', color: '#f59e0b', icon: '🔍' },
-    { label: 'Write Outputs', sub: 'CPU transfers PIQ data to physical DO and AO modules', color: '#ef4444', icon: '📤' },
+    { label: 'Read Inputs', sub: 'CPU copies all physical DI and AI states into PII', color: '#3b82f6', icon: 'IN' },
+    { label: 'Execute Program', sub: 'CPU executes user logic networks in OB1 cyclically', color: '#16a34a', icon: 'OB1' },
+    { label: 'Internal Diagnostics', sub: 'CPU tests internal integrity, handles comms & interrupts', color: '#f59e0b', icon: 'DIAG' },
+    { label: 'Write Outputs', sub: 'CPU transfers PIQ data to physical DO and AO modules', color: '#ef4444', icon: 'OUT' },
   ];
 
   useEffect(() => {
@@ -26,7 +27,7 @@ export function ScanCycleAnimation() {
     <div style={{ background: '#fafafa', border: '1px solid #e5e5e5', borderRadius: '12px', padding: '24px', marginBottom: '16px' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
         <span style={{ fontSize: '13px', fontWeight: 700, color: '#737373', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
-          🎬 PLC Scan Cycle — Interactive Simulator
+          PLC Scan Cycle — Interactive Simulator
         </span>
         <button
           onClick={() => setRunning(r => !r)}
@@ -40,8 +41,7 @@ export function ScanCycleAnimation() {
       <div style={{ position: 'relative', width: '220px', height: '220px', margin: '0 auto 20px' }}>
         {/* Center label */}
         <div style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column' }}>
-          <div style={{ fontSize: '28px' }}>🖥️</div>
-          <div style={{ fontSize: '11px', fontWeight: 700, color: '#737373' }}>CPU</div>
+          <div style={{ fontSize: '14px', fontWeight: 800, color: '#0f172a' }}>CPU</div>
         </div>
 
         {/* 4 nodes around circle */}
@@ -63,7 +63,9 @@ export function ScanCycleAnimation() {
                 background: isActive ? step.color : '#fff',
                 border: `2px solid ${isActive ? step.color : '#e5e5e5'}`,
                 display: 'flex', alignItems: 'center', justifyContent: 'center',
-                fontSize: '22px',
+                fontSize: '12px',
+                fontWeight: 800,
+                color: isActive ? '#fff' : step.color,
                 cursor: 'pointer',
                 transition: 'all 0.35s ease',
                 boxShadow: isActive ? `0 0 0 4px ${step.color}33` : 'none',
@@ -212,7 +214,7 @@ export function TimerTONAnimation() {
         {tick === 0 && '⏳ Click "Run Test" to observe TON on-delay timing'}
         {tick > 0 && !inOn && '⏳ IN = 0 — Timer input de-energized'}
         {inOn && !qOn && `⏱️ IN = 1 — Timing active: ET = ${et * 80}ms, ${(PT - et) * 80}ms remaining...`}
-        {qOn && '✅ ET ≥ PT → Q = 1 — Output contact energized!'}
+        {qOn && 'ET ≥ PT → Q = 1 — Output contact energized!'}
         {tick === TOTAL && ' (Cycle Completed)'}
       </div>
     </div>
@@ -242,7 +244,7 @@ export function StartStopAnimation() {
   return (
     <div style={{ background: '#fafafa', border: '1px solid #e5e5e5', borderRadius: '12px', padding: '24px', marginBottom: '16px' }}>
       <div style={{ fontSize: '13px', fontWeight: 700, color: '#737373', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '20px' }}>
-        🪜 Start-Stop Motor Control — Interactive LAD Rung
+        Start-Stop Motor Control — Interactive LAD Rung
       </div>
 
       {/* Ladder diagram */}
@@ -321,7 +323,7 @@ export function StartStopAnimation() {
 
       {/* Motor status */}
       <div style={{ textAlign: 'center', padding: '12px', background: motor ? '#f0fdf4' : '#fafafa', border: `1px solid ${motor ? '#bbf7d0' : '#e5e5e5'}`, borderRadius: '8px', transition: 'all 0.3s' }}>
-        <span style={{ fontSize: '24px' }}>{motor ? '🟢' : '🔴'}</span>
+        <Lamp color={motor ? '#16a34a' : '#dc2626'} size={14} />
         <span style={{ marginLeft: '10px', fontWeight: 700, fontSize: '14px', color: motor ? '#16a34a' : '#ef4444' }}>
           MOTOR STATUS: {motor ? 'RUNNING (Q0.0 = 1)' : 'STOPPED (Q0.0 = 0)'}
         </span>
@@ -345,7 +347,7 @@ export function AnalogScaleAnimation() {
   return (
     <div style={{ background: '#fafafa', border: '1px solid #e5e5e5', borderRadius: '12px', padding: '24px', marginBottom: '16px' }}>
       <div style={{ fontSize: '13px', fontWeight: 700, color: '#737373', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '20px' }}>
-        🌡️ NORM_X / SCALE_X — Interactive Analog Scaling Calculator
+        NORM_X / SCALE_X — Interactive Analog Scaling Calculator
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>

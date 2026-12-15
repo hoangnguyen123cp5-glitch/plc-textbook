@@ -213,14 +213,14 @@ export default function TIALadderEditor() {
         <button style={{ ...toolBtn, opacity: sel && sel.block !== undefined ? 1 : 0.45 }} title="Open a parallel branch in the selected block" onClick={addBranch}>↳ Branch</button>
         <span style={{ width: 1, height: 20, background: '#b8c2cc', margin: '0 3px' }} />
         <button style={toolBtn} onClick={addNetwork}>+ Network</button>
-        <button style={{ ...toolBtn, opacity: sel ? 1 : 0.45 }} onClick={removeSelected}>✕ Delete</button>
+        <button style={{ ...toolBtn, opacity: sel ? 1 : 0.45 }} onClick={removeSelected}>Delete</button>
         {!locked && <select style={{ ...toolBtn, maxWidth: 150 }} value="" title="Replace the program with a ready-made example" aria-label="Load an example program"
           onChange={e => { if (e.target.value !== '') loadExample(Number(e.target.value)); }}>
           <option value="">↺ Examples…</option>
           {EXAMPLES.map((ex, i) => <option key={ex.name} value={i}>{ex.name}</option>)}
         </select>}
-        <button style={toolBtn} title="Save this program in the browser" onClick={keep}>💾 Save</button>
-        {!locked && <button style={toolBtn} title="Open the program saved in this browser" onClick={loadSaved}>📂 Open saved</button>}
+        <button style={toolBtn} title="Save this program in the browser" onClick={keep}>Save</button>
+        {!locked && <button style={toolBtn} title="Open the program saved in this browser" onClick={loadSaved}>Open saved</button>}
         <span style={{ flex: 1 }} />
         <button onClick={toggleRun} style={{ ...toolBtn, fontFamily: UI, fontWeight: 700, color: '#fff', border: 'none', padding: '5px 14px', background: running ? '#c0392b' : '#1f8f2e' }}>
           {running ? '■ STOP' : '▶ Download and RUN'}

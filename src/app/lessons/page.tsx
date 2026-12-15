@@ -18,7 +18,7 @@ export default function LessonsPage() {
           PLC Programming Curriculum
         </h1>
         <p style={{ fontSize: '14px', color: '#737373', lineHeight: 1.7, maxWidth: '540px', marginBottom: '20px' }}>
-          {lessons.length} lessons on Siemens PLCs and TIA Portal, from hardware basics to networks and HMI.
+          {lessons.length} lessons on Siemens PLCs and TIA Portal, from hardware and ladder logic to analog signals, PID, communication and fault diagnosis.
         </p>
 
         {/* Stats row */}

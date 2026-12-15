@@ -6,7 +6,7 @@ import { useState, useId } from 'react';
    L02 — SIMATIC S7-1200 Rack Explorer
 
    Hình chiếu đứng (front elevation) của một rack S7-1200 thật.
-   ⚠ Toạ độ SVG dùng trực tiếp đơn vị MILIMÉT theo catalog Siemens
+   Toạ độ SVG dùng trực tiếp đơn vị MILIMÉT theo catalog Siemens
      (S7-1200 System Manual — Technical Specifications):
        · Mọi module:       cao 100 mm, sâu 75 mm
        · CM 1241:          rộng  30 mm
@@ -545,7 +545,7 @@ export default function S7RackExplorer() {
             letterSpacing: '0.08em',
           }}
         >
-          🔧 SIMATIC S7-1200 Rack Explorer — Click any module
+          SIMATIC S7-1200 Rack Explorer — Click any module
         </div>
         <div style={{ flex: 1 }} />
         <button
@@ -756,7 +756,7 @@ export default function S7RackExplorer() {
             fontSize: '13px',
           }}
         >
-          👆 Click any module to view engineering specifications · Rendered to 1:1 true mm scale from Siemens catalog
+          Click any module to view engineering specifications · Rendered to 1:1 true mm scale from Siemens catalog
         </div>
       )}
 

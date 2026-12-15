@@ -80,8 +80,7 @@ export default function MigrationDecisionMatrix() {
     }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px', flexWrap: 'wrap', gap: '8px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <span style={{ fontSize: '18px' }}>♻️</span>
-          <h4 style={{ margin: 0, fontSize: '14px', fontWeight: 700, color: '#0f172a' }}>
+                    <h4 style={{ margin: 0, fontSize: '14px', fontWeight: 700, color: '#0f172a' }}>
             Legacy PLC Migration Matrix & 15-Minute Rollback Planner
           </h4>
         </div>
@@ -141,7 +140,7 @@ export default function MigrationDecisionMatrix() {
       {/* Manual Rework Checklist */}
       <div style={{ background: '#fafafa', border: '1px solid #e5e5e5', borderRadius: '8px', padding: '14px', marginBottom: '14px' }}>
         <div style={{ fontSize: '11.5px', fontWeight: 700, color: '#334155', textTransform: 'uppercase', marginBottom: '8px' }}>
-          ⚠️ Critical Manual Engineering Tasks (Post-Migration):
+          Critical Manual Engineering Tasks (Post-Migration):
         </div>
         <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '12.5px', color: '#475569', lineHeight: 1.6 }}>
           {scenario.manualTasks.map((task, i) => (
@@ -153,7 +152,7 @@ export default function MigrationDecisionMatrix() {
       {/* Zero-Rewiring & Rollback Plan */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '10px' }}>
         <div style={{ background: '#f8fafc', borderLeft: '3px solid #0284c7', padding: '10px 12px', borderRadius: '0 6px 6px 0', fontSize: '12px', color: '#334155', lineHeight: 1.5 }}>
-          🔌 <strong>Zero-Rewiring Hardware:</strong> {scenario.hardwareWiringSolution}
+          <strong>Zero-Rewiring Hardware:</strong> {scenario.hardwareWiringSolution}
         </div>
         <div style={{ background: '#fffbeb', borderLeft: '3px solid #f59e0b', padding: '10px 12px', borderRadius: '0 6px 6px 0', fontSize: '12px', color: '#78350f', lineHeight: 1.5 }}>
           ⏱️ <strong>15-Minute Rollback Plan:</strong> {scenario.rollbackStrategy}

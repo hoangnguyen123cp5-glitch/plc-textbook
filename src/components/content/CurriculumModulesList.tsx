@@ -15,13 +15,18 @@ interface Props {
 export default function CurriculumModulesList({ lessons }: Props) {
   const progress = useProgress();
 
-  // Find the first incomplete topic across the curriculum for 1-click continuous resume
-  let resumeTarget: {
+  // Resume target: the unfinished lesson the student touched most recently (latest
+  // lastVisited among lessons with some progress); if none has progress, the first
+  // unfinished lesson in course order.
+  type ResumeTarget = {
     moduleLabel: string;
     lesson: LessonMeta;
     topicSlug?: string;
     topicTitle?: string;
-  } | null = null;
+  };
+  let resumeTarget: ResumeTarget | null = null;
+  let firstUnfinished: ResumeTarget | null = null;
+  let latestVisit = '';
   let totalCompletedTopicsAll = 0;
 
   for (const mod of COURSE_MODULES) {
@@ -32,17 +37,24 @@ export default function CurriculumModulesList({ lessons }: Props) {
       const doneInLesson = lesson.topics.filter((t) => completedSlugs.includes(t.slug)).length;
       const isLessonDone = !!(lp?.completed || (lesson.totalTopics > 0 && doneInLesson >= lesson.totalTopics));
       totalCompletedTopicsAll += isLessonDone ? lesson.totalTopics : doneInLesson;
-      if (!isLessonDone && !resumeTarget) {
+      if (!isLessonDone) {
         const nextTopic = lesson.topics.find((t) => !completedSlugs.includes(t.slug)) || lesson.topics[0];
-        resumeTarget = {
+        const target: ResumeTarget = {
           moduleLabel: mod.shortLabel,
           lesson,
           topicSlug: nextTopic?.slug,
           topicTitle: nextTopic?.title,
         };
+        if (!firstUnfinished) firstUnfinished = target;
+        const visited = lp?.lastVisited || '';
+        if (doneInLesson > 0 && visited > latestVisit) {
+          latestVisit = visited;
+          resumeTarget = target;
+        }
       }
     }
   }
+  if (!resumeTarget) resumeTarget = firstUnfinished;
 
   const totalTopicsAll = lessons.reduce((s, l) => s + l.totalTopics, 0);
 

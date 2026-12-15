@@ -75,8 +75,7 @@ export default function S7300STLSimulator() {
     }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px', flexWrap: 'wrap', gap: '8px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <span style={{ fontSize: '18px' }}>🗄️</span>
-          <h4 style={{ margin: 0, fontSize: '14px', fontWeight: 700, color: '#0f172a' }}>
+                    <h4 style={{ margin: 0, fontSize: '14px', fontWeight: 700, color: '#0f172a' }}>
             SIMATIC S7-300 Statement List (STL / AWL) Accumulator Animator
           </h4>
         </div>
@@ -140,7 +139,7 @@ export default function S7300STLSimulator() {
         <div style={{ background: current.q00 === 1 ? '#fee2e2' : '#f8fafc', border: `1px solid ${current.q00 === 1 ? '#fca5a5' : '#cbd5e1'}`, borderRadius: '6px', padding: '10px', textAlign: 'center' }}>
           <div style={{ fontSize: '10.5px', fontWeight: 700, color: current.q00 === 1 ? '#b91c1c' : '#64748b', textTransform: 'uppercase' }}>Output %Q0.0</div>
           <div style={{ fontSize: '16px', fontWeight: 800, fontFamily: 'monospace', color: current.q00 === 1 ? '#dc2626' : '#0f172a', marginTop: '2px' }}>
-            {current.q00 === 1 ? '⚡ ENERGIZED' : 'OFF'}
+            {current.q00 === 1 ? 'ENERGIZED' : 'OFF'}
           </div>
         </div>
       </div>

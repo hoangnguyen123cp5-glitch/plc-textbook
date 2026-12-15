@@ -38,8 +38,7 @@ export default function PowerBudgetCalculator() {
     }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px', flexWrap: 'wrap', gap: '8px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-          <span style={{ fontSize: '18px' }}>⚡</span>
-          <h4 style={{ margin: 0, fontSize: '14px', fontWeight: 700, color: '#0f172a' }}>
+                    <h4 style={{ margin: 0, fontSize: '14px', fontWeight: 700, color: '#0f172a' }}>
             24VDC System Power & Backplane Bus Budget Sizer
           </h4>
         </div>
@@ -137,13 +136,13 @@ export default function PowerBudgetCalculator() {
             {backplane5VDraw} / {maxBackplaneLimit} mA
           </div>
           <div style={{ fontSize: '11px', color: backplaneOk ? '#0369a1' : '#b91c1c' }}>
-            {backplaneOk ? '✓ Within CPU power budget' : '⚠️ Bus Overload! Reduce SM cards'}
+            {backplaneOk ? '✓ Within CPU power budget' : 'Bus Overload! Reduce SM cards'}
           </div>
         </div>
       </div>
 
       <div style={{ background: '#fffbeb', border: '1px solid #fde68a', borderRadius: '6px', padding: '10px 14px', fontSize: '12px', color: '#92400e', lineHeight: 1.5 }}>
-        💡 <strong>Design Margin Standard:</strong> Professional engineering rules mandate sizing 24VDC power supplies with at least <strong>30% headroom</strong> ({Math.round(totalCurrent24V * 1.3 * 10) / 10} A minimum required capacity) to absorb inductive inrush surges from multiple contactors and solenoid valves energizing at the same scan cycle.
+        <strong>Design Margin Standard:</strong> Professional engineering rules mandate sizing 24VDC power supplies with at least <strong>30% headroom</strong> ({Math.round(totalCurrent24V * 1.3 * 10) / 10} A minimum required capacity) to absorb inductive inrush surges from multiple contactors and solenoid valves energizing at the same scan cycle.
       </div>
     </div>
   );
