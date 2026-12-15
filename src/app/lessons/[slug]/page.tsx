@@ -81,12 +81,11 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
         border: '1px solid #e2e8f0',
         borderRadius: '16px',
         padding: '32px',
-        boxShadow: '0 4px 16px rgba(0,0,0,0.03)',
         marginBottom: '28px',
       }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px' }}>
           <span style={{ width: 4, height: 28, borderRadius: 99, background: color, display: 'block' }} />
-          <span style={{ fontSize: '12px', fontWeight: 800, letterSpacing: '0.08em', color: color, textTransform: 'uppercase' }}>
+          <span style={{ fontSize: '12px', fontWeight: 800, color: color }}>
             Lesson {String(lesson.id).padStart(2, '0')} · {lesson.lab}
           </span>
         </div>
@@ -94,7 +93,6 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
         <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '24px', flexWrap: 'wrap', marginBottom: '16px' }}>
           <div style={{ flex: 1, minWidth: '280px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '12px' }}>
-              <span style={{ fontSize: '38px', lineHeight: 1 }}>{lesson.icon}</span>
               <h1 style={{ fontSize: 'clamp(1.75rem, 3.5vw, 2.25rem)', fontWeight: 800, letterSpacing: '-0.02em', color: '#0f172a', lineHeight: 1.2, margin: 0 }}>
                 {lesson.title}
               </h1>
@@ -156,8 +154,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
           padding: '20px 24px',
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '10px' }}>
-            <span style={{ fontSize: '18px' }}>🎯</span>
-            <span style={{ fontSize: '12px', fontWeight: 800, letterSpacing: '0.08em', color: color, textTransform: 'uppercase' }}>
+            <span style={{ fontSize: '12px', fontWeight: 800, color: color }}>
               Course learning outcome (CLO)
             </span>
           </div>
@@ -166,7 +163,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
           </p>
           {c?.overview && (
             <div style={{ marginTop: '14px', paddingTop: '14px', borderTop: '1px solid #f1f5f9' }}>
-              <span style={{ fontSize: '11px', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>
+              <span style={{ fontSize: '11px', fontWeight: 700, color: '#64748b', display: 'block', marginBottom: '4px' }}>
                 Lesson overview
               </span>
               <p style={{ fontSize: '13px', color: '#475569', lineHeight: 1.6, margin: 0 }}>
@@ -185,8 +182,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
             padding: '20px 24px',
           }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
-              <span style={{ fontSize: '18px' }}>📋</span>
-              <span style={{ fontSize: '12px', fontWeight: 800, letterSpacing: '0.08em', color: '#0f172a', textTransform: 'uppercase' }}>
+              <span style={{ fontSize: '12px', fontWeight: 800, color: '#0f172a' }}>
                 Learning objectives
               </span>
             </div>
@@ -240,9 +236,8 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
       {/* Featured Interactive Simulator Preview */}
       <div style={{ marginBottom: '32px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
-          <span style={{ fontSize: '18px' }}>⚡</span>
           <h3 style={{ fontSize: '15px', fontWeight: 800, color: '#0f172a', margin: 0 }}>
-            Featured interactive simulation
+            Interactive simulation
           </h3>
         </div>
         <LessonAnimationWrapper slug={slug} />
@@ -256,11 +251,9 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
           borderRadius: '12px',
           padding: '24px',
           marginBottom: '36px',
-          boxShadow: '0 2px 8px rgba(0,0,0,0.02)',
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '14px' }}>
-            <span style={{ fontSize: '18px' }}>❓</span>
-            <h3 style={{ fontSize: '14px', fontWeight: 800, letterSpacing: '0.04em', color: '#1a3a6b', textTransform: 'uppercase', margin: 0 }}>
+            <h3 style={{ fontSize: '14px', fontWeight: 800, color: '#1a3a6b', margin: 0 }}>
               Review questions
             </h3>
           </div>
@@ -296,7 +289,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
             </svg>
             <div>
-              <div style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.06em', color: '#64748b', marginBottom: '2px', fontWeight: 700 }}>
+              <div style={{ fontSize: '11px', color: '#64748b', marginBottom: '2px', fontWeight: 700 }}>
                 Previous lesson
               </div>
               <div style={{ fontWeight: 700, color: '#0f172a', fontSize: '13.5px' }}>
@@ -325,7 +318,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
             }}
           >
             <div>
-              <div style={{ fontSize: '11px', textTransform: 'uppercase', letterSpacing: '0.06em', color: '#64748b', marginBottom: '2px', fontWeight: 700 }}>
+              <div style={{ fontSize: '11px', color: '#64748b', marginBottom: '2px', fontWeight: 700 }}>
                 Next lesson
               </div>
               <div style={{ fontWeight: 700, color: '#0f172a', fontSize: '13.5px' }}>

@@ -57,7 +57,6 @@ export function Sidebar({ isOpen, onClose }: SidebarProps) {
                   `}
                 >
                   <div className="flex items-center gap-3">
-                    <span className="text-xl opacity-80 group-hover:opacity-100">{lesson.icon}</span>
                     <span className="font-medium text-sm text-left">{lesson.title}</span>
                   </div>
                   <div className="flex items-center gap-2">

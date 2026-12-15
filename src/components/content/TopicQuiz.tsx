@@ -208,7 +208,7 @@ export default function TopicQuiz({
                   color: isCorrect ? '#166534' : '#9a3412',
                   lineHeight: 1.45,
                 }}>
-                  <strong>{isCorrect ? '✓ Correct:' : 'ℹ Explanation:'}</strong> {explanationText}
+                  <strong>{isCorrect ? 'Correct:' : 'Explanation:'}</strong> {explanationText}
                 </div>
               )}
             </div>
@@ -252,7 +252,7 @@ export default function TopicQuiz({
                 cursor: 'pointer',
               }}
             >
-              Try again ↺
+              Try again
             </button>
           </div>
         )}

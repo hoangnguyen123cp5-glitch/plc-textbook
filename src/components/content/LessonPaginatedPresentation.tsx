@@ -82,7 +82,7 @@ const SPEAKER_NOTES: Record<number, { cue: string; focus: string; formula?: stri
     tip: 'Draw the negative feedback loop on the board so students can locate the signal paths.',
   },
   3: {
-    cue: 'Engineering objective: configure the PID_Compact technology object in TIA Portal V18 and assign cyclic interrupt OB30.',
+    cue: 'Engineering objective: configure the PID_Compact technology object in TIA Portal V19 and assign cyclic interrupt OB30.',
     focus: 'Use the Input_PER input (WORD code 0..27648) to reduce the computing load on the CPU.',
     tip: 'Stress that the cyclic interrupt time must never be shorter than the execution time of the algorithm.',
   },
@@ -287,11 +287,8 @@ export default function LessonPaginatedPresentation({
     }
   };
 
-  const activeNote = SPEAKER_NOTES[currentPage] || {
-    cue: 'The lecturer explains in detail the engineering principles on the slide.',
-    focus: 'Key lecture points, aligned with industrial standards.',
-    tip: 'Remind students to relate the content to real production.',
-  };
+  // Slides without written notes show an empty notes panel.
+  const activeNote: (typeof SPEAKER_NOTES)[number] | undefined = SPEAKER_NOTES[currentPage];
 
   return (
     <div
@@ -713,7 +710,7 @@ export default function LessonPaginatedPresentation({
                 <div style={{ color: '#0072BD', fontWeight: 700 }}>// Control error equation</div>
                 <div>e(t) = SP(t) - PV(t)</div>
                 <div style={{ color: '#64748b', marginTop: '4px' }}>// When a load disturbance d(t) appears:</div>
-                <div>PV_new = PV_old + d(t) ➔ e(t) changes ➔ u(t) compensates automatically</div>
+                <div>PV_new = PV_old + d(t) → e(t) changes → u(t) compensates automatically</div>
               </div>
 
               <div style={{ fontSize: '11.5px', color: '#475569', lineHeight: 1.5 }}>
@@ -903,7 +900,7 @@ export default function LessonPaginatedPresentation({
                 • The derivative term producing spikes because the denominator $\Delta t$ is uneven.
               </div>
               <div style={{ fontSize: '11.5px', color: '#15803d', fontWeight: 600 }}>
-                ➔ OB30 interrupts the CPU at a fixed, precise period, so $T_s$ stays constant.
+                OB30 interrupts the CPU at a fixed, precise period, so $T_s$ stays constant.
               </div>
             </div>
           </div>
@@ -915,7 +912,7 @@ export default function LessonPaginatedPresentation({
         <div style={{ display: currentPage === 8 ? 'flex' : 'none', flexDirection: 'column', height: '100%', justifyContent: 'space-between' }}>
           <div>
             <span style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
-              SOFTWARE STRUCTURE · SIEMENS TIA PORTAL V18
+              SOFTWARE STRUCTURE · SIEMENS TIA PORTAL V19
             </span>
             <h2 style={{ fontSize: '20px', fontWeight: 800, color: '#0f172a', margin: 0 }}>
               The Siemens PID_Compact Technology Object
@@ -1154,7 +1151,7 @@ export default function LessonPaginatedPresentation({
                 <strong>Manual to Auto:</strong> The integral term $I(t)$ is re-initialised at once to $ManualValue$ minus the proportional part $K_p \cdot e(t_0)$.
               </div>
               <div style={{ fontSize: '11.5px', color: '#15803d', fontWeight: 600 }}>
-                ➔ Result: at the switching instant $t_0$, the output $u(t_0^+) = u(t_0^-)$, so the step is exactly 0.
+                Result: at the switching instant $t_0$, the output $u(t_0^+) = u(t_0^-)$, so the step is exactly 0.
               </div>
             </div>
           </div>
@@ -1457,7 +1454,6 @@ export default function LessonPaginatedPresentation({
           alignItems: 'center',
           justifyContent: 'space-between',
           gap: '12px',
-          boxShadow: isFullscreen ? '0 10px 25px rgba(0,0,0,0.3)' : 'none',
           flexShrink: 0,
         }}
       >
@@ -1541,7 +1537,6 @@ export default function LessonPaginatedPresentation({
             height: '100%',
             background: '#ffffff',
             borderRight: '1px solid #cbd5e1',
-            boxShadow: '4px 0 20px rgba(0,0,0,0.12)',
             zIndex: 100,
             display: 'flex',
             flexDirection: 'column',
@@ -1567,15 +1562,17 @@ export default function LessonPaginatedPresentation({
             </div>
             <button
               onClick={() => setDrawerOpen(false)}
+              aria-label="Close"
               style={{
                 background: 'none',
                 border: 'none',
-                fontSize: '16px',
                 cursor: 'pointer',
                 color: '#64748b',
+                display: 'flex',
+                padding: '4px',
               }}
             >
-              ✕
+              <IconX size={16} />
             </button>
           </div>
 
@@ -1643,7 +1640,6 @@ export default function LessonPaginatedPresentation({
             width: '360px',
             height: '100%',
             background: '#ffffff',
-            boxShadow: '-4px 0 20px rgba(0,0,0,0.12)',
             zIndex: 100,
             display: 'flex',
             flexDirection: 'column',
@@ -1652,21 +1648,24 @@ export default function LessonPaginatedPresentation({
         >
           <div style={{ padding: '14px 18px', borderBottom: '1px solid #cbd5e1', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: '#f8fafc' }}>
             <div>
-              <div style={{ fontSize: '10.5px', fontWeight: 700, color: '#0072BD', textTransform: 'uppercase' }}>Lecturer Notes</div>
+              <div style={{ fontSize: '11px', fontWeight: 700, color: '#0072BD' }}>Lecturer notes</div>
               <div style={{ fontSize: '12px', fontWeight: 700, color: '#0f172a' }}>Slide {currentPage + 1}: {PAGES_METADATA[currentPage].shortTitle}</div>
             </div>
             <button
               onClick={() => setNotesOpen(false)}
-              style={{ background: 'none', border: 'none', fontSize: '16px', cursor: 'pointer', color: '#64748b' }}
+              aria-label="Close"
+              style={{ background: 'none', border: 'none', cursor: 'pointer', color: '#64748b', display: 'flex', padding: '4px' }}
             >
-              ✕
+              <IconX size={16} />
             </button>
           </div>
 
           <div style={{ flex: 1, overflowY: 'auto', padding: '16px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
+            {activeNote && (
+            <>
             <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '12px 14px' }}>
-              <div style={{ fontSize: '11px', fontWeight: 700, color: '#0072BD', textTransform: 'uppercase', marginBottom: '6px' }}>
-                Speaking Cue:
+              <div style={{ fontSize: '11.5px', fontWeight: 700, color: '#0072BD', marginBottom: '6px' }}>
+                Speaking cue
               </div>
               <p style={{ margin: 0, fontSize: '12px', color: '#334155', lineHeight: 1.6 }}>
                 {activeNote.cue}
@@ -1674,8 +1673,8 @@ export default function LessonPaginatedPresentation({
             </div>
 
             <div style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '12px 14px' }}>
-              <div style={{ fontSize: '11px', fontWeight: 700, color: '#0f172a', textTransform: 'uppercase', marginBottom: '6px' }}>
-                Key Lecture Points:
+              <div style={{ fontSize: '11.5px', fontWeight: 700, color: '#0f172a', marginBottom: '6px' }}>
+                Key points
               </div>
               <div style={{ fontSize: '11.5px', color: '#475569', lineHeight: 1.55 }}>
                 {activeNote.focus}
@@ -1684,8 +1683,8 @@ export default function LessonPaginatedPresentation({
 
             {activeNote.formula && (
               <div style={{ background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '4px', padding: '12px 14px' }}>
-                <div style={{ fontSize: '10.5px', fontWeight: 700, color: '#1e40af', textTransform: 'uppercase', marginBottom: '4px' }}>
-                  Key Formula:
+                <div style={{ fontSize: '11.5px', fontWeight: 700, color: '#1e40af', marginBottom: '4px' }}>
+                  Key formula
                 </div>
                 <div style={{ fontFamily: 'Consolas, monospace', fontSize: '12px', fontWeight: 700, color: '#1e3a8a' }}>
                   {activeNote.formula}
@@ -1694,17 +1693,19 @@ export default function LessonPaginatedPresentation({
             )}
 
             <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '12px 14px' }}>
-              <div style={{ fontSize: '11px', fontWeight: 700, color: '#15803d', textTransform: 'uppercase', marginBottom: '4px' }}>
-                Teaching Tips & Notes:
+              <div style={{ fontSize: '11.5px', fontWeight: 700, color: '#334155', marginBottom: '4px' }}>
+                Teaching tip
               </div>
               <div style={{ fontSize: '11.5px', color: '#334155', lineHeight: 1.5 }}>
                 {activeNote.tip}
               </div>
             </div>
+            </>
+            )}
 
             <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '12px 14px' }}>
-              <div style={{ fontSize: '11px', fontWeight: 700, color: '#0f172a', textTransform: 'uppercase', marginBottom: '6px' }}>
-                Presentation Shortcuts:
+              <div style={{ fontSize: '11.5px', fontWeight: 700, color: '#0f172a', marginBottom: '6px' }}>
+                Keyboard shortcuts
               </div>
               <div style={{ fontSize: '11px', color: '#475569', lineHeight: 1.6 }}>
                 <div>• <strong>Space / →:</strong> Next slide</div>
@@ -1758,9 +1759,13 @@ export default function LessonPaginatedPresentation({
                   cursor: 'pointer',
                   fontWeight: 700,
                   color: '#0f172a',
+                  display: 'flex',
+                  alignItems: 'center',
+                  gap: '6px',
                 }}
               >
-                Close (Esc) ✕
+                Close (Esc)
+                <IconX size={14} />
               </button>
             </div>
             <img

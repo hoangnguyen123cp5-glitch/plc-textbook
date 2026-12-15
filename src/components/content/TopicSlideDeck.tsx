@@ -14,8 +14,10 @@ import {
   IconList,
   IconMaximize2,
   IconMinimize2,
+  IconX,
 } from '@/components/ui/TechnicalIcons';
 
+import ProgressMark from './ProgressMark';
 export interface DeckSlide {
   id: string;
   category: string;
@@ -404,7 +406,7 @@ export default function TopicSlideDeck({
                   marginRight: '4px',
                 }}
               >
-                {moduleInfo.shortLabel.toUpperCase()}{lessonId ? ` · L${String(lessonId).padStart(2, '0')}` : ''}
+                {moduleInfo.shortLabel}{lessonId ? ` · L${String(lessonId).padStart(2, '0')}` : ''}
               </Link>
             )}
 
@@ -421,7 +423,7 @@ export default function TopicSlideDeck({
                     <span style={{
                       width: '6px',
                       height: '2px',
-                      background: isDone ? '#86efac' : '#e2e8f0',
+                      background: isDone ? `${color}66` : '#e2e8f0',
                       flexShrink: 0,
                     }} />
                   )}
@@ -444,17 +446,17 @@ export default function TopicSlideDeck({
                       border: isCurr
                         ? `1.5px solid ${color}`
                         : isDone
-                        ? '1px solid #86efac'
+                        ? `1px solid ${color}55`
                         : '1px solid #cbd5e1',
                       background: isCurr
                         ? color
                         : isDone
-                        ? '#dcfce7'
+                        ? `${color}10`
                         : '#f8fafc',
                       color: isCurr
                         ? '#ffffff'
                         : isDone
-                        ? '#15803d'
+                        ? color
                         : '#64748b',
                       fontSize: '11.5px',
                       fontWeight: isCurr || isDone ? 700 : 600,
@@ -464,7 +466,9 @@ export default function TopicSlideDeck({
                       transition: 'all 0.15s ease',
                     }}
                   >
-                    {(isDone || isCurr) && <span>{isCurr ? '●' : '✓'}</span>}
+                    {(isDone || isCurr) && (
+                      <ProgressMark state={isCurr ? 'current' : 'done'} color={isCurr ? '#ffffff' : color} size={10} />
+                    )}
                     <span>{shortNum}</span>
                     {isCurr && !narrow && (
                       <span style={{ maxWidth: inlineStepper ? '130px' : '170px', overflow: 'hidden', textOverflow: 'ellipsis' }}>
@@ -477,7 +481,7 @@ export default function TopicSlideDeck({
             })}
 
             {/* Final Milestone Pill */}
-            <span style={{ width: '6px', height: '2px', background: isLessonComplete ? '#16a34a' : '#e2e8f0', flexShrink: 0 }} />
+            <span style={{ width: '6px', height: '2px', background: isLessonComplete ? `${color}66` : '#e2e8f0', flexShrink: 0 }} />
             <button
               onClick={() => {
                 if (currentIndex === topics.length - 1) {
@@ -486,7 +490,7 @@ export default function TopicSlideDeck({
                   router.push(`/lessons/${lessonSlug}`);
                 }
               }}
-              title="Lesson Completion Milestone"
+              title="End of lesson"
               data-active={activeSlide?.kind === 'milestone' ? 'true' : undefined}
               style={{
                 display: 'flex',
@@ -495,12 +499,12 @@ export default function TopicSlideDeck({
                 padding: '3px 9px',
                 borderRadius: '999px',
                 border: activeSlide?.kind === 'milestone'
-                  ? '1.5px solid #15803d'
+                  ? `1.5px solid ${color}`
                   : isLessonComplete
-                  ? '1px solid #16a34a'
+                  ? `1px solid ${color}55`
                   : '1px dashed #cbd5e1',
-                background: activeSlide?.kind === 'milestone' || isLessonComplete ? '#16a34a' : '#f8fafc',
-                color: activeSlide?.kind === 'milestone' || isLessonComplete ? '#ffffff' : '#94a3b8',
+                background: activeSlide?.kind === 'milestone' ? color : isLessonComplete ? `${color}10` : '#f8fafc',
+                color: activeSlide?.kind === 'milestone' ? '#ffffff' : isLessonComplete ? color : '#94a3b8',
                 fontSize: '11px',
                 fontWeight: 700,
                 cursor: 'pointer',
@@ -508,8 +512,18 @@ export default function TopicSlideDeck({
                 flexShrink: 0,
               }}
             >
-              <span>🏁</span>
-              {!narrow && <span>{isLessonComplete ? 'Lesson Done' : inlineStepper ? `Finish · ${completedCount}/${topics.length}` : 'Finish'}</span>}
+              {isLessonComplete && (
+                <ProgressMark state="done" color={activeSlide?.kind === 'milestone' ? '#ffffff' : color} size={10} />
+              )}
+              <span>
+                {narrow
+                  ? `${completedCount}/${topics.length}`
+                  : isLessonComplete
+                  ? 'Lesson done'
+                  : inlineStepper
+                  ? `End: ${completedCount}/${topics.length}`
+                  : 'End'}
+              </span>
             </button>
           </div>
   );
@@ -660,8 +674,8 @@ export default function TopicSlideDeck({
       {deckMode === 'topic' && topics.length > 0 && !inlineStepper && (
         <div style={{
           minHeight: '38px',
-          background: isLessonComplete ? '#f0fdf4' : '#ffffff',
-          borderBottom: `1px solid ${isLessonComplete ? '#bbf7d0' : '#e2e8f0'}`,
+          background: '#ffffff',
+          borderBottom: '1px solid #e2e8f0',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'space-between',
@@ -679,17 +693,17 @@ export default function TopicSlideDeck({
             gap: '6px',
             fontSize: '11.5px',
             fontWeight: 700,
-            color: isLessonComplete ? '#15803d' : '#334155',
-            background: isLessonComplete ? '#dcfce7' : '#f1f5f9',
-            border: `1px solid ${isLessonComplete ? '#86efac' : '#cbd5e1'}`,
+            color: isLessonComplete ? color : '#334155',
+            background: '#f1f5f9',
+            border: '1px solid #cbd5e1',
             padding: '3px 10px',
             borderRadius: '999px',
             whiteSpace: 'nowrap',
             flexShrink: 0,
           }}>
-            <span>{isLessonComplete ? '✓' : '📊'}</span>
-            <span>
-              {completedCount}/{topics.length} {narrow ? '' : isLessonComplete ? 'Completed!' : 'done'}
+            {isLessonComplete && <ProgressMark state="done" color={color} size={11} />}
+            <span style={{ fontVariantNumeric: 'tabular-nums' }}>
+              {completedCount}/{topics.length}{narrow ? '' : ' done'}
             </span>
           </div>
         </div>
@@ -802,7 +816,7 @@ export default function TopicSlideDeck({
                 <div style={{ borderBottom: '1px solid #cbd5e1', paddingBottom: '8px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '2px' }}>
                     <span style={{ width: 4, height: 16, background: color, borderRadius: 2 }} />
-                    <span style={{ fontSize: '11.5px', fontWeight: 700, color, textTransform: 'uppercase' }}>
+                    <span style={{ fontSize: '11.5px', fontWeight: 700, color }}>
                       {activeSlide.category}
                     </span>
                   </div>
@@ -814,8 +828,8 @@ export default function TopicSlideDeck({
                 <div style={{ display: 'grid', gridTemplateColumns: narrow ? '1fr' : ('1.2fr 1fr'), gap: '22px', flex: 1, alignItems: 'stretch', margin: '14px 0', minHeight: 0 }}>
                   <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '20px 22px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                     <div>
-                      <span style={{ fontSize: '11.5px', fontWeight: 700, color, textTransform: 'uppercase', display: 'block', marginBottom: '8px' }}>
-                        Plant Context & Application:
+                      <span style={{ fontSize: '11.5px', fontWeight: 700, color, display: 'block', marginBottom: '8px' }}>
+                        Plant context and application
                       </span>
                       <p style={{ margin: 0, fontSize: '15px', color: '#1e293b', lineHeight: 1.65 }}>
                         {cs.context}
@@ -831,8 +845,8 @@ export default function TopicSlideDeck({
 
                   <div style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '18px 20px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                     <div>
-                      <span style={{ fontSize: '11.5px', fontWeight: 700, color: '#0f172a', textTransform: 'uppercase', display: 'block', marginBottom: '8px' }}>
-                        Hardware & Communication:
+                      <span style={{ fontSize: '11.5px', fontWeight: 700, color: '#0f172a', display: 'block', marginBottom: '8px' }}>
+                        Hardware and communication
                       </span>
                       {cs.hardware && (
                         <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '13px', color: '#334155', lineHeight: 1.6, display: 'flex', flexDirection: 'column', gap: '6px' }}>
@@ -855,7 +869,7 @@ export default function TopicSlideDeck({
                 <div style={{ borderBottom: '1px solid #cbd5e1', paddingBottom: '8px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '2px' }}>
                     <span style={{ width: 4, height: 16, background: color, borderRadius: 2 }} />
-                    <span style={{ fontSize: '11.5px', fontWeight: 700, color, textTransform: 'uppercase' }}>
+                    <span style={{ fontSize: '11.5px', fontWeight: 700, color }}>
                       {activeSlide.category}
                     </span>
                   </div>
@@ -888,8 +902,8 @@ export default function TopicSlideDeck({
                 <div style={{ borderBottom: '1px solid #cbd5e1', paddingBottom: '8px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '2px' }}>
                     <span style={{ width: 4, height: 16, background: color, borderRadius: 2 }} />
-                    <span style={{ fontSize: '11.5px', fontWeight: 700, color, textTransform: 'uppercase' }}>
-                      {activeSlide.category} (QUESTION {qIdx + 1}/{topicContent.quiz.length})
+                    <span style={{ fontSize: '11.5px', fontWeight: 700, color }}>
+                      {activeSlide.category} (question {qIdx + 1} of {topicContent.quiz.length})
                     </span>
                   </div>
                   <h2 style={{ fontSize: isFullscreen ? '26px' : '23px', fontWeight: 800, color: '#0f172a', margin: 0, lineHeight: 1.25 }}>
@@ -1000,7 +1014,7 @@ export default function TopicSlideDeck({
                     {isSubmitted ? (
                       <div>
                         <div style={{ fontSize: '16px', fontWeight: 800, color: isCorrect ? '#16a34a' : '#dc2626', marginBottom: '8px' }}>
-                          {isCorrect ? '✓ Correct!' : '✗ Not quite.'}
+                          {isCorrect ? 'Correct' : 'Incorrect'}
                         </div>
                         <p style={{ fontSize: '14px', color: '#334155', lineHeight: 1.6, margin: 0 }}>
                           <strong>Explanation:</strong> {q.explain}
@@ -1060,12 +1074,9 @@ export default function TopicSlideDeck({
               <div style={{ display: 'flex', flexDirection: 'column', height: '100%', justifyContent: 'space-between', overflowY: 'auto', gap: '16px' }}>
                 {/* Celebration Header */}
                 <div style={{
-                  background: !isLessonComplete
-                    ? 'linear-gradient(135deg, #fffbeb 0%, #f8fafc 100%)'
-                    : isEntireModuleDone
-                    ? 'linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%)'
-                    : 'linear-gradient(135deg, #f0fdf4 0%, #f8fafc 100%)',
-                  border: `1.5px solid ${!isLessonComplete ? '#fcd34d' : isEntireModuleDone ? '#16a34a' : '#86efac'}`,
+                  background: '#ffffff',
+                  border: '1px solid #e2e8f0',
+                  borderLeft: `4px solid ${isLessonComplete ? color : '#cbd5e1'}`,
                   borderRadius: '12px',
                   padding: narrow ? '16px' : '22px 28px',
                   display: 'flex',
@@ -1075,24 +1086,26 @@ export default function TopicSlideDeck({
                   gap: '16px',
                 }}>
                   <div>
-                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: isLessonComplete ? '#16a34a' : '#b45309', color: '#ffffff', fontSize: '11px', fontWeight: 800, letterSpacing: '0.06em', textTransform: 'uppercase', padding: '4px 10px', borderRadius: '999px', marginBottom: '8px' }}>
-                      <span>{!isLessonComplete ? '🏁 FINISH LINE' : isEntireModuleDone ? '🏆 MODULE COMPLETED' : '🎉 LESSON COMPLETED'}</span>
-                      <span>·</span>
-                      <span>{completedCount} / {topics.length} TOPICS</span>
+                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', color: isLessonComplete ? color : '#475569', fontSize: '12.5px', fontWeight: 700, marginBottom: '6px', fontVariantNumeric: 'tabular-nums' }}>
+                      {isLessonComplete && <ProgressMark state="done" color={color} />}
+                      <span>
+                        {!isLessonComplete ? 'End of lesson' : isEntireModuleDone ? 'Module complete' : 'Lesson complete'}
+                        {` (${completedCount}/${topics.length} topics)`}
+                      </span>
                     </div>
                     <h2 style={{ fontSize: isFullscreen ? '28px' : '22px', fontWeight: 800, color: '#0f172a', margin: '0 0 4px 0' }}>
                       {!isLessonComplete
-                        ? `Almost there: ${completedCount} of ${topics.length} topics done`
+                        ? `${completedCount} of ${topics.length} topics done`
                         : isEntireModuleDone && moduleInfo
-                        ? `Congratulations! You finished ${moduleInfo.label}!`
-                        : `You completed ${lessonId ? `Lesson ${String(lessonId).padStart(2, '0')}: ` : ''}${lessonTitle}!`}
+                        ? `${moduleInfo.label} complete`
+                        : `${lessonId ? `Lesson ${String(lessonId).padStart(2, '0')}: ` : ''}${lessonTitle}`}
                     </h2>
                     <p style={{ fontSize: '14px', color: '#334155', margin: 0 }}>
                       {!isLessonComplete
                         ? `Finish topic${missingTopics.length > 1 ? 's' : ''} ${missingNums} to complete ${lessonId ? `Lesson ${String(lessonId).padStart(2, '0')}` : 'this lesson'}.`
                         : isEntireModuleDone
-                        ? 'Every lesson and topic in this module is now marked complete. You are ready to advance to the next module!'
-                        : `All ${topics.length} topics in this lesson are checked off. Keep your momentum going with the next lesson below.`}
+                        ? 'All lessons and topics in this module are done.'
+                        : `All ${topics.length} topics in this lesson are done.`}
                     </p>
                   </div>
 
@@ -1113,8 +1126,8 @@ export default function TopicSlideDeck({
                           textDecoration: 'none',
                         }}
                       >
-                        <span>▶ Go to {firstMissing.title.match(/^(\d+\.\d+)/)?.[1] || 'next topic'}</span>
-                        <span>➔</span>
+                        <span>Go to {firstMissing.title.match(/^(\d+\.\d+)/)?.[1] || 'next topic'}</span>
+                        <IconChevronRight size={14} strokeWidth={2.5} />
                       </Link>
                     ) : nextLesson ? (
                       <Link
@@ -1123,18 +1136,17 @@ export default function TopicSlideDeck({
                           display: 'inline-flex',
                           alignItems: 'center',
                           gap: '8px',
-                          background: '#16a34a',
+                          background: color,
                           color: '#ffffff',
                           fontWeight: 800,
                           fontSize: '14px',
                           padding: '12px 20px',
                           borderRadius: '8px',
                           textDecoration: 'none',
-                          boxShadow: '0 4px 12px rgba(22, 163, 74, 0.25)',
                         }}
                       >
-                        <span>▶ Continue to Lesson {String(nextLesson.id).padStart(2, '0')}: {nextLesson.title}</span>
-                        <span>➔</span>
+                        <span>Lesson {String(nextLesson.id).padStart(2, '0')}: {nextLesson.title}</span>
+                        <IconChevronRight size={14} strokeWidth={2.5} />
                       </Link>
                     ) : (
                       <Link
@@ -1143,7 +1155,7 @@ export default function TopicSlideDeck({
                           display: 'inline-flex',
                           alignItems: 'center',
                           gap: '8px',
-                          background: '#16a34a',
+                          background: color,
                           color: '#ffffff',
                           fontWeight: 800,
                           fontSize: '14px',
@@ -1152,8 +1164,8 @@ export default function TopicSlideDeck({
                           textDecoration: 'none',
                         }}
                       >
-                        <span>🏆 View Full Course Progress</span>
-                        <span>➔</span>
+                        <span>Course progress</span>
+                        <IconChevronRight size={14} strokeWidth={2.5} />
                       </Link>
                     )}
                     <Link
@@ -1171,7 +1183,7 @@ export default function TopicSlideDeck({
                         textDecoration: 'none',
                       }}
                     >
-                      Lesson Overview
+                      Lesson overview
                     </Link>
                   </div>
                 </div>
@@ -1180,8 +1192,8 @@ export default function TopicSlideDeck({
                 <div style={{ display: 'grid', gridTemplateColumns: narrow || !moduleInfo ? 'minmax(0, 1fr)' : 'minmax(0, 1.25fr) minmax(0, 1fr)', gap: '18px', ...(narrow ? { flexShrink: 0 } : { flex: 1, minHeight: 0 }) }}>
                   {/* Topics Checklist */}
                   <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '16px 18px', overflowY: narrow ? 'visible' : 'auto', minWidth: 0 }}>
-                    <div style={{ fontSize: '12px', fontWeight: 800, color: '#0f172a', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '10px' }}>
-                      Topics Mastered ({completedCount}/{topics.length})
+                    <div style={{ fontSize: '13px', fontWeight: 700, color: '#0f172a', marginBottom: '10px', fontVariantNumeric: 'tabular-nums' }}>
+                      Topics ({completedCount}/{topics.length} done)
                     </div>
                     <div style={{ display: 'grid', gridTemplateColumns: topics.length > 5 && !narrow ? '1fr 1fr' : '1fr', gap: '8px' }}>
                       {topics.map((t, idx) => {
@@ -1196,8 +1208,8 @@ export default function TopicSlideDeck({
                               gap: '8px',
                               padding: '8px 10px',
                               borderRadius: '6px',
-                              border: `1px solid ${done ? '#bbf7d0' : '#e2e8f0'}`,
-                              background: done ? '#f0fdf4' : '#f8fafc',
+                              border: '1px solid #e2e8f0',
+                              background: done ? '#ffffff' : '#f8fafc',
                               color: '#0f172a',
                               fontSize: '12.5px',
                               fontWeight: 600,
@@ -1207,18 +1219,16 @@ export default function TopicSlideDeck({
                           >
                             <span style={{
                               width: 18,
-                              height: 18,
-                              borderRadius: '50%',
-                              background: done ? '#16a34a' : '#cbd5e1',
-                              color: '#ffffff',
-                              fontSize: '11px',
-                              fontWeight: 800,
                               display: 'flex',
                               alignItems: 'center',
                               justifyContent: 'center',
                               flexShrink: 0,
+                              fontSize: '11px',
+                              fontWeight: 700,
+                              color: '#94a3b8',
+                              fontVariantNumeric: 'tabular-nums',
                             }}>
-                              {done ? '✓' : idx + 1}
+                              {done ? <ProgressMark state="done" color={color} /> : idx + 1}
                             </span>
                             <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{t.title}</span>
                           </button>
@@ -1232,11 +1242,11 @@ export default function TopicSlideDeck({
                     <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '16px 18px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', minWidth: 0 }}>
                       <div>
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '4px 10px', marginBottom: '10px' }}>
-                          <span style={{ fontSize: '12px', fontWeight: 800, color: color, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                          <span style={{ fontSize: '13px', fontWeight: 700, color: color }}>
                             {moduleInfo.label}
                           </span>
-                          <span style={{ fontSize: '11.5px', fontWeight: 800, color: isEntireModuleDone ? '#16a34a' : '#475569' }}>
-                            {modCompletedLessons.length} / {modLessons.length} Lessons Done
+                          <span style={{ fontSize: '11.5px', fontWeight: 700, color: '#475569', fontVariantNumeric: 'tabular-nums' }}>
+                            {modCompletedLessons.length}/{modLessons.length} lessons done
                           </span>
                         </div>
 
@@ -1245,7 +1255,7 @@ export default function TopicSlideDeck({
                           <div style={{
                             height: '100%',
                             width: `${Math.round((modCompletedLessons.length / Math.max(1, modLessons.length)) * 100)}%`,
-                            background: isEntireModuleDone ? '#16a34a' : color,
+                            background: color,
                             transition: 'width 0.3s ease',
                           }} />
                         </div>
@@ -1270,32 +1280,29 @@ export default function TopicSlideDeck({
                                   padding: '9px 12px',
                                   borderRadius: '8px',
                                   background: '#ffffff',
-                                  border: `1px solid ${mlDone ? '#86efac' : ml.slug === lessonSlug ? color : '#e2e8f0'}`,
+                                  border: `1px solid ${ml.slug === lessonSlug ? color : '#e2e8f0'}`,
                                   textDecoration: 'none',
                                 }}
                               >
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
                                   <span style={{
                                     width: 20,
-                                    height: 20,
-                                    borderRadius: '50%',
-                                    background: mlDone ? '#16a34a' : '#e2e8f0',
-                                    color: mlDone ? '#ffffff' : '#475569',
-                                    fontSize: '11px',
-                                    fontWeight: 800,
                                     display: 'flex',
                                     alignItems: 'center',
                                     justifyContent: 'center',
                                     flexShrink: 0,
                                   }}>
-                                    {mlDone ? '✓' : ml.id}
+                                    <ProgressMark
+                                      state={mlDone ? 'done' : ml.slug === lessonSlug ? 'current' : 'todo'}
+                                      color={color}
+                                    />
                                   </span>
                                   <span style={{ fontSize: '13px', fontWeight: 700, color: '#0f172a', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                                     Lesson {String(ml.id).padStart(2, '0')}: {ml.title}
                                   </span>
                                 </div>
-                                <span style={{ fontSize: '11px', fontWeight: 700, color: mlDone ? '#16a34a' : '#64748b', flexShrink: 0 }}>
-                                  {mlDone ? '✓ Done' : `${Math.min(mlDoneCount, ml.totalTopics)}/${ml.totalTopics}`}
+                                <span style={{ fontSize: '11px', fontWeight: 700, color: mlDone ? color : '#64748b', flexShrink: 0, fontVariantNumeric: 'tabular-nums' }}>
+                                  {mlDone ? 'Done' : `${Math.min(mlDoneCount, ml.totalTopics)}/${ml.totalTopics}`}
                                 </span>
                               </Link>
                             );
@@ -1305,8 +1312,8 @@ export default function TopicSlideDeck({
 
                       <div style={{ fontSize: '12px', color: '#64748b', marginTop: '12px', paddingTop: '10px', borderTop: '1px solid #e2e8f0' }}>
                         {isEntireModuleDone
-                          ? `✓ ${moduleInfo.shortLabel} is 100% complete!`
-                          : `${modLessons.length - modCompletedLessons.length} more lesson(s) left to complete ${moduleInfo.shortLabel}.`}
+                          ? `All lessons in ${moduleInfo.shortLabel} are done.`
+                          : `${modLessons.length - modCompletedLessons.length} lesson(s) left in ${moduleInfo.shortLabel}.`}
                       </div>
                     </div>
                   )}
@@ -1327,8 +1334,8 @@ export default function TopicSlideDeck({
                 <div style={{ borderBottom: '1px solid #cbd5e1', paddingBottom: '8px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '2px' }}>
                     <span style={{ width: 4, height: 16, background: color, borderRadius: 2 }} />
-                    <span style={{ fontSize: '11.5px', fontWeight: 700, color, textTransform: 'uppercase' }}>
-                      LESSON OVERVIEW · COURSE {courseCode}
+                    <span style={{ fontSize: '11.5px', fontWeight: 700, color }}>
+                      Lesson overview, course {courseCode}
                     </span>
                   </div>
                   <h1 style={{ fontSize: isFullscreen ? '28px' : '25px', fontWeight: 800, color: '#0f172a', margin: 0, lineHeight: 1.25 }}>
@@ -1339,8 +1346,8 @@ export default function TopicSlideDeck({
                 <div style={{ display: 'grid', gridTemplateColumns: narrow ? '1fr' : ('1.2fr 1fr'), gap: '22px', flex: 1, alignItems: 'stretch', margin: '14px 0', minHeight: 0 }}>
                   <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '20px 22px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                     <div>
-                      <span style={{ fontSize: '11.5px', fontWeight: 700, color, textTransform: 'uppercase', marginBottom: '8px', display: 'block' }}>
-                        Lesson Objectives:
+                      <span style={{ fontSize: '11.5px', fontWeight: 700, color, marginBottom: '8px', display: 'block' }}>
+                        Lesson objectives
                       </span>
                       <p style={{ margin: 0, fontSize: '15.5px', color: '#1e293b', lineHeight: 1.65 }}>
                         {lessonFile?.overview || 'This lesson covers the fundamentals and the practical methods of automation with PLCs.'}
@@ -1349,8 +1356,8 @@ export default function TopicSlideDeck({
                   </div>
 
                   <div style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '18px 20px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-                    <div style={{ fontSize: '11.5px', fontWeight: 700, color: '#0f172a', textTransform: 'uppercase', marginBottom: '10px' }}>
-                      Course Learning Outcomes (CLO):
+                    <div style={{ fontSize: '11.5px', fontWeight: 700, color: '#0f172a', marginBottom: '10px' }}>
+                      Course learning outcomes (CLO)
                     </div>
                     <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '13.5px', color: '#334155', lineHeight: 1.65, display: 'flex', flexDirection: 'column', gap: '6px' }}>
                       {(lessonFile?.objectives || [
@@ -1380,8 +1387,8 @@ export default function TopicSlideDeck({
               <div style={{ borderBottom: '1px solid #cbd5e1', paddingBottom: '8px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '2px' }}>
                   <span style={{ width: 4, height: 16, background: color, borderRadius: 2 }} />
-                  <span style={{ fontSize: '11.5px', fontWeight: 700, color, textTransform: 'uppercase' }}>
-                    TOPIC {String(currentSlide).padStart(2, '0')} / {String(chapterTopics.length).padStart(2, '0')}
+                  <span style={{ fontSize: '11.5px', fontWeight: 700, color }}>
+                    Topic {String(currentSlide).padStart(2, '0')} of {String(chapterTopics.length).padStart(2, '0')}
                   </span>
                 </div>
                 <h2 style={{ fontSize: isFullscreen ? '26px' : '23px', fontWeight: 800, color: '#0f172a', margin: 0, lineHeight: 1.25 }}>
@@ -1392,8 +1399,8 @@ export default function TopicSlideDeck({
               <div style={{ display: 'grid', gridTemplateColumns: narrow ? '1fr' : (chFig ? '1.15fr 1fr' : '1fr'), gap: '22px', flex: 1, alignItems: 'stretch', margin: '14px 0', minHeight: 0 }}>
                 <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '18px 22px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
                   <div>
-                    <span style={{ fontSize: '11.5px', fontWeight: 700, color, textTransform: 'uppercase', display: 'block', marginBottom: '8px' }}>
-                      Core Concept:
+                    <span style={{ fontSize: '11.5px', fontWeight: 700, color, display: 'block', marginBottom: '8px' }}>
+                      Core concept
                     </span>
                     <p style={{ margin: 0, fontSize: '15.5px', color: '#1e293b', lineHeight: 1.65 }}>
                       {chBody?.text || chTopic.summary}
@@ -1402,8 +1409,8 @@ export default function TopicSlideDeck({
 
                   {chBody?.keyPoints && chBody.keyPoints.length > 0 && (
                     <div style={{ marginTop: '12px', borderTop: '1px solid #e2e8f0', paddingTop: '10px' }}>
-                      <span style={{ fontSize: '11px', fontWeight: 700, color: '#0f172a', textTransform: 'uppercase', display: 'block', marginBottom: '6px' }}>
-                        Key Points:
+                      <span style={{ fontSize: '11px', fontWeight: 700, color: '#0f172a', display: 'block', marginBottom: '6px' }}>
+                        Key points
                       </span>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
                         {chBody.keyPoints.slice(0, 3).map((kp, kIdx) => (
@@ -1493,15 +1500,12 @@ export default function TopicSlideDeck({
           if (isChapterEnd) {
             btnBg = '#cbd5e1';
           } else if (isPreMilestoneOnLastTopic) {
-            btnLabel = narrow ? 'Finish' : '🏁 Finish Lesson';
-            btnBg = '#16a34a';
+            btnLabel = narrow ? 'Finish' : 'Finish lesson';
           } else if (isAtEndOfCurrentTopic && currentIndex < topics.length - 1) {
             const nextNum = topics[currentIndex + 1].title.match(/^(\d+\.\d+)/)?.[1] || `Topic ${currentIndex + 2}`;
-            btnLabel = narrow ? `Next ${nextNum}` : `✓ Done · Next: ${nextNum}`;
-            btnBg = '#16a34a';
+            btnLabel = narrow ? `Next ${nextNum}` : `Next: ${nextNum}`;
           } else if (isAtEndOfCurrentTopic && currentIndex === topics.length - 1) {
             btnLabel = nextLesson ? (narrow ? `Lesson ${nextLesson.id}` : `Next: Lesson ${String(nextLesson.id).padStart(2, '0')}`) : 'Overview';
-            btnBg = '#16a34a';
           }
 
           return (
@@ -1554,7 +1558,7 @@ export default function TopicSlideDeck({
               width: '320px',
               height: '100%',
               background: '#ffffff',
-              boxShadow: '-4px 0 16px rgba(0,0,0,0.1)',
+              borderLeft: '1px solid #cbd5e1',
               display: 'flex',
               flexDirection: 'column',
               padding: '20px',
@@ -1566,9 +1570,10 @@ export default function TopicSlideDeck({
               </h3>
               <button
                 onClick={() => setDrawerOpen(false)}
-                style={{ border: 'none', background: 'transparent', cursor: 'pointer', fontSize: '16px', color: '#64748b' }}
+                aria-label="Close"
+                style={{ border: 'none', background: 'transparent', cursor: 'pointer', color: '#64748b', display: 'flex', padding: '4px' }}
               >
-                ✕
+                <IconX size={16} />
               </button>
             </div>
 
@@ -1663,7 +1668,6 @@ export default function TopicSlideDeck({
           maxHeight: '180px',
           background: '#ffffff',
           borderTop: '2px solid #0072BD',
-          boxShadow: '0 -4px 16px rgba(0,0,0,0.08)',
           padding: '16px 24px',
           zIndex: 40,
           display: 'flex',
@@ -1671,18 +1675,19 @@ export default function TopicSlideDeck({
           overflowY: 'auto',
         }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px' }}>
-            <span style={{ fontSize: '11.5px', fontWeight: 700, color: '#0072BD', textTransform: 'uppercase' }}>
-              Speaker Notes
+            <span style={{ fontSize: '11.5px', fontWeight: 700, color: '#0072BD' }}>
+              Speaker notes
             </span>
             <button
               onClick={() => setNotesOpen(false)}
-              style={{ border: 'none', background: 'transparent', cursor: 'pointer', fontSize: '14px', color: '#64748b' }}
+              aria-label="Close"
+              style={{ border: 'none', background: 'transparent', cursor: 'pointer', color: '#64748b', display: 'flex', padding: '4px' }}
             >
-              ✕
+              <IconX size={14} />
             </button>
           </div>
           <p style={{ margin: 0, fontSize: '13.5px', color: '#334155', lineHeight: 1.6 }}>
-            {(deckMode === 'topic' && activeSlide?.explain) || topicContent.summary || ''}
+            {deckMode === 'topic' ? activeSlide?.explain || '' : ''}
           </p>
         </div>
       )}
@@ -1706,7 +1711,7 @@ export default function TopicSlideDeck({
           <img
             src={asset(zoomImage)}
             alt="Enlarged figure"
-            style={{ maxWidth: '95%', maxHeight: '95%', objectFit: 'contain', borderRadius: '4px', boxShadow: '0 8px 32px rgba(0,0,0,0.5)' }}
+            style={{ maxWidth: '95%', maxHeight: '95%', objectFit: 'contain', borderRadius: '4px' }}
           />
         </div>
       )}

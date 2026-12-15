@@ -26,8 +26,8 @@ export default function LessonMathBlock({ slug }: { slug: string }) {
 
   return (
     <div style={{ marginBottom: '28px' }}>
-      <p style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.1em', color: '#a3a3a3', textTransform: 'uppercase', marginBottom: '4px' }}>
-        📐 Key Formulas
+      <p style={{ fontSize: '11px', fontWeight: 700, color: '#a3a3a3', marginBottom: '4px' }}>
+        Key formulas
       </p>
       {math}
     </div>

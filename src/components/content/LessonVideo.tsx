@@ -54,13 +54,11 @@ export default function LessonVideo({ lessonSlug, topicSlug, color = '#1a3a6b' }
         style={{
           fontSize: '11px',
           fontWeight: 700,
-          letterSpacing: '0.1em',
           color: '#a3a3a3',
-          textTransform: 'uppercase',
           marginBottom: '12px',
         }}
       >
-        ▶ Video
+        Video
       </p>
 
       {/* Khung 16:9 */}
@@ -118,7 +116,6 @@ export default function LessonVideo({ lessonSlug, topicSlug, color = '#1a3a6b' }
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                boxShadow: '0 4px 24px rgba(0,0,0,0.4)',
               }}
             >
               <svg width="26" height="26" viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
@@ -199,9 +196,7 @@ export default function LessonVideo({ lessonSlug, topicSlug, color = '#1a3a6b' }
               borderBottom: '1px solid #e5e5e5',
               fontSize: '11px',
               fontWeight: 700,
-              letterSpacing: '0.08em',
               color: '#a3a3a3',
-              textTransform: 'uppercase',
             }}
           >
             Chapters

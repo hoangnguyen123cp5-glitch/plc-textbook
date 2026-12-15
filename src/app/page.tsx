@@ -2,7 +2,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import SiteNav from '@/components/layout/SiteNav';
 import { asset } from '@/lib/asset';
-import { lessons, totalTopics, totalDurationMinutes } from '@/lib/lessons';
+import { lessons, totalTopics } from '@/lib/lessons';
+import { COURSE_MODULES } from '@/lib/progress';
 
 const categories = [
   { label: 'Foundation',        color: '#1a3a6b' },
@@ -19,17 +20,8 @@ function getCategoryColor(id: number) {
   if (id <= 14) return '#7c3aed';
   return '#16a34a';
 }
-function getCategoryLabel(id: number) {
-  if (id <= 3)  return 'Foundation';
-  if (id <= 7)  return 'Programming';
-  if (id <= 10) return 'Signals & Control';
-  if (id <= 14) return 'Networks & HMI';
-  return 'Capstone';
-}
 
 export default function Home() {
-  const hours = Math.round(totalDurationMinutes / 60);
-
   return (
     <div style={{ minHeight: '100vh', background: '#fff', color: '#0a0a0a' }}>
 
@@ -67,23 +59,22 @@ export default function Home() {
           {/* Stats */}
           <div className="anim-d3" style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(4, 1fr)',
+            gridTemplateColumns: 'repeat(3, 1fr)',
             border: '1px solid #e5e5e5',
             borderRadius: '10px',
             overflow: 'hidden',
           }}>
             {[
-              { n: '15',            label: 'Lessons' },
-              { n: `${totalTopics}`, label: 'Topics' },
-              { n: `${hours}h`,     label: 'Content' },
-              { n: '6',             label: 'Lab Sessions' },
+              { n: `${lessons.length}`,        label: 'Lessons' },
+              { n: `${totalTopics}`,           label: 'Topics' },
+              { n: `${COURSE_MODULES.length}`, label: 'Modules' },
             ].map((s, i) => (
               <div key={s.label} style={{
                 padding: '22px 18px',
-                borderRight: i < 3 ? '1px solid #e5e5e5' : 'none',
+                borderRight: i < 2 ? '1px solid #e5e5e5' : 'none',
               }}>
                 <div style={{ fontSize: '1.875rem', fontWeight: 800, letterSpacing: '-0.04em', color: '#0a0a0a', lineHeight: 1 }}>{s.n}</div>
-                <div style={{ fontSize: '12px', color: '#a3a3a3', marginTop: '5px', fontWeight: 500, textTransform: 'uppercase', letterSpacing: '0.06em' }}>{s.label}</div>
+                <div style={{ fontSize: '12px', color: '#a3a3a3', marginTop: '5px', fontWeight: 500 }}>{s.label}</div>
               </div>
             ))}
           </div>
@@ -95,11 +86,11 @@ export default function Home() {
         <div style={{ maxWidth: '860px', margin: '0 auto' }}>
           <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px', marginBottom: '28px' }}>
             <div>
-              <p style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.1em', color: '#a3a3a3', textTransform: 'uppercase', marginBottom: '8px' }}>
-                Full Curriculum
+              <p style={{ fontSize: '11px', fontWeight: 700, color: '#a3a3a3', marginBottom: '8px' }}>
+                Curriculum
               </p>
               <h2 style={{ fontSize: 'clamp(1.4rem, 3vw, 2rem)', fontWeight: 800, letterSpacing: '-0.03em', color: '#0a0a0a', lineHeight: 1.1 }}>
-                15 Lessons · {totalTopics} Topics
+                {lessons.length} lessons, {totalTopics} topics
               </h2>
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', maxWidth: '340px', justifyContent: 'flex-end' }}>
@@ -115,7 +106,6 @@ export default function Home() {
           <div style={{ background: '#fff', border: '1px solid #e5e5e5', borderRadius: '10px', overflow: 'hidden' }}>
             {lessons.map((lesson, i) => {
               const color = getCategoryColor(lesson.id);
-              const catLabel = getCategoryLabel(lesson.id);
               return (
                 <Link key={lesson.id} href={`/lessons/${lesson.slug}`} className="lesson-row"
                   style={{ borderBottom: i === lessons.length - 1 ? 'none' : '1px solid #f5f5f5' }}>
@@ -123,15 +113,10 @@ export default function Home() {
                     {String(lesson.id).padStart(2, '0')}
                   </span>
                   <span style={{ width: 3, height: 28, borderRadius: 99, background: color, display: 'block', flexShrink: 0 }} />
-                  <span style={{ fontSize: '18px', lineHeight: 1, flexShrink: 0 }}>{lesson.icon}</span>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ fontWeight: 600, fontSize: '14px', color: '#0a0a0a', letterSpacing: '-0.01em' }}>{lesson.title}</div>
                     <div style={{ fontSize: '12px', color: '#a3a3a3', marginTop: '2px' }}>{lesson.totalTopics} topics · {lesson.durationMinutes} min</div>
                   </div>
-                  <span className="tag" style={{ fontSize: '11px', padding: '3px 10px', flexShrink: 0 }}>
-                    <span style={{ width: 5, height: 5, borderRadius: '50%', background: color, display: 'inline-block' }} />
-                    {catLabel}
-                  </span>
                   <span className="lesson-arrow">
                     <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />

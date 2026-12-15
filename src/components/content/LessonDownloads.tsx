@@ -92,13 +92,11 @@ export default function LessonDownloads({ slug }: { slug: string }) {
         style={{
           fontSize: '11px',
           fontWeight: 700,
-          letterSpacing: '0.1em',
           color: '#a3a3a3',
-          textTransform: 'uppercase',
           marginBottom: '12px',
         }}
       >
-        ⬇ Software Downloads
+        Software downloads
       </p>
 
       <div
@@ -203,13 +201,11 @@ export default function LessonDownloads({ slug }: { slug: string }) {
             style={{
               fontSize: '11px',
               fontWeight: 700,
-              letterSpacing: '0.08em',
               color: '#b45309',
-              textTransform: 'uppercase',
               marginBottom: '10px',
             }}
           >
-            ⚠ Read Before Downloading
+            Read before downloading
           </p>
           <ul style={{ margin: 0, paddingLeft: '18px', display: 'flex', flexDirection: 'column', gap: '7px' }}>
             {set.warnings.map((w, i) => (

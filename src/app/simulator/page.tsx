@@ -1,11 +1,12 @@
 import Link from 'next/link';
+import { IconChevronLeft } from '@/components/ui/TechnicalIcons';
 import TIALadderEditor from '@/components/animations/TIALadderEditor';
 
 export default function SimulatorPage() {
   return (
     <div style={{ maxWidth: '1180px', margin: '0 auto' }}>
       <div style={{ marginBottom: '32px' }}>
-        <p style={{ fontSize: '11px', fontWeight: 700, letterSpacing: '0.1em', color: '#a3a3a3', textTransform: 'uppercase', marginBottom: '8px' }}>
+        <p style={{ fontSize: '11px', fontWeight: 700, color: '#a3a3a3', marginBottom: '8px' }}>
           Interactive Tool
         </p>
         <h1 style={{ fontSize: '2rem', fontWeight: 800, letterSpacing: '-0.03em', color: '#0a0a0a', marginBottom: '8px' }}>
@@ -23,8 +24,9 @@ export default function SimulatorPage() {
       </p>
 
       <div style={{ marginTop: '32px', textAlign: 'center' }}>
-        <Link href="/lessons" className="btn-primary" style={{ background: '#1a3a6b' }}>
-          ← Continue with Lessons
+        <Link href="/lessons" className="btn-primary" style={{ background: '#1a3a6b', display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+          <IconChevronLeft size={14} strokeWidth={2.5} />
+          Back to lessons
         </Link>
       </div>
     </div>

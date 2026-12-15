@@ -8,6 +8,7 @@ import { lessons } from '@/lib/lessons';
 import { COURSE_MODULES } from '@/lib/progress';
 import { useProgress } from '@/hooks/useProgress';
 
+import ProgressMark from '@/components/content/ProgressMark';
 /*
  * Layout khoá học = nav + sidebar mục lục + cột nội dung.
  *
@@ -111,16 +112,13 @@ export default function LessonsLayout({ children }: { children: React.ReactNode 
                       padding: '5px 10px',
                       marginBottom: '4px',
                       borderRadius: '6px',
-                      background: isModDone ? '#f0fdf4' : 'transparent',
                     }}
                   >
                     <span
                       style={{
                         fontSize: '10px',
                         fontWeight: 800,
-                        letterSpacing: '0.07em',
-                        color: isModDone ? '#15803d' : mod.color,
-                        textTransform: 'uppercase',
+                        color: mod.color,
                       }}
                     >
                       {mod.label}
@@ -128,14 +126,19 @@ export default function LessonsLayout({ children }: { children: React.ReactNode 
                     <span
                       style={{
                         fontSize: '10px',
-                        fontWeight: 800,
-                        color: isModDone ? '#ffffff' : '#64748b',
-                        background: isModDone ? '#16a34a' : '#f1f5f9',
+                        fontWeight: 700,
+                        color: isModDone ? mod.color : '#64748b',
+                        background: isModDone ? `${mod.color}12` : '#f1f5f9',
                         padding: '1px 6px',
                         borderRadius: '999px',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '3px',
+                        fontVariantNumeric: 'tabular-nums',
                       }}
                     >
-                      {isModDone ? '✓ Done' : `${doneLessonsCount}/${modLessons.length}`}
+                      {isModDone && <ProgressMark state="done" color={mod.color} size={10} />}
+                      {isModDone ? 'Done' : `${doneLessonsCount}/${modLessons.length}`}
                     </span>
                   </div>
 
@@ -179,7 +182,7 @@ export default function LessonsLayout({ children }: { children: React.ReactNode 
                               width: 3,
                               height: 18,
                               borderRadius: 99,
-                              background: isLessonDone ? '#16a34a' : isActive ? color : '#e5e5e5',
+                              background: isLessonDone || isActive ? color : '#e5e5e5',
                               flexShrink: 0,
                               transition: 'background 0.15s',
                             }}
@@ -188,12 +191,13 @@ export default function LessonsLayout({ children }: { children: React.ReactNode 
                             style={{
                               fontSize: '11px',
                               fontWeight: 700,
-                              color: isLessonDone ? '#16a34a' : '#a3a3a3',
+                              color: '#a3a3a3',
                               minWidth: '18px',
+                              display: 'inline-flex',
                               fontVariantNumeric: 'tabular-nums',
                             }}
                           >
-                            {isLessonDone ? '✓' : String(lesson.id).padStart(2, '0')}
+                            {isLessonDone ? <ProgressMark state="done" color={color} size={11} /> : String(lesson.id).padStart(2, '0')}
                           </span>
                           <span
                             style={{
@@ -251,14 +255,16 @@ export default function LessonsLayout({ children }: { children: React.ReactNode 
                                     borderRadius: '6px',
                                     textDecoration: 'none',
                                     background: isTopicCurr ? `${color}12` : 'transparent',
-                                    color: isTopicCurr ? color : isTopicDone ? '#15803d' : '#64748b',
+                                    color: isTopicCurr ? color : isTopicDone ? '#334155' : '#64748b',
                                     fontSize: '11.5px',
                                     fontWeight: isTopicCurr || isTopicDone ? 700 : 500,
                                   }}
                                 >
-                                  <span style={{ fontSize: '10px', flexShrink: 0 }}>
-                                    {isTopicDone ? '✓' : isTopicCurr ? '●' : '○'}
-                                  </span>
+                                  <ProgressMark
+                                    state={isTopicDone ? 'done' : isTopicCurr ? 'current' : 'todo'}
+                                    color={color}
+                                    size={10}
+                                  />
                                   <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                                     {topic.title}
                                   </span>

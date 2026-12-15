@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { COURSE_MODULES } from '@/lib/progress';
 import { useProgress } from '@/hooks/useProgress';
 import type { LessonMeta } from '@/types/lesson';
+import { IconChevronRight } from '@/components/ui/TechnicalIcons';
+import ProgressMark from './ProgressMark';
 
 interface Props {
   lessons: LessonMeta[];
@@ -52,8 +54,8 @@ export default function CurriculumModulesList({ lessons }: Props) {
           style={{
             marginBottom: '28px',
             padding: '18px 22px',
-            background: 'linear-gradient(135deg, #f0f4ff 0%, #f8fafc 100%)',
-            border: '1.5px solid #bfdbfe',
+            background: '#f8fafc',
+            border: '1px solid #e2e8f0',
             borderRadius: '12px',
             display: 'flex',
             alignItems: 'center',
@@ -63,8 +65,8 @@ export default function CurriculumModulesList({ lessons }: Props) {
           }}
         >
           <div>
-            <div style={{ fontSize: '11px', fontWeight: 800, color: '#1a3a6b', textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '4px' }}>
-              Continue Where You Left Off · {totalCompletedTopicsAll}/{totalTopicsAll} Topics Completed
+            <div style={{ fontSize: '12px', fontWeight: 600, color: '#475569', marginBottom: '4px', fontVariantNumeric: 'tabular-nums' }}>
+              Continue where you left off ({totalCompletedTopicsAll} of {totalTopicsAll} topics done)
             </div>
             <div style={{ fontSize: '15px', fontWeight: 800, color: '#0f172a' }}>
               {resumeTarget.moduleLabel} · Lesson {String(resumeTarget.lesson.id).padStart(2, '0')}: {resumeTarget.topicTitle || resumeTarget.lesson.title}
@@ -79,7 +81,7 @@ export default function CurriculumModulesList({ lessons }: Props) {
             style={{
               display: 'inline-flex',
               alignItems: 'center',
-              gap: '8px',
+              gap: '6px',
               padding: '10px 18px',
               borderRadius: '8px',
               background: '#1a3a6b',
@@ -89,8 +91,8 @@ export default function CurriculumModulesList({ lessons }: Props) {
               textDecoration: 'none',
             }}
           >
-            <span>▶ Resume Continuous Lesson</span>
-            <span>➔</span>
+            <span>Resume</span>
+            <IconChevronRight size={14} strokeWidth={2.5} />
           </Link>
         </div>
       )}
@@ -100,7 +102,6 @@ export default function CurriculumModulesList({ lessons }: Props) {
         {COURSE_MODULES.map((mod) => {
           const modLessons = lessons.filter((l) => (mod.lessonIds as readonly number[]).includes(l.id));
           const modTopics = modLessons.reduce((s, l) => s + l.totalTopics, 0);
-          const modMins = modLessons.reduce((s, l) => s + l.durationMinutes, 0);
 
           let modDoneTopics = 0;
           let modDoneLessons = 0;
@@ -122,8 +123,8 @@ export default function CurriculumModulesList({ lessons }: Props) {
               <div
                 style={{
                   padding: '14px 20px',
-                  background: isModuleComplete ? '#f0fdf4' : mod.bg,
-                  border: `1px solid ${isModuleComplete ? '#86efac' : `${mod.color}22`}`,
+                  background: mod.bg,
+                  border: `1px solid ${mod.color}22`,
                   borderRadius: '10px 10px 0 0',
                   borderBottom: 'none',
                 }}
@@ -134,7 +135,7 @@ export default function CurriculumModulesList({ lessons }: Props) {
                       width: 4,
                       height: 20,
                       borderRadius: 99,
-                      background: isModuleComplete ? '#16a34a' : mod.color,
+                      background: mod.color,
                       flexShrink: 0,
                     }}
                   />
@@ -143,7 +144,7 @@ export default function CurriculumModulesList({ lessons }: Props) {
                       flex: '1 1 200px',
                       fontWeight: 800,
                       fontSize: '14.5px',
-                      color: isModuleComplete ? '#15803d' : mod.color,
+                      color: mod.color,
                       letterSpacing: '-0.01em',
                     }}
                   >
@@ -153,22 +154,24 @@ export default function CurriculumModulesList({ lessons }: Props) {
                   <span
                     style={{
                       fontSize: '11.5px',
-                      fontWeight: 800,
+                      fontWeight: 700,
                       padding: '3px 10px',
                       borderRadius: '999px',
-                      background: isModuleComplete ? '#16a34a' : '#ffffff',
-                      color: isModuleComplete ? '#ffffff' : mod.color,
-                      border: isModuleComplete ? 'none' : `1px solid ${mod.color}30`,
+                      background: '#ffffff',
+                      color: mod.color,
+                      border: `1px solid ${mod.color}30`,
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '5px',
+                      fontVariantNumeric: 'tabular-nums',
                     }}
                   >
+                    {isModuleComplete && <ProgressMark state="done" color={mod.color} size={11} />}
                     {isModuleComplete
-                      ? `🏆 Module Completed (${modLessons.length}/${modLessons.length})`
-                      : `${modDoneLessons}/${modLessons.length} lessons · ${modDoneTopics}/${modTopics} topics (${modPct}%)`}
+                      ? `Module complete (${modLessons.length}/${modLessons.length} lessons)`
+                      : `${modDoneLessons}/${modLessons.length} lessons, ${modDoneTopics}/${modTopics} topics`}
                   </span>
 
-                  <span style={{ fontSize: '12px', color: `${mod.color}aa`, fontWeight: 600 }}>
-                    ~{Math.max(1, Math.round(modMins / 60))}h
-                  </span>
                 </div>
 
                 {/* Module Progress Bar */}
@@ -178,7 +181,7 @@ export default function CurriculumModulesList({ lessons }: Props) {
                       style={{
                         height: '100%',
                         width: `${modPct}%`,
-                        background: isModuleComplete ? '#16a34a' : mod.color,
+                        background: mod.color,
                         transition: 'width 0.3s ease',
                       }}
                     />
@@ -189,7 +192,7 @@ export default function CurriculumModulesList({ lessons }: Props) {
               {/* Lessons in this module */}
               <div
                 style={{
-                  border: `1px solid ${isModuleComplete ? '#86efac' : `${mod.color}22`}`,
+                  border: `1px solid ${mod.color}22`,
                   borderRadius: '0 0 10px 10px',
                   overflow: 'hidden',
                 }}
@@ -215,21 +218,20 @@ export default function CurriculumModulesList({ lessons }: Props) {
                             display: 'flex',
                             alignItems: 'center',
                             gap: '12px',
-                            background: isLessonDone ? '#f8fef9' : undefined,
                           }}
                         >
                           <span
                             style={{
                               fontSize: '11px',
-                              fontWeight: 800,
-                              color: isLessonDone ? '#16a34a' : '#d4d4d4',
+                              fontWeight: 700,
+                              color: '#a3a3a3',
                               minWidth: '22px',
+                              display: 'inline-flex',
                               fontVariantNumeric: 'tabular-nums',
                             }}
                           >
-                            {isLessonDone ? '✓' : String(lesson.id).padStart(2, '0')}
+                            {isLessonDone ? <ProgressMark state="done" color={mod.color} /> : String(lesson.id).padStart(2, '0')}
                           </span>
-                          <span style={{ fontSize: '20px', lineHeight: 1, flexShrink: 0 }}>{lesson.icon}</span>
                           <div style={{ flex: 1, minWidth: 0 }}>
                             <div
                               style={{
@@ -245,26 +247,12 @@ export default function CurriculumModulesList({ lessons }: Props) {
                               }}
                             >
                               <span>{lesson.title}</span>
-                              {isLessonDone && (
-                                <span
-                                  style={{
-                                    fontSize: '10.5px',
-                                    fontWeight: 800,
-                                    color: '#15803d',
-                                    background: '#dcfce7',
-                                    padding: '2px 7px',
-                                    borderRadius: '999px',
-                                  }}
-                                >
-                                  ✓ Completed
-                                </span>
-                              )}
                             </div>
                             <div style={{ fontSize: '12px', color: '#737373' }}>{lesson.description}</div>
                           </div>
                           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '3px', flexShrink: 0 }}>
-                            <span style={{ fontSize: '12px', fontWeight: 700, color: isLessonDone ? '#15803d' : mod.color }}>
-                              {doneTopics > 0 ? `${doneTopics}/${lesson.totalTopics} done` : `${lesson.totalTopics} topics`}
+                            <span style={{ fontSize: '12px', fontWeight: 700, color: mod.color }}>
+                              {isLessonDone ? 'Done' : doneTopics > 0 ? `${doneTopics}/${lesson.totalTopics} done` : `${lesson.totalTopics} topics`}
                             </span>
                             <span style={{ fontSize: '11px', color: '#a3a3a3' }}>
                               {lesson.durationMinutes} min · {lesson.lab}
@@ -275,7 +263,7 @@ export default function CurriculumModulesList({ lessons }: Props) {
                             height="14"
                             fill="none"
                             viewBox="0 0 24 24"
-                            stroke={isLessonDone ? '#16a34a' : mod.color}
+                            stroke={mod.color}
                             style={{ flexShrink: 0, opacity: 0.7 }}
                           >
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -308,42 +296,30 @@ export default function CurriculumModulesList({ lessons }: Props) {
                                   <span
                                     style={{
                                       fontSize: '10px',
-                                      color: tDone ? '#16a34a' : '#d4d4d4',
+                                      color: '#a3a3a3',
                                       minWidth: '16px',
                                       fontVariantNumeric: 'tabular-nums',
                                       fontWeight: 700,
                                     }}
                                   >
-                                    {tDone ? '✓' : String(ti + 1).padStart(2, '0')}
+                                    {String(ti + 1).padStart(2, '0')}
                                   </span>
-                                  {tDone ? (
-                                    <span style={{ fontSize: '11px', color: '#16a34a', fontWeight: 800, width: '12px', textAlign: 'center' }}>
-                                      ●
-                                    </span>
-                                  ) : (
-                                    <svg
-                                      width="11"
-                                      height="11"
-                                      fill="none"
-                                      viewBox="0 0 24 24"
-                                      stroke={mod.color}
-                                      style={{ flexShrink: 0, opacity: isNextUp ? 1 : 0.6 }}
-                                    >
-                                      <circle cx="12" cy="12" r="9" strokeWidth={2} />
-                                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 8l6 4-6 4V8z" />
-                                    </svg>
-                                  )}
+                                  <ProgressMark
+                                    state={tDone ? 'done' : isNextUp ? 'current' : 'todo'}
+                                    color={mod.color}
+                                    size={11}
+                                  />
                                   <span
                                     style={{
                                       fontSize: '13px',
-                                      color: tDone ? '#15803d' : isNextUp ? '#0f172a' : '#525252',
+                                      color: isNextUp ? '#0f172a' : '#525252',
                                       fontWeight: isNextUp ? 700 : 400,
                                       flex: 1,
                                     }}
                                   >
                                     {topic.title}
                                   </span>
-                                  <span style={{ fontSize: '11px', color: tDone ? '#16a34a' : '#c4c4c4', fontWeight: tDone ? 700 : 400 }}>
+                                  <span style={{ fontSize: '11px', color: tDone ? mod.color : '#a3a3a3', fontWeight: tDone ? 700 : 400 }}>
                                     {tDone ? 'Done' : `${topic.durationMinutes}m`}
                                   </span>
                                 </Link>
@@ -352,9 +328,10 @@ export default function CurriculumModulesList({ lessons }: Props) {
                             {lesson.topics.length > 5 && (
                               <Link
                                 href={`/lessons/${lesson.slug}`}
-                                style={{ fontSize: '12px', color: mod.color, fontWeight: 600, padding: '5px 8px', textDecoration: 'none' }}
+                                style={{ fontSize: '12px', color: mod.color, fontWeight: 600, padding: '5px 8px', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '2px' }}
                               >
-                                + {lesson.topics.length - 5} more topics →
+                                {lesson.topics.length - 5} more topics
+                                <IconChevronRight size={12} strokeWidth={2.25} />
                               </Link>
                             )}
                           </div>

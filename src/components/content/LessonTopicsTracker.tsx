@@ -3,6 +3,8 @@
 import React from 'react';
 import Link from 'next/link';
 import { useProgress } from '@/hooks/useProgress';
+import { IconChevronRight } from '@/components/ui/TechnicalIcons';
+import ProgressMark from './ProgressMark';
 
 export interface TrackerTopic {
   slug: string;
@@ -35,6 +37,8 @@ interface SharedProps {
   };
 }
 
+const pad2 = (n: number) => String(n).padStart(2, '0');
+
 export function LessonHeroLaunchCard({
   lessonId,
   lessonSlug,
@@ -63,26 +67,23 @@ export function LessonHeroLaunchCard({
 
   let ctaHref = `/lessons/${lessonSlug}/${nextTopic.slug}`;
   let ctaText = completedCount === 0
-    ? '▶ Start continuous lesson'
-    : `▶ Continue: ${nextTopic.title.match(/^(\d+\.\d+)/)?.[1] || 'Next topic'}`;
-  let ctaBg = color;
+    ? 'Start lesson'
+    : `Continue at ${nextTopic.title.match(/^(\d+\.\d+)/)?.[1] || 'next topic'}`;
 
   if (isLessonDone && nextLesson) {
     ctaHref = nextLesson.firstTopicSlug
       ? `/lessons/${nextLesson.slug}/${nextLesson.firstTopicSlug}`
       : `/lessons/${nextLesson.slug}`;
-    ctaText = `▶ Next: Lesson ${String(nextLesson.id).padStart(2, '0')}`;
-    ctaBg = '#16a34a';
+    ctaText = `Next: Lesson ${pad2(nextLesson.id)}`;
   } else if (isLessonDone) {
     ctaHref = `/lessons/${lessonSlug}/${topics[0].slug}`;
-    ctaText = '↺ Review from Topic 1';
-    ctaBg = '#16a34a';
+    ctaText = 'Review from topic 1';
   }
 
   return (
     <div style={{
-      background: isLessonDone ? '#f0fdf4' : '#f8fafc',
-      border: `1.5px solid ${isLessonDone ? '#86efac' : `${color}40`}`,
+      background: '#f8fafc',
+      border: `1.5px solid ${color}40`,
       borderRadius: '12px',
       padding: '20px 24px',
       minWidth: '280px',
@@ -93,15 +94,16 @@ export function LessonHeroLaunchCard({
       justifyContent: 'center',
     }}>
       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '6px', gap: '8px' }}>
-        <span style={{ fontSize: '11px', fontWeight: 800, color: isLessonDone ? '#15803d' : color, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+        <span style={{ fontSize: '12px', fontWeight: 700, color, display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+          {isLessonDone && <ProgressMark state="done" color={color} />}
           {isModuleDone
-            ? `🏆 ${moduleShortLabel} Complete`
+            ? `${moduleShortLabel} complete`
             : isLessonDone
-            ? `✓ Lesson ${String(lessonId).padStart(2, '0')} Complete`
-            : `${moduleShortLabel} · Continuous Deck`}
+            ? `Lesson ${pad2(lessonId)} complete`
+            : moduleShortLabel}
         </span>
-        <span style={{ fontSize: '11.5px', fontWeight: 800, color: isLessonDone ? '#15803d' : '#334155' }}>
-          {completedCount}/{totalCount} ({pct}%)
+        <span style={{ fontSize: '11.5px', fontWeight: 700, color: '#334155', fontVariantNumeric: 'tabular-nums' }}>
+          {completedCount}/{totalCount} topics
         </span>
       </div>
 
@@ -110,16 +112,16 @@ export function LessonHeroLaunchCard({
         <div style={{
           height: '100%',
           width: `${pct}%`,
-          background: isLessonDone ? '#16a34a' : color,
+          background: color,
           transition: 'width 0.3s ease',
         }} />
       </div>
 
       <div style={{ fontSize: '12.5px', color: '#334155', marginBottom: '14px', lineHeight: 1.5 }}>
         {isLessonDone
-          ? `${moduleShortLabel} status: ${modDoneLessons}/${moduleLessons.length} lessons completed.`
+          ? `${moduleShortLabel}: ${modDoneLessons} of ${moduleLessons.length} lessons done.`
           : completedCount === 0
-          ? 'Learn seamlessly from Topic 1 to the end without returning to the menu.'
+          ? 'Topics run in order as one slide deck.'
           : `Up next: ${nextTopic.title}`}
       </div>
 
@@ -129,22 +131,19 @@ export function LessonHeroLaunchCard({
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          gap: '8px',
-          background: ctaBg,
+          gap: '6px',
+          background: color,
           color: '#ffffff',
           fontWeight: 700,
           fontSize: '13.5px',
           padding: '11px 16px',
           borderRadius: '8px',
           textDecoration: 'none',
-          boxShadow: `0 4px 12px ${ctaBg}33`,
-          transition: 'all 0.2s',
+          transition: 'background 0.2s',
         }}
       >
         <span>{ctaText}</span>
-        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" />
-        </svg>
+        <IconChevronRight size={14} strokeWidth={2.5} />
       </Link>
     </div>
   );
@@ -185,53 +184,49 @@ export default function LessonTopicsTracker({
     <div style={{ marginBottom: '32px' }}>
       {/* Header + Progress Banner */}
       <div style={{
-        background: isLessonDone ? 'linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%)' : '#ffffff',
-        border: `1.5px solid ${isLessonDone ? '#86efac' : '#e2e8f0'}`,
+        background: '#ffffff',
+        border: '1.5px solid #e2e8f0',
         borderRadius: '14px',
         padding: '20px 22px',
         marginBottom: '18px',
-        boxShadow: '0 2px 8px rgba(0,0,0,0.02)',
       }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '14px', marginBottom: '14px' }}>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px', flexWrap: 'wrap' }}>
               <h2 style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0f172a', margin: 0 }}>
-                Lesson {String(lessonId).padStart(2, '0')} Learning Path
+                Lesson {pad2(lessonId)} topics
               </h2>
-              <span style={{
-                fontSize: '11px',
-                fontWeight: 800,
-                padding: '3px 9px',
-                borderRadius: '999px',
-                background: isLessonDone ? '#16a34a' : `${color}15`,
-                color: isLessonDone ? '#ffffff' : color,
-              }}>
-                {isLessonDone
-                  ? `✓ ${totalCount}/${totalCount} Completed`
-                  : `${completedCount} of ${totalCount} Completed (${pct}%)`}
-              </span>
               <span style={{
                 fontSize: '11px',
                 fontWeight: 700,
                 padding: '3px 9px',
                 borderRadius: '999px',
-                background: isModuleDone ? '#dcfce7' : '#f1f5f9',
-                color: isModuleDone ? '#15803d' : '#475569',
-                border: `1px solid ${isModuleDone ? '#86efac' : '#e2e8f0'}`,
+                background: `${color}15`,
+                color,
+                fontVariantNumeric: 'tabular-nums',
               }}>
-                {isModuleDone
-                  ? `🏆 ${moduleShortLabel}: All ${moduleLessons.length} Lessons Done`
-                  : `${moduleShortLabel}: ${modDoneLessons}/${moduleLessons.length} Lessons Done`}
+                {completedCount} of {totalCount} done
+              </span>
+              <span style={{
+                fontSize: '11px',
+                fontWeight: 600,
+                padding: '3px 9px',
+                borderRadius: '999px',
+                background: '#f1f5f9',
+                color: '#475569',
+                border: '1px solid #e2e8f0',
+              }}>
+                {moduleShortLabel}: {modDoneLessons}/{moduleLessons.length} lessons
               </span>
             </div>
             <p style={{ fontSize: '13px', color: '#475569', margin: 0 }}>
               {isLessonDone
-                ? `You have completed every topic in ${lessonTitle}! ${
+                ? `All topics in ${lessonTitle} are done. ${
                     isModuleDone
-                      ? `${moduleLabel} is now 100% complete.`
-                      : `Finish the remaining lesson(s) in ${moduleShortLabel} to complete the module.`
+                      ? `All lessons in ${moduleLabel} are done.`
+                      : `${moduleLessons.length - modDoneLessons} lesson(s) left in ${moduleShortLabel}.`
                   }`
-                : `Continuous slide flow — start once and advance seamlessly through all ${totalCount} topics (~${remainingMinutes} min remaining).`}
+                : `${totalCount} topics in one slide deck, about ${remainingMinutes} min remaining.`}
             </p>
           </div>
 
@@ -245,26 +240,25 @@ export default function LessonTopicsTracker({
               style={{
                 display: 'inline-flex',
                 alignItems: 'center',
-                gap: '8px',
+                gap: '6px',
                 padding: '10px 18px',
                 borderRadius: '8px',
-                background: isLessonDone ? '#16a34a' : color,
+                background: color,
                 color: '#ffffff',
                 fontSize: '13px',
                 fontWeight: 700,
                 textDecoration: 'none',
                 whiteSpace: 'nowrap',
-                boxShadow: '0 2px 8px rgba(0,0,0,0.08)',
               }}
             >
               <span>
                 {isLessonDone && nextLesson
-                  ? `▶ Next Lesson ${String(nextLesson.id).padStart(2, '0')}: ${nextLesson.title}`
+                  ? `Lesson ${pad2(nextLesson.id)}: ${nextLesson.title}`
                   : completedCount === 0
-                  ? '▶ Start Topic 01'
-                  : `▶ Continue Topic ${String(nextTopicIndex + 1).padStart(2, '0')}`}
+                  ? 'Start topic 01'
+                  : `Continue topic ${pad2(nextTopicIndex + 1)}`}
               </span>
-              <span>➔</span>
+              <IconChevronRight size={14} strokeWidth={2.5} />
             </Link>
           )}
         </div>
@@ -278,14 +272,14 @@ export default function LessonTopicsTracker({
               <Link
                 key={t.slug}
                 href={`/lessons/${lessonSlug}/${t.slug}`}
-                title={`${idx + 1}. ${t.title} (${done ? 'Completed' : isNext ? 'Up Next' : 'Not started'})`}
+                title={`${idx + 1}. ${t.title} (${done ? 'Done' : isNext ? 'Up next' : 'Not started'})`}
                 style={{
                   height: '8px',
                   borderRadius: '999px',
-                  background: done ? '#16a34a' : isNext ? color : '#e2e8f0',
-                  opacity: isNext && !done ? 0.55 : 1,
+                  background: done || isNext ? color : '#e2e8f0',
+                  opacity: isNext && !done ? 0.45 : 1,
                   display: 'block',
-                  transition: 'all 0.2s ease',
+                  transition: 'background 0.2s ease',
                 }}
               />
             );
@@ -293,7 +287,7 @@ export default function LessonTopicsTracker({
         </div>
       </div>
 
-      {/* Topic Cards Grid + Final Lesson/Module Milestone Card */}
+      {/* Topic Cards Grid + end-of-lesson card */}
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '14px' }}>
         {topics.map((topic, i) => {
           const isDone = completedSlugs.includes(topic.slug);
@@ -304,22 +298,15 @@ export default function LessonTopicsTracker({
               key={topic.slug}
               href={`/lessons/${lessonSlug}/${topic.slug}`}
               style={{
-                background: isDone ? '#f8fef9' : '#ffffff',
-                border: isUpNext
-                  ? `2px solid ${color}`
-                  : isDone
-                  ? '1.5px solid #86efac'
-                  : '1px solid #e2e8f0',
+                background: '#ffffff',
+                border: isUpNext ? `2px solid ${color}` : '1px solid #e2e8f0',
                 borderRadius: '12px',
                 padding: '18px 20px',
                 textDecoration: 'none',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
-                transition: 'all 0.2s cubic-bezier(0.16, 1, 0.3, 1)',
-                boxShadow: isUpNext
-                  ? `0 4px 14px ${color}1f`
-                  : '0 2px 4px rgba(0,0,0,0.02)',
+                transition: 'border-color 0.2s',
               }}
               className="topic-card-hover"
             >
@@ -327,31 +314,23 @@ export default function LessonTopicsTracker({
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px', gap: '8px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                     <span style={{
-                      fontSize: '11px',
-                      fontWeight: 800,
-                      color: isDone ? '#15803d' : color,
-                      background: isDone ? '#dcfce7' : `${color}14`,
+                      fontSize: '11.5px',
+                      fontWeight: 700,
+                      color,
+                      background: `${color}14`,
                       padding: '3px 8px',
                       borderRadius: '6px',
                     }}>
-                      {isDone ? '✓ ' : ''}TOPIC {String(i + 1).padStart(2, '0')}
+                      Topic {pad2(i + 1)}
                     </span>
                     {isUpNext && (
-                      <span style={{
-                        fontSize: '10px',
-                        fontWeight: 800,
-                        color: '#ffffff',
-                        background: color,
-                        padding: '2px 7px',
-                        borderRadius: '999px',
-                        letterSpacing: '0.04em',
-                      }}>
-                        UP NEXT
+                      <span style={{ fontSize: '11.5px', fontWeight: 700, color }}>
+                        Up next
                       </span>
                     )}
                   </div>
                   <span style={{ fontSize: '11.5px', color: '#64748b', fontWeight: 600 }}>
-                    ⏱️ ~{topic.durationMinutes} min
+                    ~{topic.durationMinutes} min
                   </span>
                 </div>
 
@@ -361,39 +340,32 @@ export default function LessonTopicsTracker({
               </div>
 
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '12px', borderTop: '1px solid #f1f5f9' }}>
-                {isDone ? (
-                  <span style={{ fontSize: '11.5px', color: '#15803d', fontWeight: 700, display: 'flex', alignItems: 'center', gap: '5px' }}>
-                    <span>✓</span> Completed
-                  </span>
-                ) : (
-                  <span style={{ fontSize: '11.5px', color: '#64748b', fontWeight: 500, display: 'flex', alignItems: 'center', gap: '5px' }}>
-                    <span>{isUpNext ? '●' : '○'}</span> Slides · Quick check
-                  </span>
-                )}
+                <span style={{ fontSize: '11.5px', color: isDone ? color : '#64748b', fontWeight: isDone ? 700 : 500, display: 'flex', alignItems: 'center', gap: '6px' }}>
+                  <ProgressMark state={isDone ? 'done' : isUpNext ? 'current' : 'todo'} color={color} />
+                  {isDone ? 'Done' : 'Slides and quick check'}
+                </span>
 
                 <span style={{
                   fontSize: '12px',
                   fontWeight: 700,
-                  color: isDone ? '#15803d' : color,
+                  color,
                   display: 'flex',
                   alignItems: 'center',
-                  gap: '4px',
+                  gap: '2px',
                 }}>
                   <span>{isDone ? 'Review' : isUpNext ? 'Continue' : 'Open'}</span>
-                  <span>➔</span>
+                  <IconChevronRight size={13} strokeWidth={2.25} />
                 </span>
               </div>
             </Link>
           );
         })}
 
-        {/* Final Milestone / Finish Line Card */}
+        {/* End-of-lesson card */}
         <div
           style={{
-            background: isLessonDone
-              ? 'linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%)'
-              : '#f8fafc',
-            border: isLessonDone ? '2px solid #16a34a' : '1.5px dashed #cbd5e1',
+            background: isLessonDone ? `${color}0a` : '#f8fafc',
+            border: isLessonDone ? `1.5px solid ${color}55` : '1.5px dashed #cbd5e1',
             borderRadius: '12px',
             padding: '18px 20px',
             display: 'flex',
@@ -404,68 +376,62 @@ export default function LessonTopicsTracker({
           <div>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
               <span style={{
-                fontSize: '11px',
-                fontWeight: 800,
-                color: isLessonDone ? '#ffffff' : '#475569',
-                background: isLessonDone ? '#16a34a' : '#e2e8f0',
+                fontSize: '11.5px',
+                fontWeight: 700,
+                color: isLessonDone ? color : '#475569',
+                background: isLessonDone ? `${color}14` : '#e2e8f0',
                 padding: '3px 9px',
                 borderRadius: '6px',
               }}>
-                {isModuleDone ? `🏆 ${moduleShortLabel.toUpperCase()} DONE` : '🏁 FINISH LINE'}
+                {isModuleDone ? 'Module complete' : isLessonDone ? 'Lesson complete' : 'End of lesson'}
               </span>
-              <span style={{ fontSize: '11.5px', fontWeight: 700, color: isLessonDone ? '#15803d' : '#64748b' }}>
+              <span style={{ fontSize: '11.5px', fontWeight: 600, color: '#64748b', fontVariantNumeric: 'tabular-nums' }}>
                 {completedCount}/{totalCount} topics
               </span>
             </div>
 
-            <h3 style={{ fontSize: '15px', fontWeight: 800, color: '#0f172a', margin: '0 0 6px 0', lineHeight: 1.35 }}>
+            <h3 style={{ fontSize: '15px', fontWeight: 700, color: '#0f172a', margin: '0 0 6px 0', lineHeight: 1.35 }}>
               {isModuleDone
-                ? `${moduleLabel} — Completed!`
+                ? `${moduleLabel} complete`
                 : isLessonDone
-                ? `Lesson ${String(lessonId).padStart(2, '0')} Completed!`
-                : `Complete Lesson ${String(lessonId).padStart(2, '0')} (${totalCount - completedCount} left)`}
+                ? `Lesson ${pad2(lessonId)} complete`
+                : `${totalCount - completedCount} topic(s) left in Lesson ${pad2(lessonId)}`}
             </h3>
             <p style={{ fontSize: '12.5px', color: '#475569', margin: '0 0 10px 0', lineHeight: 1.45 }}>
               {isModuleDone
-                ? `All ${moduleLessons.length} lessons in ${moduleShortLabel} are finished.`
+                ? `All ${moduleLessons.length} lessons in ${moduleShortLabel} are done.`
                 : isLessonDone
-                ? `${moduleShortLabel} progress: ${modDoneLessons} of ${moduleLessons.length} lessons finished.`
-                : `Reach the end of Topic ${String(totalCount).padStart(2, '0')} to unlock Lesson ${String(lessonId).padStart(2, '0')} completion.`}
+                ? `${moduleShortLabel}: ${modDoneLessons} of ${moduleLessons.length} lessons done.`
+                : `The lesson counts as done once topic ${pad2(totalCount)} is finished.`}
             </p>
           </div>
 
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '12px', borderTop: `1px solid ${isLessonDone ? '#bbf7d0' : '#e2e8f0'}` }}>
-            <span style={{ fontSize: '11.5px', fontWeight: 700, color: isLessonDone ? '#15803d' : '#64748b' }}>
-              {isLessonDone ? '✓ Ready for next step' : `🔒 ${pct}% complete`}
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '12px', borderTop: '1px solid #e2e8f0' }}>
+            <span style={{ fontSize: '11.5px', fontWeight: 600, color: '#64748b', display: 'flex', alignItems: 'center', gap: '6px' }}>
+              {isLessonDone && <ProgressMark state="done" color={color} />}
+              {isLessonDone ? 'All topics done' : `${pct}% done`}
             </span>
-            {nextLesson ? (
-              <Link
-                href={
-                  isLessonDone && nextLesson.firstTopicSlug
-                    ? `/lessons/${nextLesson.slug}/${nextLesson.firstTopicSlug}`
-                    : `/lessons/${nextLesson.slug}`
-                }
-                style={{
-                  fontSize: '12px',
-                  fontWeight: 800,
-                  color: isLessonDone ? '#15803d' : color,
-                  textDecoration: 'none',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: '4px',
-                }}
-              >
-                <span>Lesson {String(nextLesson.id).padStart(2, '0')}</span>
-                <span>➔</span>
-              </Link>
-            ) : (
-              <Link
-                href="/progress"
-                style={{ fontSize: '12px', fontWeight: 800, color: '#15803d', textDecoration: 'none' }}
-              >
-                My Progress ➔
-              </Link>
-            )}
+            <Link
+              href={
+                nextLesson
+                  ? (isLessonDone && nextLesson.firstTopicSlug
+                      ? `/lessons/${nextLesson.slug}/${nextLesson.firstTopicSlug}`
+                      : `/lessons/${nextLesson.slug}`)
+                  : '/progress'
+              }
+              style={{
+                fontSize: '12px',
+                fontWeight: 700,
+                color,
+                textDecoration: 'none',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '2px',
+              }}
+            >
+              <span>{nextLesson ? `Lesson ${pad2(nextLesson.id)}` : 'My progress'}</span>
+              <IconChevronRight size={13} strokeWidth={2.25} />
+            </Link>
           </div>
         </div>
       </div>

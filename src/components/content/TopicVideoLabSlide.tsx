@@ -48,7 +48,7 @@ export default function TopicVideoLabSlide({
       timestamp: '03:30',
       title: 'TIA Portal Project Download & CPU RUN',
       desc: 'Compile hardware configuration, establish PROFINET connection, download user program to load memory, and switch CPU to RUN mode.',
-      hardware: 'Siemens SIMATIC S7-1200 CPU 1214C DC/DC/DC, TIA Portal V18',
+      hardware: 'Siemens SIMATIC S7-1200 CPU 1214C DC/DC/DC, TIA Portal V19',
     },
     {
       timeSec: 315,
@@ -253,19 +253,19 @@ export default function TopicVideoLabSlide({
           {/* Hardware Bill of Materials */}
           <div style={{ background: '#ffffff', border: '1.5px solid #e2e8f0', borderRadius: '10px', padding: '12px 16px' }}>
             <span style={{ fontSize: '10.5px', fontWeight: 800, color: '#0f172a', textTransform: 'uppercase', display: 'block', marginBottom: '6px' }}>
-              🛠️ Test Bench Hardware & Instrumentation Deployed:
+              Test bench hardware and instruments
             </span>
             <ul style={{ margin: 0, paddingLeft: '16px', fontSize: '11.5px', color: '#475569', lineHeight: 1.5, display: 'flex', flexDirection: 'column', gap: '3px' }}>
               <li>• <strong>PLC Controller:</strong> SIMATIC S7-1200 CPU 1214C DC/DC/DC (14 DI / 10 DO / 2 AI)</li>
               <li>• <strong>Power Distribution:</strong> SITOP Power Supply 24VDC 5A with isolated PE grounding</li>
               <li>• <strong>Instrumentation:</strong> Digital Multimeter, 4–20 mA loop calibrator, Dual-trace Oscilloscope</li>
-              <li>• <strong>Engineering Software:</strong> TIA Portal V18 with SIMATIC STEP 7 Professional</li>
+              <li>• <strong>Engineering Software:</strong> TIA Portal V19 with SIMATIC STEP 7 Professional</li>
             </ul>
           </div>
 
           {/* Operational Safety Warning */}
           <div style={{ background: '#fef2f2', border: '1.5px solid #fca5a5', borderRadius: '8px', padding: '10px 14px', fontSize: '11.5px', color: '#991b1b', lineHeight: 1.5 }}>
-            ⚡ <strong>Laboratory Safety Rule:</strong> Never wire discrete inputs while the 24VDC power rail is live. Always verify the common reference terminal (1M) is strapped to 0VDC before downloading logic.
+            <strong>Lab safety rule:</strong> Never wire discrete inputs while the 24VDC power rail is live. Always verify the common reference terminal (1M) is strapped to 0VDC before downloading logic.
           </div>
         </div>
       </div>
