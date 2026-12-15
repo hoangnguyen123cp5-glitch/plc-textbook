@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import { asset } from '@/lib/asset';
+import TeX from '@/components/ui/TeX';
 import { markLessonComplete } from '@/lib/progress';
 import { PIDVisualizer } from '@/components/animations/LessonAnimationsNew';
 import {
@@ -477,7 +478,7 @@ export default function LessonPaginatedPresentation({
         {/* ════════════════════════════════════════════════════════════════════
            PAGE 0: Overview & Course Roadmap
         ════════════════════════════════════════════════════════════════════ */}
-        <div style={{ display: currentPage === 0 ? 'flex' : 'none', flexDirection: 'column', height: '100%', justifyContent: 'space-between' }}>
+        <div style={{ display: currentPage === 0 ? 'flex' : 'none', flexDirection: 'column', height: '100%' }}>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
               <span style={{ fontSize: '10.5px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
@@ -492,7 +493,7 @@ export default function LessonPaginatedPresentation({
             </p>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: '20px', flex: 1, alignItems: 'stretch', margin: '14px 0' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(max(280px, calc(50% - 20px)), 1fr))', gap: '20px', alignItems: 'start', margin: '14px 0' }}>
             <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '18px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
               <div>
                 <span style={{ fontSize: '11px', fontWeight: 700, color: '#0072BD', textTransform: 'uppercase', display: 'block', marginBottom: '6px' }}>
@@ -534,7 +535,7 @@ export default function LessonPaginatedPresentation({
         {/* ════════════════════════════════════════════════════════════════════
            PAGE 1: Course Learning Outcomes (CLO G3)
         ════════════════════════════════════════════════════════════════════ */}
-        <div style={{ display: currentPage === 1 ? 'flex' : 'none', flexDirection: 'column', height: '100%', justifyContent: 'space-between' }}>
+        <div style={{ display: currentPage === 1 ? 'flex' : 'none', flexDirection: 'column', height: '100%' }}>
           <div>
             <span style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
               COURSE LEARNING OUTCOMES
@@ -544,13 +545,13 @@ export default function LessonPaginatedPresentation({
             </h2>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '14px', flex: 1, alignContent: 'center', margin: '14px 0' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(max(240px, calc(33.333% - 14px)), 1fr))', gap: '14px', alignContent: 'start', margin: '14px 0' }}>
             <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '16px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
               <div>
                 <span style={{ fontSize: '10px', fontWeight: 700, color: '#0072BD', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>LEVEL 1: UNDERSTANDING</span>
                 <h3 style={{ fontSize: '14px', fontWeight: 700, color: '#0f172a', margin: '0 0 6px 0' }}>Understand the Closed Loop</h3>
                 <p style={{ margin: 0, fontSize: '12px', color: '#475569', lineHeight: 1.55 }}>
-                  Understand the principle of negative feedback and the control error $e(t) = SP - PV$, and distinguish clearly between open-loop and closed-loop control under a changing load.
+                  Understand the principle of negative feedback and the control error <TeX t={String.raw`e(t) = SP - PV`} />, and distinguish clearly between open-loop and closed-loop control under a changing load.
                 </p>
               </div>
               <div style={{ marginTop: '10px', fontSize: '11px', color: '#0072BD', fontWeight: 600 }}>ABET CAC criterion (1)</div>
@@ -561,7 +562,7 @@ export default function LessonPaginatedPresentation({
                 <span style={{ fontSize: '10px', fontWeight: 700, color: '#0072BD', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>LEVEL 2: APPLICATION</span>
                 <h3 style={{ fontSize: '14px', fontWeight: 700, color: '#0f172a', margin: '0 0 6px 0' }}>Program PID_Compact</h3>
                 <p style={{ margin: 0, fontSize: '12px', color: '#475569', lineHeight: 1.55 }}>
-                  Configure the PID_Compact technology function block in TIA Portal with confidence, and call it correctly in cyclic interrupt OB30 with a constant sampling time $T_s = 100\text{'{ ms}'}$.
+                  Configure the PID_Compact technology function block in TIA Portal with confidence, and call it correctly in cyclic interrupt OB30 with a constant sampling time <TeX t={String.raw`T_s = 100\text{ ms}`} />.
                 </p>
               </div>
               <div style={{ marginTop: '10px', fontSize: '11px', color: '#0072BD', fontWeight: 600 }}>Practical PLC skills</div>
@@ -583,7 +584,7 @@ export default function LessonPaginatedPresentation({
         {/* ════════════════════════════════════════════════════════════════════
            PAGE 2: Objectives Part 1 (Theory)
         ════════════════════════════════════════════════════════════════════ */}
-        <div style={{ display: currentPage === 2 ? 'flex' : 'none', flexDirection: 'column', height: '100%', justifyContent: 'space-between' }}>
+        <div style={{ display: currentPage === 2 ? 'flex' : 'none', flexDirection: 'column', height: '100%' }}>
           <div>
             <span style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
               LEARNING OBJECTIVES (PART 1: CONTROL THEORY)
@@ -593,7 +594,7 @@ export default function LessonPaginatedPresentation({
             </h2>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '14px', flex: 1, alignContent: 'center', margin: '12px 0' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(max(240px, calc(50.000% - 14px)), 1fr))', gap: '14px', alignContent: 'start', margin: '12px 0' }}>
             {[
               {
                 id: '01',
@@ -634,7 +635,7 @@ export default function LessonPaginatedPresentation({
         {/* ════════════════════════════════════════════════════════════════════
            PAGE 3: Objectives Part 2 (Engineering Skills)
         ════════════════════════════════════════════════════════════════════ */}
-        <div style={{ display: currentPage === 3 ? 'flex' : 'none', flexDirection: 'column', height: '100%', justifyContent: 'space-between' }}>
+        <div style={{ display: currentPage === 3 ? 'flex' : 'none', flexDirection: 'column', height: '100%' }}>
           <div>
             <span style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
               LEARNING OBJECTIVES (PART 2: HARDWARE IMPLEMENTATION & TIA PORTAL)
@@ -644,7 +645,7 @@ export default function LessonPaginatedPresentation({
             </h2>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '14px', flex: 1, alignContent: 'center', margin: '12px 0' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(max(240px, calc(50.000% - 14px)), 1fr))', gap: '14px', alignContent: 'start', margin: '12px 0' }}>
             {[
               {
                 id: '05',
@@ -685,7 +686,7 @@ export default function LessonPaginatedPresentation({
         {/* ════════════════════════════════════════════════════════════════════
            PAGE 4: Closed-Loop Architecture
         ════════════════════════════════════════════════════════════════════ */}
-        <div style={{ display: currentPage === 4 ? 'flex' : 'none', flexDirection: 'column', height: '100%', justifyContent: 'space-between' }}>
+        <div style={{ display: currentPage === 4 ? 'flex' : 'none', flexDirection: 'column', height: '100%' }}>
           <div>
             <span style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
               CONTROL PRINCIPLE · NEGATIVE FEEDBACK ARCHITECTURE
@@ -695,14 +696,14 @@ export default function LessonPaginatedPresentation({
             </h2>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: '20px', flex: 1, alignItems: 'center', margin: '14px 0' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(max(280px, calc(50% - 20px)), 1fr))', gap: '20px', alignItems: 'start', margin: '14px 0' }}>
             <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '18px', display: 'flex', flexDirection: 'column', gap: '12px' }}>
               <div>
                 <span style={{ fontSize: '11px', fontWeight: 700, color: '#0072BD', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>
                   TECHNICAL DEFINITION:
                 </span>
                 <p style={{ margin: 0, fontSize: '12.5px', color: '#334155', lineHeight: 1.6 }}>
-                  A closed-loop control system measures its output (the process variable, PV) and feeds it back to a subtraction point, where it is compared with the setpoint (SP) to compute the error $e(t) = SP(t) - PV(t)$.
+                  A closed-loop control system measures its output (the process variable, PV) and feeds it back to a subtraction point, where it is compared with the setpoint (SP) to compute the error <TeX t={String.raw`e(t) = SP(t) - PV(t)`} />.
                 </p>
               </div>
 
@@ -727,7 +728,7 @@ export default function LessonPaginatedPresentation({
                   <strong>1. Setpoint (SP):</strong> The desired target value from the HMI / SCADA.
                 </div>
                 <div style={{ padding: '8px 10px', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '4px' }}>
-                  <strong>2. Comparison point (Σ):</strong> The subtraction that computes the error $e(t) = SP - PV$.
+                  <strong>2. Comparison point (Σ):</strong> The subtraction that computes the error <TeX t={String.raw`e(t) = SP - PV`} />.
                 </div>
                 <div style={{ padding: '8px 10px', background: '#eff6ff', border: '1px solid #0072BD', borderRadius: '4px', color: '#0072BD', fontWeight: 600 }}>
                   <strong>3. Controller (PLC):</strong> The PID algorithm block working with real numbers in OB30.
@@ -746,7 +747,7 @@ export default function LessonPaginatedPresentation({
         {/* ════════════════════════════════════════════════════════════════════
            PAGE 5: ISA-5.1 Block Diagram
         ════════════════════════════════════════════════════════════════════ */}
-        <div style={{ display: currentPage === 5 ? 'flex' : 'none', flexDirection: 'column', height: '100%', justifyContent: 'space-between' }}>
+        <div style={{ display: currentPage === 5 ? 'flex' : 'none', flexDirection: 'column', height: '100%' }}>
           <div>
             <span style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
               SYSTEM DIAGRAM · INTERNATIONAL ENGINEERING STANDARD
@@ -756,7 +757,7 @@ export default function LessonPaginatedPresentation({
             </h2>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: '20px', flex: 1, alignItems: 'center', margin: '14px 0' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(max(280px, calc(50% - 20px)), 1fr))', gap: '20px', alignItems: 'start', margin: '14px 0' }}>
             <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '16px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
               <div
                 onClick={() => setZoomImage('pid_block_diagram_1786878015688.jpg')}
@@ -799,7 +800,7 @@ export default function LessonPaginatedPresentation({
         {/* ════════════════════════════════════════════════════════════════════
            PAGE 6: Continuous PID Mathematical Formulation
         ════════════════════════════════════════════════════════════════════ */}
-        <div style={{ display: currentPage === 6 ? 'flex' : 'none', flexDirection: 'column', height: '100%', justifyContent: 'space-between' }}>
+        <div style={{ display: currentPage === 6 ? 'flex' : 'none', flexDirection: 'column', height: '100%' }}>
           <div>
             <span style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
               MATHEMATICAL MODEL · STANDARD CONTINUOUS FORM
@@ -809,23 +810,23 @@ export default function LessonPaginatedPresentation({
             </h2>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: '20px', flex: 1, alignItems: 'stretch', margin: '14px 0' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(max(280px, calc(50% - 20px)), 1fr))', gap: '20px', alignItems: 'start', margin: '14px 0' }}>
             <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '18px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
               <div>
                 <span style={{ fontSize: '11px', fontWeight: 700, color: '#0072BD', textTransform: 'uppercase', display: 'block', marginBottom: '6px' }}>
                   IDEAL (STANDARD) FORM OF THE PID EQUATION:
                 </span>
-                <div style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '14px', fontFamily: 'Consolas, monospace', fontSize: '13.5px', color: '#0f172a', fontWeight: 700, marginBottom: '10px' }}>
-                  u(t) = K_p · [ e(t) + (1 / T_i) · ∫ e(τ) dτ + T_d · (de(t) / dt) ]
+                <div style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '4px 14px', color: '#0f172a', marginBottom: '10px', overflowX: 'auto' }}>
+                  <TeX block t={String.raw`u(t) = K_p\left[e(t) + \frac{1}{T_i}\int_0^t e(\tau)\,d\tau + T_d\,\frac{de(t)}{dt}\right]`} />
                 </div>
                 <p style={{ margin: 0, fontSize: '12px', color: '#475569', lineHeight: 1.6 }}>
-                  Where: $K_p$ is the proportional gain; $T_i$ is the integral time (seconds); $T_d$ is the derivative time (seconds).
+                  Where: <TeX t={String.raw`K_p`} /> is the proportional gain; <TeX t={String.raw`T_i`} /> is the integral time (seconds); <TeX t={String.raw`T_d`} /> is the derivative time (seconds).
                 </p>
               </div>
 
               <div style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '12px', fontSize: '11.5px', color: '#334155' }}>
                 <strong>Equivalent parallel form:</strong><br />
-                $u(t) = K_p \cdot e(t) + K_i \cdot \int e(\tau)d\tau + K_d \cdot \frac{'{de(t)}'}{'{dt}'}$ with $K_i = \frac{'{K_p}'}{'{T_i}'}$ and $K_d = K_p \cdot T_d$.
+                <TeX t={String.raw`u(t) = K_p \cdot e(t) + K_i \cdot \int e(\tau)d\tau + K_d \cdot \frac{de(t)}{dt}`} /> with <TeX t={String.raw`K_i = \frac{K_p}{T_i}`} /> and <TeX t={String.raw`K_d = K_p \cdot T_d`} />.
               </div>
             </div>
 
@@ -833,13 +834,13 @@ export default function LessonPaginatedPresentation({
               <div style={{ background: '#eff6ff', border: '1px solid #0072BD', borderRadius: '4px', padding: '12px' }}>
                 <strong style={{ fontSize: '12.5px', color: '#0072BD' }}>P term (Proportional):</strong>
                 <p style={{ margin: '4px 0 0 0', fontSize: '11.5px', color: '#334155', lineHeight: 1.5 }}>
-                  Reacts at once to the size of the deviation. Raising $K_p$ shortens the response time, but too high a value causes oscillation and instability.
+                  Reacts at once to the size of the deviation. Raising <TeX t={String.raw`K_p`} /> shortens the response time, but too high a value causes oscillation and instability.
                 </p>
               </div>
               <div style={{ background: '#f0fdf4', border: '1px solid #86efac', borderRadius: '4px', padding: '12px' }}>
                 <strong style={{ fontSize: '12.5px', color: '#15803d' }}>I term (Integral):</strong>
                 <p style={{ margin: '4px 0 0 0', fontSize: '11.5px', color: '#334155', lineHeight: 1.5 }}>
-                  Accumulates the error over time. Removes the steady-state error completely ($e_{'{ss}'} = 0$). Reducing $T_i$ removes the error faster.
+                  Accumulates the error over time. Removes the steady-state error completely (<TeX t={String.raw`e_{ss} = 0`} />). Reducing <TeX t={String.raw`T_i`} /> removes the error faster.
                 </p>
               </div>
               <div style={{ background: '#fffbeb', border: '1px solid #fde68a', borderRadius: '4px', padding: '12px' }}>
@@ -855,7 +856,7 @@ export default function LessonPaginatedPresentation({
         {/* ════════════════════════════════════════════════════════════════════
            PAGE 7: Discretization & Cyclic Interrupt OB30
         ════════════════════════════════════════════════════════════════════ */}
-        <div style={{ display: currentPage === 7 ? 'flex' : 'none', flexDirection: 'column', height: '100%', justifyContent: 'space-between' }}>
+        <div style={{ display: currentPage === 7 ? 'flex' : 'none', flexDirection: 'column', height: '100%' }}>
           <div>
             <span style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
               REAL-TIME EXECUTION · DISCRETISING THE ALGORITHM
@@ -865,42 +866,42 @@ export default function LessonPaginatedPresentation({
             </h2>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: '20px', flex: 1, alignItems: 'stretch', margin: '14px 0' }}>
-            <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '18px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(max(280px, calc(50% - 20px)), 1fr))', gap: '20px', alignItems: 'start', margin: '14px 0' }}>
+            <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '18px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
               <div>
                 <span style={{ fontSize: '11px', fontWeight: 700, color: '#0072BD', textTransform: 'uppercase', display: 'block', marginBottom: '6px' }}>
                   POSITIONAL DISCRETE FORM:
                 </span>
-                <div style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '12px', fontFamily: 'Consolas, monospace', fontSize: '12.5px', color: '#0f172a', lineHeight: 1.6, marginBottom: '10px' }}>
-                  u[k] = K_p · e[k] + (K_p · T_s / T_i) · ∑ e[i] + (K_p · T_d / T_s) · (e[k] - e[k-1])
+                <div style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '4px 12px', color: '#0f172a', marginBottom: '10px', overflowX: 'auto' }}>
+                  <TeX block t={String.raw`u[k] = K_p\,e[k] + \frac{K_p T_s}{T_i}\sum_{i=0}^{k} e[i] + \frac{K_p T_d}{T_s}\bigl(e[k]-e[k-1]\bigr)`} />
                 </div>
                 <p style={{ margin: 0, fontSize: '12px', color: '#475569', lineHeight: 1.6 }}>
-                  Where: $k$ is the current sample; $T_s$ is the constant sampling time; the integral is approximated by rectangles or trapezoids; the derivative by a backward difference.
+                  Where: <TeX t={String.raw`k`} /> is the current sample; <TeX t={String.raw`T_s`} /> is the constant sampling time; the integral is approximated by rectangles or trapezoids; the derivative by a backward difference.
                 </p>
               </div>
 
               <div style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '12px', fontSize: '11.5px', color: '#334155' }}>
                 <strong>Incremental (velocity) form:</strong><br />
-                $\Delta u[k] = u[k] - u[k-1] = q_0 \cdot e[k] + q_1 \cdot e[k-1] + q_2 \cdot e[k-2]$.<br />
+                <TeX t={String.raw`\Delta u[k] = u[k] - u[k-1] = q_0 \cdot e[k] + q_1 \cdot e[k-1] + q_2 \cdot e[k-2]`} />.<br />
                 Advantage: avoids a bump when switching from Manual to Auto and naturally limits integral windup.
               </div>
             </div>
 
-            <div style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '18px', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '10px' }}>
+            <div style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '18px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
               <div style={{ fontSize: '11px', fontWeight: 700, color: '#0072BD', textTransform: 'uppercase' }}>
                 WHY MUST IT BE CALLED IN OB30?
               </div>
               <div style={{ fontSize: '12px', color: '#334155', lineHeight: 1.6 }}>
-                Organisation block OB1 runs with a varying cycle (scan time jitter from a few ms to tens of ms, depending on how much logic is executed). If PID is called in OB1, $T_s$ varies continuously, which leads to:
+                Organisation block OB1 runs with a varying cycle (scan time jitter from a few ms to tens of ms, depending on how much logic is executed). If PID is called in OB1, <TeX t={String.raw`T_s`} /> varies continuously, which leads to:
               </div>
               <div style={{ padding: '8px 10px', background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', fontSize: '11.5px', color: '#b91c1c' }}>
                 • The integral error being amplified or reduced irregularly.
               </div>
               <div style={{ padding: '8px 10px', background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', fontSize: '11.5px', color: '#b91c1c' }}>
-                • The derivative term producing spikes because the denominator $\Delta t$ is uneven.
+                • The derivative term producing spikes because the denominator <TeX t={String.raw`\Delta t`} /> is uneven.
               </div>
               <div style={{ fontSize: '11.5px', color: '#15803d', fontWeight: 600 }}>
-                OB30 interrupts the CPU at a fixed, precise period, so $T_s$ stays constant.
+                OB30 interrupts the CPU at a fixed, precise period, so <TeX t={String.raw`T_s`} /> stays constant.
               </div>
             </div>
           </div>
@@ -909,7 +910,7 @@ export default function LessonPaginatedPresentation({
         {/* ════════════════════════════════════════════════════════════════════
            PAGE 8: Technology Object Siemens PID_Compact
         ════════════════════════════════════════════════════════════════════ */}
-        <div style={{ display: currentPage === 8 ? 'flex' : 'none', flexDirection: 'column', height: '100%', justifyContent: 'space-between' }}>
+        <div style={{ display: currentPage === 8 ? 'flex' : 'none', flexDirection: 'column', height: '100%' }}>
           <div>
             <span style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
               SOFTWARE STRUCTURE · SIEMENS TIA PORTAL V19
@@ -919,7 +920,7 @@ export default function LessonPaginatedPresentation({
             </h2>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '14px', flex: 1, alignContent: 'center', margin: '14px 0' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(max(240px, calc(33.333% - 14px)), 1fr))', gap: '14px', alignContent: 'start', margin: '14px 0' }}>
             <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '16px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
               <div>
                 <span style={{ fontSize: '10px', fontWeight: 700, color: '#0072BD', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>INPUTS</span>
@@ -964,7 +965,7 @@ export default function LessonPaginatedPresentation({
         {/* ════════════════════════════════════════════════════════════════════
            PAGE 9: Analog Signals: Input vs Input_PER
         ════════════════════════════════════════════════════════════════════ */}
-        <div style={{ display: currentPage === 9 ? 'flex' : 'none', flexDirection: 'column', height: '100%', justifyContent: 'space-between' }}>
+        <div style={{ display: currentPage === 9 ? 'flex' : 'none', flexDirection: 'column', height: '100%' }}>
           <div>
             <span style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
               WIRING PRACTICE & ANALOG SIGNAL HANDLING
@@ -974,7 +975,7 @@ export default function LessonPaginatedPresentation({
             </h2>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px', flex: 1, alignItems: 'stretch', margin: '14px 0' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(max(240px, calc(50.000% - 16px)), 1fr))', gap: '16px', alignItems: 'start', margin: '14px 0' }}>
             <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '18px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
               <div>
                 <span style={{ fontSize: '11px', fontWeight: 700, color: '#0072BD', textTransform: 'uppercase', display: 'block', marginBottom: '6px' }}>
@@ -1014,7 +1015,7 @@ export default function LessonPaginatedPresentation({
         {/* ════════════════════════════════════════════════════════════════════
            PAGE 10: Anti-Windup & Output Clamping
         ════════════════════════════════════════════════════════════════════ */}
-        <div style={{ display: currentPage === 10 ? 'flex' : 'none', flexDirection: 'column', height: '100%', justifyContent: 'space-between' }}>
+        <div style={{ display: currentPage === 10 ? 'flex' : 'none', flexDirection: 'column', height: '100%' }}>
           <div>
             <span style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
               SATURATION PROTECTION · ANTI-WINDUP CLAMPING
@@ -1024,14 +1025,14 @@ export default function LessonPaginatedPresentation({
             </h2>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: '20px', flex: 1, alignItems: 'stretch', margin: '14px 0' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(max(280px, calc(50% - 20px)), 1fr))', gap: '20px', alignItems: 'start', margin: '14px 0' }}>
             <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '18px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
               <div>
                 <span style={{ fontSize: '11px', fontWeight: 700, color: '#b91c1c', textTransform: 'uppercase', display: 'block', marginBottom: '6px' }}>
                   HOW INTEGRAL WINDUP ARISES:
                 </span>
                 <p style={{ margin: 0, fontSize: '12px', color: '#334155', lineHeight: 1.6 }}>
-                  When the system starts or the setpoint changes by a large amount, the error $e(t)$ persists. The actuator (valve) quickly reaches its physical maximum ($u = 100\%$). Because the valve cannot open further, the error cannot fall at once. The integral term keeps accumulating and its mathematical value climbs to $200\%, 500\%$.
+                  When the system starts or the setpoint changes by a large amount, the error <TeX t={String.raw`e(t)`} /> persists. The actuator (valve) quickly reaches its physical maximum (<TeX t={String.raw`u = 100\%`} />). Because the valve cannot open further, the error cannot fall at once. The integral term keeps accumulating and its mathematical value climbs to <TeX t={String.raw`200\%, 500\%`} />.
                 </p>
                 <div style={{ marginTop: '10px', padding: '8px 10px', background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '4px', fontSize: '11.5px', color: '#b91c1c' }}>
                   Consequence: when PV passes SP, the I term needs a long time to unwind the excess, so the valve stays wide open and causes a very large overshoot that damages the heat-treated product.
@@ -1046,13 +1047,13 @@ export default function LessonPaginatedPresentation({
                 </span>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', fontSize: '12px', color: '#334155' }}>
                   <div style={{ padding: '8px', background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '4px' }}>
-                    <strong>1. Check the saturation limits:</strong> Compare the unsaturated control signal $u_{'{unsat}'}$ with the upper limit $U_{'{max}'} = 100\%$ and the lower limit $U_{'{min}'} = 0\%$.
+                    <strong>1. Check the saturation limits:</strong> Compare the unsaturated control signal <TeX t={String.raw`u_{unsat}`} /> with the upper limit <TeX t={String.raw`U_{max} = 100\%`} /> and the lower limit <TeX t={String.raw`U_{min} = 0\%`} />.
                   </div>
                   <div style={{ padding: '8px', background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '4px' }}>
-                    <strong>2. Conditional integral freeze:</strong> If $u \ge U_{'{max}'}$ and $e(t) &gt; 0$ (the error would increase it further), freeze the integral term so that nothing more is added: $\frac{'{d}'}{'{dt}'}I(t) = 0$.
+                    <strong>2. Conditional integral freeze:</strong> If <TeX t={String.raw`u \ge U_{max}`} /> and <TeX t={String.raw`e(t) > 0`} /> (the error would increase it further), freeze the integral term so that nothing more is added: <TeX t={String.raw`\frac{d}{dt}I(t) = 0`} />.
                   </div>
                   <div style={{ padding: '8px', background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '4px' }}>
-                    <strong>3. Immediate release:</strong> As soon as the error changes sign ($e(t) &lt; 0$), the integral term is released at once so that the valve closes in time.
+                    <strong>3. Immediate release:</strong> As soon as the error changes sign (<TeX t={String.raw`e(t) < 0`} />), the integral term is released at once so that the valve closes in time.
                   </div>
                 </div>
               </div>
@@ -1063,7 +1064,7 @@ export default function LessonPaginatedPresentation({
         {/* ════════════════════════════════════════════════════════════════════
            PAGE 11: Auto-Tuning: Pre-Tuning & Fine-Tuning
         ════════════════════════════════════════════════════════════════════ */}
-        <div style={{ display: currentPage === 11 ? 'flex' : 'none', flexDirection: 'column', height: '100%', justifyContent: 'space-between' }}>
+        <div style={{ display: currentPage === 11 ? 'flex' : 'none', flexDirection: 'column', height: '100%' }}>
           <div>
             <span style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
               AUTOMATIC TUNING · THE SIEMENS OPTIMISATION ALGORITHMS
@@ -1073,7 +1074,7 @@ export default function LessonPaginatedPresentation({
             </h2>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '16px', flex: 1, alignItems: 'stretch', margin: '14px 0' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(max(240px, calc(50.000% - 16px)), 1fr))', gap: '16px', alignItems: 'start', margin: '14px 0' }}>
             <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '18px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '6px' }}>
@@ -1083,11 +1084,11 @@ export default function LessonPaginatedPresentation({
                 </div>
                 <h3 style={{ fontSize: '14px', fontWeight: 700, color: '#0f172a', margin: '0 0 6px 0' }}>Process Step-Response Principle</h3>
                 <p style={{ margin: 0, fontSize: '12px', color: '#475569', lineHeight: 1.6 }}>
-                  Used when the system has no initial parameters and is close to its cold equilibrium. The block applies a step change of output power, records the thermal response curve, and determines the dead time ($L$) and the slope at the inflection point ($R$) to calculate the starting parameters $K_p, T_i, T_d$.
+                  Used when the system has no initial parameters and is close to its cold equilibrium. The block applies a step change of output power, records the thermal response curve, and determines the dead time (<TeX t={String.raw`L`} />) and the slope at the inflection point (<TeX t={String.raw`R`} />) to calculate the starting parameters <TeX t={String.raw`K_p, T_i, T_d`} />.
                 </p>
               </div>
               <div style={{ padding: '8px 10px', background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '4px', fontSize: '11.5px', color: '#0072BD', fontWeight: 600 }}>
-                Conditions: an initial error $|SP - PV| &gt; 30\%$ of the range, and a system that is steady.
+                Conditions: an initial error <TeX t={String.raw`|SP - PV| > 30\%`} /> of the range, and a system that is steady.
               </div>
             </div>
 
@@ -1100,7 +1101,7 @@ export default function LessonPaginatedPresentation({
                 </div>
                 <h3 style={{ fontSize: '14px', fontWeight: 700, color: '#0f172a', margin: '0 0 6px 0' }}>Relay Limit-Cycle Principle</h3>
                 <p style={{ margin: 0, fontSize: '12px', color: '#475569', lineHeight: 1.6 }}>
-                  Used when the system is already running close to the setpoint SP. The algorithm creates a small, amplitude-limited oscillation around the setpoint (a limit cycle) to measure the ultimate period $T_u$ and the response amplitude, and then refines the parameters to remove residual oscillation.
+                  Used when the system is already running close to the setpoint SP. The algorithm creates a small, amplitude-limited oscillation around the setpoint (a limit cycle) to measure the ultimate period <TeX t={String.raw`T_u`} /> and the response amplitude, and then refines the parameters to remove residual oscillation.
                 </p>
               </div>
               <div style={{ padding: '8px 10px', background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '4px', fontSize: '11.5px', color: '#15803d', fontWeight: 600 }}>
@@ -1113,7 +1114,7 @@ export default function LessonPaginatedPresentation({
         {/* ════════════════════════════════════════════════════════════════════
            PAGE 12: Manual Mode & Bumpless Transfer
         ════════════════════════════════════════════════════════════════════ */}
-        <div style={{ display: currentPage === 12 ? 'flex' : 'none', flexDirection: 'column', height: '100%', justifyContent: 'space-between' }}>
+        <div style={{ display: currentPage === 12 ? 'flex' : 'none', flexDirection: 'column', height: '100%' }}>
           <div>
             <span style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
               SAFE OPERATION · CHANGING MODES
@@ -1123,20 +1124,20 @@ export default function LessonPaginatedPresentation({
             </h2>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: '20px', flex: 1, alignItems: 'stretch', margin: '14px 0' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(max(280px, calc(50% - 20px)), 1fr))', gap: '20px', alignItems: 'start', margin: '14px 0' }}>
             <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '18px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
               <div>
                 <span style={{ fontSize: '11px', fontWeight: 700, color: '#0072BD', textTransform: 'uppercase', display: 'block', marginBottom: '6px' }}>
                   DEFINITION OF BUMPLESS TRANSFER:
                 </span>
                 <p style={{ margin: 0, fontSize: '12.5px', color: '#334155', lineHeight: 1.65 }}>
-                  Bumpless transfer is a protective mechanism that keeps the control output $u(t)$ continuous and smooth, with no step jump, when the operator switches between Manual and Automatic.
+                  Bumpless transfer is a protective mechanism that keeps the control output <TeX t={String.raw`u(t)`} /> continuous and smooth, with no step jump, when the operator switches between Manual and Automatic.
                 </p>
               </div>
 
               <div style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '12px', fontSize: '12px', color: '#0f172a' }}>
                 <strong style={{ color: '#b91c1c' }}>What happens WITHOUT bumpless transfer:</strong><br />
-                Suppose the valve is held manually at 45%. On switching to Auto with a large error, the PID algorithm could drive $u$ to 90% at once, causing a mechanical shock, a broken valve coupling or a drive overcurrent.
+                Suppose the valve is held manually at 45%. On switching to Auto with a large error, the PID algorithm could drive <TeX t={String.raw`u`} /> to 90% at once, causing a mechanical shock, a broken valve coupling or a drive overcurrent.
               </div>
             </div>
 
@@ -1145,13 +1146,13 @@ export default function LessonPaginatedPresentation({
                 HOW PID_COMPACT IMPLEMENTS IT:
               </span>
               <div style={{ padding: '8px 10px', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '4px', fontSize: '11.5px', color: '#334155' }}>
-                <strong>Auto to Manual:</strong> $ManualValue$ is loaded automatically with the current $Output$ value.
+                <strong>Auto to Manual:</strong> <TeX t={String.raw`\mathit{ManualValue}`} /> is loaded automatically with the current <TeX t={String.raw`\mathit{Output}`} /> value.
               </div>
               <div style={{ padding: '8px 10px', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '4px', fontSize: '11.5px', color: '#334155' }}>
-                <strong>Manual to Auto:</strong> The integral term $I(t)$ is re-initialised at once to $ManualValue$ minus the proportional part $K_p \cdot e(t_0)$.
+                <strong>Manual to Auto:</strong> The integral term <TeX t={String.raw`I(t)`} /> is re-initialised at once to <TeX t={String.raw`\mathit{ManualValue}`} /> minus the proportional part <TeX t={String.raw`K_p \cdot e(t_0)`} />.
               </div>
               <div style={{ fontSize: '11.5px', color: '#15803d', fontWeight: 600 }}>
-                Result: at the switching instant $t_0$, the output $u(t_0^+) = u(t_0^-)$, so the step is exactly 0.
+                Result: at the switching instant <TeX t={String.raw`t_0`} />, the output <TeX t={String.raw`u(t_0^+) = u(t_0^-)`} />, so the step is exactly 0.
               </div>
             </div>
           </div>
@@ -1160,7 +1161,7 @@ export default function LessonPaginatedPresentation({
         {/* ════════════════════════════════════════════════════════════════════
            PAGE 13: Factory Case Study: 850°C Annealing Furnace
         ════════════════════════════════════════════════════════════════════ */}
-        <div style={{ display: currentPage === 13 ? 'flex' : 'none', flexDirection: 'column', height: '100%', justifyContent: 'space-between' }}>
+        <div style={{ display: currentPage === 13 ? 'flex' : 'none', flexDirection: 'column', height: '100%' }}>
           <div>
             <span style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
               REAL PLANT APPLICATION · HEAT TREATMENT
@@ -1170,14 +1171,14 @@ export default function LessonPaginatedPresentation({
             </h2>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: '20px', flex: 1, alignItems: 'stretch', margin: '14px 0' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(max(280px, calc(50% - 20px)), 1fr))', gap: '20px', alignItems: 'start', margin: '14px 0' }}>
             <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '18px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
               <div>
                 <span style={{ fontSize: '11px', fontWeight: 700, color: '#0072BD', textTransform: 'uppercase', display: 'block', marginBottom: '6px' }}>
                   THE PRODUCTION LINE:
                 </span>
                 <p style={{ margin: 0, fontSize: '12px', color: '#334155', lineHeight: 1.6 }}>
-                  A steel hardening furnace must hold a stable temperature of $850^\circ\text{'{C}'} \pm 2^\circ\text{'{C}'}$. When an operator opens the door to load a batch of cold workpieces, the temperature drops at once by more than $150^\circ\text{'{C}'}$. With open-loop control the workpieces become brittle and crack, which is a very costly loss on every shift.
+                  A steel hardening furnace must hold a stable temperature of <TeX t={String.raw`850^\circ\text{C} \pm 2^\circ\text{C}`} />. When an operator opens the door to load a batch of cold workpieces, the temperature drops at once by more than <TeX t={String.raw`150^\circ\text{C}`} />. With open-loop control the workpieces become brittle and crack, which is a very costly loss on every shift.
                 </p>
               </div>
 
@@ -1217,7 +1218,7 @@ export default function LessonPaginatedPresentation({
         {/* ════════════════════════════════════════════════════════════════════
            PAGE 14: Interactive Simulation Bench (PID Visualizer)
         ════════════════════════════════════════════════════════════════════ */}
-        <div style={{ display: currentPage === 14 ? 'flex' : 'none', flexDirection: 'column', height: '100%', justifyContent: 'space-between' }}>
+        <div style={{ display: currentPage === 14 ? 'flex' : 'none', flexDirection: 'column', height: '100%' }}>
           <div>
             <span style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
               INTERACTIVE SIMULATION PRACTICE · MATLAB / SIMULINK MODEL
@@ -1237,7 +1238,7 @@ export default function LessonPaginatedPresentation({
         {/* ════════════════════════════════════════════════════════════════════
            PAGE 15: Fault Diagnostics & Troubleshooting Matrix
         ════════════════════════════════════════════════════════════════════ */}
-        <div style={{ display: currentPage === 15 ? 'flex' : 'none', flexDirection: 'column', height: '100%', justifyContent: 'space-between' }}>
+        <div style={{ display: currentPage === 15 ? 'flex' : 'none', flexDirection: 'column', height: '100%' }}>
           <div>
             <span style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
               FIELD FAULT DIAGNOSIS · TROUBLESHOOTING
@@ -1247,13 +1248,13 @@ export default function LessonPaginatedPresentation({
             </h2>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '14px', flex: 1, alignContent: 'center', margin: '14px 0' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(max(240px, calc(33.333% - 14px)), 1fr))', gap: '14px', alignContent: 'start', margin: '14px 0' }}>
             <div style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '16px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
               <div>
                 <span style={{ fontSize: '10px', fontWeight: 700, color: '#b91c1c', textTransform: 'uppercase', display: 'block', marginBottom: '4px' }}>FAULT 1</span>
                 <h3 style={{ fontSize: '13.5px', fontWeight: 700, color: '#0f172a', margin: '0 0 6px 0' }}>Sustained Periodic Oscillation</h3>
                 <p style={{ margin: 0, fontSize: '11.5px', color: '#475569', lineHeight: 1.5 }}>
-                  The temperature oscillates as a sine wave around the setpoint and does not die away. Cause: $K_p$ is too high or the integral time $T_i$ is too small, which puts the system at the edge of stability.
+                  The temperature oscillates as a sine wave around the setpoint and does not die away. Cause: <TeX t={String.raw`K_p`} /> is too high or the integral time <TeX t={String.raw`T_i`} /> is too small, which puts the system at the edge of stability.
                 </p>
               </div>
               <div style={{ marginTop: '10px', padding: '6px 8px', background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', fontSize: '11px', color: '#0072BD', fontWeight: 600 }}>
@@ -1292,7 +1293,7 @@ export default function LessonPaginatedPresentation({
         {/* ════════════════════════════════════════════════════════════════════
            PAGE 16: Review Questions Part 1 (Questions 01 - 04)
         ════════════════════════════════════════════════════════════════════ */}
-        <div style={{ display: currentPage === 16 ? 'flex' : 'none', flexDirection: 'column', height: '100%', justifyContent: 'space-between' }}>
+        <div style={{ display: currentPage === 16 ? 'flex' : 'none', flexDirection: 'column', height: '100%' }}>
           <div>
             <span style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
               END-OF-CHAPTER REVIEW QUESTIONS (PART 1: QUESTIONS 01–04)
@@ -1302,7 +1303,7 @@ export default function LessonPaginatedPresentation({
             </h2>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px', flex: 1, alignContent: 'center', margin: '10px 0' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(max(240px, calc(50.000% - 12px)), 1fr))', gap: '12px', alignContent: 'start', margin: '10px 0' }}>
             {[
               { id: '01', q: 'Explain the separate roles of Kp, Ti and Td in a closed loop.', note: 'P gives speed, I removes steady-state error, D reduces overshoot.' },
               { id: '02', q: 'Why does pure proportional control always leave a steady-state error?', note: 'Because when e = 0 the output u = 0, so the valve closes and cannot hold the load.' },
@@ -1329,7 +1330,7 @@ export default function LessonPaginatedPresentation({
         {/* ════════════════════════════════════════════════════════════════════
            PAGE 17: Review Questions Part 2 (Questions 05 - 07)
         ════════════════════════════════════════════════════════════════════ */}
-        <div style={{ display: currentPage === 17 ? 'flex' : 'none', flexDirection: 'column', height: '100%', justifyContent: 'space-between' }}>
+        <div style={{ display: currentPage === 17 ? 'flex' : 'none', flexDirection: 'column', height: '100%' }}>
           <div>
             <span style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
               END-OF-CHAPTER REVIEW QUESTIONS (PART 2: QUESTIONS 05–07)
@@ -1339,7 +1340,7 @@ export default function LessonPaginatedPresentation({
             </h2>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '12px', flex: 1, alignContent: 'center', margin: '10px 0' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(max(240px, calc(33.333% - 12px)), 1fr))', gap: '12px', alignContent: 'start', margin: '10px 0' }}>
             {[
               { id: '05', q: 'What is integral windup and how does it affect the control valve?', note: 'The I term winds up while the actuator is saturated, causing a violent overshoot past the setpoint.' },
               { id: '06', q: 'State the technical difference between Pre-Tuning and Fine-Tuning in TIA Portal.', note: 'Pre-Tuning applies a step to find the inflection point; Fine-Tuning uses a relay oscillation to refine.' },
@@ -1367,7 +1368,7 @@ export default function LessonPaginatedPresentation({
         {/* ════════════════════════════════════════════════════════════════════
            PAGE 18: Summary & Next Learning Milestones
         ════════════════════════════════════════════════════════════════════ */}
-        <div style={{ display: currentPage === 18 ? 'flex' : 'none', flexDirection: 'column', height: '100%', justifyContent: 'space-between' }}>
+        <div style={{ display: currentPage === 18 ? 'flex' : 'none', flexDirection: 'column', height: '100%' }}>
           <div>
             <span style={{ fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', display: 'block', marginBottom: '2px' }}>
               LESSON SUMMARY & COURSE ROADMAP
@@ -1377,7 +1378,7 @@ export default function LessonPaginatedPresentation({
             </h2>
           </div>
 
-          <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: '18px', flex: 1, alignItems: 'stretch', margin: '10px 0' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(max(280px, calc(50% - 18px)), 1fr))', gap: '18px', flex: 1, alignItems: 'stretch', margin: '10px 0' }}>
             <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '18px 22px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
               <div>
                 <span style={{ fontSize: '11px', fontWeight: 700, color: '#15803d', textTransform: 'uppercase', display: 'block', marginBottom: '6px' }}>
