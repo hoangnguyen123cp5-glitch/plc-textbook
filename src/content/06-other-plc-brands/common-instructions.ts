@@ -73,7 +73,11 @@ export default {
         "Mitsubishi: MOV K100 D0 writes the constant 100 to data register D0",
         "Omron: MOV(021) with a source word and a destination word"
       ],
-      "explain": "The move instruction is the workhorse of data handling on every brand: it loads presets, saves measured values and initialises registers. Only the notation changes. Siemens draws a box with named parameters, while Mitsubishi and Omron write the instruction followed by its operands, with the source first and the destination second."
+      "explain": "The move instruction is the workhorse of data handling on every brand: it loads presets, saves measured values and initialises registers. Only the notation changes. Siemens draws a box with named parameters, while Mitsubishi and Omron write the instruction followed by its operands, with the source first and the destination second.",
+      "figure": {
+        "src": "/images/diagrams/cross-brand-mov-comparison.svg",
+        "caption": "Side-by-side comparison of Siemens MOVE, Mitsubishi [MOV K100 D0], and Omron MOV(021) data copy instructions"
+      }
     },
     {
       "kind": "concept",
@@ -84,7 +88,11 @@ export default {
         "Omron provides the same function with IL and ILC",
         "When the master condition is false, the outputs in the zone are de-energised"
       ],
-      "explain": "A master control zone works like the main contactor of a relay panel: one condition releases or blocks a whole section of the program. It saves repeating the same enabling contact in every rung of that section. Typical uses are disabling a machine section in manual mode and switching off a group of outputs after a fault."
+      "explain": "A master control zone works like the main contactor of a relay panel: one condition releases or blocks a whole section of the program. It saves repeating the same enabling contact in every rung of that section. Typical uses are disabling a machine section in manual mode and switching off a group of outputs after a fault.",
+      "figure": {
+        "src": "/images/diagrams/master-control-zone-mcr.svg",
+        "caption": "Enclosing a group of ladder rungs inside a Mitsubishi MC/MCR or Omron IL/ILC master control zone"
+      }
     },
     {
       "kind": "concept",
@@ -95,7 +103,11 @@ export default {
         "Siemens S7-1200: JMP jumps to a LABEL in the same block",
         "END closes the program; on Mitsubishi, FEND ends the main routine"
       ],
-      "explain": "Jumps shorten the scan by leaving out code that is not needed at the moment, for example the manual-mode rungs while the machine runs in automatic. They must be used with care: a rung that is skipped is not evaluated, so its outputs keep their last state instead of being switched off."
+      "explain": "Jumps shorten the scan by leaving out code that is not needed at the moment, for example the manual-mode rungs while the machine runs in automatic. They must be used with care: a rung that is skipped is not evaluated, so its outputs keep their last state instead of being switched off.",
+      "figure": {
+        "src": "/images/diagrams/mov-mcr-jump-rungs.svg",
+        "caption": "Skipping inactive program sections with conditional CJ / JMP pointers and closing the cyclic scan with END"
+      }
     },
     {
       "kind": "quiz",

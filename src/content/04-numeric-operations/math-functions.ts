@@ -111,7 +111,11 @@ export default {
         "ABS returns the absolute value",
         "MIN returns the smallest and MAX the largest of the input values"
       ],
-      "explain": "These instructions replace small constructions that would otherwise need several boxes. INC and DEC are used for step numbers and simple counts, and should be triggered by an edge so that they act once per event instead of once per scan. MIN and MAX are a compact way to limit a value to the range that a drive or valve can accept."
+      "explain": "These instructions replace small constructions that would otherwise need several boxes. INC and DEC are used for step numbers and simple counts, and should be triggered by an edge so that they act once per event instead of once per scan. MIN and MAX are a compact way to limit a value to the range that a drive or valve can accept.",
+      "figure": {
+        "src": "/images/diagrams/math-inc-dec-min-max.svg",
+        "caption": "Edge-triggered INC/DEC step counters, ABS magnitude conversion, and MIN/MAX value selection blocks"
+      }
     },
     {
       "kind": "concept",

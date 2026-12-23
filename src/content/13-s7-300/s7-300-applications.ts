@@ -58,7 +58,11 @@ export default {
         "Control of steel rolling mills",
         "Batch control in metallurgy; weighing and output control on conveyors"
       ],
-      "explain": "These applications share three demands that a compact controller cannot meet: many signals, many control loops and long distances between the parts of the plant. The S7-300 meets them with its modular I/O, its function modules and its networks. The length of the list also shows why knowledge of the S7-300 remains useful to a maintenance engineer."
+      "explain": "These applications share three demands that a compact controller cannot meet: many signals, many control loops and long distances between the parts of the plant. The S7-300 meets them with its modular I/O, its function modules and its networks. The length of the list also shows why knowledge of the S7-300 remains useful to a maintenance engineer.",
+      "figure": {
+        "src": "/images/slides/12-fault-diagnostics/PLC___Slide__011.jpg",
+        "caption": "SIMATIC S7-300 CPU 315-2 DP coordinating heavy process drives, HMI panels, remote RTUs, and plant SCADA"
+      }
     },
     {
       "kind": "concept",
@@ -85,7 +89,11 @@ export default {
         "The cable is a shielded twisted pair using the RS485 interface",
         "Only the bus cable runs back to the control cabinet"
       ],
-      "explain": "Without distributed I/O, every sensor of a long machine needs its own cable back to the central cabinet. With ET 200M stations the modules are placed where the signals are, and a single bus cable replaces hundreds of wires. The CPU addresses the remote modules as if they were plugged in next to it, so the program is unaffected."
+      "explain": "Without distributed I/O, every sensor of a long machine needs its own cable back to the central cabinet. With ET 200M stations the modules are placed where the signals are, and a single bus cable replaces hundreds of wires. The CPU addresses the remote modules as if they were plugged in next to it, so the program is unaffected.",
+      "figure": {
+        "src": "/images/diagrams/profibus-dp-et200.svg",
+        "caption": "CPU 315-2 DP master linked over RS485 purple PROFIBUS cable to remote ET 200M stations with end-node termination"
+      }
     },
     {
       "kind": "concept",

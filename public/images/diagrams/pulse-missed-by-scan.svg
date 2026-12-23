@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
+    </marker>
+    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
+  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
+  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">Timing Hazard: Input Pulses Shorter Than One Scan Time Can Be Missed</text>
+  <text x="30" y="44" font-size="11.5" fill="#64748b">Use Hardware Interrupts (OB40) or High-Speed Counters (HSC) when T_pulse &lt; T_scan</text>
+  
+  <text x="40" y="108" font-size="12.5" font-weight="700" fill="#0f172a">Scan Cycles:</text>
+  <rect x="150" y="88" width="200" height="32" fill="#dbeafe" stroke="#0072BD"/>
+  <text x="250" y="109" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">Scan k (T_scan = 10 ms)</text>
+  <rect x="350" y="88" width="200" height="32" fill="#eff6ff" stroke="#0072BD"/>
+  <text x="450" y="109" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">Scan k + 1 (10 ms)</text>
+  <rect x="550" y="88" width="190" height="32" fill="#dbeafe" stroke="#0072BD"/>
+  <text x="645" y="109" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">Scan k + 2</text>
+
+  
+    <line x1="150" y1="120" x2="150" y2="320" stroke="#0072BD" stroke-dasharray="4 3" stroke-width="1.5"/>
+    <circle cx="150" cy="154" r="6" fill="#0072BD"/>
+    <text x="158" y="148" font-size="10.5" font-weight="700" fill="#0072BD">Read PII #1</text>
+  
+    <line x1="350" y1="120" x2="350" y2="320" stroke="#0072BD" stroke-dasharray="4 3" stroke-width="1.5"/>
+    <circle cx="350" cy="154" r="6" fill="#0072BD"/>
+    <text x="358" y="148" font-size="10.5" font-weight="700" fill="#0072BD">Read PII #2</text>
+  
+    <line x1="550" y1="120" x2="550" y2="320" stroke="#0072BD" stroke-dasharray="4 3" stroke-width="1.5"/>
+    <circle cx="550" cy="154" r="6" fill="#0072BD"/>
+    <text x="558" y="148" font-size="10.5" font-weight="700" fill="#0072BD">Read PII #3</text>
+  
+
+  <text x="40" y="218" font-size="12.5" font-weight="700" fill="#0f172a">Field Pin DI:</text>
+  <polyline points="150,232 210,232 210,184 260,184 260,232 390,232 390,184 585,184 585,232 740,232" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+  <text x="235" y="175" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">2 ms pulse (MISSED!)</text>
+  <text x="485" y="175" text-anchor="middle" font-size="11" font-weight="700" fill="#16a34a">18 ms pulse (CAPTURED)</text>
+
+  <text x="40" y="298" font-size="12.5" font-weight="700" fill="#0f172a">Sampled %I0.0:</text>
+  <polyline points="150,310 550,310 550,266 740,266" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+  <text x="250" y="334" text-anchor="middle" font-size="11.5" fill="#b91c1c">0 at Read #1 and 0 at Read #2 -> CPU never sees it</text>
+  <text x="635" y="334" text-anchor="middle" font-size="11.5" fill="#15803d">%I0.0 = 1 latched at Read #3</text>
+
+  <rect x="64" y="366" width="672" height="50" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="400" y="396" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">Rule of Thumb: Minimum input pulse width must exceed 2 × T_scan_max for reliable cyclic polling</text>
+  
+</svg>

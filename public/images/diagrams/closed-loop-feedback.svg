@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
+    </marker>
+    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
+  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
+  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">Closed-Loop Control System (Measure, Compare, Correct)</text>
+  <text x="30" y="44" font-size="11.5" fill="#64748b">Feedback sensor measures PV continuously so the controller cancels disturbances</text>
+  
+  
+  <rect x="36" y="150" width="118" height="56" rx="5" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  <text x="95" y="174.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Setpoint (SP)</text>
+  <text x="95" y="189.3" text-anchor="middle" font-size="10.8" fill="#475569">Lux threshold</text>
+
+  <circle cx="198" cy="178" r="20" fill="#ffffff" stroke="#0072BD" stroke-width="2"/>
+  <text x="198" y="183" text-anchor="middle" font-size="15" font-weight="700" fill="#0072BD">Σ</text>
+  
+  <rect x="262" y="150" width="150" height="56" rx="5" fill="#eff6ff" stroke="#0072BD" stroke-width="1.5"/>
+  <text x="337" y="174.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0072BD">PLC Regulator</text>
+  <text x="337" y="189.3" text-anchor="middle" font-size="10.8" fill="#475569">e(t) = SP - PV</text>
+
+  
+  <rect x="456" y="150" width="126" height="56" rx="5" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="519" y="174.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Actuator</text>
+  <text x="519" y="189.3" text-anchor="middle" font-size="10.8" fill="#475569">Dimmer / Relay</text>
+
+  
+  <rect x="624" y="150" width="140" height="56" rx="5" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  <text x="694" y="174.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Lighting Zone</text>
+  <text x="694" y="189.3" text-anchor="middle" font-size="10.8" fill="#475569">Actual Lux (PV)</text>
+
+  
+  <rect x="366" y="304" width="174" height="54" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="453" y="327.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Photocell Sensor</text>
+  <text x="453" y="342.3" text-anchor="middle" font-size="10.8" fill="#475569">Measures ambient Lux</text>
+
+
+  <rect x="614" y="76" width="154" height="38" rx="4" fill="#fef2f2" stroke="#dc2626"/>
+  <text x="691" y="99" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">Cloud / Load Disturbance</text>
+  <line x1="694" y1="114" x2="694" y2="148" stroke="#dc2626" stroke-width="2" marker-end="url(#arrRed)"/>
+
+  <line x1="154" y1="178" x2="176" y2="178" stroke="#334155" stroke-width="2" marker-end="url(#arrDark)"/>
+  <line x1="218" y1="178" x2="260" y2="178" stroke="#0072BD" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="412" y1="178" x2="454" y2="178" stroke="#0072BD" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="582" y1="178" x2="622" y2="178" stroke="#16a34a" stroke-width="2" marker-end="url(#arrGreen)"/>
+  <polyline points="694,206 694,331 542,331" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrDark)"/>
+  <polyline points="366,331 198,331 198,200" fill="none" stroke="#0072BD" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="282" y="321" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0072BD">Negative Feedback PV</text>
+  
+</svg>

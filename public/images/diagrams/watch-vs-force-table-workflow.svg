@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
+    </marker>
+    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
+  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
+  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">TIA Portal Watch Table (Monitor / Modify) vs Force Table (Override)</text>
+  <text x="30" y="44" font-size="11.5" fill="#64748b">Observing tags safely online vs hard-overriding I/O points with CPU MAINT warning active</text>
+  
+  <rect x="34" y="80" width="352" height="338" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="210" y="108" text-anchor="middle" font-size="14" font-weight="700" fill="#1e40af">Watch Table — Observe &amp; Modify</text>
+  <text x="52" y="142" font-size="12" fill="#0f172a">• Non-invasive live monitor of %I, %Q, %M, DB tags</text>
+  <text x="52" y="172" font-size="12" fill="#0f172a">• Choose format: Bool, Dec, Hex, Floating-point</text>
+  <text x="52" y="202" font-size="12" fill="#0072BD" font-weight="700">• Modify Value (Lightning bolt button):</text>
+  <text x="52" y="224" font-size="11.5" fill="#334155">  Writes value ONCE into %M or DB tag.</text>
+  <text x="52" y="246" font-size="11.5" fill="#334155">  If OB1 writes that tag on the next scan,</text>
+  <text x="52" y="268" font-size="11.5" fill="#334155">  the program value immediately overwrites it!</text>
+  <rect x="54" y="302" width="312" height="88" rx="4" fill="#ffffff" stroke="#0072BD"/>
+  <text x="210" y="330" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#0f172a">"Setpoint"  %MW10  Monitor: 50  Modify: 75</text>
+  <text x="210" y="356" text-anchor="middle" font-size="11.5" fill="#15803d">Safe for tuning setpoints &amp; testing step logic</text>
+
+  <rect x="414" y="80" width="352" height="338" rx="6" fill="#fff7ed" stroke="#fb923c" stroke-width="1.5"/>
+  <text x="590" y="108" text-anchor="middle" font-size="14" font-weight="700" fill="#9a3412">Force Table — Hard Peripheral Override</text>
+  <text x="432" y="142" font-size="12" fill="#0f172a">• Targets peripheral inputs (%I:P) &amp; outputs (%Q:P)</text>
+  <text x="432" y="172" font-size="12" fill="#b91c1c" font-weight="700">• Locks pin state permanently across ALL scans!</text>
+  <text x="432" y="202" font-size="12" fill="#0f172a">• Red "F" badge shown + amber CPU MAINT LED lit</text>
+  <text x="432" y="232" font-size="12" fill="#b91c1c">• Survives disconnecting the laptop from the PLC!</text>
+  <rect x="434" y="268" width="312" height="122" rx="4" fill="#fef2f2" stroke="#dc2626"/>
+  <text x="590" y="294" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b91c1c">Mandatory Safety Rules for Forces:</text>
+  <text x="448" y="318" font-size="11.5" fill="#7f1d1d">1. NEVER force E-Stop, limit switches or guards</text>
+  <text x="448" y="340" font-size="11.5" fill="#7f1d1d">2. Station a spotter at moving machinery</text>
+  <text x="448" y="362" font-size="11.5" fill="#7f1d1d">3. Click "Stop forcing" &amp; verify MAINT LED OFF</text>
+  
+</svg>

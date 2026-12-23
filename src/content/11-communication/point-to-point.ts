@@ -90,7 +90,11 @@ export default {
         "Flow control exists for RS232 only: hardware (RTS/CTS) or software (XON/XOFF)",
         "Both partners must use identical settings"
       ],
-      "explain": "A serial link has no negotiation: if the two sides disagree in a single parameter, every character is received wrongly, and the only symptom is meaningless data or none at all. The settings of the other device are fixed by its manual, so the port of the PLC is set to match them, not the other way round."
+      "explain": "A serial link has no negotiation: if the two sides disagree in a single parameter, every character is received wrongly, and the only symptom is meaningless data or none at all. The settings of the other device are fixed by its manual, so the port of the PLC is set to match them, not the other way round.",
+      "figure": {
+        "src": "/images/diagrams/rs232-rs485-uart-frame-config.svg",
+        "caption": "Matching UART baud rate, data bits, parity, stop bits, and RS232 RTS/CTS or XON/XOFF flow control across serial partners"
+      }
     },
     {
       "kind": "concept",

@@ -58,7 +58,11 @@ export default {
         "On the S7-1200, hardware interrupt OBs are numbered from OB40",
         "After the interrupt OB has finished, the cyclic program continues where it stopped"
       ],
-      "explain": "Most signals in a machine change slowly compared with the scan, and the cyclic program handles them well. A few do not: a reject sensor on a fast line or a position mark on a moving web must be answered within a fraction of a millisecond. An interrupt gives such an event its own small program that runs at once, independent of the scan time."
+      "explain": "Most signals in a machine change slowly compared with the scan, and the cyclic program handles them well. A few do not: a reject sensor on a fast line or a position mark on a moving web must be answered within a fraction of a millisecond. An interrupt gives such an event its own small program that runs at once, independent of the scan time.",
+      "figure": {
+        "src": "/images/diagrams/hardware-interrupt-preemption.svg",
+        "caption": "Hardware interrupt OB40 immediately preempting cyclic OB1 execution upon a rising input edge or HSC event"
+      }
     },
     {
       "kind": "concept",
@@ -101,7 +105,11 @@ export default {
         "DIS_AIRT can be executed more than once in an OB",
         "Each DIS_AIRT must be matched by an EN_AIRT"
       ],
-      "explain": "An interrupt can occur between any two instructions of the cyclic program. If both the cyclic program and an interrupt OB work on the same data, the cyclic program may be interrupted when the data is only half updated. Enclosing those few instructions between DIS_AIRT and EN_AIRT keeps them together. Keep the section short, because every interrupt waits until it ends."
+      "explain": "An interrupt can occur between any two instructions of the cyclic program. If both the cyclic program and an interrupt OB work on the same data, the cyclic program may be interrupted when the data is only half updated. Enclosing those few instructions between DIS_AIRT and EN_AIRT keeps them together. Keep the section short, because every interrupt waits until it ends.",
+      "figure": {
+        "src": "/images/diagrams/critical-section-dis-en-airt.svg",
+        "caption": "Queueing asynchronous interrupt OBs across a critical multi-tag update with matched DIS_AIRT and EN_AIRT calls"
+      }
     },
     {
       "kind": "concept",

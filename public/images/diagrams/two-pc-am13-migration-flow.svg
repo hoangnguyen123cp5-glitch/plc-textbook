@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
+    </marker>
+    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
+  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
+  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">Two-Computer Migration Workflow Using Intermediate .am13 Archive</text>
+  <text x="30" y="44" font-size="11.5" fill="#64748b">Bridging a legacy STEP 7 V5.x workstation and a modern TIA Portal PC without co-installing both suites</text>
+  
+  
+  <rect x="36" y="108" width="224" height="152" rx="5" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+  <text x="148" y="151.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Computer 1: Legacy PG</text>
+  <text x="148" y="166.3" text-anchor="middle" font-size="10.8" fill="#475569">Installed: STEP 7 V5.4 SP5+</text>
+  <text x="148" y="180.8" text-anchor="middle" font-size="10.8" fill="#475569">+ WinCC flexible (if HMI used)</text>
+  <text x="148" y="195.3" text-anchor="middle" font-size="10.8" fill="#475569">+ Free TIA Migration Tool</text>
+  <text x="148" y="209.8" text-anchor="middle" font-size="10.8" fill="#475569">Reads consistent .s7p project</text>
+  <text x="148" y="224.3" text-anchor="middle" font-size="10.8" fill="#475569">(&quot;[x] Include HW &amp; network&quot;)</text>
+
+  
+  <rect x="296" y="126" width="208" height="116" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="400" y="159" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309">Intermediate File (.am13)</text>
+  <text x="400" y="173.5" text-anchor="middle" font-size="10.8" fill="#475569">Portable migration archive</text>
+  <text x="400" y="188" text-anchor="middle" font-size="10.8" fill="#475569">Contains blocks, symbols,</text>
+  <text x="400" y="202.5" text-anchor="middle" font-size="10.8" fill="#475569">hardware rack &amp; net config</text>
+  <text x="400" y="217" text-anchor="middle" font-size="10.8" fill="#475569">Copy via USB / plant share</text>
+
+  
+  <rect x="540" y="108" width="224" height="152" rx="5" fill="#eff6ff" stroke="#0072BD" stroke-width="1.5"/>
+  <text x="652" y="151.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0072BD">Computer 2: Modern PC</text>
+  <text x="652" y="166.3" text-anchor="middle" font-size="10.8" fill="#475569">Installed: TIA Portal (STEP 7 Pro)</text>
+  <text x="652" y="180.8" text-anchor="middle" font-size="10.8" fill="#475569">Start -&gt; &quot;Migrate project&quot;</text>
+  <text x="652" y="195.3" text-anchor="middle" font-size="10.8" fill="#475569">Selects .am13 as source file</text>
+  <text x="652" y="209.8" text-anchor="middle" font-size="10.8" fill="#475569">Generates S7-1500 project &amp;</text>
+  <text x="652" y="224.3" text-anchor="middle" font-size="10.8" fill="#475569">detailed Migration Log</text>
+
+
+  <line x1="260" y1="184" x2="294" y2="184" stroke="#d97706" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="504" y1="184" x2="538" y2="184" stroke="#0072BD" stroke-width="2.5" marker-end="url(#arr)"/>
+
+  <rect x="36" y="294" width="728" height="114" rx="6" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="400" y="324" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15803d">Why Two Separate Computers Are Often Necessary in Industry</text>
+  <text x="400" y="352" text-anchor="middle" font-size="11.5" fill="#334155">• Legacy STEP 7 V5.x / WinCC flexible frequently lives on 32-bit Windows XP / Windows 7 field laptops</text>
+  <text x="400" y="376" text-anchor="middle" font-size="11.5" fill="#334155">• Modern TIA Portal requires 64-bit Windows 10/11 — the intermediate .am13/.am19 file avoids OS conflicts</text>
+  
+</svg>

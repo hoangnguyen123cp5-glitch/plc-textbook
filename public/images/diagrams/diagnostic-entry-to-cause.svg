@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
+    </marker>
+    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
+  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
+  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">From Diagnostic Buffer Event to Faulty Rung (&quot;Open in editor&quot;)</text>
+  <text x="30" y="44" font-size="11.5" fill="#64748b">Tracing a timestamped CPU fault directly to the offending network or hardware channel</text>
+  
+  
+  <rect x="36" y="118" width="206" height="94" rx="5" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="139" y="154.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">1. Select Fault Event</text>
+  <text x="139" y="169" text-anchor="middle" font-size="10.8" fill="#475569">Event #2: I/O access error</text>
+  <text x="139" y="183.5" text-anchor="middle" font-size="10.8" fill="#475569">when reading %IW96</text>
+
+  
+  <rect x="294" y="118" width="212" height="94" rx="5" fill="#eff6ff" stroke="#0072BD" stroke-width="1.5"/>
+  <text x="400" y="154.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">2. Read Details Pane</text>
+  <text x="400" y="169" text-anchor="middle" font-size="10.8" fill="#475569">Block: FC_Analog [FC2]</text>
+  <text x="400" y="183.5" text-anchor="middle" font-size="10.8" fill="#475569">Network 4 · Help on Event</text>
+
+  
+  <rect x="558" y="118" width="206" height="94" rx="5" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="661" y="154.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">3. Click &quot;Open in editor&quot;</text>
+  <text x="661" y="169" text-anchor="middle" font-size="10.8" fill="#475569">Jumps straight to FC2</text>
+  <text x="661" y="183.5" text-anchor="middle" font-size="10.8" fill="#475569">Network 4 in LAD view!</text>
+
+  <line x1="242" y1="165" x2="292" y2="165" stroke="#0072BD" stroke-width="2.2" marker-end="url(#arr)"/>
+  <line x1="506" y1="165" x2="556" y2="165" stroke="#16a34a" stroke-width="2.2" marker-end="url(#arrGreen)"/>
+
+  <rect x="36" y="256" width="728" height="152" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="60" y="286" font-size="13.5" font-weight="700" fill="#0f172a">Look for the Root Cause — Not Just the Last Consequence</text>
+  <text x="60" y="318" font-size="12" fill="#334155">• Events are listed newest-first; read upward from the FIRST fault timestamp that started the cascade.</text>
+  <text x="60" y="348" font-size="12" fill="#334155">• Example: "CPU changes to STOP" (top row) was caused 2 ms earlier by "SM 1231 24VDC supply missing" (row below).</text>
+  <text x="60" y="378" font-size="12" fill="#15803d">• Export buffer via "Save as..." (.txt) before cycling power when escalating intermittent faults.</text>
+  
+</svg>

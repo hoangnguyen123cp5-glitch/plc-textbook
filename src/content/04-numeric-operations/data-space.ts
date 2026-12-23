@@ -38,7 +38,11 @@ export default {
         "64 bits (IEEE Double)"
       ],
       "answer": 1,
-      "explain": "A 16-bit signed INT uses two-complement representation spanning −32,768 to +32,767."
+      "explain": "A 16-bit signed INT uses two-complement representation spanning −32,768 to +32,767.",
+      "figure": {
+        "src": "/images/diagrams/s7-1200-data-types.svg",
+        "caption": "Standard S7-1200 integer, bit-string, and floating-point data widths"
+      }
     }
   ],
   "narration": {
@@ -57,7 +61,11 @@ export default {
         "Double-word data spans 4 bytes, for example %ID0 and %QD0",
         "The letter after the area (B, W, D) states how many bits are read at once"
       ],
-      "explain": "Every numeric instruction in this lesson works on a memory location, so the first decision is always the size of that location. A push button needs one bit, but a counter value or a speed setpoint needs a byte, a word or a double word. Choosing a size that is too small silently cuts off part of the value, which is why the size letter in the address deserves attention before any calculation is programmed."
+      "explain": "Every numeric instruction in this lesson works on a memory location, so the first decision is always the size of that location. A push button needs one bit, but a counter value or a speed setpoint needs a byte, a word or a double word. Choosing a size that is too small silently cuts off part of the value, which is why the size letter in the address deserves attention before any calculation is programmed.",
+      "figure": {
+        "src": "/images/diagrams/s7-memory-overlap-md-mw-mb.svg",
+        "caption": "Overlapping Big-Endian bit, byte (%MB), word (%MW), and double-word (%MD) addressing in S7-1200 memory"
+      }
     },
     {
       "kind": "concept",
@@ -83,7 +91,11 @@ export default {
         "Bit memory M holds intermediate results as bit, byte or word",
         "Analog input and output values are stored as words, e.g. %IW64 and %QW80"
       ],
-      "explain": "The area letter tells you where a value comes from and who is allowed to change it. Inputs are written by the field devices and only read by the program. Outputs are written by the program and seen by the actuators. Bit memory M belongs to the program alone, which makes it the place for calculation results that are needed in several networks of the same scan."
+      "explain": "The area letter tells you where a value comes from and who is allowed to change it. Inputs are written by the field devices and only read by the program. Outputs are written by the program and seen by the actuators. Bit memory M belongs to the program alone, which makes it the place for calculation results that are needed in several networks of the same scan.",
+      "figure": {
+        "src": "/images/diagrams/iqm-analog-word-mapping.svg",
+        "caption": "Discrete bit/byte and 16-bit analog word (%IW64, %QW80) usage across Input, Bit Memory, and Output areas"
+      }
     },
     {
       "kind": "quiz",

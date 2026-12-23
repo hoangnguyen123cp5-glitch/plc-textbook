@@ -38,7 +38,11 @@ export default {
         "To filter out measurement noise"
       ],
       "answer": 0,
-      "explain": "The integral action integrates the error over time, forcing control effort to increase until steady-state error is driven precisely to zero."
+      "explain": "The integral action integrates the error over time, forcing control effort to increase until steady-state error is driven precisely to zero.",
+      "figure": {
+        "src": "/images/diagrams/pid-block-diagram.jpg",
+        "caption": "Standard closed-loop PID feedback block diagram comparing Setpoint and Process Variable"
+      }
     }
   ],
   "narration": {
@@ -74,7 +78,11 @@ export default {
         "D reacts to the rate of change of the error and reduces overshoot",
         "Well-chosen parameters give a fast response with little overshoot"
       ],
-      "explain": "Each term looks at the error in a different way: its present size, its history and its trend. That is why the three together can be fast and accurate at once. In practice many loops run as PI controllers. The derivative term amplifies measurement noise, so it is added only where the process is slow and the signal is clean, as in temperature control."
+      "explain": "Each term looks at the error in a different way: its present size, its history and its trend. That is why the three together can be fast and accurate at once. In practice many loops run as PI controllers. The derivative term amplifies measurement noise, so it is added only where the process is slow and the signal is clean, as in temperature control.",
+      "figure": {
+        "src": "/images/diagrams/pid-three-terms-response.svg",
+        "caption": "Step-response comparison illustrating Proportional speed, Integral steady-state error removal, and Derivative damping"
+      }
     },
     {
       "kind": "concept",

@@ -119,7 +119,11 @@ export default {
         "If the PLC tag is renamed, the link in the HMI is updated",
         "The connection between HMI and PLC is drawn in the network view"
       ],
-      "explain": "The largest source of errors in integration used to be the address list that was kept by hand between the PLC program and the operator panel. With both devices in one project there is only one definition of each tag. The panel displays exactly what the program calculates, and a change made on one side cannot silently break the other."
+      "explain": "The largest source of errors in integration used to be the address list that was kept by hand between the PLC program and the operator panel. With both devices in one project there is only one definition of each tag. The panel displays exactly what the program calculates, and a change made on one side cannot silently break the other.",
+      "figure": {
+        "src": "/images/slides/02-s7-1200-tia-portal/PLC___Slide__008.png",
+        "caption": "SIMATIC Basic Touch Panel HMI process screen bound directly to symbolic S7-1200 PLC tags inside one shared TIA Portal project"
+      }
     },
     {
       "kind": "diagram",

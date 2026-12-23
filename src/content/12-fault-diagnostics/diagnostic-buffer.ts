@@ -37,7 +37,11 @@ export default {
         "Randomly"
       ],
       "answer": 0,
-      "explain": "The diagnostic buffer is a ring buffer recording system events, OB executions, wire breaks, and power losses in strict chronological sequence."
+      "explain": "The diagnostic buffer is a ring buffer recording system events, OB executions, wire breaks, and power losses in strict chronological sequence.",
+      "figure": {
+        "src": "/images/slides/02-s7-1200-tia-portal/PLC___Slide__022.png",
+        "caption": "TIA Portal Online & Diagnostics view showing the numbered CPU event log"
+      }
     }
   ],
   "narration": {
@@ -57,7 +61,11 @@ export default {
         "The newest entry is at the top of the list",
         "The 50 most recent events are kept; a new one replaces the oldest"
       ],
-      "explain": "The diagnostic buffer is the logbook of the controller. Unlike the LEDs, which show only the present state, it shows what happened and in which order. This makes it the main source for faults that have already disappeared, such as a machine that stopped during the night and ran again after it was switched off and on."
+      "explain": "The diagnostic buffer is the logbook of the controller. Unlike the LEDs, which show only the present state, it shows what happened and in which order. This makes it the main source for faults that have already disappeared, such as a machine that stopped during the night and ran again after it was switched off and on.",
+      "figure": {
+        "src": "/images/slides/02-s7-1200-tia-portal/PLC___Slide__022.png",
+        "caption": "TIA Portal Diagnostics Buffer displaying timestamped CPU mode changes and module I/O fault events newest-first"
+      }
     },
     {
       "kind": "concept",
@@ -98,7 +106,11 @@ export default {
         "Program errors name the block in which the error occurred",
         "Compare the time of the event with what the machine was doing"
       ],
-      "explain": "The buffer points to the place of the fault, not always to the reason. A module that is reported as failed may be without power; a program error in a block is often the result of a wrong value coming from elsewhere. Use the entry to decide where to look next, with the status LEDs, a meter or a watch table."
+      "explain": "The buffer points to the place of the fault, not always to the reason. A module that is reported as failed may be without power; a program error in a block is often the result of a wrong value coming from elsewhere. Use the entry to decide where to look next, with the status LEDs, a meter or a watch table.",
+      "figure": {
+        "src": "/images/diagrams/diagnostic-entry-to-cause.svg",
+        "caption": "Tracing a Diagnostic Buffer event entry to its underlying physical power, field-wiring, or block-logic root cause"
+      }
     },
     {
       "kind": "quiz",

@@ -38,7 +38,11 @@ export default {
         "The CPU serial number"
       ],
       "answer": 1,
-      "explain": "Siemens strings use a 2-byte header: the first byte defines allocated capacity, and the second byte holds the actual character count."
+      "explain": "Siemens strings use a 2-byte header: the first byte defines allocated capacity, and the second byte holds the actual character count.",
+      "figure": {
+        "src": "/images/slides/08-advanced-instructions/PLC___Slide__030.png",
+        "caption": "Siemens String variable declaration and character storage in a Data Block"
+      }
     }
   ],
   "narration": {
@@ -58,7 +62,11 @@ export default {
         "A string must hold valid header values before any string instruction uses it",
         "Strings cannot be placed in the I or Q memory areas"
       ],
-      "explain": "Text arrives in a controller from barcode readers, scales and operator panels, and leaves it on labels and reports. Unlike a number, a string has a variable length, and the two header bytes are how the CPU keeps track of it. Most string errors come from a destination that was declared too short for the text written into it."
+      "explain": "Text arrives in a controller from barcode readers, scales and operator panels, and leaves it on labels and reports. Unlike a number, a string has a variable length, and the two header bytes are how the CPU keeps track of it. Most string errors come from a destination that was declared too short for the text written into it.",
+      "figure": {
+        "src": "/images/diagrams/s7-string-memory-layout.svg",
+        "caption": "Siemens String memory structure: Byte 0 (Max Length), Byte 1 (Current Length), followed by up to 254 ASCII characters"
+      }
     },
     {
       "kind": "concept",
@@ -101,7 +109,11 @@ export default {
         "MID returns L characters starting at position P",
         "FIND returns the position of the first occurrence of IN2 in IN1, or 0"
       ],
-      "explain": "A barcode usually carries several pieces of information in fixed positions: a product type, a batch and a serial number. MID extracts each field so that it can be compared or converted. FIND is used when the position is not fixed but a separator character is known; a result of 0 means that the separator is missing and the code should be rejected."
+      "explain": "A barcode usually carries several pieces of information in fixed positions: a product type, a batch and a serial number. MID extracts each field so that it can be compared or converted. FIND is used when the position is not fixed but a separator character is known; a result of 0 means that the separator is missing and the code should be rejected.",
+      "figure": {
+        "src": "/images/diagrams/string-parse-edit-blocks.svg",
+        "caption": "Extracting fixed-position barcode fields and delimiters using LEN, LEFT, RIGHT, MID, and FIND"
+      }
     },
     {
       "kind": "concept",
@@ -113,7 +125,11 @@ export default {
         "REPLACE overwrites L characters of IN1 from position P with IN2",
         "With L = 0, REPLACE inserts IN2 without deleting anything"
       ],
-      "explain": "These instructions assemble the texts a machine sends out, such as a label line or a message for a display. All of them report through ENO whether the result fitted into the destination string. If it did not, the result is cut off at the maximum length, so a string that is declared too short produces truncated text and not a stop of the CPU."
+      "explain": "These instructions assemble the texts a machine sends out, such as a label line or a message for a display. All of them report through ENO whether the result fitted into the destination string. If it did not, the result is cut off at the maximum length, so a string that is declared too short produces truncated text and not a stop of the CPU.",
+      "figure": {
+        "src": "/images/diagrams/string-concat-replace-pipeline.svg",
+        "caption": "Assembling outbound printer labels and display messages with CONCAT, INSERT, DELETE, REPLACE, and ENO checks"
+      }
     },
     {
       "kind": "diagram",

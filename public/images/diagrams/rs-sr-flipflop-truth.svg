@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
+    </marker>
+    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
+  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
+  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">Bistable Flip-Flops: RS (Set-Dominant) vs SR (Reset-Dominant)</text>
+  <text x="30" y="44" font-size="11.5" fill="#64748b">Priority when both S and R inputs are simultaneously TRUE (1)</text>
+  
+  <rect x="36" y="80" width="348" height="338" rx="6" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+  <text x="210" y="108" text-anchor="middle" font-size="14" font-weight="700" fill="#15803d">RS Flip-Flop — SET Dominant (S1)</text>
+  
+  <rect x="130" y="126" width="160" height="96" rx="5" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="210" y="170.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">RS</text>
+  <text x="210" y="185.3" text-anchor="middle" font-size="10.8" fill="#475569">R (Reset)   /   S1 (Set1) -&gt; Q</text>
+
+  <text x="210" y="256" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#0f172a">S1 = 0, R = 0  ->  Q holds state</text>
+  <text x="210" y="282" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" fill="#0f172a">S1 = 1, R = 0  ->  Q = 1 (Set)</text>
+  <text x="210" y="308" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" fill="#0f172a">S1 = 0, R = 1  ->  Q = 0 (Reset)</text>
+  <rect x="64" y="330" width="292" height="44" rx="4" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="210" y="357" text-anchor="middle" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#14532d">S1 = 1, R = 1  ->  Q = 1 (SET WINS)</text>
+
+  <rect x="416" y="80" width="348" height="338" rx="6" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+  <text x="590" y="108" text-anchor="middle" font-size="14" font-weight="700" fill="#b91c1c">SR Flip-Flop — RESET Dominant (R1)</text>
+  
+  <rect x="510" y="126" width="160" height="96" rx="5" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="590" y="170.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">SR</text>
+  <text x="590" y="185.3" text-anchor="middle" font-size="10.8" fill="#475569">S (Set)   /   R1 (Reset1) -&gt; Q</text>
+
+  <text x="590" y="256" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#0f172a">S = 0, R1 = 0  ->  Q holds state</text>
+  <text x="590" y="282" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" fill="#0f172a">S = 1, R1 = 0  ->  Q = 1 (Set)</text>
+  <text x="590" y="308" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" fill="#0f172a">S = 0, R1 = 1  ->  Q = 0 (Reset)</text>
+  <rect x="444" y="330" width="292" height="44" rx="4" fill="#fee2e2" stroke="#dc2626"/>
+  <text x="590" y="357" text-anchor="middle" font-family="Consolas, monospace" font-size="13" font-weight="700" fill="#7f1d1d">S = 1, R1 = 1  ->  Q = 0 (STOP SAFE)</text>
+  
+</svg>

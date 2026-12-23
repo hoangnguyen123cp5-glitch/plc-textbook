@@ -56,7 +56,11 @@ export default {
         "The program is modified and optimised, for example to save energy",
         "Discontinued devices are replaced: PLCs, HMIs, servo drives"
       ],
-      "explain": "A machine usually outlives its control system: the mechanics still work when the electronics are no longer made. An upgrade keeps the investment in the machine and renews what has aged. Since it is a project in its own right, it is also the opportunity to correct weaknesses of the old program that everyone had learned to live with."
+      "explain": "A machine usually outlives its control system: the mechanics still work when the electronics are no longer made. An upgrade keeps the investment in the machine and renews what has aged. Since it is a project in its own right, it is also the opportunity to correct weaknesses of the old program that everyone had learned to live with.",
+      "figure": {
+        "src": "/images/diagrams/machine-retrofit-scope.svg",
+        "caption": "Control retrofit scope: retaining mechanical frames and motors while renewing obsolete PLCs, HMIs, drives, and cabinet wiring"
+      }
     },
     {
       "kind": "concept",
@@ -68,7 +72,11 @@ export default {
         "A basis for future modifications",
         "Lower operating costs; spare parts for discontinued devices become scarce"
       ],
-      "explain": "The strongest argument is risk. As long as an old controller runs, it costs nothing; on the day it fails and no replacement can be bought, the whole plant stands still. A planned migration is carried out at a time chosen by the operator, and an emergency replacement is not. The other reasons turn the unavoidable expense into an improvement."
+      "explain": "The strongest argument is risk. As long as an old controller runs, it costs nothing; on the day it fails and no replacement can be bought, the whole plant stands still. A planned migration is carried out at a time chosen by the operator, and an emergency replacement is not. The other reasons turn the unavoidable expense into an improvement.",
+      "figure": {
+        "src": "/images/diagrams/legacy-lifecycle-risk-curve.svg",
+        "caption": "Product lifecycle phases showing escalating spare-part scarcity and unscheduled downtime risk after controller discontinuation"
+      }
     },
     {
       "kind": "concept",

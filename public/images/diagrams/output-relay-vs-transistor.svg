@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
+    </marker>
+    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
+  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
+  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">Selecting PLC Output Stages: Relay Contacts vs MOSFET Transistors</text>
+  <text x="30" y="44" font-size="11.5" fill="#64748b">Matching voltage, switching frequency and inductive surge protection prevents module failure</text>
+  
+  <rect x="36" y="82" width="348" height="334" rx="6" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+  <text x="210" y="110" text-anchor="middle" font-size="14" font-weight="700" fill="#92400e">Relay Output CPU / SM (RLY)</text>
+  <text x="60" y="146" font-size="12.5" fill="#0f172a">• Switches both 24 V DC and 120/230 V AC</text>
+  <text x="60" y="176" font-size="12.5" fill="#0f172a">• Higher current: up to 2.0 A per point</text>
+  <text x="60" y="206" font-size="12.5" fill="#0f172a">• Galvanic dry-contact isolation</text>
+  <text x="60" y="242" font-size="12.5" font-weight="700" fill="#b91c1c">• Slow (~10 ms, max ~1 Hz) — NO PWM/PTO!</text>
+  <text x="60" y="272" font-size="12.5" font-weight="700" fill="#b91c1c">• Finite mechanical life (~10^5–10^6 cycles)</text>
+  <rect x="56" y="306" width="308" height="86" rx="5" fill="#ffffff" stroke="#d97706"/>
+  <text x="210" y="334" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">Protection Required on Inductive Coils:</text>
+  <text x="210" y="358" text-anchor="middle" font-size="11.5" fill="#475569">RC snubber / MOV across AC contactor</text>
+  <text x="210" y="378" text-anchor="middle" font-size="11.5" fill="#475569">Flyback diode across 24 V DC solenoid</text>
+
+  <rect x="416" y="82" width="348" height="334" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="590" y="110" text-anchor="middle" font-size="14" font-weight="700" fill="#1e40af">Transistor Output CPU / SM (DC/DC/DC)</text>
+  <text x="440" y="146" font-size="12.5" fill="#0f172a">• 24 V DC sourcing loads ONLY (0.5 A max)</text>
+  <text x="440" y="176" font-size="12.5" fill="#15803d" font-weight="700">• Ultra-fast: 100 kHz PTO / PWM pulse trains</text>
+  <text x="440" y="206" font-size="12.5" fill="#15803d" font-weight="700">• Solid-state: unlimited switching cycles</text>
+  <text x="440" y="242" font-size="12.5" fill="#0f172a">• Required for stepper/servo drives &amp; SSR PID</text>
+  <text x="440" y="272" font-size="12.5" font-weight="700" fill="#b91c1c">• Damaged instantly by AC mains or short-circuit</text>
+  <rect x="436" y="306" width="308" height="86" rx="5" fill="#ffffff" stroke="#0072BD"/>
+  <text x="590" y="334" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">Best Engineering Practice:</text>
+  <text x="590" y="358" text-anchor="middle" font-size="11.5" fill="#475569">Drive interposing slim relays for heavy loads;</text>
+  <text x="590" y="378" text-anchor="middle" font-size="11.5" fill="#475569">budget 15–20% spare I/O channels on day one</text>
+  
+</svg>

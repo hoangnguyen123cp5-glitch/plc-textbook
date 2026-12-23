@@ -48,7 +48,11 @@ export default {
         "Phase 4: Output Scan (from PIQ table)"
       ],
       "answer": 3,
-      "explain": "The CPU writes the entire contents of the Process Image Output (PIQ) table to the physical output hardware simultaneously during Phase 4."
+      "explain": "The CPU writes the entire contents of the Process Image Output (PIQ) table to the physical output hardware simultaneously during Phase 4.",
+      "figure": {
+        "src": "/images/diagrams/plc-scan-cycle.jpg",
+        "caption": "Cyclic PLC execution loop between input sampling and output updates"
+      }
     },
     {
       "q": "What occurs if an input pulse duration is 0.5 ms while the PLC scan cycle time is 10 ms?",
@@ -78,7 +82,11 @@ export default {
         "3. Handle communication and run the self-test",
         "4. Transfer the output process image to the physical outputs"
       ],
-      "explain": "The CPU repeats these steps for as long as it is in RUN, typically many times per second. Nothing in the program waits: every instruction is evaluated in every scan with the values that are valid at that moment. Understanding this loop explains most behaviour that surprises beginners, such as an output that reacts one scan later than expected."
+      "explain": "The CPU repeats these steps for as long as it is in RUN, typically many times per second. Nothing in the program waits: every instruction is evaluated in every scan with the values that are valid at that moment. Understanding this loop explains most behaviour that surprises beginners, such as an output that reacts one scan later than expected.",
+      "figure": {
+        "src": "/images/diagrams/plc-scan-cycle-4steps.svg",
+        "caption": "The four deterministic phases repeated continuously during every PLC scan cycle"
+      }
     },
     {
       "kind": "concept",
@@ -89,7 +97,11 @@ export default {
         "An input that changes in mid-scan is seen only in the next scan",
         "Outputs are written together at the end of the scan"
       ],
-      "explain": "Without the process image, an input could be 0 in one network and 1 in the next network of the same scan, and the logic would contradict itself. Copying the inputs once guarantees that the whole program works with one consistent snapshot. The cost is a delay: the reaction to an input change can take up to two scan times."
+      "explain": "Without the process image, an input could be 0 in one network and 1 in the next network of the same scan, and the logic would contradict itself. Copying the inputs once guarantees that the whole program works with one consistent snapshot. The cost is a delay: the reaction to an input change can take up to two scan times.",
+      "figure": {
+        "src": "/images/diagrams/process-image-consistency.svg",
+        "caption": "Freezing the Process Image Input (%I) snapshot prevents mid-scan race conditions across OB1 networks"
+      }
     },
     {
       "kind": "concept",
@@ -100,7 +112,11 @@ export default {
         "Fast signals are handled with high-speed counters or interrupts",
         "Immediate I/O access reads or writes a terminal directly, bypassing the image"
       ],
-      "explain": "The scan time sets the limit of what the cyclic program can see. Counting parts on a slow conveyor is no problem, but pulses from an encoder arrive far faster than any scan. For such signals the CPU provides hardware functions that work independently of the scan; they are the subject of a later lesson."
+      "explain": "The scan time sets the limit of what the cyclic program can see. Counting parts on a slow conveyor is no problem, but pulses from an encoder arrive far faster than any scan. For such signals the CPU provides hardware functions that work independently of the scan; they are the subject of a later lesson.",
+      "figure": {
+        "src": "/images/diagrams/pulse-missed-by-scan.svg",
+        "caption": "Sub-millisecond pulses arriving between cyclic input scans require HSC hardware or edge interrupts"
+      }
     },
     {
       "kind": "quiz",

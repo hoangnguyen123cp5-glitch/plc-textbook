@@ -38,7 +38,11 @@ export default {
         "A comment line"
       ],
       "answer": 0,
-      "explain": "The CPU requires the END instruction to mark the termination of cyclic code execution and initiate the I/O refresh phase."
+      "explain": "The CPU requires the END instruction to mark the termination of cyclic code execution and initiate the I/O refresh phase.",
+      "figure": {
+        "src": "/images/slides/06-other-plc-brands/06-oth_carved_034.png",
+        "caption": "Mitsubishi MELSEC compact PLC hardware platform"
+      }
     }
   ],
   "narration": {
@@ -88,7 +92,11 @@ export default {
         "Timers and counters are numbered devices such as T0 and C0",
         "A preset counts time-base units: K50 on a 100 ms timer is 5 seconds"
       ],
-      "explain": "On the S7-1200 a timer is a box with its own data block and a preset written as T#5s. On Mitsubishi and Omron controllers a timer is a numbered device whose preset is a plain number of time-base units. Misreading the time base by a factor of ten is the classic mistake when moving from one brand to another."
+      "explain": "On the S7-1200 a timer is a box with its own data block and a preset written as T#5s. On Mitsubishi and Omron controllers a timer is a numbered device whose preset is a plain number of time-base units. Misreading the time base by a factor of ten is the classic mistake when moving from one brand to another.",
+      "figure": {
+        "src": "/images/slides/06-other-plc-brands/06-oth_carved_042.png",
+        "caption": "MELSOFT GX Works2 Ladder program showing Mitsubishi X/Y/M device numbering and mandatory END termination"
+      }
     },
     {
       "kind": "quiz",

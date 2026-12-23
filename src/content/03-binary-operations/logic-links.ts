@@ -38,7 +38,11 @@ export default {
         "Boolean NAND"
       ],
       "answer": 1,
-      "explain": "Parallel branches create alternative conduction paths: virtual power flow passes if either Branch A OR Branch B evaluates to TRUE."
+      "explain": "Parallel branches create alternative conduction paths: virtual power flow passes if either Branch A OR Branch B evaluates to TRUE.",
+      "figure": {
+        "src": "/images/diagrams/ladder-start-stop.jpg",
+        "caption": "Ladder Diagram network combining series and parallel contact branches"
+      }
     },
     {
       "q": "If a physical emergency stop button is Normally Closed (NC), what contact symbol must be used in your ladder rung?",
@@ -68,7 +72,11 @@ export default {
         "Normally Closed (NC, ---[/]---) conducts when its assigned bit equals 0",
         "Contacts wired in series form a Boolean AND; parallel branches form a Boolean OR"
       ],
-      "explain": "Ladder Diagram (LAD) evaluates virtual power flow from the left rail to the right rail during each CPU scan. Because an NC contact passes power when its bit is 0, you must match your ladder contact to the physical wiring of the field sensor. For example, a hardwired NC emergency-stop button sends +24 VDC (bit 1) when healthy, so the rung must examine that input with an NO contact to permit operation."
+      "explain": "Ladder Diagram (LAD) evaluates virtual power flow from the left rail to the right rail during each CPU scan. Because an NC contact passes power when its bit is 0, you must match your ladder contact to the physical wiring of the field sensor. For example, a hardwired NC emergency-stop button sends +24 VDC (bit 1) when healthy, so the rung must examine that input with an NO contact to permit operation.",
+      "figure": {
+        "src": "/images/diagrams/lad-contacts-and-or.svg",
+        "caption": "Normally Open (NO) and Normally Closed (NC) contacts arranged in series (AND) and parallel (OR) rungs"
+      }
     },
     {
       "kind": "concept",
@@ -94,7 +102,11 @@ export default {
         "If incoming power flow into NOT is 1 (TRUE), the outgoing power flow becomes 0",
         "In FBD, inversion is shown by a small negation bubble on an input or output pin"
       ],
-      "explain": "Unlike an NC contact that only tests a single bit for 0, the inline NOT instruction inverts the entire upstream Result of Logic Operation (RLO) computed by a complex series-parallel branch. Engineers place a NOT element after a multi-sensor permissive network when they need an alarm coil to energize whenever the combined permissive condition drops out."
+      "explain": "Unlike an NC contact that only tests a single bit for 0, the inline NOT instruction inverts the entire upstream Result of Logic Operation (RLO) computed by a complex series-parallel branch. Engineers place a NOT element after a multi-sensor permissive network when they need an alarm coil to energize whenever the combined permissive condition drops out.",
+      "figure": {
+        "src": "/images/diagrams/lad-inline-not-inversion.svg",
+        "caption": "Inline ---|NOT|--- contact inverting upstream LAD power flow alongside the equivalent FBD negation bubble"
+      }
     },
     {
       "kind": "concept",
@@ -105,7 +117,11 @@ export default {
         "Negated Output Coil ---(/)--- writes the inverted RLO to OUT on every scan",
         "FBD uses the Assignment box (=) and Negated Assignment box (/=) for the same role"
       ],
-      "explain": "An output coil or assignment box is non-retentive: it actively writes either 1 or 0 to its target bit on every single scan cycle. Avoid assigning the same %Q0.0 address to multiple standard coils in different networks, because only the last network evaluated before the process-image update will control the physical output terminal."
+      "explain": "An output coil or assignment box is non-retentive: it actively writes either 1 or 0 to its target bit on every single scan cycle. Avoid assigning the same %Q0.0 address to multiple standard coils in different networks, because only the last network evaluated before the process-image update will control the physical output terminal.",
+      "figure": {
+        "src": "/images/diagrams/lad-not-coils-fbd.svg",
+        "caption": "Standard and negated output coils in LAD compared with (=) and (/=) assignment boxes in FBD"
+      }
     },
     {
       "kind": "diagram",

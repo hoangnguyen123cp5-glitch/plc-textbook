@@ -103,7 +103,11 @@ export default {
         "In the device configuration each channel is set to voltage or to current",
         "The measuring range is then selected to match the connected sensor"
       ],
-      "explain": "The address of a channel is assigned when the module is placed in the device configuration and can be read in its properties. The signal type and range are settings of the channel, not of the program, so they must be correct before the first measurement is trusted. After any change, the hardware configuration has to be compiled and downloaded again."
+      "explain": "The address of a channel is assigned when the module is placed in the device configuration and can be read in its properties. The signal type and range are settings of the channel, not of the program, so they must be correct before the first measurement is trusted. After any change, the hardware configuration has to be compiled and downloaded again.",
+      "figure": {
+        "src": "/images/diagrams/tia-analog-channel-cfg.svg",
+        "caption": "Configuring word addresses (%IW64, %IW66) and voltage/current measuring ranges in TIA Portal Device Configuration"
+      }
     },
     {
       "kind": "quiz",

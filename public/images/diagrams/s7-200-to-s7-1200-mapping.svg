@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
+    </marker>
+    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
+  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
+  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">Converting an S7-200 Program to S7-1200: Block &amp; Memory Mapping</text>
+  <text x="30" y="44" font-size="11.5" fill="#64748b">Program structure survives conversion while V-memory, timers, counters and SM bits map to TIA Portal objects</text>
+  
+  <rect x="38" y="80" width="724" height="334" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  
+    <rect x="60" y="100" width="276" height="40" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+    <text x="198" y="125" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">MAIN (OB1 in Micro/WIN)</text>
+    <line x1="342" y1="120" x2="432" y2="120" stroke="#0072BD" stroke-width="2.2" marker-end="url(#arr)"/>
+    <rect x="438" y="100" width="302" height="40" rx="4" fill="#ffffff" stroke="#0072BD" stroke-width="1.8"/>
+    <text x="589" y="125" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0072BD">Main [OB1] cyclic organization block</text>
+  
+    <rect x="60" y="152" width="276" height="40" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+    <text x="198" y="177" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">Subroutines SBR0, SBR1 ...</text>
+    <line x1="342" y1="172" x2="432" y2="172" stroke="#0072BD" stroke-width="2.2" marker-end="url(#arr)"/>
+    <rect x="438" y="152" width="302" height="40" rx="4" fill="#ffffff" stroke="#0072BD" stroke-width="1.8"/>
+    <text x="589" y="177" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0072BD">Functions FC1, FC2 ... with local parameters</text>
+  
+    <rect x="60" y="204" width="276" height="40" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+    <text x="198" y="229" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">Interrupt Routines INT0 ...</text>
+    <line x1="342" y1="224" x2="432" y2="224" stroke="#16a34a" stroke-width="2.2" marker-end="url(#arr)"/>
+    <rect x="438" y="204" width="302" height="40" rx="4" fill="#ffffff" stroke="#16a34a" stroke-width="1.8"/>
+    <text x="589" y="229" text-anchor="middle" font-size="11.5" font-weight="700" fill="#16a34a">Hardware / Cyclic Interrupt OBs (OB40, OB30...)</text>
+  
+    <rect x="60" y="256" width="276" height="40" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+    <text x="198" y="281" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">V-Memory (VB0, VW10, VD20)</text>
+    <line x1="342" y1="276" x2="432" y2="276" stroke="#d97706" stroke-width="2.2" marker-end="url(#arr)"/>
+    <rect x="438" y="256" width="302" height="40" rx="4" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+    <text x="589" y="281" text-anchor="middle" font-size="11.5" font-weight="700" fill="#d97706">Standard Global Data Block DB1 byte array</text>
+  
+    <rect x="60" y="308" width="276" height="40" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+    <text x="198" y="333" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">Timers T37 &amp; Counters C10</text>
+    <line x1="342" y1="328" x2="432" y2="328" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#arr)"/>
+    <rect x="438" y="308" width="302" height="40" rx="4" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8"/>
+    <text x="589" y="333" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c3aed">IEC_Timer &amp; IEC_Counter Instance Data Blocks</text>
+  
+    <rect x="60" y="360" width="276" height="40" rx="4" fill="#ffffff" stroke="#64748b" stroke-width="1.4"/>
+    <text x="198" y="385" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">Special Memory (SM0.0, SM0.5)</text>
+    <line x1="342" y1="380" x2="432" y2="380" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr)"/>
+    <rect x="438" y="360" width="302" height="40" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
+    <text x="589" y="385" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626">CPU Properties -&gt; System &amp; Clock Memory bits</text>
+  
+  
+</svg>

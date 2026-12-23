@@ -38,7 +38,11 @@ export default {
         "The CPU generates a hardware interrupt"
       ],
       "answer": 1,
-      "explain": "A standard TON timer requires an uninterrupted TRUE signal on IN for the entire Preset Time (PT); if IN drops to FALSE early, ET resets to zero immediately."
+      "explain": "A standard TON timer requires an uninterrupted TRUE signal on IN for the entire Preset Time (PT); if IN drops to FALSE early, ET resets to zero immediately.",
+      "figure": {
+        "src": "/images/diagrams/timer-timing-diagram.jpg",
+        "caption": "IEC timer input (IN), elapsed time (ET), and output (Q) waveform chart"
+      }
     }
   ],
   "narration": {
@@ -57,7 +61,11 @@ export default {
         "Four core timer blocks: TP (Pulse), TON (On-Delay), TOF (Off-Delay), and TONR",
         "The RT (Reset Timer) instruction clears stored time data in a target timer DB"
       ],
-      "explain": "Unlike legacy PLCs that relied on fixed hardware timer numbers with manual time-base multipliers, the S7-1200 allocates an IEC_Timer data block for every timer you drop onto a rung. You simply type a TIME literal such as T#5s or T#500ms at the PT pin, and the CPU tracks elapsed milliseconds in ET."
+      "explain": "Unlike legacy PLCs that relied on fixed hardware timer numbers with manual time-base multipliers, the S7-1200 allocates an IEC_Timer data block for every timer you drop onto a rung. You simply type a TIME literal such as T#5s or T#500ms at the PT pin, and the CPU tracks elapsed milliseconds in ET.",
+      "figure": {
+        "src": "/images/diagrams/iec-timers-blocks.svg",
+        "caption": "S7-1200 IEC_Timer function blocks (TP, TON, TOF, TONR) backed by 32-bit TIME Instance Data Blocks"
+      }
     },
     {
       "kind": "concept",
@@ -68,7 +76,11 @@ export default {
         "TON starts accumulating ET when IN = 1 and turns output Q = 1 once ET reaches PT",
         "If IN drops to 0 on a TON before ET reaches PT, ET resets to 0 ms and Q stays 0"
       ],
-      "explain": "Use a TP block when an actuator such as a pneumatic reject pusher or horn needs a guaranteed fixed-width pulse regardless of how briefly a sensor is triggered. Use a TON block for startup warning delays or sensor debouncing, where the input condition must remain continuously TRUE for the full preset duration."
+      "explain": "Use a TP block when an actuator such as a pneumatic reject pusher or horn needs a guaranteed fixed-width pulse regardless of how briefly a sensor is triggered. Use a TON block for startup warning delays or sensor debouncing, where the input condition must remain continuously TRUE for the full preset duration.",
+      "figure": {
+        "src": "/images/diagrams/tp-ton-waveforms.svg",
+        "caption": "Fixed-width Pulse Timer (TP) versus On-Delay Timer (TON) IN, ET, and Q timing waveforms"
+      }
     },
     {
       "kind": "concept",
@@ -79,7 +91,11 @@ export default {
         "Timing begins on the falling edge (1 to 0) of IN, incrementing ET toward PT",
         "Once ET reaches PT, Q drops to 0; if IN returns to 1 early, ET resets to 0 ms"
       ],
-      "explain": "An Off-Delay timer keeps an auxiliary device running for a cooldown or clearing period after the main machine command stops. Typical plant uses include running a spindle cooling fan for 30 seconds after motor shutdown or holding a stairwell light ON after a motion sensor clears."
+      "explain": "An Off-Delay timer keeps an auxiliary device running for a cooldown or clearing period after the main machine command stops. Typical plant uses include running a spindle cooling fan for 30 seconds after motor shutdown or holding a stairwell light ON after a motion sensor clears.",
+      "figure": {
+        "src": "/images/diagrams/tof-waveform.svg",
+        "caption": "Off-Delay Timer (TOF) holding output Q active for preset duration PT after input IN falls to 0"
+      }
     },
     {
       "kind": "concept",
@@ -90,7 +106,11 @@ export default {
         "Output Q turns 1 as soon as cumulative elapsed time ET reaches preset PT",
         "Asserting input R = 1 (or energizing an RT coil) clears ET to 0 and resets Q"
       ],
-      "explain": "Whereas a standard TON loses its progress whenever the input flickers OFF, a TONR block acts as a cumulative runtime totalizer. Maintenance engineers use TONR to track total operating hours on a pump or heating element across shift starts and stops, triggering a service alert once cumulative runtime reaches PT."
+      "explain": "Whereas a standard TON loses its progress whenever the input flickers OFF, a TONR block acts as a cumulative runtime totalizer. Maintenance engineers use TONR to track total operating hours on a pump or heating element across shift starts and stops, triggering a service alert once cumulative runtime reaches PT.",
+      "figure": {
+        "src": "/images/diagrams/tonr-accumulating-waveform.svg",
+        "caption": "Retentive On-Delay Timer (TONR) accumulating elapsed time across multiple runs until cleared by R or -(RT)-"
+      }
     },
     {
       "kind": "diagram",

@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
+    </marker>
+    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
+  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
+  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">Two-Stage Analog Input Scaling: NORM_X Followed by SCALE_X</text>
+  <text x="30" y="44" font-size="11.5" fill="#64748b">Converting raw 16-bit ADC counts (0..27648) into physical engineering units (Real)</text>
+  
+  
+  <rect x="32" y="136" width="152" height="86" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="108" y="161.3" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Raw ADC Input</text>
+  <text x="108" y="175.8" text-anchor="middle" font-size="10.8" fill="#475569">%IW64 (Int)</text>
+  <text x="108" y="190.3" text-anchor="middle" font-size="10.8" fill="#475569">4 mA -&gt; 0</text>
+  <text x="108" y="204.8" text-anchor="middle" font-size="10.8" fill="#475569">20 mA -&gt; 27648</text>
+
+  
+  <rect x="226" y="122" width="186" height="114" rx="5" fill="#eff6ff" stroke="#0072BD" stroke-width="1.5"/>
+  <text x="319" y="154" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0072BD">NORM_X (Int to Real)</text>
+  <text x="319" y="168.5" text-anchor="middle" font-size="10.8" fill="#475569">MIN = 0</text>
+  <text x="319" y="183" text-anchor="middle" font-size="10.8" fill="#475569">VALUE = %IW64</text>
+  <text x="319" y="197.5" text-anchor="middle" font-size="10.8" fill="#475569">MAX = 27648</text>
+  <text x="319" y="212" text-anchor="middle" font-size="10.8" fill="#475569">OUT -&gt; 0.0 .. 1.0</text>
+
+  
+  <rect x="454" y="122" width="186" height="114" rx="5" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="547" y="154" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15803d">SCALE_X (Real to Real)</text>
+  <text x="547" y="168.5" text-anchor="middle" font-size="10.8" fill="#475569">MIN = 0.0 (°C)</text>
+  <text x="547" y="183" text-anchor="middle" font-size="10.8" fill="#475569">VALUE = #Norm_Real</text>
+  <text x="547" y="197.5" text-anchor="middle" font-size="10.8" fill="#475569">MAX = 150.0 (°C)</text>
+  <text x="547" y="212" text-anchor="middle" font-size="10.8" fill="#475569">OUT -&gt; #Temp_C</text>
+
+  
+  <rect x="672" y="136" width="100" height="86" rx="5" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="722" y="161.3" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Engineering</text>
+  <text x="722" y="175.8" text-anchor="middle" font-size="10.8" fill="#475569">#Temp_C</text>
+  <text x="722" y="190.3" text-anchor="middle" font-size="10.8" fill="#475569">75.0 °C</text>
+  <text x="722" y="204.8" text-anchor="middle" font-size="10.8" fill="#475569">(at 12 mA)</text>
+
+
+  <line x1="184" y1="179" x2="224" y2="179" stroke="#0072BD" stroke-width="2.2" marker-end="url(#arr)"/>
+  <line x1="412" y1="179" x2="452" y2="179" stroke="#0072BD" stroke-width="2.2" marker-end="url(#arr)"/>
+  <line x1="640" y1="179" x2="670" y2="179" stroke="#16a34a" stroke-width="2.2" marker-end="url(#arrGreen)"/>
+
+  <rect x="48" y="282" width="704" height="122" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="400" y="312" text-anchor="middle" font-family="Consolas, monospace" font-size="13.5" font-weight="700" fill="#0f172a">Formula:  Norm = (VALUE - 0) / 27648.0    |    Temp_C = Norm * (MAX - MIN) + MIN</text>
+  <text x="400" y="344" text-anchor="middle" font-size="12.5" fill="#0072BD">Worked Check at 12 mA (50%):  %IW64 = 13824  ->  NORM_X = 0.50  ->  SCALE_X = 75.0 °C</text>
+  <text x="400" y="376" text-anchor="middle" font-size="11.5" fill="#475569">Note: Bipolar ±10 V channels use MIN = -27648 and MAX = +27648 in NORM_X</text>
+  
+</svg>

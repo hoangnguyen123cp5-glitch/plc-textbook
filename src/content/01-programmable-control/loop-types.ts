@@ -77,7 +77,11 @@ export default {
         "Simple and low in cost, with no risk of oscillation",
         "A disturbance, such as a dark stormy afternoon, is not corrected"
       ],
-      "explain": "Open-loop control is adequate when the process is predictable and an error costs little. The time clock does exactly what was set, whatever the weather. Its weakness is not the hardware but the missing information: the controller never learns whether the street is actually bright or dark, so it cannot react to anything that was not foreseen."
+      "explain": "Open-loop control is adequate when the process is predictable and an error costs little. The time clock does exactly what was set, whatever the weather. Its weakness is not the hardware but the missing information: the controller never learns whether the street is actually bright or dark, so it cannot react to anything that was not foreseen.",
+      "figure": {
+        "src": "/images/diagrams/open-loop-diagram.svg",
+        "caption": "Open-loop control path acting without process measurement feedback"
+      }
     },
     {
       "kind": "concept",
@@ -88,7 +92,11 @@ export default {
         "Example: a light sensor switches the lamps when daylight falls below a limit",
         "Disturbances are corrected automatically; a badly tuned loop can oscillate"
       ],
-      "explain": "Feedback turns the controller from a timer into a regulator. Because the result is measured, the system reacts to disturbances nobody planned for, which is why temperature, pressure, level and speed are almost always controlled in closed loop. The price is complexity: a loop has to be tuned, and a poorly tuned loop hunts around the setpoint instead of settling."
+      "explain": "Feedback turns the controller from a timer into a regulator. Because the result is measured, the system reacts to disturbances nobody planned for, which is why temperature, pressure, level and speed are almost always controlled in closed loop. The price is complexity: a loop has to be tuned, and a poorly tuned loop hunts around the setpoint instead of settling.",
+      "figure": {
+        "src": "/images/diagrams/closed-loop-feedback.svg",
+        "caption": "Closed-loop regulation computing error e(t) = SP - PV to reject disturbances"
+      }
     },
     {
       "kind": "concept",

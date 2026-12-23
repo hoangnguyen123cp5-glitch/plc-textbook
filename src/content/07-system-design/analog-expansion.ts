@@ -38,7 +38,11 @@ export default {
         "Backplane voltage drops to 0V"
       ],
       "answer": 0,
-      "explain": "The CPU internal backplane regulator has a strict maximum mA capacity; designers must sum the backplane current draw of all attached cards."
+      "explain": "The CPU internal backplane regulator has a strict maximum mA capacity; designers must sum the backplane current draw of all attached cards.",
+      "figure": {
+        "src": "/images/slides/03-binary-operations/03-bin_carved_001.jpg",
+        "caption": "CPU 1214C expanded with multiple right-side signal modules drawing current from the 5 VDC internal bus"
+      }
     }
   ],
   "narration": {
@@ -103,7 +107,11 @@ export default {
         "Add up the bus current of all modules and compare the sum with this limit",
         "The 24 V sensor supply of the CPU is limited too: 400 mA on a CPU 1214C"
       ],
-      "explain": "The number of free slots is not the only limit on expansion. Each module consumes bus current, and the CPU can deliver only a fixed amount. The figures are in the technical data of the CPU and of each module, and adding them up takes a minute. Two-wire transmitters fed from the sensor supply have to be counted in the same way."
+      "explain": "The number of free slots is not the only limit on expansion. Each module consumes bus current, and the CPU can deliver only a fixed amount. The figures are in the technical data of the CPU and of each module, and adding them up takes a minute. Two-wire transmitters fed from the sensor supply have to be counted in the same way.",
+      "figure": {
+        "src": "/images/diagrams/s7-1200-5v-power-budget.svg",
+        "caption": "Verifying cumulative 5 VDC backplane bus current (1600 mA max) and 24 VDC sensor current (400 mA max) on CPU 1214C"
+      }
     },
     {
       "kind": "diagram",

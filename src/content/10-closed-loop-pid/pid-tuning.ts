@@ -87,7 +87,11 @@ export default {
         "From amplitude and frequency it calculates parameters for the operating point",
         "Fine tuning takes longer and usually gives the better result"
       ],
-      "explain": "The two modes obtain their information in different ways. Pretuning observes how the process answers a single step, which is quick and gives parameters that are good enough to start with. Fine tuning observes the closed loop at the working point. A common procedure is to run pretuning first and fine tuning afterwards, once the process is near its setpoint."
+      "explain": "The two modes obtain their information in different ways. Pretuning observes how the process answers a single step, which is quick and gives parameters that are good enough to start with. Fine tuning observes the closed loop at the working point. A common procedure is to run pretuning first and fine tuning afterwards, once the process is near its setpoint.",
+      "figure": {
+        "src": "/images/slides/10-closed-loop-pid/PLC___Slide__030.png",
+        "caption": "Online PID_Compact block in Cyclic Interrupt OB200 providing direct access to Pretuning and Fine Tuning commissioning"
+      }
     },
     {
       "kind": "concept",

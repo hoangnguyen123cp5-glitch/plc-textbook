@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
+    </marker>
+    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
+  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
+  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">Why the Process Image Guarantees Consistency Within a Scan</text>
+  <text x="30" y="44" font-size="11.5" fill="#64748b">All rungs in OB1 see the exact same frozen snapshot of %I0.0 until the next cycle</text>
+  
+  
+  <rect x="36" y="130" width="148" height="86" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="110" y="162.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Physical Terminal</text>
+  <text x="110" y="177" text-anchor="middle" font-size="10.8" fill="#475569">Sensor flickers</text>
+  <text x="110" y="191.5" text-anchor="middle" font-size="10.8" fill="#475569">0 -&gt; 1 mid-scan</text>
+
+  
+  <rect x="236" y="130" width="156" height="86" rx="5" fill="#eff6ff" stroke="#0072BD" stroke-width="1.5"/>
+  <text x="314" y="162.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0072BD">Process Image %I</text>
+  <text x="314" y="177" text-anchor="middle" font-size="10.8" fill="#475569">Frozen at Start of Scan</text>
+  <text x="314" y="191.5" text-anchor="middle" font-size="10.8" fill="#475569">%I0.0 = 0 for full scan</text>
+
+  
+  <rect x="444" y="96" width="150" height="52" rx="5" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="519" y="118.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">OB1 Network 1</text>
+  <text x="519" y="133.3" text-anchor="middle" font-size="10.8" fill="#475569">Reads %I0.0 = 0</text>
+
+  
+  <rect x="444" y="162" width="150" height="52" rx="5" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="519" y="184.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">OB1 Network 12</text>
+  <text x="519" y="199.3" text-anchor="middle" font-size="10.8" fill="#475569">Reads %I0.0 = 0</text>
+
+  
+  <rect x="444" y="228" width="150" height="52" rx="5" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="519" y="250.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">OB1 Network 40</text>
+  <text x="519" y="265.3" text-anchor="middle" font-size="10.8" fill="#475569">Reads %I0.0 = 0</text>
+
+  
+  <rect x="636" y="130" width="132" height="86" rx="5" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="702" y="162.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Process Image %Q</text>
+  <text x="702" y="177" text-anchor="middle" font-size="10.8" fill="#475569">Transferred together</text>
+  <text x="702" y="191.5" text-anchor="middle" font-size="10.8" fill="#475569">at End of Scan</text>
+
+
+  <line x1="184" y1="173" x2="234" y2="173" stroke="#0072BD" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="209" y="160" text-anchor="middle" font-size="10" font-weight="700" fill="#0072BD">Gate at t=0</text>
+  <line x1="392" y1="160" x2="442" y2="122" stroke="#0072BD" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="392" y1="173" x2="442" y2="188" stroke="#0072BD" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="392" y1="186" x2="442" y2="254" stroke="#0072BD" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="594" y1="188" x2="634" y2="173" stroke="#16a34a" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+  <rect x="64" y="322" width="672" height="68" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="400" y="348" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Without a frozen Process Image, Network 1 and Network 40 could make contradictory decisions on the same sensor</text>
+  <text x="400" y="370" text-anchor="middle" font-size="11.5" fill="#475569">Immediate peripheral read (%I0.0:P) bypasses PII only when sub-scan reaction is explicitly required</text>
+  
+</svg>

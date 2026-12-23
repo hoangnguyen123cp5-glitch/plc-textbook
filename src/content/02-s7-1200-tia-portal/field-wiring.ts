@@ -50,7 +50,11 @@ export default {
         "Protective Earth (PE) only"
       ],
       "answer": 1,
-      "explain": "In a Sinking DI circuit, terminal 1M is bonded to 0VDC (M). External PNP sensors switch positive +24VDC into the input channels (%I0.0–%I1.5)."
+      "explain": "In a Sinking DI circuit, terminal 1M is bonded to 0VDC (M). External PNP sensors switch positive +24VDC into the input channels (%I0.0–%I1.5).",
+      "figure": {
+        "src": "/images/diagrams/plc-wiring-di.jpg",
+        "caption": "24 VDC digital input loop connected to S7-1200 terminals I0.0 and common 1M"
+      }
     },
     {
       "q": "Why must reverse-biased freewheeling diodes be connected across DC solenoid coils?",
@@ -72,7 +76,11 @@ export default {
         "A flyback diode is missing across the sensor"
       ],
       "answer": 1,
-      "explain": "With 1M at 0 V the input expects a PNP sensor that switches +24 V. An NPN sensor switches to 0 V, so there is no voltage across the input. Rewire 1M to +24 V (whole group) or use a PNP sensor."
+      "explain": "With 1M at 0 V the input expects a PNP sensor that switches +24 V. An NPN sensor switches to 0 V, so there is no voltage across the input. Rewire 1M to +24 V (whole group) or use a PNP sensor.",
+      "figure": {
+        "src": "/images/slides/02-s7-1200-tia-portal/PLC___Slide__016.png",
+        "caption": "Comparison of 24 VDC input common topologies for relay, PNP, and NPN sensors"
+      }
     }
   ],
   "narration": {

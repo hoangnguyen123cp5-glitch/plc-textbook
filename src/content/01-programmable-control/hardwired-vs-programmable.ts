@@ -65,7 +65,11 @@ export default {
         "Power devices such as SCRs and TRIACs switch the load in contactless designs",
         "In both cases the wiring itself is the control function"
       ],
-      "explain": "In a hard-wired system there is no separate place where the logic is stored. The sequence exists only as the pattern of connections between devices, so reading the function means reading the circuit diagram. This is perfectly reliable for small fixed tasks, and it is still how safety circuits and simple motor starters are frequently built."
+      "explain": "In a hard-wired system there is no separate place where the logic is stored. The sequence exists only as the pattern of connections between devices, so reading the function means reading the circuit diagram. This is perfectly reliable for small fixed tasks, and it is still how safety circuits and simple motor starters are frequently built.",
+      "figure": {
+        "src": "/images/diagrams/hardwired-contacts-vs-solidstate.svg",
+        "caption": "Electromechanical relay-contact circuits versus hard-wired solid-state gate cards"
+      }
     },
     {
       "kind": "concept",
@@ -77,7 +81,11 @@ export default {
         "4. Wire the circuit and connect the components",
         "5. Test run and check the circuit"
       ],
-      "explain": "Note where the effort lies: steps 3 and 4 are manual work on physical parts, and they have to be repeated whenever step 1 changes. A new requirement late in the project sends the engineer back to the diagram and the technician back into the cabinet. The duration of a modification is therefore set by wiring time, not by thinking time."
+      "explain": "Note where the effort lies: steps 3 and 4 are manual work on physical parts, and they have to be repeated whenever step 1 changes. A new requirement late in the project sends the engineer back to the diagram and the technician back into the cabinet. The duration of a modification is therefore set by wiring time, not by thinking time.",
+      "figure": {
+        "src": "/images/diagrams/hardwired-project-steps.svg",
+        "caption": "Five engineering phases of a hard-wired panel and the cost of late changes"
+      }
     },
     {
       "kind": "concept",
@@ -88,7 +96,11 @@ export default {
         "The combined circuit needs additional devices, such as a timing relay",
         "Each added condition adds contacts, wires and possible wiring faults"
       ],
-      "explain": "The two relay examples control the same two motors, yet their diagrams differ considerably. That is the practical limit of hard-wired control: complexity grows with every requirement, and so do cabinet space, cost and fault-finding time. A plant that changes its product several times a year cannot afford to rewire its machines each time."
+      "explain": "The two relay examples control the same two motors, yet their diagrams differ considerably. That is the practical limit of hard-wired control: complexity grows with every requirement, and so do cabinet space, cost and fault-finding time. A plant that changes its product several times a year cannot afford to rewire its machines each time.",
+      "figure": {
+        "src": "/images/diagrams/hardwired-motor-rework.svg",
+        "caption": "Adding sequential stop timing forces extra relays and physical panel rewiring"
+      }
     },
     {
       "kind": "concept",

@@ -56,7 +56,11 @@ export default {
         "Inputs, outputs, bit memory and data block tags can be entered",
         "Several tables can be kept in a project, for example one per machine function"
       ],
-      "explain": "Monitoring a block shows the values of one network at a time. A watch table shows together the signals that belong together, wherever they are used: the sensor, the step number, the timer and the output of one function. Prepared watch tables are part of good commissioning documentation, because they save the next person the work of collecting the tags."
+      "explain": "Monitoring a block shows the values of one network at a time. A watch table shows together the signals that belong together, wherever they are used: the sensor, the step number, the timer and the output of one function. Prepared watch tables are part of good commissioning documentation, because they save the next person the work of collecting the tags.",
+      "figure": {
+        "src": "/images/diagrams/watch-vs-force-table-workflow.svg",
+        "caption": "Grouping related %I, %Q, %M, and DB tags from across the project into function-specific online Watch Tables"
+      }
     },
     {
       "kind": "concept",
@@ -67,7 +71,11 @@ export default {
         "If the program writes the same tag, it overwrites the value in the next scan",
         "Typical use: setting a memory bit or a setpoint during a test"
       ],
-      "explain": "Modifying is a test aid, not a way of operating a machine. It is suited to tags that the program only reads, such as a setpoint or a release bit. An output that the program controls cannot be held in this way: the program sets it again in the next scan, which is exactly the protection that forcing later removes."
+      "explain": "Modifying is a test aid, not a way of operating a machine. It is suited to tags that the program only reads, such as a setpoint or a release bit. An output that the program controls cannot be held in this way: the program sets it again in the next scan, which is exactly the protection that forcing later removes.",
+      "figure": {
+        "src": "/images/diagrams/watch-table-modify-once-scan.svg",
+        "caption": "One-shot Watch Table Modify holding a read-only setpoint (%MW20) versus being overwritten next scan on a coil-driven output"
+      }
     },
     {
       "kind": "concept",
@@ -79,7 +87,11 @@ export default {
         "The force remains active until it is explicitly stopped",
         "The MAINT LED is lit while a force is active"
       ],
-      "explain": "Forcing acts at the boundary between the controller and the plant and bypasses the program. That is what makes it valuable: an input can be simulated before the sensor exists, and an output can be tested before the program is complete. It is also what makes it dangerous, since the forced value stays in place even after the programming device is disconnected."
+      "explain": "Forcing acts at the boundary between the controller and the plant and bypasses the program. That is what makes it valuable: an input can be simulated before the sensor exists, and an output can be tested before the program is complete. It is also what makes it dangerous, since the forced value stays in place even after the programming device is disconnected.",
+      "figure": {
+        "src": "/images/diagrams/force-table-io-boundary.svg",
+        "caption": "Peripheral Forcing (%I:P, %Q:P) overriding real terminal signals across scans while illuminating the yellow MAINT LED"
+      }
     },
     {
       "kind": "concept",
@@ -90,7 +102,11 @@ export default {
         "Stop all forces before the machine is handed back to production",
         "Check the force table whenever a machine behaves in an unexplained way"
       ],
-      "explain": "A forgotten force is a classic cause of mysterious behaviour: a sensor that seems to be ignored, an output that will not switch off. A machine must never be left in operation with forces active, since they suspend functions on which its safety and its sequence depend. Record every force that is set, and remove it as deliberately as it was set."
+      "explain": "A forgotten force is a classic cause of mysterious behaviour: a sensor that seems to be ignored, an output that will not switch off. A machine must never be left in operation with forces active, since they suspend functions on which its safety and its sequence depend. Record every force that is set, and remove it as deliberately as it was set.",
+      "figure": {
+        "src": "/images/diagrams/force-safety-handover-checklist.svg",
+        "caption": "Mandatory safety checks and clearing all active forces (MAINT LED off) before returning machinery to production"
+      }
     },
     {
       "kind": "quiz",

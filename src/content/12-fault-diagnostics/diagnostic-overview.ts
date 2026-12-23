@@ -57,7 +57,11 @@ export default {
         "MAINT is lit yellow when maintenance is requested",
         "Link (green) and Rx/Tx (yellow) show the state of the PROFINET port"
       ],
-      "explain": "The LEDs are the diagnostic tool that is always available: they need no computer, no cable and no password. Reading them correctly narrows a problem down in seconds, to a CPU that is in STOP, a hardware defect or a network cable that is not connected. Only after that is it worth connecting the programming device."
+      "explain": "The LEDs are the diagnostic tool that is always available: they need no computer, no cable and no password. Reading them correctly narrows a problem down in seconds, to a CPU that is in STOP, a hardware defect or a network cable that is not connected. Only after that is it worth connecting the programming device.",
+      "figure": {
+        "src": "/images/slides/01-programmable-control/PLC_Slide_1__017.jpeg",
+        "caption": "Close-up of S7-1200 RUN/STOP, ERROR, and MAINT diagnostic LEDs alongside PROFINET LINK and Rx/Tx indicators"
+      }
     },
     {
       "kind": "concept",

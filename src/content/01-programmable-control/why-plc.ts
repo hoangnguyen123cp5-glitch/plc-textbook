@@ -65,7 +65,11 @@ export default {
         "Simple to install, program and operate; little training time is needed",
         "Diagnostic and forcing functions support testing and fault finding"
       ],
-      "explain": "These advantages all follow from one fact: the logic is software. A modified sequence is downloaded in seconds to minutes and the wiring is not touched, where a relay panel would need a shutdown and a rewiring job. Forcing, which sets a signal to a chosen value from the programming device, lets a sequence be tested before every sensor is installed."
+      "explain": "These advantages all follow from one fact: the logic is software. A modified sequence is downloaded in seconds to minutes and the wiring is not touched, where a relay panel would need a shutdown and a rewiring job. Forcing, which sets a signal to a chosen value from the programming device, lets a sequence be tested before every sensor is installed.",
+      "figure": {
+        "src": "/images/slides/01-programmable-control/PLC_Slide_1__031.jpeg",
+        "caption": "SIMATIC S7-1200 CPU connected directly to TIA Portal for rapid online commissioning"
+      }
     },
     {
       "kind": "concept",

@@ -57,7 +57,11 @@ export default {
         "Look for loose or corroded connections",
         "Check that the sensor supply of the PLC is not overloaded"
       ],
-      "explain": "Systematic fault finding moves from the general to the particular. If the controller is not in RUN or its supply is out of tolerance, nothing further down can work, and time spent on sensors or the program is wasted. The LEDs and the diagnostic buffer cost seconds to read and often name the cause directly."
+      "explain": "Systematic fault finding moves from the general to the particular. If the controller is not in RUN or its supply is out of tolerance, nothing further down can work, and time spent on sensors or the program is wasted. The LEDs and the diagnostic buffer cost seconds to read and often name the cause directly.",
+      "figure": {
+        "src": "/images/diagrams/plc-troubleshooting-flow.svg",
+        "caption": "Top-down PLC fault-finding workflow starting with CPU status LEDs, Diagnostic Buffer, and 24 VDC terminal power"
+      }
     },
     {
       "kind": "concept",
@@ -68,7 +72,11 @@ export default {
         "After a supply problem, upload the program and compare it with the backup",
         "Keep a verified backup so that such a comparison is possible"
       ],
-      "explain": "A fault that comes and goes is harder to find than one that stays. Keeping a simple log of when it occurs frequently reveals a pattern that points to an external cause. Comparing the program in the controller with the backup answers a second question that otherwise remains open: is the machine still running the program that was commissioned?"
+      "explain": "A fault that comes and goes is harder to find than one that stays. Keeping a simple log of when it occurs frequently reveals a pattern that points to an external cause. Comparing the program in the controller with the backup answers a second question that otherwise remains open: is the machine still running the program that was commissioned?",
+      "figure": {
+        "src": "/images/diagrams/intermittent-emi-fault-log.svg",
+        "caption": "Correlating sporadic fault timestamps with heavy switching events, improving shielding, and comparing online memory with backup"
+      }
     },
     {
       "kind": "concept",
@@ -79,7 +87,11 @@ export default {
         "No change in voltage: the device or its wiring is faulty",
         "Voltage changes but the state in the program does not: replace the module"
       ],
-      "explain": "The input terminal divides the problem into two halves. A meter at the terminal tells at once whether the fault lies in the field or in the controller. Find out first where the supply of the device comes from, since the input module normally does not provide it; a missing sensor supply is a frequent cause and is easy to overlook."
+      "explain": "The input terminal divides the problem into two halves. A meter at the terminal tells at once whether the fault lies in the field or in the controller. Find out first where the supply of the device comes from, since the input module normally does not provide it; a missing sensor supply is a frequent cause and is easy to overlook.",
+      "figure": {
+        "src": "/images/diagrams/plc-wiring-di.jpg",
+        "caption": "Splitting a digital input fault in half by measuring 24 VDC directly between input terminal I0.0 and common 1M"
+      }
     },
     {
       "kind": "concept",
@@ -91,7 +103,11 @@ export default {
         "Voltage changes at the device but nothing happens: the device is faulty",
         "No change in voltage at the device: the fault is in the wiring"
       ],
-      "explain": "Forcing takes the program out of the question, so that only hardware is being tested. From there the signal is followed outward: module, wiring, device. Force with care on a real machine, because a forced output ignores every interlock in the program. Make sure that the movement it starts cannot injure anyone or damage the equipment."
+      "explain": "Forcing takes the program out of the question, so that only hardware is being tested. From there the signal is followed outward: module, wiring, device. Force with care on a real machine, because a forced output ignores every interlock in the program. Make sure that the movement it starts cannot injure anyone or damage the equipment.",
+      "figure": {
+        "src": "/images/diagrams/io-signal-tracing-force.svg",
+        "caption": "Isolating output faults outward from group fuse and peripheral Force test to terminal voltage and field actuator"
+      }
     },
     {
       "kind": "concept",
@@ -103,7 +119,11 @@ export default {
         "Output: force the minimum and maximum values and measure at the terminals",
         "A resistor serves as a test load when the actuator is disconnected"
       ],
-      "explain": "With analog signals the question is not whether a signal is present but whether its value is right. Two points, the bottom and the top of the range, are enough to expose a wrong range setting, a scaling error or a defective channel. If the field device cannot be driven to these points, replace it temporarily with a signal source."
+      "explain": "With analog signals the question is not whether a signal is present but whether its value is right. Two points, the bottom and the top of the range, are enough to expose a wrong range setting, a scaling error or a defective channel. If the field device cannot be driven to these points, replace it temporarily with a signal source.",
+      "figure": {
+        "src": "/images/diagrams/analog-loop-multimeter-check.svg",
+        "caption": "Two-point (0% and 100%) analog input and output verification using a reference multimeter and precision test load resistor"
+      }
     },
     {
       "kind": "quiz",

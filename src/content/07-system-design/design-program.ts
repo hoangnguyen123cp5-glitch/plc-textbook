@@ -58,7 +58,11 @@ export default {
         "Step 4: test and debug, first by simulation, then device by device",
         "Step 5: operate the system online"
       ],
-      "explain": "The order matters. The flowchart comes first because both the circuit and the program are derived from it; if either is started earlier, the two tend to disagree. Testing offline before the machine is powered separates program errors from wiring errors, which makes each of them far easier to find."
+      "explain": "The order matters. The flowchart comes first because both the circuit and the program are derived from it; if either is started earlier, the two tend to disagree. Testing offline before the machine is powered separates program errors from wiring errors, which makes each of them far easier to find.",
+      "figure": {
+        "src": "/images/diagrams/five-steps-plc-design-flow.svg",
+        "caption": "Five-stage PLC engineering lifecycle from process flowchart to electrical schematics, coding, simulation, and online run"
+      }
     },
     {
       "kind": "concept",
@@ -84,7 +88,11 @@ export default {
         "Each output is assigned to the steps in which it must be on",
         "Stop and fault conditions lead to a defined step from anywhere"
       ],
-      "explain": "Treating the machine as a set of states removes the most common defect of hand-written ladder logic, which is two parts of the program commanding contradictory actions at once. With a single active step, every output has a clear reason to be on. Finding a fault reduces to two questions: which step is active, and which condition is it waiting for?"
+      "explain": "Treating the machine as a set of states removes the most common defect of hand-written ladder logic, which is two parts of the program commanding contradictory actions at once. With a single active step, every output has a clear reason to be on. Finding a fault reduces to two questions: which step is active, and which condition is it waiting for?",
+      "figure": {
+        "src": "/images/diagrams/grafcet-sequential-steps.svg",
+        "caption": "GRAFCET / state-machine sequential design ensuring mutually exclusive active steps and clean fault recovery"
+      }
     },
     {
       "kind": "concept",
@@ -95,7 +103,11 @@ export default {
         "At 12 bags the loading stops and the lamp for a full truck lights",
         "Stop interrupts the loading; Start lets it continue"
       ],
-      "explain": "Small as it is, this exercise contains every element of a real project: a motor to switch, sensors to wire, a count to keep and an operator who may interrupt at any time. Before programming, decide what Stop means for the count. The description says that loading continues after Start, so the number of bags already loaded must not be lost."
+      "explain": "Small as it is, this exercise contains every element of a real project: a motor to switch, sensors to wire, a count to keep and an operator who may interrupt at any time. Before programming, decide what Stop means for the count. The description says that loading continues after Start, so the number of bags already loaded must not be lost.",
+      "figure": {
+        "src": "/images/diagrams/rice-bag-loading-workcell.svg",
+        "caption": "Automated 12-bag rice truck conveyor station showing Start/Stop controls, bag counter %I0.2, and Full lamp %Q0.1"
+      }
     },
     {
       "kind": "diagram",

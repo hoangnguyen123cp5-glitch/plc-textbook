@@ -57,7 +57,11 @@ export default {
         "On a Siemens PLC the cyclic program is normally in OB1",
         "More instructions, or a slower CPU, give a longer scan time"
       ],
-      "explain": "Moving and converting data only makes sense once it is clear when each instruction runs. A value copied in one network is available to the networks below it in the same scan, and to the networks above it only in the next scan. Estimating the scan time also tells you how old an input value can be when the program reacts to it."
+      "explain": "Moving and converting data only makes sense once it is clear when each instruction runs. A value copied in one network is available to the networks below it in the same scan, and to the networks above it only in the next scan. Estimating the scan time also tells you how old an input value can be when the program reacts to it.",
+      "figure": {
+        "src": "/images/diagrams/plc-scan-cycle.jpg",
+        "caption": "Top-to-bottom cyclic OB1 execution showing how data moved in one network is available to subsequent networks"
+      }
     },
     {
       "kind": "concept",

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
+    </marker>
+    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
+  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
+  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">The Five Programming Languages of IEC 61131-3</text>
+  <text x="30" y="44" font-size="11.5" fill="#64748b">Graphical and textual languages sharing the same PLC tags and block interfaces</text>
+  
+  
+  <rect x="32" y="86" width="232" height="148" rx="5" fill="#eff6ff" stroke="#0072BD" stroke-width="1.5"/>
+  <text x="148" y="156.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">1. LAD (Ladder Diagram)</text>
+  <text x="148" y="171.3" text-anchor="middle" font-size="10.8" fill="#475569">Graphical relay-rung contacts &amp; coils</text>
+
+  <text x="148" y="198" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#0072BD">--| Start |--|/| Stop |--( Run )--</text>
+
+  
+  <rect x="284" y="86" width="232" height="148" rx="5" fill="#eff6ff" stroke="#0072BD" stroke-width="1.5"/>
+  <text x="400" y="156.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">2. FBD (Function Block)</text>
+  <text x="400" y="171.3" text-anchor="middle" font-size="10.8" fill="#475569">Graphical AND (&amp;) / OR (&gt;=1) gates</text>
+
+  <text x="400" y="198" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#0072BD">Start ─[ &amp; ]─[ = Run ]</text>
+
+  
+  <rect x="536" y="86" width="232" height="148" rx="5" fill="#eff6ff" stroke="#0072BD" stroke-width="1.5"/>
+  <text x="652" y="156.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">3. SFC / GRAPH</text>
+  <text x="652" y="171.3" text-anchor="middle" font-size="10.8" fill="#475569">Sequential Steps &amp; Transitions</text>
+
+  <text x="652" y="198" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#0072BD">[Step 1] ─(T1)─&gt; [Step 2]</text>
+
+  
+  <rect x="126" y="258" width="258" height="150" rx="5" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="255" y="329.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">4. SCL / ST (Structured Text)</text>
+  <text x="255" y="344.3" text-anchor="middle" font-size="10.8" fill="#475569">High-level math, loops &amp; arrays</text>
+
+  <text x="255" y="370" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#15803d">Run := (Start OR Run) AND NOT Stop;</text>
+
+  
+  <rect x="416" y="258" width="258" height="150" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="545" y="329.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">5. STL / IL (Instruction List)</text>
+  <text x="545" y="344.3" text-anchor="middle" font-size="10.8" fill="#475569">Legacy accumulator assembly (S7-300)</text>
+
+  <text x="545" y="370" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#b45309">A "Start"  /  AN "Stop"  /  = "Run"</text>
+  
+</svg>

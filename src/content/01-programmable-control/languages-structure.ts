@@ -68,7 +68,11 @@ export default {
         "Instruction list (IL, called STL by Siemens): mnemonics like assembler",
         "Sequential function chart (SFC): steps and transitions of a sequence"
       ],
-      "explain": "The standard exists so that a programmer can move between brands without learning everything again. The languages are not rivals; each suits a kind of task. Graphical languages are preferred for interlocks and sequences that maintenance staff must read, while text is better for calculations and data handling. The S7-1200 offers LAD, FBD and SCL."
+      "explain": "The standard exists so that a programmer can move between brands without learning everything again. The languages are not rivals; each suits a kind of task. Graphical languages are preferred for interlocks and sequences that maintenance staff must read, while text is better for calculations and data handling. The S7-1200 offers LAD, FBD and SCL.",
+      "figure": {
+        "src": "/images/diagrams/iec-61131-languages.svg",
+        "caption": "The five standardized IEC 61131-3 PLC programming languages: LAD, FBD, SCL, STL, and SFC"
+      }
     },
     {
       "kind": "concept",
@@ -109,7 +113,11 @@ export default {
         "Interrupt routines: executed when their event occurs (interrupt OBs)",
         "Data blocks (DB) hold the data that the code blocks work with"
       ],
-      "explain": "A program written as one long list becomes unmanageable after a few dozen networks. Dividing it into blocks, one per machine function, makes each part small enough to test on its own and allows a tested block to be reused. Interrupt routines are the exception to the scan: they run at once when their event arrives, for tasks that cannot wait."
+      "explain": "A program written as one long list becomes unmanageable after a few dozen networks. Dividing it into blocks, one per machine function, makes each part small enough to test on its own and allows a tested block to be reused. Interrupt routines are the exception to the scan: they run at once when their event arrives, for tasks that cannot wait.",
+      "figure": {
+        "src": "/images/slides/15-system-integration/PLC___Slide__009.png",
+        "caption": "TIA Portal Add New Block dialog showing Organization Blocks (OB), Function Blocks (FB), Functions (FC), and Data Blocks (DB)"
+      }
     },
     {
       "kind": "diagram",

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
+    </marker>
+    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
+  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
+  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">Data Transfer Across PLC Platforms: Siemens MOVE vs Mitsubishi &amp; Omron MOV</text>
+  <text x="30" y="44" font-size="11.5" fill="#64748b">Copying source data into a destination register without altering the source operand</text>
+  
+  
+  <rect x="32" y="92" width="224" height="196" rx="5" fill="#eff6ff" stroke="#0072BD" stroke-width="1.5"/>
+  <text x="144" y="157.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0072BD">Siemens S7-1200 (TIA Portal)</text>
+  <text x="144" y="172.3" text-anchor="middle" font-size="10.8" fill="#475569">Instruction: MOVE Box</text>
+  <text x="144" y="186.8" text-anchor="middle" font-size="10.8" fill="#475569">EN  ----[ ]----  ENO</text>
+  <text x="144" y="201.3" text-anchor="middle" font-size="10.8" fill="#475569">100 --- IN   OUT1 --- %MW10</text>
+  <text x="144" y="215.8" text-anchor="middle" font-size="10.8" fill="#475569">Supports Byte, Word, Int,</text>
+  <text x="144" y="230.3" text-anchor="middle" font-size="10.8" fill="#475569">DInt, Real, Struct &amp; Array</text>
+
+  
+  <rect x="288" y="92" width="224" height="196" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="400" y="157.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9a3412">Mitsubishi MELSEC FX / Q</text>
+  <text x="400" y="172.3" text-anchor="middle" font-size="10.8" fill="#475569">Instruction: [MOV S D]</text>
+  <text x="400" y="186.8" text-anchor="middle" font-size="10.8" fill="#475569">|--[ X0 ]----[ MOV K100 D0 ]--|</text>
+  <text x="400" y="201.3" text-anchor="middle" font-size="10.8" fill="#475569">K100 = Decimal constant 100</text>
+  <text x="400" y="215.8" text-anchor="middle" font-size="10.8" fill="#475569">H64  = Hex constant 16#64</text>
+  <text x="400" y="230.3" text-anchor="middle" font-size="10.8" fill="#475569">32-bit version: [DMOV S D]</text>
+
+  
+  <rect x="544" y="92" width="224" height="196" rx="5" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="656" y="157.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15803d">Omron CJ / CP (CX-Programmer)</text>
+  <text x="656" y="172.3" text-anchor="middle" font-size="10.8" fill="#475569">Instruction: MOV(021) S D</text>
+  <text x="656" y="186.8" text-anchor="middle" font-size="10.8" fill="#475569">|--[ 0.00 ]--[ MOV #0064 D10 ]|</text>
+  <text x="656" y="201.3" text-anchor="middle" font-size="10.8" fill="#475569">&amp;100 = Decimal constant</text>
+  <text x="656" y="215.8" text-anchor="middle" font-size="10.8" fill="#475569">#0064 = BCD/Hex constant</text>
+  <text x="656" y="230.3" text-anchor="middle" font-size="10.8" fill="#475569">Copies 16-bit channel word</text>
+
+
+  <rect x="32" y="316" width="736" height="94" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="400" y="346" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Universal Behavior of MOV on Every Industrial PLC</text>
+  <text x="400" y="372" text-anchor="middle" font-size="11.5" fill="#475569">1. Non-destructive copy: Source retains its original value  |  2. Executes every scan while rung condition is TRUE</text>
+  <text x="400" y="394" text-anchor="middle" font-size="11.5" fill="#475569">3. Use edge-triggered contact (P / PLS / @MOV) when loading a preset only once on an event</text>
+  
+</svg>

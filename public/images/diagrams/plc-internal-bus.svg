@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
+    </marker>
+    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
+  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
+  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">Internal PLC Bus Architecture: Address, Data and Control Lines</text>
+  <text x="30" y="44" font-size="11.5" fill="#64748b">How the CPU microprocessor synchronises memory and isolated I/O modules</text>
+  
+  
+  <rect x="44" y="84" width="150" height="74" rx="5" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+  <text x="119" y="117.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Power Supply</text>
+  <text x="119" y="132.3" text-anchor="middle" font-size="10.8" fill="#475569">24 V DC -&gt; 5 V / 3.3 V</text>
+
+  
+  <rect x="224" y="84" width="172" height="74" rx="5" fill="#eff6ff" stroke="#0072BD" stroke-width="1.5"/>
+  <text x="310" y="117.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0072BD">CPU Microprocessor</text>
+  <text x="310" y="132.3" text-anchor="middle" font-size="10.8" fill="#475569">ALU + Scan Scheduler</text>
+
+  
+  <rect x="426" y="84" width="156" height="74" rx="5" fill="#eff6ff" stroke="#0072BD" stroke-width="1.5"/>
+  <text x="504" y="117.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">System Memory</text>
+  <text x="504" y="132.3" text-anchor="middle" font-size="10.8" fill="#475569">Load / Work / Retentive</text>
+
+  
+  <rect x="612" y="84" width="148" height="74" rx="5" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="686" y="117.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Isolated I/O Ports</text>
+  <text x="686" y="132.3" text-anchor="middle" font-size="10.8" fill="#475569">DI (%I) &amp; DQ (%Q) Latches</text>
+
+
+  <rect x="44" y="210" width="716" height="36" rx="4" fill="#dbeafe" stroke="#0072BD" stroke-width="1.5"/>
+  <text x="402" y="233" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">ADDRESS BUS — Selects target memory cell or I/O module slot</text>
+
+  <rect x="44" y="266" width="716" height="36" rx="4" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="402" y="289" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">DATA BUS (Bidirectional) — Transfers process image bytes &amp; instructions</text>
+
+  <rect x="44" y="322" width="716" height="36" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="402" y="345" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">CONTROL BUS — Read/Write strobes, clock timing &amp; hardware interrupt lines</text>
+
+  
+    <line x1="310" y1="158" x2="310" y2="210" stroke="#0072BD" stroke-width="2"/>
+    <line x1="324" y1="158" x2="324" y2="266" stroke="#16a34a" stroke-width="2"/>
+    <line x1="296" y1="158" x2="296" y2="322" stroke="#d97706" stroke-width="2"/>
+  
+    <line x1="504" y1="158" x2="504" y2="210" stroke="#0072BD" stroke-width="2"/>
+    <line x1="518" y1="158" x2="518" y2="266" stroke="#16a34a" stroke-width="2"/>
+    <line x1="490" y1="158" x2="490" y2="322" stroke="#d97706" stroke-width="2"/>
+  
+    <line x1="686" y1="158" x2="686" y2="210" stroke="#0072BD" stroke-width="2"/>
+    <line x1="700" y1="158" x2="700" y2="266" stroke="#16a34a" stroke-width="2"/>
+    <line x1="672" y1="158" x2="672" y2="322" stroke="#d97706" stroke-width="2"/>
+  
+  <text x="400" y="398" text-anchor="middle" font-size="12" fill="#475569">Backplane bus connectors extend these three buses cleanly across right-side SM and left-side CM expansion modules</text>
+  
+</svg>

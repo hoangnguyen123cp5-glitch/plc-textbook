@@ -60,7 +60,11 @@ export default {
         "Firmware update is in progress"
       ],
       "answer": 1,
-      "explain": "Green indicates RUN mode; solid yellow indicates STOP mode; flashing red indicates a diagnostic error."
+      "explain": "Green indicates RUN mode; solid yellow indicates STOP mode; flashing red indicates a diagnostic error.",
+      "figure": {
+        "src": "/images/slides/01-programmable-control/PLC_Slide_1__017.jpeg",
+        "caption": "Front-panel diagnostic status and channel LEDs on an operating S7-1200 station"
+      }
     }
   ],
   "narration": {
@@ -79,7 +83,11 @@ export default {
         "Work memory is volatile; its content is lost when power is removed",
         "Retentive memory: keeps selected values through a power loss"
       ],
-      "explain": "A download writes the project to load memory, so the program survives a power cycle. At startup the CPU copies what it needs into work memory and executes it from there. Values that change during operation live in work memory and start again from their initial values after power-up, unless they have been declared retentive."
+      "explain": "A download writes the project to load memory, so the program survives a power cycle. At startup the CPU copies what it needs into work memory and executes it from there. Values that change during operation live in work memory and start again from their initial values after power-up, unless they have been declared retentive.",
+      "figure": {
+        "src": "/images/slides/01-programmable-control/PLC_Slide_1__010.png",
+        "caption": "Official SIMATIC S7-1200 CPU comparison table listing Work, Load, and Retentive memory capacities"
+      }
     },
     {
       "kind": "concept",
@@ -106,7 +114,11 @@ export default {
         "DB: data blocks that hold the data of the program in a structured form",
         "Each area can be accessed as a bit, byte, word or double word"
       ],
-      "explain": "An address in a program always names an area first and a position second, for example I0.0 or MW10. The area tells you where the value comes from and who may change it. Inputs are written by the field devices, outputs by the program for the actuators, while bit memory and data blocks belong to the program alone."
+      "explain": "An address in a program always names an area first and a position second, for example I0.0 or MW10. The area tells you where the value comes from and who may change it. Inputs are written by the field devices, outputs by the program for the actuators, while bit memory and data blocks belong to the program alone.",
+      "figure": {
+        "src": "/images/diagrams/s7-1200-memory-areas.svg",
+        "caption": "S7-1200 operand areas: Process Image Inputs (%I), Outputs (%Q), Bit Memory (%M), and Data Blocks (DB)"
+      }
     },
     {
       "kind": "concept",
@@ -117,7 +129,11 @@ export default {
         "MAINT: lit yellow when maintenance is requested",
         "I/O channel LEDs: green shows the state of each digital input and output"
       ],
-      "explain": "The LEDs answer the first question at a machine that does not run: is the controller itself in order? A CPU in STOP executes no program, so no output is switched whatever the inputs do. Reading the three status LEDs before opening the software saves time, and the channel LEDs show immediately whether a sensor signal reaches the PLC at all."
+      "explain": "The LEDs answer the first question at a machine that does not run: is the controller itself in order? A CPU in STOP executes no program, so no output is switched whatever the inputs do. Reading the three status LEDs before opening the software saves time, and the channel LEDs show immediately whether a sensor signal reaches the PLC at all.",
+      "figure": {
+        "src": "/images/slides/01-programmable-control/PLC_Slide_1__017.jpeg",
+        "caption": "S7-1200 front-panel RUN/STOP, ERROR, and MAINT status indicators alongside digital I/O channel LEDs"
+      }
     },
     {
       "kind": "quiz",

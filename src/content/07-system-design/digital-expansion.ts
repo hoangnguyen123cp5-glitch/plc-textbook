@@ -87,7 +87,11 @@ export default {
         "Switch off the supply before plugging in or removing a module",
         "TIA Portal assigns the addresses when the module is added to the configuration"
       ],
-      "explain": "The hardware in the cabinet and the hardware in the project must match, module for module and slot for slot. If they differ, the CPU reports a configuration error and does not go to RUN. Note the addresses that TIA Portal assigns to the new module and use them in the tag table; they depend on the slot in which the module is placed."
+      "explain": "The hardware in the cabinet and the hardware in the project must match, module for module and slot for slot. If they differ, the CPU reports a configuration error and does not go to RUN. Note the addresses that TIA Portal assigns to the new module and use them in the tag table; they depend on the slot in which the module is placed.",
+      "figure": {
+        "src": "/images/slides/02-s7-1200-tia-portal/PLC___Slide__006.png",
+        "caption": "SIMATIC S7-1200 SM 1223 DC/DC digital signal module showing DIN-rail form factor, channel LEDs, and bus connector"
+      }
     },
     {
       "kind": "concept",

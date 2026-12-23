@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
+    </marker>
+    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
+  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
+  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">The Four Core Functional Blocks of Every PLC</text>
+  <text x="30" y="44" font-size="11.5" fill="#64748b">Power Supply, Input Module, Central Processing Unit (CPU + Memory) and Output Module</text>
+  
+  
+  <rect x="294" y="78" width="212" height="62" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="400" y="98.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">1. Power Supply (PS)</text>
+  <text x="400" y="113" text-anchor="middle" font-size="10.8" fill="#475569">24 V DC or 120/230 V AC in</text>
+  <text x="400" y="127.5" text-anchor="middle" font-size="10.8" fill="#475569">Regulated 5 V / 24 V internal rails</text>
+
+  
+  <rect x="40" y="192" width="186" height="108" rx="5" fill="#eff6ff" stroke="#0072BD" stroke-width="1.5"/>
+  <text x="133" y="228.3" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">2. Input Module (DI / AI)</text>
+  <text x="133" y="242.8" text-anchor="middle" font-size="10.8" fill="#475569">Switches, pushbuttons,</text>
+  <text x="133" y="257.3" text-anchor="middle" font-size="10.8" fill="#475569">proximity &amp; 4–20 mA sensors</text>
+  <text x="133" y="271.8" text-anchor="middle" font-size="10.8" fill="#475569">Signal conditioning -&gt; bits/words</text>
+
+  
+  <rect x="282" y="184" width="236" height="124" rx="5" fill="#ffffff" stroke="#0072BD" stroke-width="1.5"/>
+  <text x="400" y="228.3" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0072BD">3. CPU &amp; Program Memory</text>
+  <text x="400" y="242.8" text-anchor="middle" font-size="10.8" fill="#475569">Microprocessor + OS firmware</text>
+  <text x="400" y="257.3" text-anchor="middle" font-size="10.8" fill="#475569">Executes user program (OB1)</text>
+  <text x="400" y="271.8" text-anchor="middle" font-size="10.8" fill="#475569">Reads %I -&gt; Computes -&gt; Writes %Q</text>
+
+  
+  <rect x="574" y="192" width="186" height="108" rx="5" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="667" y="228.3" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">4. Output Module (DQ / AQ)</text>
+  <text x="667" y="242.8" text-anchor="middle" font-size="10.8" fill="#475569">Relays, MOSFET transistors,</text>
+  <text x="667" y="257.3" text-anchor="middle" font-size="10.8" fill="#475569">0–10 V / 4–20 mA drivers</text>
+  <text x="667" y="271.8" text-anchor="middle" font-size="10.8" fill="#475569">Switches contactors, valves, lamps</text>
+
+
+  <line x1="400" y1="140" x2="400" y2="182" stroke="#d97706" stroke-width="2" marker-end="url(#arrDark)"/>
+  <path d="M 294 109 L 133 109 L 133 190" fill="none" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrDark)"/>
+  <path d="M 506 109 L 667 109 L 667 190" fill="none" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arrDark)"/>
+  <line x1="226" y1="246" x2="280" y2="246" stroke="#0072BD" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="518" y1="246" x2="572" y2="246" stroke="#16a34a" stroke-width="2.5" marker-end="url(#arrGreen)"/>
+
+  <rect x="60" y="346" width="680" height="68" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="400" y="372" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Compact PLC vs Modular PLC Packaging</text>
+  <text x="400" y="394" text-anchor="middle" font-size="11.5" fill="#475569">Compact (S7-1200): all 4 blocks share one housing  |  Modular (S7-300 / S7-1500): separate plug-in rack modules</text>
+  
+</svg>

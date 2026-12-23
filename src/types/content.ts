@@ -29,6 +29,7 @@ export interface TopicCase {
   context: string;
   hardware?: string[];
   pitfall?: string;
+  figure?: TopicFigure;
 }
 
 export interface TopicQuizQuestion {
@@ -36,6 +37,7 @@ export interface TopicQuizQuestion {
   options: string[];
   answer: number;   // 0 = A, 1 = B, 2 = C, 3 = D
   explain: string;
+  figure?: TopicFigure;
 }
 
 export interface TopicVideoRef {

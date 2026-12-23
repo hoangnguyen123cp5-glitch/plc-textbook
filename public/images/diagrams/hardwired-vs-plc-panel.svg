@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
+    </marker>
+    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
+  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
+  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">Hard-Wired Relay Logic vs Programmable PLC Control</text>
+  <text x="30" y="44" font-size="11.5" fill="#64748b">Changing a control sequence: physical rewiring vs downloading updated software</text>
+  
+  <rect x="28" y="72" width="354" height="352" rx="6" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>
+  <text x="205" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="#9a3412">Hard-Wired Control (Fixed Wiring)</text>
+  
+  <rect x="54" y="118" width="120" height="48" rx="5" fill="#ffffff" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="114" y="138.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Sensors / PBs</text>
+  <text x="114" y="153.3" text-anchor="middle" font-size="10.8" fill="#475569">S1, S2, Limit SW</text>
+
+  
+  <rect x="236" y="118" width="120" height="48" rx="5" fill="#ffffff" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="296" y="138.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Contactor Coils</text>
+  <text x="296" y="153.3" text-anchor="middle" font-size="10.8" fill="#475569">KM1, KM2, Lamps</text>
+
+  <rect x="74" y="198" width="262" height="106" rx="5" fill="#ffffff" stroke="#ea580c" stroke-dasharray="5 3" stroke-width="1.5"/>
+  <text x="205" y="224" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9a3412">Relay &amp; Timer Interconnects</text>
+  <text x="205" y="245" text-anchor="middle" font-size="11.5" fill="#475569">K1, K2, KT1 auxiliary contacts</text>
+  <text x="205" y="264" text-anchor="middle" font-size="11.5" fill="#475569">Logic = Physical Wire Pattern</text>
+  <text x="205" y="286" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">New sequence = New relays &amp; rewiring</text>
+  <line x1="114" y1="166" x2="140" y2="198" stroke="#ea580c" stroke-width="2" marker-end="url(#arrRed)"/>
+  <line x1="270" y1="198" x2="296" y2="166" stroke="#ea580c" stroke-width="2" marker-end="url(#arrRed)"/>
+  <text x="205" y="344" text-anchor="middle" font-size="11.5" fill="#7c2d12">• Large cabinet footprint &amp; power draw</text>
+  <text x="205" y="366" text-anchor="middle" font-size="11.5" fill="#7c2d12">• Mechanical contact wear over cycles</text>
+  <text x="205" y="388" text-anchor="middle" font-size="11.5" fill="#7c2d12">• Fault tracing by manual continuity check</text>
+
+  <rect x="418" y="72" width="354" height="352" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="595" y="96" text-anchor="middle" font-size="14" font-weight="700" fill="#1e40af">Programmable Control (PLC)</text>
+  
+  <rect x="444" y="118" width="120" height="48" rx="5" fill="#ffffff" stroke="#0072BD" stroke-width="1.5"/>
+  <text x="504" y="138.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Input Terminals</text>
+  <text x="504" y="153.3" text-anchor="middle" font-size="10.8" fill="#475569">%I0.0 .. %I0.7</text>
+
+  
+  <rect x="626" y="118" width="120" height="48" rx="5" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="686" y="138.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Output Terminals</text>
+  <text x="686" y="153.3" text-anchor="middle" font-size="10.8" fill="#475569">%Q0.0 .. %Q0.5</text>
+
+  <rect x="464" y="198" width="262" height="106" rx="5" fill="#ffffff" stroke="#0072BD" stroke-width="2"/>
+  <text x="595" y="224" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0072BD">CPU + Program Memory (OB1)</text>
+  <text x="595" y="246" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#0f172a">--| I0.0 |--+--|/| I0.1 |--( Q0.0 )--</text>
+  <text x="595" y="266" text-anchor="middle" font-size="11.5" fill="#475569">Logic = Software in Flash / RAM</text>
+  <text x="595" y="286" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">New sequence = Download in seconds</text>
+  <line x1="504" y1="166" x2="530" y2="198" stroke="#0072BD" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="660" y1="198" x2="686" y2="166" stroke="#16a34a" stroke-width="2" marker-end="url(#arrGreen)"/>
+  <text x="595" y="344" text-anchor="middle" font-size="11.5" fill="#1e3a8a">• Field wiring stays untouched on updates</text>
+  <text x="595" y="366" text-anchor="middle" font-size="11.5" fill="#1e3a8a">• Built-in timers, counters, math &amp; PID</text>
+  <text x="595" y="388" text-anchor="middle" font-size="11.5" fill="#1e3a8a">• Online monitoring &amp; diagnostic buffer</text>
+  
+</svg>

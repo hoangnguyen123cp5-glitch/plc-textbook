@@ -121,7 +121,11 @@ export default {
         "Certified to UL 508, CSA C22.2 No. 142, VDE 0160, and EN 61131-2 standards",
         "Meets FM Class I Div 2 hazardous location and EN 50081 / 50082 EMC directives"
       ],
-      "explain": "Beyond communication, the S7-1200 integrates dedicated hardware interrupts, high-speed counters, and pulse outputs for time-critical machine tasks while complying with international industrial safety and electromagnetic compatibility (EMC) standards including EN 61131-2 and UL 508."
+      "explain": "Beyond communication, the S7-1200 integrates dedicated hardware interrupts, high-speed counters, and pulse outputs for time-critical machine tasks while complying with international industrial safety and electromagnetic compatibility (EMC) standards including EN 61131-2 and UL 508.",
+      "figure": {
+        "src": "/images/slides/02-s7-1200-tia-portal/PLC___Slide__009.png",
+        "caption": "Industrial-certified SIMATIC S7-1200 CPU 1214C DC/DC/DC integrating 100 kHz HSC inputs and PTO transistor outputs"
+      }
     },
     {
       "kind": "concept",

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
+    </marker>
+    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
+  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
+  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">Hardware Interrupt Preemption (OB40) &amp; Critical Section Locking</text>
+  <text x="30" y="44" font-size="11.5" fill="#64748b">Sub-millisecond event reaction with DIS_AIRT / EN_AIRT protecting shared multi-word data</text>
+  
+  <text x="38" y="108" font-size="12.5" font-weight="700" fill="#0f172a">OB40 (Priority 16)</text>
+  <rect x="330" y="86" width="90" height="36" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+  <text x="375" y="109" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">OB40 ISR</text>
+
+  <text x="38" y="182" font-size="12.5" font-weight="700" fill="#0f172a">Main OB1 (Prio 1)</text>
+  <rect x="180" y="160" width="150" height="36" rx="4" fill="#dbeafe" stroke="#0072BD" stroke-width="1.5"/>
+  <text x="255" y="183" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">OB1 Running</text>
+  <rect x="330" y="160" width="90" height="36" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="4 3"/>
+  <text x="375" y="183" text-anchor="middle" font-size="11" fill="#64748b">Paused</text>
+  <rect x="420" y="160" width="290" height="36" rx="4" fill="#dbeafe" stroke="#0072BD" stroke-width="1.5"/>
+  <text x="565" y="183" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">OB1 Resumes Exactly Where Interrupted</text>
+
+  <line x1="330" y1="160" x2="330" y2="124" stroke="#dc2626" stroke-width="2" marker-end="url(#arrRed)"/>
+  <text x="275" y="142" font-size="11" font-weight="700" fill="#dc2626">%I0.0 Rising Edge!</text>
+  <line x1="420" y1="122" x2="420" y2="158" stroke="#16a34a" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+  <rect x="38" y="242" width="724" height="168" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="62" y="272" font-size="13.5" font-weight="700" fill="#0f172a">Protecting Shared Data in OB1 with DIS_AIRT and EN_AIRT</text>
+  <text x="62" y="306" font-family="Consolas, monospace" font-size="12.5" fill="#0072BD">1. DIS_AIRT()   // Delay queued interrupts before updating shared recipe struct</text>
+  <text x="62" y="336" font-family="Consolas, monospace" font-size="12.5" fill="#15803d">2. Copy Pos_Target, Speed_Target, Cut_Length atomically (no torn half-updated struct)</text>
+  <text x="62" y="366" font-family="Consolas, monospace" font-size="12.5" fill="#0072BD">3. EN_AIRT()    // Re-enable immediately -> pending OB40 fires right away (never lost!)</text>
+  <text x="62" y="394" font-size="11.5" fill="#475569">Use immediate output write %Q0.0:P inside OB40 so the physical pin reacts within microseconds</text>
+  
+</svg>

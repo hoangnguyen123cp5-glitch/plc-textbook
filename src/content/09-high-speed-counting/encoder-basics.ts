@@ -37,7 +37,11 @@ export default {
         "To reduce mechanical vibration"
       ],
       "answer": 0,
-      "explain": "Phase quadrature allows phase detection: if A leads B, rotation is clockwise; if B leads A, rotation is counter-clockwise."
+      "explain": "Phase quadrature allows phase detection: if A leads B, rotation is clockwise; if B leads A, rotation is counter-clockwise.",
+      "figure": {
+        "src": "/images/slides/09-high-speed-counting/PL___Slide_4_009.jpg",
+        "caption": "Optical rotary encoder slotted code disc and quadrature photo-detector assembly"
+      }
     }
   ],
   "narration": {
@@ -89,7 +93,11 @@ export default {
         "An index track gives one pulse per revolution as a reference mark",
         "Cheap and simple, but lost pulses accumulate as a position error"
       ],
-      "explain": "An incremental encoder reports changes, not positions. The controller keeps the position by counting, so any pulse that is missed makes the count wrong from then on, and after a power failure the position is unknown. For this reason a machine with incremental encoders performs a reference run to a known mark before it starts work."
+      "explain": "An incremental encoder reports changes, not positions. The controller keeps the position by counting, so any pulse that is missed makes the count wrong from then on, and after a power failure the position is unknown. For this reason a machine with incremental encoders performs a reference run to a known mark before it starts work.",
+      "figure": {
+        "src": "/images/diagrams/encoder-quadrature-abz.svg",
+        "caption": "90-degree phase-shifted A/B quadrature pulse tracks for direction sensing plus the once-per-revolution Z index pulse"
+      }
     },
     {
       "kind": "concept",

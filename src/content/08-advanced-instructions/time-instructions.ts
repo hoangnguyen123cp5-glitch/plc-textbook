@@ -58,7 +58,11 @@ export default {
         "Time base: 10 ms, 100 ms, 1 s or 10 s; PV: a BCD number from 0 to 999",
         "A timer is addressed as Tx; the same name gives its bit and its current value"
       ],
-      "explain": "These timers come from the S5 and S7-300 generation and are still found in a great many running plants, so anyone who maintains or migrates older programs must be able to read them. When a timer is started, PV is loaded into its time word and counted down; the delay has elapsed when the current value reaches zero."
+      "explain": "These timers come from the S5 and S7-300 generation and are still found in a great many running plants, so anyone who maintains or migrates older programs must be able to read them. When a timer is started, PV is loaded into its time word and counted down; the delay has elapsed when the current value reaches zero.",
+      "figure": {
+        "src": "/images/diagrams/s5-timer-five-types-overview.svg",
+        "caption": "The five legacy S7-300 S5 timer behaviors (SP, SE, SD, SS, SF) and BCD preset × time-base architecture"
+      }
     },
     {
       "kind": "concept",
@@ -69,7 +73,11 @@ export default {
         "The value is loaded with L before the timer instruction",
         "A coarser time base reaches longer delays at a lower resolution"
       ],
-      "explain": "The direct S5T# format is what is normally written, and the software chooses the time base. The hexadecimal form shows what is actually stored: one digit for the time base and three BCD digits for the value. With only three digits, the longest delay is 999 times 10 s, and the resolution becomes coarser as the delay grows."
+      "explain": "The direct S5T# format is what is normally written, and the software chooses the time base. The hexadecimal form shows what is actually stored: one digit for the time base and three BCD digits for the value. With only three digits, the longest delay is 999 times 10 s, and the resolution becomes coarser as the delay grows.",
+      "figure": {
+        "src": "/images/diagrams/s5time-16bit-word.svg",
+        "caption": "Bit-level layout of a 16-bit S5TIME word (S5T# vs W#16#2127) encoding time base and 3-digit BCD preset"
+      }
     },
     {
       "kind": "concept",
@@ -81,7 +89,11 @@ export default {
         "An SS timer can only be cleared with a reset signal",
         "Reset: while R is 1, the time value and the timer bit are held at 0"
       ],
-      "explain": "SD is the everyday delay: the output follows the input, but late. It suits a start-up warning or the debouncing of a signal. SS remembers that it was triggered, so a short pulse is enough to obtain an output after the delay. Because it does not clear itself, a program that uses SS must always contain a reset for it."
+      "explain": "SD is the everyday delay: the output follows the input, but late. It suits a start-up warning or the debouncing of a signal. SS remembers that it was triggered, so a short pulse is enough to obtain an output after the delay. Because it does not clear itself, a program that uses SS must always contain a reset for it.",
+      "figure": {
+        "src": "/images/diagrams/s5-sd-ss-timers-iec.svg",
+        "caption": "Standard S5 On-Delay (SD) versus Retentive On-Delay (SS) timing waveforms requiring an explicit Reset (R)"
+      }
     },
     {
       "kind": "concept",
@@ -107,7 +119,11 @@ export default {
         "IEC timers use the Time data type, written T#5s, and an instance data block",
         "A time-of-day interrupt OB (OB10) runs a block at a set date and time"
       ],
-      "explain": "On the S7-1200 the same tasks are solved with IEC timers, which have no numbered timer addresses and no time base to select. Timers measure durations. When something has to happen at a particular time of day, such as a nightly cleaning cycle, the controller offers a different mechanism: an organisation block that the CPU calls at the configured time."
+      "explain": "On the S7-1200 the same tasks are solved with IEC timers, which have no numbered timer addresses and no time base to select. Timers measure durations. When something has to happen at a particular time of day, such as a nightly cleaning cycle, the controller offers a different mechanism: an organisation block that the CPU calls at the configured time.",
+      "figure": {
+        "src": "/images/diagrams/s5-to-iec-timer-mapping.svg",
+        "caption": "Mapping S5 timers to S7-1200 IEC_Timer DB blocks (TON, TOF, TP, TONR) and OB10 Time-of-Day interrupts"
+      }
     },
     {
       "kind": "diagram",

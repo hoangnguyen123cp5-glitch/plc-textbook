@@ -37,7 +37,11 @@ export default {
         "The Raw Material Warehouse"
       ],
       "answer": 0,
-      "explain": "SCADA (Supervisory Control and Data Acquisition) bridges factory floor real-time PLCs with high-level manufacturing execution and enterprise ERP systems."
+      "explain": "SCADA (Supervisory Control and Data Acquisition) bridges factory floor real-time PLCs with high-level manufacturing execution and enterprise ERP systems.",
+      "figure": {
+        "src": "/images/diagrams/profinet-network-diagram.jpg",
+        "caption": "Industrial Ethernet / PROFINET plant network linking field drives, S7-1200 PLC, HMI, and SCADA station"
+      }
     }
   ],
   "narration": {
@@ -57,7 +61,11 @@ export default {
         "Above it: production management (MES) and business planning (ERP)",
         "SCADA and HMI sit directly between the PLCs and the MES"
       ],
-      "explain": "The pyramid is a map for everything covered in this course. Wiring belongs to the field level, programming to the control level, communication to the links between the levels. It also shows the direction of travel: measurements move upward and are condensed into information, while orders move downward and are broken down into commands."
+      "explain": "The pyramid is a map for everything covered in this course. Wiring belongs to the field level, programming to the control level, communication to the links between the levels. It also shows the direction of travel: measurements move upward and are condensed into information, while orders move downward and are broken down into commands.",
+      "figure": {
+        "src": "/images/slides/01-programmable-control/PLC_Slide_1__030.jpeg",
+        "caption": "Plant-wide hierarchy spanning field sensors/actuators, PLC controllers, local HMI panels, and supervisory WinCC SCADA stations"
+      }
     },
     {
       "kind": "concept",
@@ -69,7 +77,11 @@ export default {
         "Supervision to control: setpoints, recipes and operator commands",
         "Reaction times grow from milliseconds at the bottom to hours at the top"
       ],
-      "explain": "Each boundary has its own technology, and each was the subject of earlier lessons: terminals and analog modules at the bottom, PROFINET above. The different time scales explain the division of work. Whatever must react within milliseconds stays in the PLC; whatever needs an overview of the whole plant is done one level higher."
+      "explain": "Each boundary has its own technology, and each was the subject of earlier lessons: terminals and analog modules at the bottom, PROFINET above. The different time scales explain the division of work. Whatever must react within milliseconds stays in the PLC; whatever needs an overview of the whole plant is done one level higher.",
+      "figure": {
+        "src": "/images/diagrams/isa95-data-flow-levels.svg",
+        "caption": "Signals, protocols, and response-time scales from millisecond 24 V / 4–20 mA field I/O up to PROFINET SCADA, MES, and ERP"
+      }
     },
     {
       "kind": "concept",
@@ -80,7 +92,11 @@ export default {
         "Analog signal processing, as in pressure control",
         "Communication with a SCADA system that supervises the plant"
       ],
-      "explain": "A real installation never uses only one of the techniques of this course. A single line needs temperatures held by PID, lengths measured with high-speed counters, pressures read through analog inputs and a network that reports all of it to the control room. Integration is the skill of making these parts work together in one program and one project."
+      "explain": "A real installation never uses only one of the techniques of this course. A single line needs temperatures held by PID, lengths measured with high-speed counters, pressures read through analog inputs and a network that reports all of it to the control room. Integration is the skill of making these parts work together in one program and one project.",
+      "figure": {
+        "src": "/images/diagrams/profinet-network-diagram.jpg",
+        "caption": "Unified PROFINET and Modbus TCP plant architecture combining PID loops, high-speed counting, analog drives, and SCADA supervision"
+      }
     },
     {
       "kind": "quiz",

@@ -6,9 +6,10 @@ import { markTopicComplete } from '@/lib/progress';
 import { useProgress } from '@/hooks/useProgress';
 import { useRouter } from 'next/navigation';
 import { asset } from '@/lib/asset';
-import type { TopicContent, Slide as ContentSlide, LessonContentFile, TopicFigure } from '@/types/content';
+import type { TopicContent, LessonContentFile, TopicFigure } from '@/types/content';
 import { getTopic } from '@/content';
 import {
+  IconCheck,
   IconChevronLeft,
   IconChevronRight,
   IconList,
@@ -27,6 +28,7 @@ export interface DeckSlide {
   figure?: TopicFigure;
   explain?: string;
   quizIndex?: number;
+  quizIndices?: number[];
   steps?: string[];
 }
 
@@ -113,13 +115,21 @@ export default function TopicSlideDeck({
             explain: sl.explain,
           });
         } else if (sl.kind === 'quiz') {
-          list.push({
-            id: `quiz-${idx}`,
-            category: 'QUICK CHECK',
-            title: sl.title || 'Quick Check',
-            kind: 'quiz',
-            quizIndex: sl.questionIndex,
-          });
+          const prev = list[list.length - 1];
+          if (prev && prev.kind === 'quiz') {
+            const nextIndices = [...(prev.quizIndices || (prev.quizIndex !== undefined ? [prev.quizIndex] : [])), sl.questionIndex];
+            prev.quizIndices = nextIndices;
+            prev.title = `Quick Check (${nextIndices.length} questions)`;
+          } else {
+            list.push({
+              id: `quiz-${idx}`,
+              category: 'QUICK CHECK',
+              title: sl.title || 'Quick Check',
+              kind: 'quiz',
+              quizIndex: sl.questionIndex,
+              quizIndices: [sl.questionIndex],
+            });
+          }
         }
       });
     } else {
@@ -151,16 +161,18 @@ export default function TopicSlideDeck({
         }
       }
 
-      // Quiz slides
-      (topicContent.quiz || []).forEach((_, qIdx) => {
+      // Gộp các câu hỏi của chuyên đề vào 1 slide Quick Check gọn gàng
+      const qAll = topicContent.quiz || [];
+      if (qAll.length > 0) {
         list.push({
-          id: `quiz-${qIdx}`,
+          id: 'quiz-all',
           category: 'QUICK CHECK',
-          title: 'Quick Check',
+          title: qAll.length > 1 ? `Quick Check (${qAll.length} questions)` : 'Quick Check',
           kind: 'quiz',
-          quizIndex: qIdx,
+          quizIndex: 0,
+          quizIndices: qAll.map((_, qIdx) => qIdx),
         });
-      });
+      }
     }
 
     // 3. Slide Case Study (nếu có dữ liệu thực)
@@ -206,6 +218,10 @@ export default function TopicSlideDeck({
   const totalChapterSlides = chapterTopics.length + 1; // Slide 0: Overview + N topic slides
   const currentTotalSlides = deckMode === 'topic' ? topicSlides.length : totalChapterSlides;
 
+  // Quiz state cho slide Quick Check (chấm 1-chạm gọn gàng, hỗ trợ nhiều câu trong 1 slide)
+  const [quizAnswers, setQuizAnswers] = useState<Record<number, number>>({});
+  const [activeQuizPos, setActiveQuizPos] = useState(0);
+
   // Giữ currentSlide trong giới hạn khi đổi topic: reset ngay trong render
   // (mẫu "điều chỉnh state khi prop đổi") thay vì setState trong useEffect.
   const slideResetKey = `${currentTopicSlug}|${deckMode}`;
@@ -213,6 +229,8 @@ export default function TopicSlideDeck({
   if (prevSlideResetKey !== slideResetKey) {
     setPrevSlideResetKey(slideResetKey);
     setCurrentSlide(0);
+    setActiveQuizPos(0);
+    setQuizAnswers({});
   }
 
   // ── XỬ LÝ PHÍM TẮT & TOÀN MÀN HÌNH ──
@@ -327,10 +345,6 @@ export default function TopicSlideDeck({
     };
   }, [isFullscreen]);
   const showControls = !isFullscreen || controlsVisible;
-
-  // Quiz state cho các slide quiz
-  const [quizAnswers, setQuizAnswers] = useState<Record<number, number>>({});
-  const [quizSubmitted, setQuizSubmitted] = useState<Record<number, boolean>>({});
 
   const lastContentSlideIdx =
     topicSlides[topicSlides.length - 1]?.kind === 'milestone'
@@ -843,7 +857,7 @@ export default function TopicSlideDeck({
                     )}
                   </div>
 
-                  <div style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '18px 20px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                  <div style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '18px 20px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '12px', minHeight: 0 }}>
                     <div>
                       <span style={{ fontSize: '11.5px', fontWeight: 700, color: '#0f172a', display: 'block', marginBottom: '8px' }}>
                         Hardware and communication
@@ -856,6 +870,20 @@ export default function TopicSlideDeck({
                         </ul>
                       )}
                     </div>
+                    {cs.figure && (
+                      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', minHeight: 0, flex: 1 }}>
+                        <div
+                          onClick={() => setZoomImage(cs.figure!.src)}
+                          style={{ width: '100%', flex: 1, minHeight: '110px', maxHeight: '170px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'zoom-in', background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '4px', overflow: 'hidden' }}
+                          title="Click to enlarge"
+                        >
+                          <img src={asset(cs.figure.src)} alt={cs.figure.alt || cs.figure.caption} style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }} />
+                        </div>
+                        <p style={{ fontSize: '11.5px', color: '#64748b', textAlign: 'center', margin: '6px 0 0 0', lineHeight: 1.3 }}>
+                          {cs.figure.caption}
+                        </p>
+                      </div>
+                    )}
                   </div>
                 </div>
               </div>
@@ -887,146 +915,316 @@ export default function TopicSlideDeck({
             );
           }
 
-          // Slide 5: Kiểm tra nhanh (Quiz)
-          if (activeSlide.kind === 'quiz' && topicContent.quiz && activeSlide.quizIndex !== undefined) {
-            const q = topicContent.quiz[activeSlide.quizIndex];
+          // Slide 5: Kiểm tra nhanh (Compact Quick Check — 1-click instant feedback, optional diagram)
+          if (activeSlide.kind === 'quiz' && topicContent.quiz && topicContent.quiz.length > 0) {
+            const qIndices = activeSlide.quizIndices && activeSlide.quizIndices.length > 0
+              ? activeSlide.quizIndices
+              : [activeSlide.quizIndex ?? 0];
+            const safePos = Math.min(activeQuizPos, qIndices.length - 1);
+            const qIdx = qIndices[safePos] ?? 0;
+            const q = topicContent.quiz[qIdx];
             if (!q) return null;
 
-            const qIdx = activeSlide.quizIndex;
             const userChoice = quizAnswers[qIdx];
-            const isSubmitted = quizSubmitted[qIdx];
+            const isAnswered = userChoice !== undefined;
             const isCorrect = userChoice === q.answer;
+            const hasFig = !!q.figure;
+            const answeredCount = qIndices.filter(idx => quizAnswers[idx] !== undefined).length;
+            const correctCount = qIndices.filter(idx => {
+              const qq = topicContent.quiz?.[idx];
+              return qq && quizAnswers[idx] === qq.answer;
+            }).length;
+
+            const optionsBlock = (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', justifyContent: 'center' }}>
+                <div style={{
+                  display: 'grid',
+                  gridTemplateColumns: !hasFig && !narrow ? '1fr 1fr' : '1fr',
+                  gap: '10px',
+                }}>
+                  {q.options.map((opt, oIdx) => {
+                    const isSelected = userChoice === oIdx;
+                    const isAns = oIdx === q.answer;
+
+                    let bg = '#ffffff';
+                    let bColor = '#cbd5e1';
+                    let txtColor = '#1e293b';
+                    let badgeBg = '#f1f5f9';
+                    let badgeBorder = '#cbd5e1';
+                    let badgeColor = '#475569';
+
+                    if (isAnswered) {
+                      if (isAns) {
+                        bg = '#f0fdf4';
+                        bColor = '#16a34a';
+                        txtColor = '#14532d';
+                        badgeBg = '#16a34a';
+                        badgeBorder = '#16a34a';
+                        badgeColor = '#ffffff';
+                      } else if (isSelected) {
+                        bg = '#fef2f2';
+                        bColor = '#dc2626';
+                        txtColor = '#7f1d1d';
+                        badgeBg = '#dc2626';
+                        badgeBorder = '#dc2626';
+                        badgeColor = '#ffffff';
+                      } else {
+                        bg = '#f8fafc';
+                        bColor = '#e2e8f0';
+                        txtColor = '#64748b';
+                      }
+                    }
+
+                    return (
+                      <button
+                        key={oIdx}
+                        type="button"
+                        onClick={() => setQuizAnswers(prev => ({ ...prev, [qIdx]: oIdx }))}
+                        style={{
+                          textAlign: 'left',
+                          padding: isFullscreen ? '12px 16px' : '10px 14px',
+                          borderRadius: '6px',
+                          border: `1.5px solid ${bColor}`,
+                          background: bg,
+                          color: txtColor,
+                          fontSize: isFullscreen ? '15.5px' : '14px',
+                          lineHeight: 1.4,
+                          cursor: 'pointer',
+                          display: 'flex',
+                          alignItems: 'center',
+                          gap: '10px',
+                          transition: 'border-color 0.15s ease, background 0.15s ease',
+                        }}
+                      >
+                        <span style={{
+                          width: 24,
+                          height: 24,
+                          borderRadius: '4px',
+                          border: `1px solid ${badgeBorder}`,
+                          background: badgeBg,
+                          color: badgeColor,
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          fontSize: '11.5px',
+                          fontWeight: 700,
+                          flexShrink: 0,
+                        }}>
+                          {isAnswered && isAns ? (
+                            <IconCheck size={14} strokeWidth={2.5} />
+                          ) : isAnswered && isSelected ? (
+                            <IconX size={14} strokeWidth={2.5} />
+                          ) : (
+                            String.fromCharCode(65 + oIdx)
+                          )}
+                        </span>
+                        <span style={{ flex: 1, fontWeight: isAnswered && (isAns || isSelected) ? 600 : 400 }}>
+                          {opt}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {/* Compact Inline Right/Wrong Strip (replaces the old 45% right-hand box) */}
+                {isAnswered ? (
+                  <div
+                    role="status"
+                    style={{
+                      padding: '9px 14px',
+                      borderRadius: '6px',
+                      background: isCorrect ? '#f0fdf4' : '#fef2f2',
+                      border: `1px solid ${isCorrect ? '#86efac' : '#fecaca'}`,
+                      borderLeft: `4px solid ${isCorrect ? '#16a34a' : '#dc2626'}`,
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: '12px',
+                      flexWrap: 'wrap',
+                    }}
+                  >
+                    <div style={{ flex: 1, minWidth: '210px', fontSize: isFullscreen ? '14.5px' : '13.5px', color: '#1e293b', lineHeight: 1.45 }}>
+                      <strong style={{ color: isCorrect ? '#15803d' : '#b91c1c' }}>
+                        {isCorrect ? 'Correct — ' : `Incorrect (Answer: ${String.fromCharCode(65 + q.answer)}) — `}
+                      </strong>
+                      <span>{q.explain}</span>
+                    </div>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '6px', flexShrink: 0 }}>
+                      <button
+                        type="button"
+                        onClick={() => setQuizAnswers(prev => {
+                          const next = { ...prev };
+                          delete next[qIdx];
+                          return next;
+                        })}
+                        style={{
+                          padding: '4px 10px',
+                          borderRadius: '4px',
+                          border: '1px solid #cbd5e1',
+                          background: '#ffffff',
+                          color: '#334155',
+                          fontSize: '12px',
+                          fontWeight: 600,
+                          cursor: 'pointer',
+                        }}
+                      >
+                        Try again
+                      </button>
+                      {safePos < qIndices.length - 1 && (
+                        <button
+                          type="button"
+                          onClick={() => setActiveQuizPos(safePos + 1)}
+                          style={{
+                            padding: '4px 10px',
+                            borderRadius: '4px',
+                            border: 'none',
+                            background: color,
+                            color: '#ffffff',
+                            fontSize: '12px',
+                            fontWeight: 700,
+                            cursor: 'pointer',
+                            display: 'inline-flex',
+                            alignItems: 'center',
+                            gap: '4px',
+                          }}
+                        >
+                          <span>Question {safePos + 2}</span>
+                          <IconChevronRight size={13} />
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                ) : (
+                  <div style={{ fontSize: '12px', color: '#64748b' }}>
+                    Select an option (A–D) to check your answer immediately.
+                  </div>
+                )}
+              </div>
+            );
 
             return (
-              <div style={{ display: 'flex', flexDirection: 'column', height: '100%', justifyContent: 'space-between' }}>
-                <div style={{ borderBottom: '1px solid #cbd5e1', paddingBottom: '8px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '2px' }}>
-                    <span style={{ width: 4, height: 16, background: color, borderRadius: 2 }} />
-                    <span style={{ fontSize: '11.5px', fontWeight: 700, color }}>
-                      {activeSlide.category} (question {qIdx + 1} of {topicContent.quiz.length})
-                    </span>
+              <div style={{ display: 'flex', flexDirection: 'column', height: narrow ? 'auto' : '100%' }}>
+                {/* Compact Header with Inline Question Switcher */}
+                <div style={{ borderBottom: '1px solid #cbd5e1', paddingBottom: '10px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', flexWrap: 'wrap', marginBottom: '6px' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      <span style={{ width: 4, height: 16, background: color, borderRadius: 2 }} />
+                      <span style={{ fontSize: '11.5px', fontWeight: 700, color }}>
+                        {activeSlide.category} · Question {safePos + 1} of {qIndices.length}
+                      </span>
+                      {answeredCount > 0 && qIndices.length > 1 && (
+                        <span style={{ fontSize: '11px', fontWeight: 700, color: '#334155', background: '#f1f5f9', border: '1px solid #cbd5e1', padding: '1px 8px', borderRadius: '999px' }}>
+                          {correctCount}/{qIndices.length} correct
+                        </span>
+                      )}
+                    </div>
+
+                    {qIndices.length > 1 && (
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
+                        {qIndices.map((idx, pos) => {
+                          const ans = quizAnswers[idx];
+                          const done = ans !== undefined;
+                          const ok = done && ans === topicContent.quiz![idx]?.answer;
+                          const curr = pos === safePos;
+                          return (
+                            <button
+                              key={idx}
+                              type="button"
+                              onClick={() => setActiveQuizPos(pos)}
+                              style={{
+                                display: 'inline-flex',
+                                alignItems: 'center',
+                                gap: '4px',
+                                padding: '3px 10px',
+                                borderRadius: '999px',
+                                border: curr
+                                  ? `1.5px solid ${color}`
+                                  : done
+                                  ? `1px solid ${ok ? '#16a34a' : '#dc2626'}`
+                                  : '1px solid #cbd5e1',
+                                background: curr
+                                  ? `${color}14`
+                                  : done
+                                  ? (ok ? '#f0fdf4' : '#fef2f2')
+                                  : '#ffffff',
+                                color: curr ? color : done ? (ok ? '#15803d' : '#b91c1c') : '#475569',
+                                fontSize: '11.5px',
+                                fontWeight: curr || done ? 700 : 600,
+                                cursor: 'pointer',
+                              }}
+                            >
+                              <span>Q{pos + 1}</span>
+                              {done && (ok ? <IconCheck size={11} strokeWidth={2.5} /> : <IconX size={11} strokeWidth={2.5} />)}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
                   </div>
-                  <h2 style={{ fontSize: isFullscreen ? '26px' : '23px', fontWeight: 800, color: '#0f172a', margin: 0, lineHeight: 1.25 }}>
+
+                  <h2 style={{ fontSize: isFullscreen ? '23px' : narrow ? '17.5px' : '20px', fontWeight: 800, color: '#0f172a', margin: 0, lineHeight: 1.35 }}>
                     {q.q}
                   </h2>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: narrow ? '1fr' : ('1.2fr 1fr'), gap: '22px', flex: 1, alignItems: 'stretch', margin: '14px 0', minHeight: 0 }}>
-                  {/* Left: Options */}
-                  <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '20px 22px', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: '10px' }}>
-                    {q.options.map((opt, oIdx) => {
-                      const isSelected = userChoice === oIdx;
-                      const isAns = oIdx === q.answer;
-
-                      let bg = '#ffffff';
-                      let bColor = '#cbd5e1';
-                      let txtColor = '#1e293b';
-
-                      if (isSubmitted) {
-                        if (isAns) {
-                          bg = '#f0fdf4';
-                          bColor = '#16a34a';
-                          txtColor = '#15803d';
-                        } else if (isSelected && !isCorrect) {
-                          bg = '#fef2f2';
-                          bColor = '#dc2626';
-                          txtColor = '#b91c1c';
-                        }
-                      } else if (isSelected) {
-                        bg = `${color}15`;
-                        bColor = color;
-                        txtColor = color;
-                      }
-
-                      return (
-                        <button
-                          key={oIdx}
-                          onClick={() => {
-                            if (!isSubmitted) {
-                              setQuizAnswers(prev => ({ ...prev, [qIdx]: oIdx }));
-                            }
-                          }}
-                          disabled={isSubmitted}
-                          style={{
-                            textAlign: 'left',
-                            padding: '12px 16px',
-                            borderRadius: '4px',
-                            border: `1px solid ${bColor}`,
-                            background: bg,
-                            color: txtColor,
-                            fontSize: '14px',
-                            cursor: isSubmitted ? 'default' : 'pointer',
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: '12px',
-                            transition: 'all 0.15s ease',
-                          }}
-                        >
-                          <span style={{
-                            width: 24,
-                            height: 24,
-                            borderRadius: '2px',
-                            border: `1px solid ${isSelected ? color : '#cbd5e1'}`,
-                            background: isSelected ? color : '#ffffff',
-                            color: isSelected ? '#ffffff' : '#64748b',
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'center',
-                            fontSize: '11px',
-                            fontWeight: 700,
-                            flexShrink: 0,
-                          }}>
-                            {String.fromCharCode(65 + oIdx)}
-                          </span>
-                          <span style={{ fontWeight: isSelected ? 600 : 400 }}>{opt}</span>
-                        </button>
-                      );
-                    })}
-
-                    {!isSubmitted && (
-                      <button
-                        onClick={() => {
-                          if (userChoice !== undefined) {
-                            setQuizSubmitted(prev => ({ ...prev, [qIdx]: true }));
-                          }
-                        }}
-                        disabled={userChoice === undefined}
+                {/* Main Quiz Body: 2x2 compact grid if text-only, or Options + Diagram if q.figure is provided */}
+                {hasFig ? (
+                  <div style={{
+                    display: 'grid',
+                    gridTemplateColumns: narrow ? '1fr' : '1.15fr 0.85fr',
+                    gap: '20px',
+                    flex: narrow ? 'none' : 1,
+                    alignItems: 'center',
+                    margin: '14px 0 4px',
+                    minHeight: 0,
+                  }}>
+                    {optionsBlock}
+                    <div style={{
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      background: '#f8fafc',
+                      border: '1px solid #cbd5e1',
+                      borderRadius: '6px',
+                      padding: '12px',
+                      height: narrow ? 'auto' : '100%',
+                      minHeight: 0,
+                    }}>
+                      <div
+                        onClick={() => setZoomImage(q.figure!.src)}
                         style={{
-                          marginTop: '10px',
-                          padding: '10px 20px',
-                          borderRadius: '3px',
-                          border: 'none',
-                          background: userChoice !== undefined ? color : '#cbd5e1',
-                          color: '#ffffff',
-                          fontSize: '13px',
-                          fontWeight: 700,
-                          cursor: userChoice !== undefined ? 'pointer' : 'not-allowed',
-                          alignSelf: 'flex-start',
+                          width: '100%',
+                          flex: narrow ? 'none' : 1,
+                          height: narrow ? '200px' : undefined,
+                          minHeight: 0,
+                          display: 'flex',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          cursor: 'zoom-in',
+                          background: '#ffffff',
+                          borderRadius: '4px',
+                          border: '1px solid #e2e8f0',
+                          overflow: 'hidden',
                         }}
+                        title="Click to enlarge"
                       >
-                        Check answer
-                      </button>
-                    )}
-                  </div>
-
-                    {/* Right: Explanation */}
-                  <div style={{ background: '#ffffff', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '20px 22px', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-                    {isSubmitted ? (
-                      <div>
-                        <div style={{ fontSize: '16px', fontWeight: 800, color: isCorrect ? '#16a34a' : '#dc2626', marginBottom: '8px' }}>
-                          {isCorrect ? 'Correct' : 'Incorrect'}
-                        </div>
-                        <p style={{ fontSize: '14px', color: '#334155', lineHeight: 1.6, margin: 0 }}>
-                          <strong>Explanation:</strong> {q.explain}
-                        </p>
+                        <img
+                          src={asset(q.figure!.src)}
+                          alt={q.figure!.alt || q.figure!.caption}
+                          style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }}
+                        />
                       </div>
-                    ) : (
-                      <div style={{ color: '#64748b', fontSize: '13.5px', lineHeight: 1.6 }}>
-                        Choose an option on the left and click <strong>Check answer</strong>.
-                      </div>
-                    )}
+                      <p style={{ fontSize: '12px', color: '#475569', textAlign: 'center', lineHeight: 1.35, margin: '8px 0 0 0' }}>
+                        {q.figure!.caption}
+                      </p>
+                    </div>
                   </div>
-                </div>
+                ) : (
+                  <div style={{ flex: narrow ? 'none' : 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', margin: '14px 0 4px', maxWidth: '960px', width: '100%', alignSelf: 'center' }}>
+                    {optionsBlock}
+                  </div>
+                )}
               </div>
             );
           }

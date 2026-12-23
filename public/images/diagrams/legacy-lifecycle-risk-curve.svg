@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
+    </marker>
+    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
+  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
+  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">Why Plants Migrate: Legacy PLC Lifecycle Stages vs Downtime Cost Risk</text>
+  <text x="30" y="44" font-size="11.5" fill="#64748b">Waiting until a discontinued controller fails turns a planned weekend retrofit into weeks of lost production</text>
+  
+  <rect x="40" y="84" width="720" height="224" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <rect x="64" y="112" width="166" height="44" rx="4" fill="#dcfce7" stroke="#16a34a"/>
+  <text x="147" y="139" text-anchor="middle" font-size="12" font-weight="700" fill="#15803d">1. Active Product</text>
+  <rect x="238" y="112" width="166" height="44" rx="4" fill="#fef9c3" stroke="#ca8a04"/>
+  <text x="321" y="139" text-anchor="middle" font-size="12" font-weight="700" fill="#854d0e">2. Phase-Out Announced</text>
+  <rect x="412" y="112" width="160" height="44" rx="4" fill="#ffedd5" stroke="#ea580c"/>
+  <text x="492" y="139" text-anchor="middle" font-size="12" font-weight="700" fill="#9a3412">3. Repair / Spare Only</text>
+  <rect x="580" y="112" width="156" height="44" rx="4" fill="#fee2e2" stroke="#dc2626"/>
+  <text x="658" y="139" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">4. Discontinued</text>
+
+  <path d="M 80 276 Q 280 270 430 230 T 716 168" fill="none" stroke="#dc2626" stroke-width="3.2" marker-end="url(#arrRed)"/>
+  <text x="580" y="256" font-size="12" font-weight="700" fill="#dc2626">Escalating Breakdown &amp; Spare Scarcity Risk</text>
+  <line x1="365" y1="164" x2="365" y2="288" stroke="#0072BD" stroke-dasharray="5 3" stroke-width="2"/>
+  <text x="270" y="218" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0072BD">Optimal Planned Migration Window -&gt;</text>
+
+  
+  <rect x="40" y="326" width="226" height="86" rx="5" fill="#eff6ff" stroke="#0072BD" stroke-width="1.5"/>
+  <text x="153" y="358.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Protect Capital Investment</text>
+  <text x="153" y="373" text-anchor="middle" font-size="10.8" fill="#475569">Extend mechanical plant life</text>
+  <text x="153" y="387.5" text-anchor="middle" font-size="10.8" fill="#475569">with modern supported CPUs</text>
+
+  
+  <rect x="287" y="326" width="226" height="86" rx="5" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="400" y="358.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Modern TIA Engineering</text>
+  <text x="400" y="373" text-anchor="middle" font-size="10.8" fill="#475569">Unified PLC + HMI + Drive</text>
+  <text x="400" y="387.5" text-anchor="middle" font-size="10.8" fill="#475569">Faster edits &amp; remote diag</text>
+
+  
+  <rect x="534" y="326" width="226" height="86" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="647" y="358.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Eliminate Obsolescence</text>
+  <text x="647" y="373" text-anchor="middle" font-size="10.8" fill="#475569">Avoid grey-market used spares</text>
+  <text x="647" y="387.5" text-anchor="middle" font-size="10.8" fill="#475569">&amp; WinXP PG cable lock-in</text>
+
+  
+</svg>

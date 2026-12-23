@@ -102,7 +102,11 @@ export default {
         "Route analog cables apart from motor and power cables",
         "Keep the cables as short as the installation allows"
       ],
-      "explain": "An analog input cannot tell signal from interference: every millivolt that is coupled into the cable appears as a false measurement. A shield grounded at both ends connects two points of the plant that are rarely at the same potential, and the resulting current in the shield disturbs the very signal it should protect. Grounding at one end avoids this loop."
+      "explain": "An analog input cannot tell signal from interference: every millivolt that is coupled into the cable appears as a false measurement. A shield grounded at both ends connects two points of the plant that are rarely at the same potential, and the resulting current in the shield disturbs the very signal it should protect. Grounding at one end avoids this loop.",
+      "figure": {
+        "src": "/images/diagrams/analog-shield-grounding.svg",
+        "caption": "Single-end cabinet shield grounding and physical cable separation to prevent ground loops and VFD noise"
+      }
     },
     {
       "kind": "quiz",

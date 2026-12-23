@@ -65,7 +65,11 @@ export default {
         "Functions: logic, sequencing, timing, counting and arithmetic",
         "It controls machines or processes through digital or analog inputs and outputs"
       ],
-      "explain": "This is the substance of the definition published by NEMA, the US association of electrical manufacturers. Two words carry the meaning. Programmable: the function is not built in but loaded. Controller: the device exists to act on a machine through its inputs and outputs, which separates it from an office computer that only processes data."
+      "explain": "This is the substance of the definition published by NEMA, the US association of electrical manufacturers. Two words carry the meaning. Programmable: the function is not built in but loaded. Controller: the device exists to act on a machine through its inputs and outputs, which separates it from an office computer that only processes data.",
+      "figure": {
+        "src": "/images/slides/01-programmable-control/PLC_Slide_1__018.png",
+        "caption": "Industrial S7-1200 PLC housing integrating power terminals, CPU memory, digital inputs, and relay outputs"
+      }
     },
     {
       "kind": "concept",
@@ -76,7 +80,11 @@ export default {
         "Goal: change the control sequence without rewiring the panel",
         "Ladder diagram was kept so that electricians could read the program"
       ],
-      "explain": "The PLC was not invented as a small computer for factories; it was invented as a relay panel that could be changed quickly. This origin explains two things still visible today: programs are drawn like relay circuits, and the hardware is built for the cabinet, with screw terminals, 24 V signals and tolerance of electrical noise."
+      "explain": "The PLC was not invented as a small computer for factories; it was invented as a relay panel that could be changed quickly. This origin explains two things still visible today: programs are drawn like relay circuits, and the hardware is built for the cabinet, with screw terminals, 24 V signals and tolerance of electrical noise.",
+      "figure": {
+        "src": "/images/diagrams/plc-history-1968-modicon.svg",
+        "caption": "Evolution from the 1968 GM Hydramatic specification and Modicon 084 to modern Ladder controllers"
+      }
     },
     {
       "kind": "concept",

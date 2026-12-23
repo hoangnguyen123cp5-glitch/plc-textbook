@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
+    </marker>
+    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
+  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
+  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">Incremental Rotary Encoder: 90° Quadrature Tracks A, B &amp; Index Z</text>
+  <text x="30" y="44" font-size="11.5" fill="#64748b">Phase lead between Track A and Track B reveals shaft direction; 4x edge evaluation quadruples resolution</text>
+  
+  <rect x="36" y="78" width="350" height="270" rx="6" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="211" y="104" text-anchor="middle" font-size="13" font-weight="700" fill="#15803d">Forward Rotation (A Leads B by 90°)</text>
+  <text x="52" y="152" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#0072BD">A</text>
+  <polyline points="80,162 120,162 120,126 200,126 200,162 280,162 280,126 360,126" fill="none" stroke="#0072BD" stroke-width="2.5"/>
+  <text x="52" y="218" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#16a34a">B</text>
+  <polyline points="80,228 160,228 160,192 240,192 240,228 320,228 320,192 360,192" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+  <text x="52" y="284" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#d97706">Z</text>
+  <polyline points="80,294 270,294 270,262 292,262 292,294 360,294" fill="none" stroke="#d97706" stroke-width="2.3"/>
+  <text x="211" y="330" text-anchor="middle" font-size="11.5" fill="#166534">At A rising edge, B = 0 -> HSC Counts UP (+1)</text>
+
+  <rect x="414" y="78" width="350" height="270" rx="6" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="589" y="104" text-anchor="middle" font-size="13" font-weight="700" fill="#9a3412">Reverse Rotation (B Leads A by 90°)</text>
+  <text x="430" y="152" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#0072BD">A</text>
+  <polyline points="458,162 538,162 538,126 618,126 618,162 698,162 698,126 738,126" fill="none" stroke="#0072BD" stroke-width="2.5"/>
+  <text x="430" y="218" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#ea580c">B</text>
+  <polyline points="458,228 498,228 498,192 578,192 578,228 658,228 658,192 738,192" fill="none" stroke="#ea580c" stroke-width="2.5"/>
+  <text x="589" y="330" text-anchor="middle" font-size="11.5" fill="#9a3412">At A rising edge, B = 1 -> HSC Counts DOWN (-1)</text>
+
+  <rect x="36" y="364" width="728" height="54" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="400" y="396" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">1000 PPR encoder in 4x Quadrature mode delivers 4000 counts/rev; Index Z gives 1 pulse/rev for precision homing</text>
+  
+</svg>

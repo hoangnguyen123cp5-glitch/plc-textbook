@@ -105,7 +105,11 @@ export default {
         "CP: point-to-point, PROFIBUS and Industrial Ethernet",
         "DM 370: a dummy module that reserves a slot for a later module"
       ],
-      "explain": "Function modules exist because some tasks are too fast for the cyclic program of the CPU: an FM counts or positions on its own and exchanges only parameters and results with the CPU. On the S7-1200 the same tasks are built into the CPU as high-speed counters and technology objects, which is one of the visible differences between the two generations."
+      "explain": "Function modules exist because some tasks are too fast for the cyclic program of the CPU: an FM counts or positions on its own and exchanges only parameters and results with the CPU. On the S7-1200 the same tasks are built into the CPU as high-speed counters and technology objects, which is one of the visible differences between the two generations.",
+      "figure": {
+        "src": "/images/slides/05-analog-signals/05-ana_carved_028.png",
+        "caption": "Multi-rack SIMATIC S7-300 slot layout housing Power Supply, CPU, Interface Modules (IM), and SM/FM/CP expansion slots"
+      }
     },
     {
       "kind": "diagram",

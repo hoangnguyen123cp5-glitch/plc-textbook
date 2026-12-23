@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
+    </marker>
+    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
+  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
+  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">Systematic Field Troubleshooting: Supply, CPU LEDs &amp; EMI Faults</text>
+  <text x="30" y="44" font-size="11.5" fill="#64748b">Always verify power and CPU diagnostic state before suspecting program bugs</text>
+  
+  
+  <rect x="36" y="96" width="156" height="78" rx="5" fill="#eff6ff" stroke="#0072BD" stroke-width="1.5"/>
+  <text x="114" y="124.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">1. Supply &amp; Ground</text>
+  <text x="114" y="139" text-anchor="middle" font-size="10.8" fill="#475569">Measure 24.0 V DC ±10%</text>
+  <text x="114" y="153.5" text-anchor="middle" font-size="10.8" fill="#475569">Check PE &amp; 0V M reference</text>
+
+  
+  <rect x="224" y="96" width="156" height="78" rx="5" fill="#eff6ff" stroke="#0072BD" stroke-width="1.5"/>
+  <text x="302" y="124.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">2. CPU Front LEDs</text>
+  <text x="302" y="139" text-anchor="middle" font-size="10.8" fill="#475569">RUN (Green) / STOP (Amber)</text>
+  <text x="302" y="153.5" text-anchor="middle" font-size="10.8" fill="#475569">ERROR (Red) / MAINT</text>
+
+  
+  <rect x="412" y="96" width="156" height="78" rx="5" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="490" y="124.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">3. Diagnostic Buffer</text>
+  <text x="490" y="139" text-anchor="middle" font-size="10.8" fill="#475569">Read exact fault OB/Slot</text>
+  <text x="490" y="153.5" text-anchor="middle" font-size="10.8" fill="#475569">wire-break or I/O error</text>
+
+  
+  <rect x="600" y="96" width="164" height="78" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="682" y="124.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">4. Isolate Field Loop</text>
+  <text x="682" y="139" text-anchor="middle" font-size="10.8" fill="#475569">Compare terminal LED</text>
+  <text x="682" y="153.5" text-anchor="middle" font-size="10.8" fill="#475569">with Watch Table bit</text>
+
+
+  <line x1="192" y1="135" x2="222" y2="135" stroke="#0072BD" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="380" y1="135" x2="410" y2="135" stroke="#0072BD" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="568" y1="135" x2="598" y2="135" stroke="#0072BD" stroke-width="2" marker-end="url(#arr)"/>
+
+  <rect x="36" y="210" width="728" height="202" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="60" y="240" font-size="13.5" font-weight="700" fill="#b91c1c">Tracking Intermittent Faults (Noise, Brownouts &amp; Memory Corruption)</text>
+  <text x="60" y="272" font-size="12.5" fill="#334155">• Random resets when big contactors drop out -> missing flyback diode or RC snubber on coil</text>
+  <text x="60" y="302" font-size="12.5" fill="#334155">• Analog jitter at 50 Hz -> shield grounded at both ends or unshielded cable next to VFD leads</text>
+  <text x="60" y="332" font-size="12.5" fill="#334155">• Lost setpoints after power outage -> Retentive checkbox not ticked in Data Block / PLC Tags</text>
+  <text x="60" y="362" font-size="12.5" fill="#15803d" font-weight="700">• 80%+ of plant faults are external sensors, loose terminal screws, blown fuses or stuck actuators — not OB1 code</text>
+  
+</svg>

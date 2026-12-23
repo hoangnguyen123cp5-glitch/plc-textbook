@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
+    </marker>
+    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
+  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
+  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">Five Engineering Steps from Process Flowchart to Online Operation</text>
+  <text x="30" y="44" font-size="11.5" fill="#64748b">Deriving both electrical schematics and PLC software from a single sequential specification</text>
+  
+  
+  <rect x="28" y="128" width="132" height="118" rx="5" fill="#eff6ff" stroke="#0072BD" stroke-width="1.5"/>
+  <text x="94" y="169.3" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">1. Flowchart</text>
+  <text x="94" y="183.8" text-anchor="middle" font-size="10.8" fill="#475569">Describe machine</text>
+  <text x="94" y="198.3" text-anchor="middle" font-size="10.8" fill="#475569">states, steps &amp;</text>
+  <text x="94" y="212.8" text-anchor="middle" font-size="10.8" fill="#475569">transitions first</text>
+
+  
+  <rect x="182" y="128" width="132" height="118" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="248" y="169.3" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">2. Circuits</text>
+  <text x="248" y="183.8" text-anchor="middle" font-size="10.8" fill="#475569">Design power</text>
+  <text x="248" y="198.3" text-anchor="middle" font-size="10.8" fill="#475569">(3-phase) &amp; 24V</text>
+  <text x="248" y="212.8" text-anchor="middle" font-size="10.8" fill="#475569">I/O schematics</text>
+
+  
+  <rect x="336" y="128" width="132" height="118" rx="5" fill="#eff6ff" stroke="#0072BD" stroke-width="1.5"/>
+  <text x="402" y="169.3" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">3. Program</text>
+  <text x="402" y="183.8" text-anchor="middle" font-size="10.8" fill="#475569">Write structured</text>
+  <text x="402" y="198.3" text-anchor="middle" font-size="10.8" fill="#475569">OB / FB / FC &amp;</text>
+  <text x="402" y="212.8" text-anchor="middle" font-size="10.8" fill="#475569">symbolic tags</text>
+
+  
+  <rect x="490" y="128" width="132" height="118" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="556" y="169.3" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">4. Test &amp; Debug</text>
+  <text x="556" y="183.8" text-anchor="middle" font-size="10.8" fill="#475569">PLCSIM offline,</text>
+  <text x="556" y="198.3" text-anchor="middle" font-size="10.8" fill="#475569">then I/O checkout</text>
+  <text x="556" y="212.8" text-anchor="middle" font-size="10.8" fill="#475569">device by device</text>
+
+  
+  <rect x="644" y="128" width="128" height="118" rx="5" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="708" y="169.3" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">5. Operate</text>
+  <text x="708" y="183.8" text-anchor="middle" font-size="10.8" fill="#475569">Online production</text>
+  <text x="708" y="198.3" text-anchor="middle" font-size="10.8" fill="#475569">run, backup &amp;</text>
+  <text x="708" y="212.8" text-anchor="middle" font-size="10.8" fill="#475569">documentation</text>
+
+
+  <line x1="160" y1="187" x2="180" y2="187" stroke="#0072BD" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="314" y1="187" x2="334" y2="187" stroke="#ea580c" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="468" y1="187" x2="488" y2="187" stroke="#0072BD" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="622" y1="187" x2="642" y2="187" stroke="#16a34a" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+  <path d="M 556 246 L 556 320 L 402 320 L 402 248" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrRed)"/>
+  <text x="479" y="340" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">Iterative Commissioning Feedback Loop</text>
+
+  <rect x="44" y="366" width="712" height="46" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="400" y="394" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">Golden Rule: Never start coding LAD before the step flowchart and I/O assignment table agree</text>
+  
+</svg>

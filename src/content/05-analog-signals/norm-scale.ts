@@ -48,7 +48,11 @@ export default {
         "TON timer block"
       ],
       "answer": 1,
-      "explain": "The standard Siemens analog pipeline chains NORM_X (raw integer to 0.0–1.0 REAL) directly into SCALE_X (0.0–1.0 REAL to engineering units)."
+      "explain": "The standard Siemens analog pipeline chains NORM_X (raw integer to 0.0–1.0 REAL) directly into SCALE_X (0.0–1.0 REAL to engineering units).",
+      "figure": {
+        "src": "/images/diagrams/tia-analog-channel-cfg.svg",
+        "caption": "Analog input channel word %IW64 delivering 0..27648 raw ADC counts to the user program"
+      }
     }
   ],
   "narration": {
@@ -67,7 +71,11 @@ export default {
         "The conversion takes two steps: normalise, then scale",
         "TIA Portal provides the instructions NORM_X and SCALE_X for the two steps"
       ],
-      "explain": "A raw value of 13824 means nothing to an operator, and a limit written as 13824 in a program means little to the next programmer. Converting the value to engineering units once, immediately after it is read, lets every later network work with numbers that can be checked against the instrument on the machine."
+      "explain": "A raw value of 13824 means nothing to an operator, and a limit written as 13824 in a program means little to the next programmer. Converting the value to engineering units once, immediately after it is read, lets every later network work with numbers that can be checked against the instrument on the machine.",
+      "figure": {
+        "src": "/images/diagrams/norm-x-scale-x-pipeline.svg",
+        "caption": "Two-stage conversion from raw ADC counts (0..27648) at %IW64 to engineering units via NORM_X and SCALE_X"
+      }
     },
     {
       "kind": "concept",
@@ -78,7 +86,11 @@ export default {
         "The result is a Real number: 0.0 at MIN and 1.0 at MAX",
         "Example: a raw value of 13824 gives 0.5"
       ],
-      "explain": "Normalising answers one question: where in its range is the signal, expressed as a fraction? The fraction no longer depends on the kind of input or on its resolution. If the channel is a 4-20 mA sensor read on a 0-20 mA range, MIN must be set to 5530 instead of 0, so that 4 mA is normalised to 0.0."
+      "explain": "Normalising answers one question: where in its range is the signal, expressed as a fraction? The fraction no longer depends on the kind of input or on its resolution. If the channel is a 4-20 mA sensor read on a 0-20 mA range, MIN must be set to 5530 instead of 0, so that 4 mA is normalised to 0.0.",
+      "figure": {
+        "src": "/images/diagrams/norm-x-formula-curve.svg",
+        "caption": "Linear NORM_X normalization mapping raw integer 13824 at midpoint of 0..27648 to 0.5 Real"
+      }
     },
     {
       "kind": "concept",
@@ -104,7 +116,11 @@ export default {
         "Example: a valve opening of 50 percent becomes 13824 at %QW80",
         "Limit the setpoint before scaling so that it stays inside the rated range"
       ],
-      "explain": "For an output the direction is reversed: the program calculates in percent or in engineering units, and the module needs a raw integer. Using the same pair of instructions in both directions keeps the program consistent. Without a limit, a setpoint above 100 percent would produce a raw value above 27648 and drive the output into its overrange."
+      "explain": "For an output the direction is reversed: the program calculates in percent or in engineering units, and the module needs a raw integer. Using the same pair of instructions in both directions keeps the program consistent. Without a limit, a setpoint above 100 percent would produce a raw value above 27648 and drive the output into its overrange.",
+      "figure": {
+        "src": "/images/diagrams/analog-output-unscale.svg",
+        "caption": "Reversing NORM_X and SCALE_X to convert a 0.0..100.0% valve command into 0..27648 at %QW80"
+      }
     },
     {
       "kind": "quiz",

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
+    </marker>
+    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
+  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
+  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">Worked Application: Automated 12-Bag Rice Truck Loading Station</text>
+  <text x="30" y="44" font-size="11.5" fill="#64748b">Combining Start/Stop latching, photoelectric bag counting (CTU PV = 12) and full-truck interlock</text>
+  
+  
+  <rect x="38" y="92" width="166" height="98" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="121" y="123.3" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Rice Silo &amp; Chute</text>
+  <text x="121" y="137.8" text-anchor="middle" font-size="10.8" fill="#475569">Drops bags onto</text>
+  <text x="121" y="152.3" text-anchor="middle" font-size="10.8" fill="#475569">outfeed belt when</text>
+  <text x="121" y="166.8" text-anchor="middle" font-size="10.8" fill="#475569">conveyor runs</text>
+
+  
+  <rect x="246" y="92" width="232" height="98" rx="5" fill="#eff6ff" stroke="#0072BD" stroke-width="1.5"/>
+  <text x="362" y="123.3" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0072BD">Loading Conveyor (%Q0.0)</text>
+  <text x="362" y="137.8" text-anchor="middle" font-size="10.8" fill="#475569">Driven while RunLatch = 1</text>
+  <text x="362" y="152.3" text-anchor="middle" font-size="10.8" fill="#475569">AND Count CV &lt; 12</text>
+  <text x="362" y="166.8" text-anchor="middle" font-size="10.8" fill="#475569">Stops automatically at 12</text>
+
+  
+  <rect x="520" y="92" width="240" height="98" rx="5" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="640" y="123.3" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15803d">Delivery Truck (12 Bags)</text>
+  <text x="640" y="137.8" text-anchor="middle" font-size="10.8" fill="#475569">Photo Sensor %I0.2 at chute end</text>
+  <text x="640" y="152.3" text-anchor="middle" font-size="10.8" fill="#475569">Each bag edge increments CTU</text>
+  <text x="640" y="166.8" text-anchor="middle" font-size="10.8" fill="#475569">CV = 12 -&gt; Lamp %Q0.1 ON</text>
+
+  <line x1="204" y1="141" x2="244" y2="141" stroke="#d97706" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="478" y1="141" x2="518" y2="141" stroke="#16a34a" stroke-width="2.5" marker-end="url(#arrGreen)"/>
+
+  <rect x="38" y="220" width="722" height="192" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="400" y="246" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">S7-1200 I/O Mapping &amp; Control Logic Summary</text>
+  
+  <rect x="60" y="266" width="210" height="122" rx="5" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
+  <text x="165" y="302" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Operator Pushbuttons</text>
+  <text x="165" y="316.5" text-anchor="middle" font-size="10.8" fill="#475569">%I0.0: Start PB (NO)</text>
+  <text x="165" y="331" text-anchor="middle" font-size="10.8" fill="#475569">%I0.1: Stop PB (NC, fail-safe)</text>
+  <text x="165" y="345.5" text-anchor="middle" font-size="10.8" fill="#475569">%I0.3: Reset New Truck</text>
+  <text x="165" y="360" text-anchor="middle" font-size="10.8" fill="#475569">Pause/resume preserves CV!</text>
+
+  
+  <rect x="296" y="266" width="210" height="122" rx="5" fill="#ffffff" stroke="#0072BD" stroke-width="1.5"/>
+  <text x="401" y="302" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">CTU Bag Counter (%DB1)</text>
+  <text x="401" y="316.5" text-anchor="middle" font-size="10.8" fill="#475569">CU := %I0.2 (Bag photo sensor)</text>
+  <text x="401" y="331" text-anchor="middle" font-size="10.8" fill="#475569">R  := %I0.3 (Truck departed)</text>
+  <text x="401" y="345.5" text-anchor="middle" font-size="10.8" fill="#475569">PV := 12 bags</text>
+  <text x="401" y="360" text-anchor="middle" font-size="10.8" fill="#475569">Q  := 1 when CV &gt;= 12</text>
+
+  
+  <rect x="532" y="266" width="206" height="122" rx="5" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="635" y="302" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">PLC Outputs</text>
+  <text x="635" y="316.5" text-anchor="middle" font-size="10.8" fill="#475569">%Q0.0: Conveyor Contactor KM1</text>
+  <text x="635" y="331" text-anchor="middle" font-size="10.8" fill="#475569">(Blocked when CTU.Q = 1)</text>
+  <text x="635" y="345.5" text-anchor="middle" font-size="10.8" fill="#475569">%Q0.1: &quot;Truck Full&quot; Green Lamp</text>
+  <text x="635" y="360" text-anchor="middle" font-size="10.8" fill="#475569">Energized when CTU.Q = 1</text>
+
+  
+</svg>

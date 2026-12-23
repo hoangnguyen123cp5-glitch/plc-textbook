@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
+    </marker>
+    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
+  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
+  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">Subtle Hardware &amp; CPU Configuration Details After Migration</text>
+  <text x="30" y="44" font-size="11.5" fill="#64748b">Preventing post-power-loss STOP lockups, shifted I/O channels and %M memory collisions</text>
+  
+  
+  <rect x="34" y="90" width="226" height="214" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="147" y="164.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">1. Shifted I/O Addresses</text>
+  <text x="147" y="179.3" text-anchor="middle" font-size="10.8" fill="#475569">S7-1200 onboard DI spans</text>
+  <text x="147" y="193.8" text-anchor="middle" font-size="10.8" fill="#475569">%I0.0..%I1.5; expansion SM1</text>
+  <text x="147" y="208.3" text-anchor="middle" font-size="10.8" fill="#475569">starts at %I8.0 (not %I2.0)!</text>
+  <text x="147" y="222.8" text-anchor="middle" font-size="10.8" fill="#475569">Either re-map PLC tags or</text>
+  <text x="147" y="237.3" text-anchor="middle" font-size="10.8" fill="#475569">rewire field terminals cleanly</text>
+
+  
+  <rect x="287" y="90" width="226" height="214" rx="5" fill="#eff6ff" stroke="#0072BD" stroke-width="1.5"/>
+  <text x="400" y="157.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0072BD">2. CPU Startup After Power On</text>
+  <text x="400" y="172" text-anchor="middle" font-size="10.8" fill="#475569">Default S7-1200 setting may</text>
+  <text x="400" y="186.5" text-anchor="middle" font-size="10.8" fill="#475569">stay in STOP or Warm Restart</text>
+  <text x="400" y="201" text-anchor="middle" font-size="10.8" fill="#475569">to previous mode!</text>
+  <text x="400" y="215.5" text-anchor="middle" font-size="10.8" fill="#475569">Set explicitly to:</text>
+  <text x="400" y="230" text-anchor="middle" font-size="10.8" fill="#475569">&quot;Warm restart - RUN&quot;</text>
+  <text x="400" y="244.5" text-anchor="middle" font-size="10.8" fill="#475569">if unattended restart required</text>
+
+  
+  <rect x="540" y="90" width="226" height="214" rx="5" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="653" y="164.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15803d">3. System &amp; Clock Memory Byte</text>
+  <text x="653" y="179.3" text-anchor="middle" font-size="10.8" fill="#475569">Replaces S7-200 SM0.0 / SM0.5</text>
+  <text x="653" y="193.8" text-anchor="middle" font-size="10.8" fill="#475569">1 Hz / 10 Hz clock pulses.</text>
+  <text x="653" y="208.3" text-anchor="middle" font-size="10.8" fill="#475569">Assign above %MB32 (e.g. %MB100)</text>
+  <text x="653" y="222.8" text-anchor="middle" font-size="10.8" fill="#475569">so it NEVER overwrites</text>
+  <text x="653" y="237.3" text-anchor="middle" font-size="10.8" fill="#475569">converted %M0..%M31 flags!</text>
+
+
+  <rect x="34" y="330" width="732" height="80" rx="6" fill="#fffbeb" stroke="#fcd34d"/>
+  <text x="400" y="358" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">Power-Cycle Test Before Signing Off Commissioning</text>
+  <text x="400" y="384" text-anchor="middle" font-size="11.5" fill="#78350f">Always pull main 24 VDC / 230 VAC cabinet power during SAT and verify the CPU returns to green RUN with retained setpoints</text>
+  
+</svg>

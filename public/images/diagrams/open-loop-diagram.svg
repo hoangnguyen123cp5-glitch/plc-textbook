@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
+    </marker>
+    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
+  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
+  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">Open-Loop Control System (No Process Feedback)</text>
+  <text x="30" y="44" font-size="11.5" fill="#64748b">Controller commands the actuator on a fixed schedule without measuring the result</text>
+  
+  
+  <rect x="42" y="165" width="130" height="62" rx="5" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  <text x="107" y="192.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Fixed Schedule</text>
+  <text x="107" y="207.3" text-anchor="middle" font-size="10.8" fill="#475569">18:00 ON / 06:00 OFF</text>
+
+  
+  <rect x="224" y="165" width="146" height="62" rx="5" fill="#eff6ff" stroke="#0072BD" stroke-width="1.5"/>
+  <text x="297" y="192.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Time Controller</text>
+  <text x="297" y="207.3" text-anchor="middle" font-size="10.8" fill="#475569">Timer / Open-Loop PLC</text>
+
+  
+  <rect x="422" y="165" width="136" height="62" rx="5" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
+  <text x="490" y="192.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Contactor KM1</text>
+  <text x="490" y="207.3" text-anchor="middle" font-size="10.8" fill="#475569">Switching actuator</text>
+
+  
+  <rect x="610" y="165" width="148" height="62" rx="5" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="684" y="192.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Street Lamps</text>
+  <text x="684" y="207.3" text-anchor="middle" font-size="10.8" fill="#475569">Controlled process</text>
+
+  <line x1="172" y1="196" x2="222" y2="196" stroke="#0072BD" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="370" y1="196" x2="420" y2="196" stroke="#0072BD" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="558" y1="196" x2="608" y2="196" stroke="#16a34a" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+  <rect x="588" y="78" width="176" height="44" rx="5" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="676" y="97" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">Disturbance: Dark Storm</text>
+  <text x="676" y="113" text-anchor="middle" font-size="10.5" fill="#7f1d1d">Daylight drops at 15:00</text>
+  <line x1="684" y1="122" x2="684" y2="163" stroke="#dc2626" stroke-width="2" marker-end="url(#arrRed)"/>
+
+  <rect x="140" y="294" width="520" height="76" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="5 4"/>
+  <text x="400" y="322" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">No feedback path from actual light level to controller</text>
+  <text x="400" y="346" text-anchor="middle" font-size="12" fill="#64748b">Simple, low cost, never oscillates — but cannot compensate for unexpected disturbances</text>
+  
+</svg>

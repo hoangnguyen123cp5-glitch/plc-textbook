@@ -57,7 +57,11 @@ export default {
         "Decide which CPU and HMI versions will be used",
         "Keep the original program and a verified backup"
       ],
-      "explain": "The old system is the specification of the new one. Many of its properties are documented nowhere except in the hardware itself: a range switch on a module, a retentive range, a value an operator once entered. Everything that is not recorded before the old controller is removed has to be rediscovered later, under time pressure."
+      "explain": "The old system is the specification of the new one. Many of its properties are documented nowhere except in the hardware itself: a range switch on a module, a retentive range, a value an operator once entered. Everything that is not recorded before the old controller is removed has to be rediscovered later, under time pressure.",
+      "figure": {
+        "src": "/images/diagrams/legacy-system-audit-record.svg",
+        "caption": "Baseline audit checklist capturing module analog range settings, retentive data, target versions, and a verified live PLC upload"
+      }
     },
     {
       "kind": "concept",
@@ -69,7 +73,11 @@ export default {
         "Status charts: watch tables are created instead",
         "Modules other than the CPU in a migration to the S7-1500"
       ],
-      "explain": "A conversion that ends without an error message is not a finished program. The list of what is left out is known in advance, so the effort can be estimated: every wizard, every library and every use of special memory in the old program is an item that must be replaced by hand. Counting these items is the realistic basis for the schedule."
+      "explain": "A conversion that ends without an error message is not a finished program. The list of what is left out is known in advance, so the effort can be estimated: every wizard, every library and every use of special memory in the old program is an item that must be replaced by hand. Counting these items is the realistic basis for the schedule.",
+      "figure": {
+        "src": "/images/diagrams/unconverted-items-gap-list.svg",
+        "caption": "Five legacy code and hardware categories skipped by automated converters that require manual TIA Portal engineering"
+      }
     },
     {
       "kind": "concept",
@@ -81,7 +89,11 @@ export default {
         "System and clock memory bits replace the special memory bits of the S7-200",
         "Use memory bytes above MB32 for them to avoid conflicts with converted code"
       ],
-      "explain": "These details do not show up when the program is compiled, only when the machine is switched on. The startup setting is a typical example: with the wrong choice, a CPU that was in STOP before a power failure stays in STOP afterwards, and a machine that used to restart by itself now waits for somebody with a programming device."
+      "explain": "These details do not show up when the program is compiled, only when the machine is switched on. The startup setting is a typical example: with the wrong choice, a CPU that was in STOP before a power failure stays in STOP afterwards, and a machine that used to restart by itself now waits for somebody with a programming device.",
+      "figure": {
+        "src": "/images/diagrams/upgrade-hw-startup-clock-cfg.svg",
+        "caption": "Addressing shifted expansion I/O channels, Warm Restart - RUN startup configuration, and placing System/Clock memory above %MB32"
+      }
     },
     {
       "kind": "concept",
@@ -93,7 +105,11 @@ export default {
         "Keep the old controller and its wiring ready to be put back",
         "Define in advance when the changeover is abandoned and the old system restored"
       ],
-      "explain": "Even a carefully prepared migration can fail on the day, because of a function nobody knew about or a device that behaves differently. The shutdown window is limited. A prepared way back makes sure that the plant produces again when the window ends, with the old system if necessary, and that the migration can be repeated later with the missing knowledge added."
+      "explain": "Even a carefully prepared migration can fail on the day, because of a function nobody knew about or a device that behaves differently. The shutdown window is limited. A prepared way back makes sure that the plant produces again when the window ends, with the old system if necessary, and that the migration can be repeated later with the missing knowledge added.",
+      "figure": {
+        "src": "/images/diagrams/upgrade-audit-fat-rollback.svg",
+        "caption": "Shutdown cutover discipline combining block-by-block FAT/SAT testing with a pre-defined rollback trigger and preserved legacy PLC"
+      }
     },
     {
       "kind": "quiz",

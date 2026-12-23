@@ -58,7 +58,11 @@ export default {
         "An HSC counts in the hardware of the CPU, independently of the scan",
         "The on-board inputs of a CPU 1214C count up to 100 kHz"
       ],
-      "explain": "An encoder with 1000 pulses per revolution on a shaft turning at 600 revolutions per minute delivers 10000 pulses per second, one every 0.1 ms. A program with a scan time of 10 ms would see about one pulse in a hundred. The high-speed counter solves this by counting in dedicated hardware; the program only reads the result."
+      "explain": "An encoder with 1000 pulses per revolution on a shaft turning at 600 revolutions per minute delivers 10000 pulses per second, one every 0.1 ms. A program with a scan time of 10 ms would see about one pulse in a hundred. The high-speed counter solves this by counting in dedicated hardware; the program only reads the result.",
+      "figure": {
+        "src": "/images/diagrams/software-ctu-vs-hardware-hsc.svg",
+        "caption": "Scan-limited software CTU aliasing fast pulses versus dedicated 100 kHz on-chip HSC counting hardware"
+      }
     },
     {
       "kind": "concept",
@@ -116,7 +120,11 @@ export default {
         "The OB runs at once, without waiting for the cyclic program",
         "Typical actions in the OB: switch an output, load the next reference value"
       ],
-      "explain": "This is the combination that makes cutting to length or stopping at a position accurate: the counter detects the target in hardware, and the interrupt reacts within a fraction of a millisecond. A comparison in the cyclic program would react up to one scan time late, and at high speed that delay becomes a visible position error."
+      "explain": "This is the combination that makes cutting to length or stopping at a position accurate: the counter detects the target in hardware, and the interrupt reacts within a fraction of a millisecond. A comparison in the cyclic program would react up to one scan time late, and at high speed that delay becomes a visible position error.",
+      "figure": {
+        "src": "/images/slides/09-high-speed-counting/PL___Slide_4_017.jpeg",
+        "caption": "Configuring an S7-1200 HSC CV = RV reference-value event in TIA Portal to trigger Hardware Interrupt OB40"
+      }
     },
     {
       "kind": "quiz",

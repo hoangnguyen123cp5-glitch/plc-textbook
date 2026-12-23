@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
+    </marker>
+    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
+  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
+  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">Safety Rules &amp; Production Handover Protocol for PLC Forcing</text>
+  <text x="30" y="44" font-size="11.5" fill="#64748b">A forced output bypasses every software interlock — never return a machine to operators with active forces</text>
+  
+  
+  <rect x="36" y="92" width="224" height="150" rx="5" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="148" y="134.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">1. Before Forcing</text>
+  <text x="148" y="149.3" text-anchor="middle" font-size="10.8" fill="#475569">• Clear personnel from cell</text>
+  <text x="148" y="163.8" text-anchor="middle" font-size="10.8" fill="#475569">• Verify travel limits &amp; guards</text>
+  <text x="148" y="178.3" text-anchor="middle" font-size="10.8" fill="#475569">• Remember: software E-Stop &amp;</text>
+  <text x="148" y="192.8" text-anchor="middle" font-size="10.8" fill="#475569">interlocks in OB1 are IGNORED</text>
+  <text x="148" y="207.3" text-anchor="middle" font-size="10.8" fill="#475569">by a forced %Q:P output!</text>
+
+  
+  <rect x="288" y="92" width="224" height="150" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+  <text x="400" y="134.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">2. During Hardware Test</text>
+  <text x="400" y="149.3" text-anchor="middle" font-size="10.8" fill="#475569">• Keep finger on hardwired</text>
+  <text x="400" y="163.8" text-anchor="middle" font-size="10.8" fill="#475569">24 V power cut-off / E-Stop</text>
+  <text x="400" y="178.3" text-anchor="middle" font-size="10.8" fill="#475569">• Force one channel at a time</text>
+  <text x="400" y="192.8" text-anchor="middle" font-size="10.8" fill="#475569">• Document why &amp; which channel</text>
+  <text x="400" y="207.3" text-anchor="middle" font-size="10.8" fill="#475569">is overridden</text>
+
+  
+  <rect x="540" y="92" width="224" height="150" rx="5" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="652" y="134.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">3. Before Handover</text>
+  <text x="652" y="149.3" text-anchor="middle" font-size="10.8" fill="#475569">• Click &quot;Stop all forces&quot; in TIA</text>
+  <text x="652" y="163.8" text-anchor="middle" font-size="10.8" fill="#475569">• Verify Force Table is empty</text>
+  <text x="652" y="178.3" text-anchor="middle" font-size="10.8" fill="#475569">• Confirm yellow MAINT LED</text>
+  <text x="652" y="192.8" text-anchor="middle" font-size="10.8" fill="#475569">on CPU front panel is OFF!</text>
+  <text x="652" y="207.3" text-anchor="middle" font-size="10.8" fill="#475569">• Re-test normal safety cycle</text>
+
+  <line x1="260" y1="167" x2="286" y2="167" stroke="#dc2626" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="512" y1="167" x2="538" y2="167" stroke="#16a34a" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+  <rect x="36" y="274" width="728" height="136" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="400" y="304" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Diagnostic Habit: Suspect a Forgotten Force When...</text>
+  <text x="400" y="334" text-anchor="middle" font-size="12" fill="#334155">• A sensor LED switches on the module, yet the program behaves as if the sensor is stuck ON or OFF</text>
+  <text x="400" y="358" text-anchor="middle" font-size="12" fill="#334155">• An actuator stays energized even though every rung condition driving its coil in OB1 is FALSE</text>
+  <text x="400" y="384" text-anchor="middle" font-size="12" font-weight="700" fill="#0072BD">First check: Look at the CPU yellow MAINT LED and open Online &amp; Diagnostics -&gt; Force Table</text>
+  
+</svg>

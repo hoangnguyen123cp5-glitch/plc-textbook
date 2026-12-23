@@ -38,7 +38,11 @@ export default {
         "The Flash Memory Card"
       ],
       "answer": 0,
-      "explain": "S7-300 CPUs utilize two 32-bit accumulators (ACCU1 and ACCU2) with load (L) and transfer (T) operations for numerical manipulation."
+      "explain": "S7-300 CPUs utilize two 32-bit accumulators (ACCU1 and ACCU2) with load (L) and transfer (T) operations for numerical manipulation.",
+      "figure": {
+        "src": "/images/slides/05-analog-signals/05-ana_carved_028.png",
+        "caption": "SIMATIC S7-300 modular CPU and multi-rack I/O hardware architecture"
+      }
     }
   ],
   "narration": {
@@ -57,7 +61,11 @@ export default {
         "Function block diagram (FBD): graphical, in the style of logic gates",
         "A large share of existing S7-300 programs is written in STL"
       ],
-      "explain": "On the S7-300, STL is the most powerful of the three: everything can be written in it, and some programs cannot be displayed in LAD or FBD at all. For anyone who maintains or migrates older machines, a reading knowledge of STL is therefore essential, although new programs are normally written in LAD, FBD or SCL."
+      "explain": "On the S7-300, STL is the most powerful of the three: everything can be written in it, and some programs cannot be displayed in LAD or FBD at all. For anyone who maintains or migrates older machines, a reading knowledge of STL is therefore essential, although new programs are normally written in LAD, FBD or SCL.",
+      "figure": {
+        "src": "/images/diagrams/s7-300-stl-lad-fbd-compare.svg",
+        "caption": "Equivalent motor interlock logic expressed in S7-300 Statement List (STL), Ladder Logic (LAD), and Function Block Diagram (FBD)"
+      }
     },
     {
       "kind": "concept",
@@ -69,7 +77,11 @@ export default {
         "STA: the state of the bit addressed by the instruction",
         "OV and OS report an overflow; CC0 and CC1 code the result of an operation"
       ],
-      "explain": "The status word is the working memory of the logic. Each instruction of a rung combines its operand with the RLO, and an assignment finally writes the RLO to the output. Seeing how the RLO develops line by line is the key to reading STL, and the STL monitor displays exactly these bits next to each statement."
+      "explain": "The status word is the working memory of the logic. Each instruction of a rung combines its operand with the RLO, and an assignment finally writes the RLO to the output. Seeing how the RLO develops line by line is the key to reading STL, and the STL monitor displays exactly these bits next to each statement.",
+      "figure": {
+        "src": "/images/diagrams/s7-300-stl-status-accu.svg",
+        "caption": "Bit layout of the 16-bit S7-300 Status Word highlighting RLO, STA, OR, /FC, OV, OS, CC0, and CC1"
+      }
     },
     {
       "kind": "concept",
@@ -81,7 +93,11 @@ export default {
         "T transfers the content of ACCU1 to an address",
         "Example: L MW100, L MW102, +I, T MW104"
       ],
-      "explain": "Numbers are processed in two 32-bit registers, the accumulators, in the manner of a pocket calculator with a stack. A LAD box such as ADD_I performs the same steps, hidden behind its inputs and outputs. Knowing the sequence of load, operate and transfer explains what the boxes do and makes it possible to read STL in existing programs."
+      "explain": "Numbers are processed in two 32-bit registers, the accumulators, in the manner of a pocket calculator with a stack. A LAD box such as ADD_I performs the same steps, hidden behind its inputs and outputs. Knowing the sequence of load, operate and transfer explains what the boxes do and makes it possible to read STL in existing programs.",
+      "figure": {
+        "src": "/images/diagrams/s7-300-accu1-accu2-stack.svg",
+        "caption": "Step-by-step trace of L MW100, L MW102, +I, and T MW104 across the 32-bit ACCU1 and ACCU2 registers"
+      }
     },
     {
       "kind": "concept",
@@ -93,7 +109,11 @@ export default {
         "INV_I inverts every bit of a 16-bit integer",
         "MOVE copies a value; SHR_I and SHL_W shift a word by N bits"
       ],
-      "explain": "The instruction names follow a pattern: the operation, an underscore and the data type. I stands for a 16-bit integer, DI for a 32-bit integer and R for a real number. The S7-1200 has the same operations, but there the data type is selected on the box instead of being part of the name."
+      "explain": "The instruction names follow a pattern: the operation, an underscore and the data type. I stands for a 16-bit integer, DI for a 32-bit integer and R for a real number. The S7-1200 has the same operations, but there the data type is selected on the box instead of being part of the name.",
+      "figure": {
+        "src": "/images/diagrams/s7-300-math-bcd-shift-boxes.svg",
+        "caption": "Type-suffixed S7-300 arithmetic (_I, _DI, _R), integer comparison, BCD_I conversion, and word-shift instruction blocks"
+      }
     },
     {
       "kind": "concept",

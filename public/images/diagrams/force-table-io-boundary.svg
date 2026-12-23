@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
+    </marker>
+    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
+  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
+  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">How the Force Table Overrides Physical Inputs (%I:P) and Outputs (%Q:P)</text>
+  <text x="30" y="44" font-size="11.5" fill="#64748b">Forcing acts at the peripheral boundary, bypassing OB1 logic and lighting the yellow MAINT LED</text>
+  
+  
+  <rect x="32" y="138" width="146" height="98" rx="5" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+  <text x="105" y="176.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Field Sensor</text>
+  <text x="105" y="191" text-anchor="middle" font-size="10.8" fill="#475569">Real terminal = 0 V</text>
+  <text x="105" y="205.5" text-anchor="middle" font-size="10.8" fill="#475569">(Wire disconnected)</text>
+
+  
+  <rect x="206" y="122" width="166" height="130" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <text x="289" y="162" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309">Force Input (%I0.0:P)</text>
+  <text x="289" y="176.5" text-anchor="middle" font-size="10.8" fill="#475569">FORCE = TRUE (1)</text>
+  <text x="289" y="191" text-anchor="middle" font-size="10.8" fill="#475569">Blocks real terminal;</text>
+  <text x="289" y="205.5" text-anchor="middle" font-size="10.8" fill="#475569">injects 1 into %I0.0</text>
+  <text x="289" y="220" text-anchor="middle" font-size="10.8" fill="#475569">for every OB1 scan!</text>
+
+  
+  <rect x="400" y="138" width="146" height="98" rx="5" fill="#eff6ff" stroke="#0072BD" stroke-width="1.5"/>
+  <text x="473" y="176.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">User Program (OB1)</text>
+  <text x="473" y="191" text-anchor="middle" font-size="10.8" fill="#475569">Sees %I0.0 = 1</text>
+  <text x="473" y="205.5" text-anchor="middle" font-size="10.8" fill="#475569">Calculates %Q0.0 = 0</text>
+
+  
+  <rect x="574" y="122" width="192" height="130" rx="5" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="670" y="162" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b91c1c">Force Output (%Q0.0:P)</text>
+  <text x="670" y="176.5" text-anchor="middle" font-size="10.8" fill="#475569">FORCE = TRUE (1)</text>
+  <text x="670" y="191" text-anchor="middle" font-size="10.8" fill="#475569">Ignores OB1 result;</text>
+  <text x="670" y="205.5" text-anchor="middle" font-size="10.8" fill="#475569">drives physical screw</text>
+  <text x="670" y="220" text-anchor="middle" font-size="10.8" fill="#475569">terminal to +24 VDC!</text>
+
+
+  <line x1="178" y1="187" x2="204" y2="187" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="2"/>
+  <line x1="372" y1="187" x2="398" y2="187" stroke="#d97706" stroke-width="2.5" marker-end="url(#arr)"/>
+  <line x1="546" y1="187" x2="572" y2="187" stroke="#94a3b8" stroke-dasharray="4 3" stroke-width="2"/>
+
+  <rect x="44" y="290" width="712" height="120" rx="6" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8"/>
+  <circle cx="94" cy="332" r="14" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+  <text x="94" y="362" text-anchor="middle" font-size="10.5" font-weight="700" fill="#854d0e">MAINT LED</text>
+  <text x="132" y="324" font-size="13" font-weight="700" fill="#92400e">Key Rules of S7-1200 Peripheral Forcing</text>
+  <text x="132" y="348" font-size="11.5" fill="#78350f">• Only physical inputs (%I:P) and physical outputs (%Q:P) can be forced — NEVER %M or DB tags</text>
+  <text x="132" y="370" font-size="11.5" fill="#78350f">• Forces survive disconnecting the laptop and stay locked until "Stop all forces" is executed</text>
+  <text x="132" y="392" font-size="11.5" font-weight="700" fill="#b45309">• CPU illuminates the yellow MAINT LED continuously whenever any force is active</text>
+  
+</svg>

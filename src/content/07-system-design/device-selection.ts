@@ -57,7 +57,11 @@ export default {
         "Step 3: analyse which faults a wrong selection would cause",
         "The result is a list of every device with its signal type and supply"
       ],
-      "explain": "A control project does not start in the programming software. It starts with understanding what the machine must do, and with a list of the devices that can do it. Writing down the reason for each choice looks like extra work, but it is what allows a colleague, or you a year later, to replace a device without repeating the whole analysis."
+      "explain": "A control project does not start in the programming software. It starts with understanding what the machine must do, and with a list of the devices that can do it. Writing down the reason for each choice looks like extra work, but it is what allows a colleague, or you a year later, to replace a device without repeating the whole analysis.",
+      "figure": {
+        "src": "/images/slides/02-s7-1200-tia-portal/PLC___Slide__038.png",
+        "caption": "Structured hardware specification workflow from TIA Selection Tool and ECAD schedules into TIA Portal"
+      }
     },
     {
       "kind": "concept",
@@ -98,7 +102,11 @@ export default {
         "Undersized supply: the PLC resets or sensors drop out under load",
         "Too few channels: a module must be added, and the cabinet may lack the space"
       ],
-      "explain": "Selection faults are expensive because they are found late, when the cabinet is already built. Asking for each device what would happen if it were the wrong one is a cheap review that catches most of them on paper. The same question is useful later in fault finding: many faults in service turn out to be marginal selections."
+      "explain": "Selection faults are expensive because they are found late, when the cabinet is already built. Asking for each device what would happen if it were the wrong one is a cheap review that catches most of them on paper. The same question is useful later in fault finding: many faults in service turn out to be marginal selections.",
+      "figure": {
+        "src": "/images/diagrams/output-relay-vs-transistor.svg",
+        "caption": "Preventing late cabinet rework by matching PNP/NPN polarity, transistor pulse outputs, and 24 VDC supply margins"
+      }
     },
     {
       "kind": "quiz",

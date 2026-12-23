@@ -120,7 +120,11 @@ export default {
         "Floating-point Real (32-bit) for analog scaling and engineering units",
         "Time (32-bit, e.g. T#5m_30s) and String (up to 254 characters) for text"
       ],
-      "explain": "Every tag in an S7-1200 program has a strict data type that defines its bit width and valid range. Discrete sensors use 1-bit Bool tags, raw analog channels arrive as 16-bit signed Int values, and scaled physical quantities (such as temperature or bar pressure) are stored as 32-bit Real numbers. Choosing matching data types prevents truncation and conversion errors across FB and FC interfaces."
+      "explain": "Every tag in an S7-1200 program has a strict data type that defines its bit width and valid range. Discrete sensors use 1-bit Bool tags, raw analog channels arrive as 16-bit signed Int values, and scaled physical quantities (such as temperature or bar pressure) are stored as 32-bit Real numbers. Choosing matching data types prevents truncation and conversion errors across FB and FC interfaces.",
+      "figure": {
+        "src": "/images/diagrams/s7-1200-data-types.svg",
+        "caption": "Bit widths and numerical ranges of S7-1200 elementary data types in TIA Portal"
+      }
     },
     {
       "kind": "concept",
@@ -131,7 +135,11 @@ export default {
         "Byte and word access: %IB0 reads 8 input bits; %QW0 writes 16 output bits",
         "Symbolic tags (e.g. \"Sensor1\" mapped to %I0.4) make logic self-documenting"
       ],
-      "explain": "During each scan cycle, the CPU copies physical inputs into the Process Image Input (%I) table, executes OB1, and writes the Process Image Output (%Q) table to the terminals. You can address memory either by its physical offset—such as %I0.4 or %QW0—or by a symbolic variable name in quotes like \"Sensor1\". Always define symbolic PLC tags so that if a wire moves to another terminal, you only update the tag table once."
+      "explain": "During each scan cycle, the CPU copies physical inputs into the Process Image Input (%I) table, executes OB1, and writes the Process Image Output (%Q) table to the terminals. You can address memory either by its physical offset—such as %I0.4 or %QW0—or by a symbolic variable name in quotes like \"Sensor1\". Always define symbolic PLC tags so that if a wire moves to another terminal, you only update the tag table once.",
+      "figure": {
+        "src": "/images/diagrams/symbolic-vs-absolute-addressing.svg",
+        "caption": "Mapping bit, byte, and word Process Image addresses (%I0.4, %IB0, %QW0) to symbolic PLC tags"
+      }
     },
     {
       "kind": "concept",

@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import type { TopicQuizQuestion } from '@/types/content';
 import { getTopic } from '@/content';
+import { asset } from '@/lib/asset';
 
 // Dữ liệu cũ có thể còn dùng tên trường correct/question/explanation.
 type QuizQuestionWithLegacy = TopicQuizQuestion & {
@@ -127,6 +128,29 @@ export default function TopicQuiz({
                     {questionText}
                   </p>
                 </div>
+
+                {q.figure && (
+                  <div style={{
+                    marginBottom: '10px',
+                    padding: '8px',
+                    background: '#ffffff',
+                    border: '1px solid #cbd5e1',
+                    borderRadius: '4px',
+                    textAlign: 'center',
+                  }}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={asset(q.figure.src)}
+                      alt={q.figure.caption}
+                      style={{ maxWidth: '100%', maxHeight: '165px', objectFit: 'contain', display: 'block', margin: '0 auto' }}
+                    />
+                    {q.figure.caption && (
+                      <div style={{ fontSize: '11px', color: '#64748b', marginTop: '5px', lineHeight: 1.35 }}>
+                        {q.figure.caption}
+                      </div>
+                    )}
+                  </div>
+                )}
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                   {q.options.map((opt, oIdx) => {

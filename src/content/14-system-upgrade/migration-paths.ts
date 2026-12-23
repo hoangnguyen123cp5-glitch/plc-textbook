@@ -56,7 +56,11 @@ export default {
         "The function Migrate project takes over the STEP 7 V5.x project",
         "In both cases the result must be completed and tested by an engineer"
       ],
-      "explain": "Each old family has a designated successor, and the tools are built for exactly these paths. Choosing the designated path means that most of the program is carried over by the tool. Any other combination, for instance from an S7-200 directly to an S7-1500, means rewriting far more of the program by hand."
+      "explain": "Each old family has a designated successor, and the tools are built for exactly these paths. Choosing the designated path means that most of the program is carried over by the tool. Any other combination, for instance from an S7-200 directly to an S7-1500, means rewriting far more of the program by hand.",
+      "figure": {
+        "src": "/images/diagrams/plc-upgrade-paths.svg",
+        "caption": "Official Siemens hardware and software migration paths: S7-200 to S7-1200 and S7-300/400 to S7-1500 in TIA Portal"
+      }
     },
     {
       "kind": "concept",
@@ -84,7 +88,11 @@ export default {
         "The program is saved in LAD and compiles without errors",
         "Password protection is removed; protected blocks are not converted"
       ],
-      "explain": "The tool converts what it can read, and it reads only clean LAD programs. Preparing the old program is therefore the first step of the conversion: remove the protection, switch every block to LAD and compile until no error remains. Each problem solved in the familiar old software is one that does not have to be found in the new one."
+      "explain": "The tool converts what it can read, and it reads only clean LAD programs. Preparing the old program is therefore the first step of the conversion: remove the protection, switch every block to LAD and compile until no error remains. Each problem solved in the familiar old software is one that does not have to be found in the new one.",
+      "figure": {
+        "src": "/images/slides/03-binary-operations/03-bin_carved_028.png",
+        "caption": "Legacy S7-200 SIMATIC-mode timer network (T37) in LAD and STL — clean unencrypted SIMATIC LAD is required before conversion"
+      }
     },
     {
       "kind": "concept",
@@ -96,7 +104,11 @@ export default {
         "It is checked whether message numbers are used",
         "The source project is consistent and can be compiled"
       ],
-      "explain": "A migration transfers a project in the state in which it is found. Inconsistencies that the old software tolerated become errors in TIA Portal, where they are harder to trace back. An hour spent checking and cleaning the source project typically saves several hours of interpreting the migration log afterwards."
+      "explain": "A migration transfers a project in the state in which it is found. Inconsistencies that the old software tolerated become errors in TIA Portal, where they are harder to trace back. An hour spent checking and cleaning the source project typically saves several hours of interpreting the migration log afterwards.",
+      "figure": {
+        "src": "/images/slides/14-system-upgrade/PLC___Slide__007.png",
+        "caption": "Verifying block consistency and message numbers inside STEP 7 V5.x SIMATIC Manager prior to running TIA Migration"
+      }
     },
     {
       "kind": "quiz",

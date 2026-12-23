@@ -71,7 +71,11 @@ export default {
         "The reference value of the counter triggers an interrupt at the target length",
         "Pulse outputs command the drives that feed and position the material"
       ],
-      "explain": "In a rolling or cutting line the product moves continuously, and accuracy is a question of microseconds. The cyclic program is too slow for this, so the task is handed to the hardware functions of the CPU. The program sets them up, supplies the targets and handles the exceptions; the counting itself never passes through the scan."
+      "explain": "In a rolling or cutting line the product moves continuously, and accuracy is a question of microseconds. The cyclic program is too slow for this, so the task is handed to the hardware functions of the CPU. The program sets them up, supplies the targets and handles the exceptions; the counting itself never passes through the scan.",
+      "figure": {
+        "src": "/images/diagrams/rolling-mill-hsc-pressure-loop.svg",
+        "caption": "Encoder length tracking via hardware HSC + OB40 interrupt coordinated with PTO roll-feed motion and analog pressure control"
+      }
     },
     {
       "kind": "concept",
@@ -83,7 +87,11 @@ export default {
         "An analog output adjusts a valve or the speed of a pump",
         "Limit values on the measured pressure raise alarms"
       ],
-      "explain": "A pressure loop uses the complete analog chain in both directions: measurement, scaling, control, output. It also shows why monitoring belongs with control. A transmitter with a broken wire reports a low pressure, the controller responds by opening fully, and only a check of the raw value prevents the fault from becoming an incident."
+      "explain": "A pressure loop uses the complete analog chain in both directions: measurement, scaling, control, output. It also shows why monitoring belongs with control. A transmitter with a broken wire reports a low pressure, the controller responds by opening fully, and only a check of the raw value prevents the fault from becoming an incident.",
+      "figure": {
+        "src": "/images/diagrams/pid-block-diagram.jpg",
+        "caption": "Closed-loop 4–20 mA pressure transmitter, NORM_X/SCALE_X conversion, PID regulator, and analog valve/pump output loop"
+      }
     },
     {
       "kind": "concept",
@@ -94,7 +102,11 @@ export default {
         "Operators supervise the plant and enter setpoints from the control room",
         "Time-stamped data from several controllers requires synchronised clocks"
       ],
-      "explain": "At plant level the individual machine becomes one participant among many. What it must provide is agreed in advance: which values, which alarms, which commands it accepts. A controller that is well structured internally, with clear blocks and one consistent set of tags, is also the one that is easiest to connect to the system above it."
+      "explain": "At plant level the individual machine becomes one participant among many. What it must provide is agreed in advance: which values, which alarms, which commands it accepts. A controller that is well structured internally, with clear blocks and one consistent set of tags, is also the one that is easiest to connect to the system above it.",
+      "figure": {
+        "src": "/images/slides/01-programmable-control/PLC_Slide_1__015.png",
+        "caption": "PROFINET plant network connecting S7-1200 controllers, CSM 1277 Ethernet switch, HMI panels, and central engineering/SCADA stations"
+      }
     },
     {
       "kind": "quiz",

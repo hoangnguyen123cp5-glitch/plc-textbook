@@ -76,7 +76,11 @@ export default {
         "Programmable control: the function is fixed by a program held in memory",
         "Both serve one goal: make a machine follow a required sequence"
       ],
-      "explain": "Every automated machine needs something that decides when each motor, valve or lamp is switched. For decades that decision was built from wires and relays; today it is usually written as a program. Knowing both approaches matters, because the questions asked of the engineer are the same in each case: what must happen, in which order, and under which conditions."
+      "explain": "Every automated machine needs something that decides when each motor, valve or lamp is switched. For decades that decision was built from wires and relays; today it is usually written as a program. Knowing both approaches matters, because the questions asked of the engineer are the same in each case: what must happen, in which order, and under which conditions.",
+      "figure": {
+        "src": "/images/diagrams/hardwired-vs-plc-panel.svg",
+        "caption": "Hard-wired relay control versus software-defined programmable logic control"
+      }
     },
     {
       "kind": "concept",
@@ -88,7 +92,11 @@ export default {
         "Controller: decides the corrective action from that difference",
         "Actuator: turns a low-power command into motion, heat or flow"
       ],
-      "explain": "These five blocks appear in a room thermostat and in a refinery alike; only the size differs. Naming them makes it possible to say exactly what a PLC does: it takes the place of the controller, and often of the comparator as well. Sensors and actuators stay outside the PLC and are connected to it by wires, which is why wiring and programming are taught together."
+      "explain": "These five blocks appear in a room thermostat and in a refinery alike; only the size differs. Naming them makes it possible to say exactly what a PLC does: it takes the place of the controller, and often of the comparator as well. Sensors and actuators stay outside the PLC and are connected to it by wires, which is why wiring and programming are taught together.",
+      "figure": {
+        "src": "/images/diagrams/control-five-blocks.svg",
+        "caption": "Setpoint, comparator, controller, actuator, and feedback sensor in a control loop"
+      }
     },
     {
       "kind": "concept",

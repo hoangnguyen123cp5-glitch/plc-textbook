@@ -65,7 +65,11 @@ export default {
         "Input modules receive signals from switches, push buttons and sensors",
         "Output modules drive relay and contactor coils, signal lamps and similar loads"
       ],
-      "explain": "Whatever the brand or size, every PLC can be divided into these four blocks. In a compact controller they share one housing; in a modular controller each is a separate module on a rail. Recognising the blocks is the first step in reading any PLC data sheet, because the technical data is always organised in this way."
+      "explain": "Whatever the brand or size, every PLC can be divided into these four blocks. In a compact controller they share one housing; in a modular controller each is a separate module on a rail. Recognising the blocks is the first step in reading any PLC data sheet, because the technical data is always organised in this way.",
+      "figure": {
+        "src": "/images/diagrams/plc-four-functional-blocks.svg",
+        "caption": "Power supply, input module, CPU with memory, and output module architecture"
+      }
     },
     {
       "kind": "concept",
@@ -75,7 +79,11 @@ export default {
         "Data bus: carries data from one block to another",
         "Control bus: carries timing and control signals that synchronise the blocks"
       ],
-      "explain": "The bus is what makes separate modules behave as one controller. The CPU places an address on the address bus, the addressed module answers on the data bus, and the control bus keeps the exchange in step. The user never programs the bus directly, but it explains why every module needs a unique address and why a module must be configured before the CPU can use it."
+      "explain": "The bus is what makes separate modules behave as one controller. The CPU places an address on the address bus, the addressed module answers on the data bus, and the control bus keeps the exchange in step. The user never programs the bus directly, but it explains why every module needs a unique address and why a module must be configured before the CPU can use it.",
+      "figure": {
+        "src": "/images/diagrams/plc-internal-bus.svg",
+        "caption": "Internal address, data, and control buses linking the microprocessor, memory, and I/O interfaces"
+      }
     },
     {
       "kind": "concept",
@@ -86,7 +94,11 @@ export default {
         "Electrical noise and wiring faults on the field side are kept away from the CPU",
         "Each channel has an LED that shows its present state"
       ],
-      "explain": "A factory is a harsh electrical environment: long cables, switching contactors and motors all inject disturbances. The isolation barrier lets the signal through as light while blocking the electrical path, so a fault in the field damages at most one channel instead of the processor. It is one of the features that separates a PLC from an ordinary computer."
+      "explain": "A factory is a harsh electrical environment: long cables, switching contactors and motors all inject disturbances. The isolation barrier lets the signal through as light while blocking the electrical path, so a fault in the field damages at most one channel instead of the processor. It is one of the features that separates a PLC from an ordinary computer.",
+      "figure": {
+        "src": "/images/diagrams/optocoupler-galvanic-isolation.svg",
+        "caption": "Optocoupler galvanic isolation barrier separating 24 VDC field wiring from low-voltage CPU logic"
+      }
     },
     {
       "kind": "concept",

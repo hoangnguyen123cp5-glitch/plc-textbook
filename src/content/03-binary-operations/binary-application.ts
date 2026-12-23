@@ -86,7 +86,11 @@ export default {
         "Cascaded TON/TOF timers sequence VFD stands 1 to 4 as the hot strip advances",
         "Fault or E-Stop inputs drive Reset-dominant (SR) latches to halt all VFD drives"
       ],
-      "explain": "Heavy process lines like a steel rolling mill rely on deterministic timer sequencing and fail-safe latching to coordinate furnace discharge, rolling stands, and the coiler. Grouping safety interlocks, drive Set/Reset latches, and delay timers into separate LAD networks keeps the control program auditable."
+      "explain": "Heavy process lines like a steel rolling mill rely on deterministic timer sequencing and fail-safe latching to coordinate furnace discharge, rolling stands, and the coiler. Grouping safety interlocks, drive Set/Reset latches, and delay timers into separate LAD networks keeps the control program auditable.",
+      "figure": {
+        "src": "/images/diagrams/rolling-mill-interlock.svg",
+        "caption": "Furnace soak-time TON permissive, cascaded VFD stand sequencing, and fail-safe SR emergency trip chain"
+      }
     },
     {
       "kind": "diagram",

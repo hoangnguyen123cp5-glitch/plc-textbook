@@ -38,7 +38,11 @@ export default {
         "It resets the CPU hardware clock"
       ],
       "answer": 0,
-      "explain": "In safety-critical design, Reset Dominance ensures that an active STOP/RESET command always overrides a START command if both trigger together."
+      "explain": "In safety-critical design, Reset Dominance ensures that an active STOP/RESET command always overrides a START command if both trigger together.",
+      "figure": {
+        "src": "/images/slides/03-binary-operations/03-bin_carved_009.jpg",
+        "caption": "Bistable latch instruction block in Ladder Diagram"
+      }
     }
   ],
   "narration": {
@@ -87,7 +91,11 @@ export default {
         "RS block (Set-dominant): if R = 1 and S1 = 1 simultaneously, OUT and Q equal 1",
         "SR block (Reset-dominant): if S = 1 and R1 = 1 simultaneously, OUT and Q equal 0"
       ],
-      "explain": "When separate S and R coils are placed in different networks, whichever network executes later in the OB1 scan wins when both inputs are active. Consolidating the latch into an SR or RS flip-flop block makes dominance explicit in a single network and prevents accidental last-rung-wins bugs during maintenance."
+      "explain": "When separate S and R coils are placed in different networks, whichever network executes later in the OB1 scan wins when both inputs are active. Consolidating the latch into an SR or RS flip-flop block makes dominance explicit in a single network and prevents accidental last-rung-wins bugs during maintenance.",
+      "figure": {
+        "src": "/images/diagrams/rs-sr-flipflop-truth.svg",
+        "caption": "Set-dominant (RS, S1) versus Reset-dominant (SR, R1) bistable flip-flop blocks and simultaneous-input behavior"
+      }
     },
     {
       "kind": "diagram",

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
+    </marker>
+    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
+  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
+  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">Protecting Shared Data: DIS_AIRT and EN_AIRT Critical Section</text>
+  <text x="30" y="44" font-size="11.5" fill="#64748b">Preventing a hardware or cyclic interrupt OB from preempting OB1 mid-way through a multi-tag update</text>
+  
+  <rect x="36" y="84" width="728" height="226" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="72" y="116" font-size="12.5" font-weight="700" fill="#0072BD">Cyclic Program OB1 Timeline</text>
+  <rect x="72" y="132" width="136" height="44" rx="4" fill="#dbeafe" stroke="#0072BD"/>
+  <text x="140" y="159" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e40af">Normal OB1 Rungs</text>
+
+  <rect x="218" y="122" width="332" height="64" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+  <text x="384" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="#b45309">CRITICAL SECTION: DIS_AIRT ... EN_AIRT</text>
+  <text x="384" y="168" text-anchor="middle" font-size="11" fill="#78350f">Write Recipe.Speed, Recipe.Length &amp; Recipe.CRC atomically</text>
+
+  <rect x="560" y="132" width="170" height="44" rx="4" fill="#dbeafe" stroke="#0072BD"/>
+  <text x="645" y="159" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e40af">OB1 Resumes</text>
+
+  <line x1="340" y1="248" x2="340" y2="190" stroke="#dc2626" stroke-width="2" marker-end="url(#arrRed)"/>
+  <text x="340" y="268" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626">OB40 Event Arrives Here!</text>
+  <text x="340" y="286" text-anchor="middle" font-size="11" fill="#475569">(Held in queue — NOT lost)</text>
+
+  <path d="M 390 256 L 554 256 L 554 190" fill="none" stroke="#16a34a" stroke-width="2.2" marker-end="url(#arrGreen)"/>
+  <rect x="504" y="218" width="214" height="58" rx="5" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="611" y="242" text-anchor="middle" font-size="11.5" font-weight="700" fill="#15803d">EN_AIRT Releases OB40 Immediately</text>
+  <text x="611" y="261" text-anchor="middle" font-size="10.8" fill="#14532d">OB40 reads 100% consistent struct</text>
+
+  <rect x="36" y="330" width="728" height="82" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="400" y="358" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">Nesting Rule: Every DIS_AIRT call increments a lock counter; match each DIS_AIRT with EN_AIRT</text>
+  <text x="400" y="382" text-anchor="middle" font-size="11.5" fill="#334155">Keep the protected section as short as possible (a few MOVE instructions) to preserve microsecond interrupt latency</text>
+  
+</svg>

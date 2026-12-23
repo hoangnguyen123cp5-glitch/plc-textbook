@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
+    </marker>
+    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
+  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
+  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">Origin of the PLC: From the 1968 GM Specification to Modern IEC Controllers</text>
+  <text x="30" y="44" font-size="11.5" fill="#64748b">Replacing annual automotive relay-panel scrapping with software-programmable Ladder Diagram logic</text>
+  
+  
+  <rect x="32" y="114" width="168" height="118" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
+  <text x="116" y="155.3" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Pre-1968: Relay Cabinets</text>
+  <text x="116" y="169.8" text-anchor="middle" font-size="10.8" fill="#475569">Hundreds of wired relays</text>
+  <text x="116" y="184.3" text-anchor="middle" font-size="10.8" fill="#475569">Model-year change meant</text>
+  <text x="116" y="198.8" text-anchor="middle" font-size="10.8" fill="#475569">scrapping &amp; rewiring panels</text>
+
+  
+  <rect x="224" y="114" width="168" height="118" rx="5" fill="#eff6ff" stroke="#0072BD" stroke-width="1.5"/>
+  <text x="308" y="155.3" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">1968: GM Hydramatic</text>
+  <text x="308" y="169.8" text-anchor="middle" font-size="10.8" fill="#475569">Standard Machine Controller</text>
+  <text x="308" y="184.3" text-anchor="middle" font-size="10.8" fill="#475569">specification: solid-state,</text>
+  <text x="308" y="198.8" text-anchor="middle" font-size="10.8" fill="#475569">shop-floor reprogrammable</text>
+
+  
+  <rect x="416" y="114" width="168" height="118" rx="5" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="500" y="155.3" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">1969: Modicon 084</text>
+  <text x="500" y="169.8" text-anchor="middle" font-size="10.8" fill="#475569">Dick Morley &amp; Bedford Assoc.</text>
+  <text x="500" y="184.3" text-anchor="middle" font-size="10.8" fill="#475569">125-word core memory,</text>
+  <text x="500" y="198.8" text-anchor="middle" font-size="10.8" fill="#475569">rack ruggedized for plant</text>
+
+  
+  <rect x="608" y="114" width="160" height="118" rx="5" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="688" y="155.3" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Modern S7-1200 PLC</text>
+  <text x="688" y="169.8" text-anchor="middle" font-size="10.8" fill="#475569">IEC 61131-3 LAD/FBD/SCL</text>
+  <text x="688" y="184.3" text-anchor="middle" font-size="10.8" fill="#475569">PROFINET, PID, HSC</text>
+  <text x="688" y="198.8" text-anchor="middle" font-size="10.8" fill="#475569">in compact DIN housing</text>
+
+  <line x1="200" y1="173" x2="222" y2="173" stroke="#334155" stroke-width="2" marker-end="url(#arrDark)"/>
+  <line x1="392" y1="173" x2="414" y2="173" stroke="#0072BD" stroke-width="2" marker-end="url(#arr)"/>
+  <line x1="584" y1="173" x2="606" y2="173" stroke="#16a34a" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+  <rect x="44" y="274" width="712" height="128" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="400" y="302" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Why Ladder Diagram (LAD) Survived Over 55 Years</text>
+  <text x="400" y="328" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#0072BD">|----[ Start %I0.0 ]----+----[/ Stop %I0.1 ]----( Motor %Q0.0 )----|</text>
+  <text x="400" y="352" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#0072BD">|----[ Motor %Q0.0 ]----+                                          |</text>
+  <text x="400" y="382" text-anchor="middle" font-size="11.5" fill="#475569">Plant electricians could troubleshoot virtual contacts &amp; coils immediately without learning computer assembly code</text>
+  
+</svg>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
+    </marker>
+    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
+  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
+  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">S7-1200 Analog Module Addressing &amp; Channel Configuration</text>
+  <text x="30" y="44" font-size="11.5" fill="#64748b">Device Configuration &gt; Properties &gt; Analog Inputs: Word addresses, type, range &amp; smoothing</text>
+  
+  <rect x="36" y="80" width="320" height="334" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="196" y="108" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0072BD">Word Address Map (2 Bytes / Ch)</text>
+  
+    <rect x="54" y="126" width="284" height="42" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="66" y="144" font-size="11.5" font-weight="700" fill="#0f172a">On-board AI 0</text>
+    <text x="326" y="144" text-anchor="end" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#0072BD">%IW64</text>
+    <text x="66" y="160" font-size="10.5" fill="#64748b">0 .. 10 V DC (10-bit)</text>
+  
+    <rect x="54" y="180" width="284" height="42" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="66" y="198" font-size="11.5" font-weight="700" fill="#0f172a">On-board AI 1</text>
+    <text x="326" y="198" text-anchor="end" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#0072BD">%IW66</text>
+    <text x="66" y="214" font-size="10.5" fill="#64748b">0 .. 10 V DC (10-bit)</text>
+  
+    <rect x="54" y="234" width="284" height="42" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="66" y="252" font-size="11.5" font-weight="700" fill="#0f172a">Slot 2 SM1231 Ch0</text>
+    <text x="326" y="252" text-anchor="end" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#0072BD">%IW96</text>
+    <text x="66" y="268" font-size="10.5" fill="#64748b">4 .. 20 mA / ±10 V</text>
+  
+    <rect x="54" y="288" width="284" height="42" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="66" y="306" font-size="11.5" font-weight="700" fill="#0f172a">Slot 2 SM1231 Ch1</text>
+    <text x="326" y="306" text-anchor="end" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#0072BD">%IW98</text>
+    <text x="66" y="322" font-size="10.5" fill="#64748b">4 .. 20 mA / ±10 V</text>
+  
+    <rect x="54" y="342" width="284" height="42" rx="4" fill="#ffffff" stroke="#cbd5e1"/>
+    <text x="66" y="360" font-size="11.5" font-weight="700" fill="#0f172a">Slot 2 SM1232 AQ0</text>
+    <text x="326" y="360" text-anchor="end" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#0072BD">%QW96</text>
+    <text x="66" y="376" font-size="10.5" fill="#64748b">0 .. 20 mA / ±10 V</text>
+  
+
+  <rect x="380" y="80" width="384" height="334" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="572" y="108" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e40af">TIA Portal Channel Parameters</text>
+  
+  <rect x="404" y="126" width="336" height="56" rx="5" fill="#ffffff" stroke="#0072BD" stroke-width="1.5"/>
+  <text x="572" y="150.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Measurement Type &amp; Range</text>
+  <text x="572" y="165.3" text-anchor="middle" font-size="10.8" fill="#475569">Voltage (±10V, 0..10V) or Current (4..20mA, 0..20mA)</text>
+
+  
+  <rect x="404" y="196" width="336" height="56" rx="5" fill="#ffffff" stroke="#0072BD" stroke-width="1.5"/>
+  <text x="572" y="220.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Interference Frequency Suppression</text>
+  <text x="572" y="235.3" text-anchor="middle" font-size="10.8" fill="#475569">Set to 50 Hz (Vietnam/EU) or 60 Hz (US) mains</text>
+
+  
+  <rect x="404" y="266" width="336" height="56" rx="5" fill="#ffffff" stroke="#0072BD" stroke-width="1.5"/>
+  <text x="572" y="290.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Smoothing (Digital Averaging)</text>
+  <text x="572" y="305.3" text-anchor="middle" font-size="10.8" fill="#475569">None (1x) · Weak (4x) · Medium (16x) · Strong (32x)</text>
+
+  
+  <rect x="404" y="336" width="336" height="56" rx="5" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="572" y="360.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Diagnostics Checkboxes</text>
+  <text x="572" y="375.3" text-anchor="middle" font-size="10.8" fill="#475569">Wire break (&lt; 3.6 mA on 4–20 mA) &amp; Overflow (&gt; 32511)</text>
+
+  
+</svg>
