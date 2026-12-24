@@ -125,7 +125,7 @@ export default function MigrationDecisionMatrix() {
         </div>
 
         <div style={{ background: '#f0fdf4', border: '1px solid #bbf7d0', borderRadius: '8px', padding: '12px' }}>
-          <div style={{ fontSize: '11px', fontWeight: 700, color: '#166534', textTransform: 'uppercase' }}>Recommended Target Target</div>
+          <div style={{ fontSize: '11px', fontWeight: 700, color: '#166534', textTransform: 'uppercase' }}>Recommended Target</div>
           <div style={{ fontSize: '15px', fontWeight: 800, color: '#15803d', margin: '4px 0' }}>{scenario.targetFamily}</div>
           <div style={{ fontSize: '11.5px', color: '#166534', lineHeight: 1.4 }}>Recommended CPU: <strong>{scenario.targetCpu}</strong></div>
         </div>
@@ -155,7 +155,7 @@ export default function MigrationDecisionMatrix() {
           <strong>Zero-Rewiring Hardware:</strong> {scenario.hardwareWiringSolution}
         </div>
         <div style={{ background: '#fffbeb', borderLeft: '3px solid #f59e0b', padding: '10px 12px', borderRadius: '0 6px 6px 0', fontSize: '12px', color: '#78350f', lineHeight: 1.5 }}>
-          ⏱️ <strong>15-Minute Rollback Plan:</strong> {scenario.rollbackStrategy}
+          <strong>15-Minute Rollback Plan:</strong> {scenario.rollbackStrategy}
         </div>
       </div>
     </div>

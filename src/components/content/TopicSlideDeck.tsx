@@ -18,6 +18,7 @@ import {
   IconX,
 } from '@/components/ui/TechnicalIcons';
 
+import FitToArea from './FitToArea';
 import ProgressMark from './ProgressMark';
 export interface DeckSlide {
   id: string;
@@ -826,7 +827,7 @@ export default function TopicSlideDeck({
           if (activeSlide.kind === 'caseStudy' && topicContent.caseStudy) {
             const cs = topicContent.caseStudy;
             return (
-              <div style={{ display: 'flex', flexDirection: 'column', height: '100%', justifyContent: 'space-between' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', height: narrow ? 'auto' : '100%', justifyContent: 'space-between' }}>
                 <div style={{ borderBottom: '1px solid #cbd5e1', paddingBottom: '8px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '2px' }}>
                     <span style={{ width: 4, height: 16, background: color, borderRadius: 2 }} />
@@ -893,7 +894,7 @@ export default function TopicSlideDeck({
           // Slide 4: Bàn mô phỏng thực nghiệm
           if (activeSlide.kind === 'simulator') {
             return (
-              <div style={{ display: 'flex', flexDirection: 'column', height: '100%', justifyContent: 'space-between' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', height: narrow ? 'auto' : '100%', justifyContent: 'space-between' }}>
                 <div style={{ borderBottom: '1px solid #cbd5e1', paddingBottom: '8px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '2px' }}>
                     <span style={{ width: 4, height: 16, background: color, borderRadius: 2 }} />
@@ -906,10 +907,8 @@ export default function TopicSlideDeck({
                   </h2>
                 </div>
 
-                <div style={{ width: '100%', flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', padding: '10px 0' }}>
-                  <div style={{ width: '100%', maxHeight: '100%' }}>
-                    {simulatorNode}
-                  </div>
+                <div style={{ width: '100%', flex: narrow ? 'none' : 1, minHeight: 0, paddingTop: '14px' }}>
+                  {narrow ? simulatorNode : <FitToArea>{simulatorNode}</FitToArea>}
                 </div>
               </div>
             );
@@ -935,12 +934,15 @@ export default function TopicSlideDeck({
               return qq && quizAnswers[idx] === qq.answer;
             }).length;
 
+            // Text-only questions have the whole slide, so they use larger type and taller options.
+            const roomy = !hasFig && !narrow;
+
             const optionsBlock = (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', justifyContent: 'center' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: roomy ? '18px' : '10px', justifyContent: 'center' }}>
                 <div style={{
                   display: 'grid',
-                  gridTemplateColumns: !hasFig && !narrow ? '1fr 1fr' : '1fr',
-                  gap: '10px',
+                  gridTemplateColumns: roomy ? '1fr 1fr' : '1fr',
+                  gap: roomy ? '18px' : '10px',
                 }}>
                   {q.options.map((opt, oIdx) => {
                     const isSelected = userChoice === oIdx;
@@ -982,38 +984,39 @@ export default function TopicSlideDeck({
                         onClick={() => setQuizAnswers(prev => ({ ...prev, [qIdx]: oIdx }))}
                         style={{
                           textAlign: 'left',
-                          padding: isFullscreen ? '12px 16px' : '10px 14px',
-                          borderRadius: '6px',
+                          padding: roomy ? '18px 24px' : isFullscreen ? '12px 16px' : '10px 14px',
+                          minHeight: roomy ? 'clamp(84px, 15vh, 150px)' : undefined,
+                          borderRadius: roomy ? '8px' : '6px',
                           border: `1.5px solid ${bColor}`,
                           background: bg,
                           color: txtColor,
-                          fontSize: isFullscreen ? '15.5px' : '14px',
+                          fontSize: roomy ? (isFullscreen ? '23px' : '20px') : isFullscreen ? '15.5px' : '14px',
                           lineHeight: 1.4,
                           cursor: 'pointer',
                           display: 'flex',
                           alignItems: 'center',
-                          gap: '10px',
+                          gap: roomy ? '18px' : '10px',
                           transition: 'border-color 0.15s ease, background 0.15s ease',
                         }}
                       >
                         <span style={{
-                          width: 24,
-                          height: 24,
-                          borderRadius: '4px',
+                          width: roomy ? 40 : 24,
+                          height: roomy ? 40 : 24,
+                          borderRadius: roomy ? '6px' : '4px',
                           border: `1px solid ${badgeBorder}`,
                           background: badgeBg,
                           color: badgeColor,
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
-                          fontSize: '11.5px',
+                          fontSize: roomy ? '18px' : '11.5px',
                           fontWeight: 700,
                           flexShrink: 0,
                         }}>
                           {isAnswered && isAns ? (
-                            <IconCheck size={14} strokeWidth={2.5} />
+                            <IconCheck size={roomy ? 22 : 14} strokeWidth={2.5} />
                           ) : isAnswered && isSelected ? (
-                            <IconX size={14} strokeWidth={2.5} />
+                            <IconX size={roomy ? 22 : 14} strokeWidth={2.5} />
                           ) : (
                             String.fromCharCode(65 + oIdx)
                           )}
@@ -1031,7 +1034,7 @@ export default function TopicSlideDeck({
                   <div
                     role="status"
                     style={{
-                      padding: '9px 14px',
+                      padding: roomy ? '16px 20px' : '9px 14px',
                       borderRadius: '6px',
                       background: isCorrect ? '#f0fdf4' : '#fef2f2',
                       border: `1px solid ${isCorrect ? '#86efac' : '#fecaca'}`,
@@ -1043,7 +1046,7 @@ export default function TopicSlideDeck({
                       flexWrap: 'wrap',
                     }}
                   >
-                    <div style={{ flex: 1, minWidth: '210px', fontSize: isFullscreen ? '14.5px' : '13.5px', color: '#1e293b', lineHeight: 1.45 }}>
+                    <div style={{ flex: 1, minWidth: '210px', fontSize: roomy ? '17px' : isFullscreen ? '14.5px' : '13.5px', color: '#1e293b', lineHeight: 1.45 }}>
                       <strong style={{ color: isCorrect ? '#15803d' : '#b91c1c' }}>
                         {isCorrect ? 'Correct — ' : `Incorrect (Answer: ${String.fromCharCode(65 + q.answer)}) — `}
                       </strong>
@@ -1095,7 +1098,7 @@ export default function TopicSlideDeck({
                     </div>
                   </div>
                 ) : (
-                  <div style={{ fontSize: '12px', color: '#64748b' }}>
+                  <div style={{ fontSize: roomy ? '16px' : '12px', color: '#475569', minHeight: roomy ? '64px' : undefined }}>
                     Select an option (A–D) to check your answer immediately.
                   </div>
                 )}
@@ -1162,7 +1165,7 @@ export default function TopicSlideDeck({
                     )}
                   </div>
 
-                  <h2 style={{ fontSize: isFullscreen ? '23px' : narrow ? '17.5px' : '20px', fontWeight: 800, color: '#0f172a', margin: 0, lineHeight: 1.35 }}>
+                  <h2 style={{ fontSize: narrow ? '17.5px' : roomy ? (isFullscreen ? '32px' : '27px') : isFullscreen ? '23px' : '20px', fontWeight: 800, color: '#0f172a', margin: 0, lineHeight: 1.35 }}>
                     {q.q}
                   </h2>
                 </div>
@@ -1221,7 +1224,7 @@ export default function TopicSlideDeck({
                     </div>
                   </div>
                 ) : (
-                  <div style={{ flex: narrow ? 'none' : 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', margin: '14px 0 4px', maxWidth: '960px', width: '100%', alignSelf: 'center' }}>
+                  <div style={{ flex: narrow ? 'none' : 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', margin: '18px 0 4px', width: '100%' }}>
                     {optionsBlock}
                   </div>
                 )}
@@ -1528,7 +1531,7 @@ export default function TopicSlideDeck({
           // Slide 0: Overview & CLO
           if (currentSlide === 0) {
             return (
-              <div style={{ display: 'flex', flexDirection: 'column', height: '100%', justifyContent: 'space-between' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', height: narrow ? 'auto' : '100%', justifyContent: 'space-between' }}>
                 <div style={{ borderBottom: '1px solid #cbd5e1', paddingBottom: '8px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '2px' }}>
                     <span style={{ width: 4, height: 16, background: color, borderRadius: 2 }} />

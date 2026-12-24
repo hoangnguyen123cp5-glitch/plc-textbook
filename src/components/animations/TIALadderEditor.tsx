@@ -875,7 +875,7 @@ export default function TIALadderEditor() {
   );
 
   return (
-    <div style={{ border: '1px solid #8b99a8', fontFamily: UI, fontSize: 12.5, color: INK, background: '#f0f3f6', userSelect: 'none' }}>
+    <div data-fit="off" style={{ border: '1px solid #8b99a8', fontFamily: UI, fontSize: 12.5, color: INK, background: '#f0f3f6', userSelect: 'none' }}>
       <style>{`
         .tia-tree-aside {
           width: 210px;

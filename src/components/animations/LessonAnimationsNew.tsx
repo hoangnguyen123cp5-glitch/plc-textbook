@@ -242,7 +242,7 @@ export function PWMVisualizer() {
 
       {/* Waveform */}
       <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '16px', marginBottom: '16px', overflowX: 'auto' }}>
-        <svg width="100%" height="80" viewBox="0 0 400 80" style={{ display: 'block' }}>
+        <svg viewBox="0 0 400 80" style={{ display: 'block', width: '100%', maxWidth: '900px', height: 'auto', margin: '0 auto' }}>
           {/* Grid lines */}
           {[0, 1, 2, 3].map(i => (
             <line key={i} x1={i * 100} y1={0} x2={i * 100} y2={80} stroke="#e2e8f0" strokeWidth="1" />
@@ -268,8 +268,8 @@ export function PWMVisualizer() {
           })}
 
           {/* Labels */}
-          <text x={10} y={25} fill="#dc2626" fontSize="10" fontWeight="bold">HIGH ({duty}%)</text>
-          <text x={10} y={65} fill="#64748b" fontSize="10" fontWeight="bold">LOW ({100 - duty}%)</text>
+          {duty >= 45 && <text x={duty / 2} y={23} textAnchor="middle" fill="#ffffff" fontSize="8" fontWeight="bold">HIGH {duty}%</text>}
+          {duty <= 55 && <text x={duty + (100 - duty) / 2} y={63} textAnchor="middle" fill="#334155" fontSize="8" fontWeight="bold">LOW {100 - duty}%</text>}
         </svg>
       </div>
 
@@ -341,7 +341,7 @@ export function PIDVisualizer() {
 
       {/* Response curve */}
       <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '10px', padding: '12px', marginBottom: '12px' }}>
-        <svg width="100%" height="120" viewBox="0 0 360 120" style={{ display: 'block' }}>
+        <svg viewBox="0 0 360 120" style={{ display: 'block', width: '100%', maxWidth: '840px', height: 'auto', margin: '0 auto' }}>
           {/* SP line */}
           <line x1={0} y1={120 - sp} x2={360} y2={120 - sp} stroke="#94a3b8" strokeWidth="1.5" strokeDasharray="4 4" />
           <text x={310} y={120 - sp - 4} fill="#64748b" fontSize="10" fontWeight="bold">SP={sp}</text>
@@ -410,8 +410,8 @@ export function ProfinetDemo() {
   }, [running]);
 
   const devices = [
-    { id: 0, label: 'SCADA PC', icon: 'PC', color: '#8b5cf6', x: 50, y: 10 },
-    { id: 1, label: 'PLC S7-1200', icon: 'PLC', color: '#1a3a6b', x: 50, y: 45 },
+    { id: 0, label: 'SCADA PC', icon: 'PC', color: '#8b5cf6', x: 50, y: 16 },
+    { id: 1, label: 'PLC S7-1200', icon: 'PLC', color: '#1a3a6b', x: 50, y: 52 },
     { id: 2, label: 'HMI KTP700', icon: 'HMI', color: '#f59e0b', x: 10, y: 80 },
     { id: 3, label: 'ET200SP I/O', icon: 'I/O', color: '#16a34a', x: 90, y: 80 },
   ];
@@ -429,19 +429,19 @@ export function ProfinetDemo() {
       </div>
 
       {/* Network diagram */}
-      <div style={{ position: 'relative', height: '180px', background: '#fff', borderRadius: '10px', border: '1px solid #e5e5e5', marginBottom: '12px', overflow: 'hidden' }}>
+      <div style={{ position: 'relative', height: '240px', background: '#fff', borderRadius: '10px', border: '1px solid #e5e5e5', marginBottom: '12px', overflow: 'hidden' }}>
         <svg style={{ position: 'absolute', inset: 0 }} width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
           {/* Connections */}
           {[[devices[0], devices[1]], [devices[1], devices[2]], [devices[1], devices[3]]].map(([a, b], i) => (
             <line key={i} x1={a.x} y1={a.y + 8} x2={b.x} y2={b.y + 8}
-              stroke={running ? '#3b82f6' : '#e5e5e5'} strokeWidth="0.8"
-              strokeDasharray={running ? '2 1' : 'none'} />
+              stroke={running ? '#3b82f6' : '#e5e5e5'} strokeWidth="2" vectorEffect="non-scaling-stroke"
+              strokeDasharray={running ? '8 5' : 'none'} />
           ))}
         </svg>
         {devices.map(d => (
           <div key={d.id} onClick={() => setActive(active === d.id ? null : d.id)}
             style={{ position: 'absolute', left: `${d.x}%`, top: `${d.y}%`, transform: 'translate(-50%,-50%)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '3px', cursor: 'pointer' }}>
-            <div style={{ width: 44, height: 44, borderRadius: '12px', background: active === d.id ? d.color : `${d.color}22`, border: `2px solid ${d.color}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', fontWeight: 800, color: active === d.id ? '#fff' : d.color, boxShadow: running ? `0 0 8px ${d.color}55` : 'none', transition: 'all 0.3s' }}>
+            <div style={{ width: 44, height: 44, borderRadius: '12px', background: active === d.id ? d.color : `linear-gradient(${d.color}22, ${d.color}22), #fff`, border: `2px solid ${d.color}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '11px', fontWeight: 800, color: active === d.id ? '#fff' : d.color, boxShadow: running ? `0 0 8px ${d.color}55` : 'none', transition: 'all 0.3s' }}>
               {d.icon}
             </div>
             <span style={{ fontSize: '9px', fontWeight: 700, color: d.color, whiteSpace: 'nowrap', background: '#fff', padding: '1px 4px', borderRadius: '4px' }}>{d.label}</span>

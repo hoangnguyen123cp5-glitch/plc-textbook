@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import ControlLoopSimulator from './ControlLoopSimulator';
 
 interface Props {
   slug: string;
@@ -12,7 +13,7 @@ export default function LessonSectionAnimation({ slug, sectionIndex, sectionTitl
   if (slug === '01-programmable-control') {
     // Section 1.1: 5 Core Elements of Control System
     if (sectionIndex === 0 || sectionTitle.includes('1.1')) {
-      return <Section1_1FiveElementsAnimation />;
+      return <ControlLoopSimulator />;
     }
     // Section 1.2: Open-Loop vs Closed-Loop
     if (sectionIndex === 1 || sectionTitle.includes('1.2')) {
@@ -29,274 +30,6 @@ export default function LessonSectionAnimation({ slug, sectionIndex, sectionTitl
   }
 
   return null;
-}
-
-/* ═════════════════════════════════════════════════════════════════════════
-   SECTION 1.1: 5 CORE FUNCTIONAL ELEMENTS OF CONTROL SYSTEMS
-   MATLAB / Simulink Technical Specification Model
-═════════════════════════════════════════════════════════════════════════ */
-function Section1_1FiveElementsAnimation() {
-  const [activeId, setActiveId] = useState<number>(2); // Default to Controller
-
-  const elements = [
-    {
-      id: 0,
-      code: '01',
-      title: 'Setpoint (SP)',
-      sub: 'Reference Target',
-      desc: 'The desired target reference value for the physical process variable (e.g., temperature, pressure, flow rate, or positioning coordinate).',
-      signal: 'Analog / Digital SP Value',
-      hardware: 'Siemens KTP700 Basic HMI / SCADA Tag Database',
-      color: '#0072BD', // MATLAB Blue
-    },
-    {
-      id: 1,
-      code: '02',
-      title: 'Comparator',
-      sub: 'Summing Junction (Σ)',
-      desc: 'Calculates the real-time instantaneous control error between target setpoint and physical feedback: e(t) = SP(t) − PV(t).',
-      signal: 'Error Vector e(t) = SP - PV',
-      hardware: 'CPU Arithmetic Logic Unit (REAL 32-bit Floating-Point)',
-      color: '#D95319', // MATLAB Orange
-    },
-    {
-      id: 2,
-      code: '03',
-      title: 'Controller',
-      sub: 'PLC CPU (OB1 / OB30)',
-      desc: 'The computational core executing control algorithms (PID_Compact, Ladder logic interlocks) to compute the corrective output u(t).',
-      signal: 'Control Output u(t) (0.0..100.0%)',
-      hardware: 'Siemens SIMATIC S7-1200 CPU 1214C DC/DC/DC',
-      color: '#77AC30', // MATLAB Green
-    },
-    {
-      id: 3,
-      code: '04',
-      title: 'Actuator',
-      sub: 'Final Control Element',
-      desc: 'Transduces low-power digital/analog control signals from the PLC into high-power kinetic, thermal, or pneumatic action upon the plant.',
-      signal: 'Power Drive / 4–20 mA Current Loop',
-      hardware: 'SINAMICS V20 VFD / Eurotherm SCR / Proportional Valve',
-      color: '#7E2F8E', // MATLAB Purple
-    },
-    {
-      id: 4,
-      code: '05',
-      title: 'Feedback Sensor',
-      sub: 'Transducer / Measurement',
-      desc: 'Continuously measures the actual physical process variable (PV) and converts it to a standardized electrical signal to close the loop.',
-      signal: 'Raw Process Image (0..27648 WORD)',
-      hardware: 'PT100 RTD with 4–20 mA Transmitter / Optical Encoder',
-      color: '#EDB120', // MATLAB Yellow
-    },
-  ];
-
-  const current = elements[activeId];
-
-  const handleNextStep = () => {
-    setActiveId((prev) => (prev + 1) % elements.length);
-  };
-
-  const handleReset = () => {
-    setActiveId(0);
-  };
-
-  return (
-    <div style={{
-      background: '#ffffff',
-      border: '1px solid #cbd5e1',
-      borderRadius: '4px',
-      padding: '16px 20px',
-      fontFamily: 'system-ui, -apple-system, sans-serif',
-    }}>
-      {/* Top Header Bar */}
-      <div style={{
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        borderBottom: '1px solid #e2e8f0',
-        paddingBottom: '10px',
-        marginBottom: '12px',
-        flexWrap: 'wrap',
-        gap: '8px',
-      }}>
-        <div>
-          <span style={{ fontSize: '10px', fontWeight: 700, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.04em' }}>
-            SIMULINK ARCHITECTURAL MODEL · IEC 61131-2
-          </span>
-          <h4 style={{ margin: 0, fontSize: '13.5px', fontWeight: 700, color: '#0f172a' }}>
-            5 Core Functional Elements of an Automated Control Loop
-          </h4>
-        </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-          <button
-            onClick={handleReset}
-            style={{
-              padding: '4px 10px',
-              borderRadius: '4px',
-              border: '1px solid #cbd5e1',
-              background: '#f8fafc',
-              color: '#334155',
-              fontSize: '11px',
-              fontWeight: 600,
-              cursor: 'pointer',
-            }}
-          >
-            Reset diagram
-          </button>
-          <button
-            onClick={handleNextStep}
-            style={{
-              padding: '4px 12px',
-              borderRadius: '4px',
-              border: '1px solid #0072BD',
-              background: '#0072BD',
-              color: '#ffffff',
-              fontSize: '11px',
-              fontWeight: 600,
-              cursor: 'pointer',
-            }}
-          >
-            Next step ({current.code}/05)
-          </button>
-        </div>
-      </div>
-
-      {/* SVG Signal Flow Schematic: Orthogonal lines, no crossing, MATLAB standard */}
-      <div style={{ background: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '4px', padding: '10px', marginBottom: '12px' }}>
-        <svg width="100%" height="90" viewBox="0 0 760 90" style={{ display: 'block' }}>
-          <defs>
-            <marker id="arrow-matlab" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
-              <path d="M0,0 L6,3 L0,6 Z" fill="#475569" />
-            </marker>
-            <marker id="arrow-active" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
-              <path d="M0,0 L6,3 L0,6 Z" fill="#0072BD" />
-            </marker>
-          </defs>
-
-          {/* Forward Paths */}
-          <line x1="125" y1="35" x2="165" y2="35" stroke="#475569" strokeWidth="1.5" markerEnd="url(#arrow-matlab)" />
-          <line x1="265" y1="35" x2="305" y2="35" stroke="#475569" strokeWidth="1.5" markerEnd="url(#arrow-matlab)" />
-          <line x1="425" y1="35" x2="465" y2="35" stroke="#475569" strokeWidth="1.5" markerEnd="url(#arrow-matlab)" />
-          <line x1="585" y1="35" x2="635" y2="35" stroke="#475569" strokeWidth="1.5" markerEnd="url(#arrow-matlab)" />
-
-          {/* Plant Box on right */}
-          <rect x="635" y="15" width="115" height="40" rx="3" fill="#ffffff" stroke="#94a3b8" strokeWidth="1.5" />
-          <text x="692" y="32" fill="#0f172a" fontSize="10" fontWeight="bold" textAnchor="middle">Physical Plant</text>
-          <text x="692" y="46" fill="#64748b" fontSize="8.5" textAnchor="middle">Process Dynamics</text>
-
-          {/* Feedback Orthogonal Loop */}
-          <path d="M 692,55 L 692,75 L 425,75" fill="none" stroke="#475569" strokeWidth="1.5" />
-          <line x1="305" y1="75" x2="215" y2="75" stroke="#475569" strokeWidth="1.5" />
-          <path d="M 215,75 L 215,55" fill="none" stroke="#475569" strokeWidth="1.5" markerEnd="url(#arrow-matlab)" />
-
-          {/* 5 Functional Elements as Clickable Blocks */}
-          {[
-            { id: 0, x: 10, y: 15, w: 115, h: 40, label: '01. Setpoint (SP)', sub: 'Reference Target' },
-            { id: 1, x: 165, y: 15, w: 100, h: 40, label: '02. Comparator', sub: 'Summing Junction' },
-            { id: 2, x: 305, y: 15, w: 120, h: 40, label: '03. Controller', sub: 'PLC CPU (OB1)' },
-            { id: 3, x: 465, y: 15, w: 120, h: 40, label: '04. Actuator', sub: 'Final Element' },
-            { id: 4, x: 305, y: 58, w: 120, h: 32, label: '05. Sensor (PV)', sub: 'Feedback Transducer' },
-          ].map((b) => {
-            const isAct = activeId === b.id;
-            return (
-              <g key={b.id} onClick={() => setActiveId(b.id)} style={{ cursor: 'pointer' }}>
-                <rect
-                  x={b.x}
-                  y={b.y}
-                  width={b.w}
-                  height={b.h}
-                  rx="3"
-                  fill={isAct ? '#eff6ff' : '#ffffff'}
-                  stroke={isAct ? '#0072BD' : '#cbd5e1'}
-                  strokeWidth={isAct ? 2 : 1}
-                />
-                <text
-                  x={b.x + b.w / 2}
-                  y={b.y + (b.h === 32 ? 14 : 17)}
-                  fill={isAct ? '#0072BD' : '#0f172a'}
-                  fontSize="10"
-                  fontWeight={isAct ? 'bold' : '600'}
-                  textAnchor="middle"
-                >
-                  {b.label}
-                </text>
-                <text
-                  x={b.x + b.w / 2}
-                  y={b.y + (b.h === 32 ? 26 : 31)}
-                  fill={isAct ? '#1e40af' : '#64748b'}
-                  fontSize="8.5"
-                  textAnchor="middle"
-                >
-                  {b.sub}
-                </text>
-              </g>
-            );
-          })}
-        </svg>
-      </div>
-
-      {/* Parameter | Value | Hardware Implementation Table (MATLAB Structure) */}
-      <div style={{
-        background: '#ffffff',
-        border: '1px solid #cbd5e1',
-        borderRadius: '4px',
-        overflow: 'hidden',
-      }}>
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: '1.2fr 1.5fr 2fr',
-          background: '#f1f5f9',
-          borderBottom: '1px solid #cbd5e1',
-          padding: '6px 12px',
-          fontSize: '10.5px',
-          fontWeight: 700,
-          color: '#334155',
-          textTransform: 'uppercase',
-          letterSpacing: '0.04em',
-        }}>
-          <span>Parameter / Function Block</span>
-          <span>I/O Signal Characteristics</span>
-          <span>Industrial Devices Used</span>
-        </div>
-
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: '1.2fr 1.5fr 2fr',
-          padding: '10px 12px',
-          fontSize: '11.5px',
-          color: '#0f172a',
-          alignItems: 'center',
-          background: '#ffffff',
-        }}>
-          <div>
-            <span style={{ fontFamily: 'Consolas, monospace', fontWeight: 700, color: '#0072BD', marginRight: '6px' }}>
-              [{current.code}]
-            </span>
-            <strong>{current.title}</strong>
-            <div style={{ fontSize: '10.5px', color: '#64748b' }}>{current.sub}</div>
-          </div>
-          <div style={{ fontFamily: 'Consolas, monospace', color: '#334155', fontSize: '11px' }}>
-            {current.signal}
-          </div>
-          <div style={{ color: '#1e293b', fontSize: '11px', lineHeight: 1.4 }}>
-            {current.hardware}
-          </div>
-        </div>
-
-        <div style={{
-          borderTop: '1px solid #e2e8f0',
-          padding: '8px 12px',
-          background: '#f8fafc',
-          fontSize: '11.5px',
-          color: '#475569',
-          lineHeight: 1.5,
-        }}>
-          <strong>Control principle:</strong> {current.desc}
-        </div>
-      </div>
-    </div>
-  );
 }
 
 /* ═════════════════════════════════════════════════════════════════════════
@@ -406,7 +139,7 @@ function StreetLightScenario() {
             textAlign: 'center',
           }}
         >
-          ⏱️ Open-Loop Mode (Fixed Timer Schedule 18:00–06:00)
+          Open-Loop Mode (Fixed Timer Schedule 18:00–06:00)
         </button>
         <button
           onClick={() => setIsClosedLoop(true)}
@@ -480,7 +213,8 @@ function StreetLightScenario() {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              fontSize: '26px',
+              fontSize: '15px',
+              fontWeight: 700,
               background: lampState ? '#fef08a' : '#f1f5f9',
               border: lampState ? '2px solid #eab308' : '1px solid #cbd5e1',
               boxShadow: lampState ? '0 0 24px rgba(234,179,8,0.5)' : 'none',
@@ -1000,10 +734,10 @@ function Section1_8ScanCycleMiniAnimation() {
           padding: '12px 16px',
         }}>
           <div style={{ fontSize: '10.5px', fontWeight: 800, color: '#b45309', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '6px' }}>
-            ⏱️ Deterministic Real-Time Guarantee
+            Deterministic Real-Time Guarantee
           </div>
           <p style={{ margin: 0, fontSize: '12px', color: '#78350f', lineHeight: 1.6 }}>
-            Scan time $T_{'{scan}'}$ typically ranges from <strong>1 to 10 ms</strong>. Program logic evaluates static PII snapshots, completely immune to mechanical contact bounce during execution.
+            Scan time typically ranges from <strong>1 to 10 ms</strong>. Program logic evaluates static PII snapshots, completely immune to mechanical contact bounce during execution.
           </p>
         </div>
       </div>
