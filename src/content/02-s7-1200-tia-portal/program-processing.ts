@@ -23,7 +23,7 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/02-s7-1200-tia-portal/PLC___Slide__004.png",
+      "src": "/images/slides/02-s7-1200-tia-portal/tia-device-view-ip-address.png",
       "caption": "TIA Portal Device View showing CPU 1214C DC/DC/DC hardware configuration, project tree, and PROFINET IP settings"
     }
   ],
@@ -92,7 +92,7 @@ export default {
       ],
       "explain": "Processing a PLC application begins with how TIA Portal organizes an automation project. From a single project file, you configure the hardware rack, set I/O address ranges in the Device View, and structure your runtime program into Organization Block 1 (OB1), stateless Functions (FC), and stateful Function Blocks (FB) backed by Data Blocks.",
       "figure": {
-        "src": "/images/slides/02-s7-1200-tia-portal/PLC___Slide__004.png",
+        "src": "/images/slides/02-s7-1200-tia-portal/tia-device-view-ip-address.png",
         "caption": "TIA Portal Device View showing CPU 1214C DC/DC/DC hardware configuration, project tree, and PROFINET IP settings"
       }
     },

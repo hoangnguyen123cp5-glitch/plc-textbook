@@ -106,7 +106,7 @@ export default {
       ],
       "explain": "These functions act on the device itself, not on the project. Assigning the IP address is the first step with a new CPU, because without a matching address no download is possible. The factory reset is the last resort for a CPU in an unknown state. It erases the program and the address, so make sure that the project is available before it is used.",
       "figure": {
-        "src": "/images/slides/12-fault-diagnostics/PLC___Slide__005.png",
+        "src": "/images/diagrams/tia-assign-ip-address.svg",
         "caption": "Assign IP address dialog with the MAC address, IP address and subnet mask of the CPU"
       }
     },
@@ -121,7 +121,7 @@ export default {
       ],
       "explain": "A SIMATIC memory card is not an ordinary storage card: formatting it with the tools of the computer makes it unusable for the CPU. As a program card it carries a tested program to a machine without a programming device, which is convenient for series machines and for service. Remember that a factory reset requires the card to be removed first.",
       "figure": {
-        "src": "/images/slides/12-fault-diagnostics/PLC___Slide__016.png",
+        "src": "/images/diagrams/simatic-memory-card.svg",
         "caption": "SIMATIC memory card, 12 MB, order number 6ES7954-8LE01-0AA0"
       }
     },

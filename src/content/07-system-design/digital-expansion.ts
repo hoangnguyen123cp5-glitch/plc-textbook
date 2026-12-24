@@ -74,8 +74,8 @@ export default {
       ],
       "explain": "Modules that look alike can differ in the number of channels, the output technology and the current rating. The order number is the only unambiguous name, so it belongs in the equipment list and has to be checked against the label when the part arrives. The data sheet behind that number states what each channel can switch.",
       "figure": {
-        "src": "/images/slides/07-system-design/PLC__Slide_7_012.png",
-        "caption": "Data sheet of the SM 1223 module 6ES7223-1BH32-0XB0 opened in a document viewer"
+        "src": "/images/diagrams/sm-1223-key-data.svg",
+        "caption": "SM 1223 module, order number 6ES7 223-1BH32-0XB0, with its key data"
       }
     },
     {

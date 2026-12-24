@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 310" width="800" height="310" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker><marker id="b" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#00578a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#b3261e"/></marker></defs>
+  <rect width="800" height="310" fill="#fff"/>
+  <rect x="140" y="20" width="520" height="270" rx="0" fill="#eceef1" stroke="#8c97a8" stroke-width="1.4"/>
+  <rect x="140" y="20" width="520" height="44" rx="0" fill="#c6ccd3" stroke="#8c97a8" stroke-width="1.4"/>
+  <path d="M156 36h16l-8 11z" fill="#333" stroke="none" stroke-width="0"/>
+  <text x="184" y="49" font-size="19" fill="#111111" font-weight="700">CPU operator panel</text>
+  <text x="164" y="100" font-size="18" fill="#111111">PLC_1 [CPU 1214C DC/DC/DC]</text>
+  <rect x="166" y="134" width="20" height="20" rx="0" fill="#2fc45a" stroke="#555" stroke-width="1.2"/>
+  <text x="204" y="151" font-size="18" fill="#111111">RUN / STOP</text>
+  <rect x="400" y="128" width="220" height="34" rx="2" fill="#dfe4ea" stroke="#7d8896" stroke-width="1.2"/>
+  <text x="510" y="151" font-size="17" fill="#111111" text-anchor="middle">RUN</text>
+  <rect x="166" y="184" width="20" height="20" rx="0" fill="#d9dde1" stroke="#555" stroke-width="1.2"/>
+  <text x="204" y="201" font-size="18" fill="#111111">ERROR</text>
+  <rect x="400" y="178" width="220" height="34" rx="2" fill="#dfe4ea" stroke="#7d8896" stroke-width="1.2"/>
+  <text x="510" y="201" font-size="17" fill="#111111" text-anchor="middle">STOP</text>
+  <rect x="166" y="234" width="20" height="20" rx="0" fill="#d9dde1" stroke="#555" stroke-width="1.2"/>
+  <text x="204" y="251" font-size="18" fill="#111111">MAINT</text>
+  <rect x="400" y="228" width="220" height="34" rx="2" fill="#dfe4ea" stroke="#7d8896" stroke-width="1.2"/>
+  <text x="510" y="251" font-size="17" fill="#111111" text-anchor="middle">MRES</text>
+</svg>

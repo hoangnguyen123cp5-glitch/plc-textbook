@@ -24,7 +24,7 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/07-system-design/PLC__Slide_7_018.png",
+      "src": "/images/diagrams/flowchart-symbols.svg",
       "caption": "Flowchart symbols: input, process, output, decision, flow line, call, begin/end, connector"
     }
   ],
@@ -75,7 +75,7 @@ export default {
       ],
       "explain": "A written requirement is easily read in two ways; a flowchart is not. Drawing it forces every question to be answered: what happens if Stop is pressed here, where does the sequence go after a fault? Because it uses no PLC terms, the chart can be checked by the person who knows the machine, even if that person has never written a program.",
       "figure": {
-        "src": "/images/slides/07-system-design/PLC__Slide_7_018.png",
+        "src": "/images/diagrams/flowchart-symbols.svg",
         "caption": "Flowchart symbols: input, process, output, decision, flow line, call, begin/end, connector"
       }
     },

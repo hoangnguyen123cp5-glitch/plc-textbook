@@ -24,8 +24,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/04-numeric-operations/04-num_carved_029.png",
-      "caption": "Table of the DTL elements with size and valid range (labels in Vietnamese)"
+      "src": "/images/diagrams/dtl-structure.svg",
+      "caption": "Elements of the DTL data type with data type, size and valid range"
     }
   ],
   "quiz": [
@@ -67,8 +67,8 @@ export default {
       "kind": "diagram",
       "title": "Structure of the DTL Data Type",
       "figure": {
-        "src": "/images/slides/04-numeric-operations/04-num_carved_029.png",
-        "caption": "Table of the DTL elements with size and valid range (labels in Vietnamese)"
+        "src": "/images/diagrams/dtl-structure.svg",
+        "caption": "Elements of the DTL data type with data type, size and valid range"
       },
       "explain": "Read the table by rows: element, data type and size, valid range. The rows are, in order, year, month, day, weekday, hour, minute, second and nanosecond. Note that only the year and the nanosecond are wider than 8 bits."
     },

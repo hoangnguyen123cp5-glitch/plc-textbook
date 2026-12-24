@@ -107,7 +107,7 @@ export default {
       ],
       "explain": "The instruction itself only starts and stops the generator. The duty cycle is set by moving a number to the output word of the pulse generator, so a closed-loop controller can adjust it in every scan. This separation is convenient: ENABLE acts as the release, and the output word acts as the manipulated variable.",
       "figure": {
-        "src": "/images/slides/09-high-speed-counting/PL___Slide_4_025.jpeg",
+        "src": "/images/diagrams/block-ctrl-pwm.svg",
         "caption": "CTRL_PWM box with the hardware identifier at PWM, an enable bit at ENABLE and a status word"
       }
     },

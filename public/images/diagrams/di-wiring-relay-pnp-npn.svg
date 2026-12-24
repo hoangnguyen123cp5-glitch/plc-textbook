@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 332" width="800" height="332" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker><marker id="b" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#00578a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#b3261e"/></marker></defs>
+  <rect width="800" height="332" fill="#fff"/>
+  <defs><linearGradient id="s1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b9caa"/><stop offset="1" stop-color="#657685"/></linearGradient><linearGradient id="s2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3b3c0"/><stop offset=".45" stop-color="#7b8c9a"/><stop offset="1" stop-color="#4f5e6b"/></linearGradient><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfcfd"/><stop offset="1" stop-color="#cfd5da"/></linearGradient><linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d666f"/><stop offset="1" stop-color="#343b42"/></linearGradient><linearGradient id="gm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4e8eb"/><stop offset="1" stop-color="#9aa4ad"/></linearGradient><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c6f93"/><stop offset="1" stop-color="#123f58"/></linearGradient><linearGradient id="gt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f93a8"/><stop offset="1" stop-color="#3f6076"/></linearGradient><linearGradient id="gy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4d06a"/><stop offset="1" stop-color="#d79a1c"/></linearGradient><linearGradient id="gh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b959d"/><stop offset=".3" stop-color="#f4f6f7"/><stop offset="1" stop-color="#7d878f"/></linearGradient><linearGradient id="gv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8b959d"/><stop offset=".35" stop-color="#f4f6f7"/><stop offset="1" stop-color="#7d878f"/></linearGradient><radialGradient id="gr" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#fafbfc"/><stop offset=".55" stop-color="#b9c1c8"/><stop offset="1" stop-color="#76818a"/></radialGradient></defs>
+  <text x="110" y="24" font-size="16" fill="#111111" text-anchor="middle" font-weight="700">a) relay output</text>
+  <rect x="165" y="62" width="46" height="160" rx="2" fill="url(#s1)" stroke="#2c353d" stroke-width="1.4"/>
+  <text x="188" y="52" font-size="14" fill="#111111" text-anchor="middle" font-weight="700">inputs</text>
+  <circle cx="178" cy="85" r="7" fill="#dfe4e8" stroke="#222" stroke-width="1.2"/>
+  <path d="M173.5 89.5L182.5 80.5" fill="none" stroke="#222" stroke-width="1.6"/>
+  <text x="217" y="90" font-size="14" fill="#111111" font-weight="700">I0.0</text>
+  <circle cx="178" cy="123" r="7" fill="#dfe4e8" stroke="#222" stroke-width="1.2"/>
+  <path d="M173.5 127.5L182.5 118.5" fill="none" stroke="#222" stroke-width="1.6"/>
+  <text x="217" y="128" font-size="14" fill="#111111" font-weight="700">I0.1</text>
+  <circle cx="178" cy="161" r="7" fill="#dfe4e8" stroke="#222" stroke-width="1.2"/>
+  <path d="M173.5 165.5L182.5 156.5" fill="none" stroke="#222" stroke-width="1.6"/>
+  <text x="217" y="166" font-size="14" fill="#111111" font-weight="700">I0.2</text>
+  <circle cx="178" cy="199" r="7" fill="#dfe4e8" stroke="#222" stroke-width="1.2"/>
+  <path d="M173.5 203.5L182.5 194.5" fill="none" stroke="#222" stroke-width="1.6"/>
+  <text x="217" y="204" font-size="14" fill="#111111" font-weight="700">1M</text>
+  <path d="M36 270V85H178" fill="none" stroke="#c8372d" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M36 123H178" fill="none" stroke="#c8372d" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="95" y="82" width="30" height="6" fill="#fff"/>
+  <path d="M95 85L123 71M95 85h1M125 85h-1M110 77V61M102 61H118" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <rect x="95" y="120" width="30" height="6" fill="#fff"/>
+  <path d="M95 123L123 109M125 123h-1" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <rect x="62" y="147" width="76" height="72" rx="3" fill="#fff" stroke="#111111" stroke-width="1.5"/>
+  <text x="100" y="191" font-size="13" fill="#111111" text-anchor="middle">sensor</text>
+  <rect x="85" y="158" width="30" height="6" fill="#fff"/>
+  <path d="M85 161L113 147M115 161h-1" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <path d="M138 161H178" fill="none" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M36 161H85" fill="none" stroke="#c8372d" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M62 161H85M115 161H138" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <path d="M76 219V270" fill="none" stroke="#c8372d" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M124 219V270" fill="none" stroke="#00578a" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M178 199H152V270" fill="none" stroke="#00578a" stroke-width="2" stroke-linejoin="round"/>
+  <text x="36" y="290" font-size="14" fill="#c8372d" text-anchor="middle" font-weight="700">+24 V</text>
+  <text x="82" y="290" font-size="14" fill="#c8372d" text-anchor="middle" font-weight="700">+24</text>
+  <text x="122" y="290" font-size="14" fill="#00578a" text-anchor="middle" font-weight="700">0 V</text>
+  <text x="162" y="290" font-size="14" fill="#00578a" text-anchor="middle" font-weight="700">0 V</text>
+  <text x="118" y="316" font-size="14" fill="#111111" text-anchor="middle">1M on 0 V: sinking input</text>
+  <text x="378" y="24" font-size="16" fill="#111111" text-anchor="middle" font-weight="700">b) PNP sensor</text>
+  <rect x="433" y="62" width="46" height="160" rx="2" fill="url(#s1)" stroke="#2c353d" stroke-width="1.4"/>
+  <text x="456" y="52" font-size="14" fill="#111111" text-anchor="middle" font-weight="700">inputs</text>
+  <circle cx="446" cy="85" r="7" fill="#dfe4e8" stroke="#222" stroke-width="1.2"/>
+  <path d="M441.5 89.5L450.5 80.5" fill="none" stroke="#222" stroke-width="1.6"/>
+  <text x="485" y="90" font-size="14" fill="#111111" font-weight="700">I0.0</text>
+  <circle cx="446" cy="123" r="7" fill="#dfe4e8" stroke="#222" stroke-width="1.2"/>
+  <path d="M441.5 127.5L450.5 118.5" fill="none" stroke="#222" stroke-width="1.6"/>
+  <text x="485" y="128" font-size="14" fill="#111111" font-weight="700">I0.1</text>
+  <circle cx="446" cy="161" r="7" fill="#dfe4e8" stroke="#222" stroke-width="1.2"/>
+  <path d="M441.5 165.5L450.5 156.5" fill="none" stroke="#222" stroke-width="1.6"/>
+  <text x="485" y="166" font-size="14" fill="#111111" font-weight="700">I0.2</text>
+  <circle cx="446" cy="199" r="7" fill="#dfe4e8" stroke="#222" stroke-width="1.2"/>
+  <path d="M441.5 203.5L450.5 194.5" fill="none" stroke="#222" stroke-width="1.6"/>
+  <text x="485" y="204" font-size="14" fill="#111111" font-weight="700">1M</text>
+  <path d="M304 270V85H446" fill="none" stroke="#c8372d" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M304 123H446" fill="none" stroke="#c8372d" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="363" y="82" width="30" height="6" fill="#fff"/>
+  <path d="M363 85L391 71M363 85h1M393 85h-1M378 77V61M370 61H386" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <rect x="363" y="120" width="30" height="6" fill="#fff"/>
+  <path d="M363 123L391 109M393 123h-1" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <rect x="330" y="147" width="76" height="72" rx="3" fill="#fff" stroke="#111111" stroke-width="1.5"/>
+  <text x="368" y="181" font-size="15" fill="#111111" text-anchor="middle" font-weight="700">PNP</text>
+  <text x="368" y="199" font-size="13" fill="#111111" text-anchor="middle">sensor</text>
+  <path d="M406 161H446" fill="none" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M344 219V270" fill="none" stroke="#c8372d" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M392 219V270" fill="none" stroke="#00578a" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M446 199H420V270" fill="none" stroke="#00578a" stroke-width="2" stroke-linejoin="round"/>
+  <text x="304" y="290" font-size="14" fill="#c8372d" text-anchor="middle" font-weight="700">+24 V</text>
+  <text x="350" y="290" font-size="14" fill="#c8372d" text-anchor="middle" font-weight="700">+24</text>
+  <text x="390" y="290" font-size="14" fill="#00578a" text-anchor="middle" font-weight="700">0 V</text>
+  <text x="430" y="290" font-size="14" fill="#00578a" text-anchor="middle" font-weight="700">0 V</text>
+  <text x="386" y="316" font-size="14" fill="#111111" text-anchor="middle">1M on 0 V: sinking input</text>
+  <text x="646" y="24" font-size="16" fill="#111111" text-anchor="middle" font-weight="700">c) NPN sensor</text>
+  <rect x="701" y="62" width="46" height="160" rx="2" fill="url(#s1)" stroke="#2c353d" stroke-width="1.4"/>
+  <text x="724" y="52" font-size="14" fill="#111111" text-anchor="middle" font-weight="700">inputs</text>
+  <circle cx="714" cy="85" r="7" fill="#dfe4e8" stroke="#222" stroke-width="1.2"/>
+  <path d="M709.5 89.5L718.5 80.5" fill="none" stroke="#222" stroke-width="1.6"/>
+  <text x="753" y="90" font-size="14" fill="#111111" font-weight="700">I0.0</text>
+  <circle cx="714" cy="123" r="7" fill="#dfe4e8" stroke="#222" stroke-width="1.2"/>
+  <path d="M709.5 127.5L718.5 118.5" fill="none" stroke="#222" stroke-width="1.6"/>
+  <text x="753" y="128" font-size="14" fill="#111111" font-weight="700">I0.1</text>
+  <circle cx="714" cy="161" r="7" fill="#dfe4e8" stroke="#222" stroke-width="1.2"/>
+  <path d="M709.5 165.5L718.5 156.5" fill="none" stroke="#222" stroke-width="1.6"/>
+  <text x="753" y="166" font-size="14" fill="#111111" font-weight="700">I0.2</text>
+  <circle cx="714" cy="199" r="7" fill="#dfe4e8" stroke="#222" stroke-width="1.2"/>
+  <path d="M709.5 203.5L718.5 194.5" fill="none" stroke="#222" stroke-width="1.6"/>
+  <text x="753" y="204" font-size="14" fill="#111111" font-weight="700">1M</text>
+  <path d="M572 270V85H714" fill="none" stroke="#00578a" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M572 123H714" fill="none" stroke="#00578a" stroke-width="2" stroke-linejoin="round"/>
+  <rect x="631" y="82" width="30" height="6" fill="#fff"/>
+  <path d="M631 85L659 71M631 85h1M661 85h-1M646 77V61M638 61H654" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <rect x="631" y="120" width="30" height="6" fill="#fff"/>
+  <path d="M631 123L659 109M661 123h-1" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <rect x="598" y="147" width="76" height="72" rx="3" fill="#fff" stroke="#111111" stroke-width="1.5"/>
+  <text x="636" y="181" font-size="15" fill="#111111" text-anchor="middle" font-weight="700">NPN</text>
+  <text x="636" y="199" font-size="13" fill="#111111" text-anchor="middle">sensor</text>
+  <path d="M674 161H714" fill="none" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M612 219V270" fill="none" stroke="#c8372d" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M660 219V270" fill="none" stroke="#00578a" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M714 199H688V270" fill="none" stroke="#c8372d" stroke-width="2" stroke-linejoin="round"/>
+  <text x="572" y="290" font-size="14" fill="#00578a" text-anchor="middle" font-weight="700">0 V</text>
+  <text x="618" y="290" font-size="14" fill="#c8372d" text-anchor="middle" font-weight="700">+24</text>
+  <text x="658" y="290" font-size="14" fill="#00578a" text-anchor="middle" font-weight="700">0 V</text>
+  <text x="698" y="290" font-size="14" fill="#c8372d" text-anchor="middle" font-weight="700">+24 V</text>
+  <text x="654" y="316" font-size="14" fill="#111111" text-anchor="middle">1M on +24 V: sourcing input</text>
+</svg>

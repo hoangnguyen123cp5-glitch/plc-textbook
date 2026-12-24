@@ -122,7 +122,7 @@ export default {
       ],
       "explain": "Because S7-1200 controllers do not have a physical RUN/STOP switch on the front bezel, operating mode changes are commanded from TIA Portal. Once online, open the 'Online tools' task card to access the virtual CPU operator panel—where you can switch between RUN and STOP or trigger an MRES (Memory Reset). To speed up future projects, store tested Function Blocks and standard configurations in Project or Global Libraries.",
       "figure": {
-        "src": "/images/slides/02-s7-1200-tia-portal/PLC___Slide__067.png",
+        "src": "/images/diagrams/tia-cpu-operator-panel.svg",
         "caption": "Online CPU operator panel in TIA Portal showing RUN/STOP/MAINT status indicators and RUN, STOP, and MRES buttons"
       }
     },

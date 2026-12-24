@@ -24,8 +24,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/01-programmable-control/PLC_Slide_1__028.jpeg",
-      "caption": "CPU 1211C, 1212C and 1214C compared: memory, on-board I/O and expansion (labels in Vietnamese)"
+      "src": "/images/diagrams/s7-1200-cpu-comparison.svg",
+      "caption": "CPU 1211C, 1212C and 1214C compared: memory, on-board I/O and expansion"
     }
   ],
   "caseStudy": {
@@ -100,8 +100,8 @@ export default {
       ],
       "explain": "The amount of memory decides how large a program a CPU can hold, which is why it is one of the first lines in a CPU comparison table. For the exercises in this course every S7-1200 CPU is sufficient. In a real project, check the program memory and the retentive memory of the chosen CPU against the size of the task before ordering hardware.",
       "figure": {
-        "src": "/images/slides/01-programmable-control/PLC_Slide_1__028.jpeg",
-        "caption": "CPU 1211C, 1212C and 1214C compared: memory, on-board I/O and expansion (labels in Vietnamese)"
+        "src": "/images/diagrams/s7-1200-cpu-comparison.svg",
+        "caption": "CPU 1211C, 1212C and 1214C compared: memory, on-board I/O and expansion"
       }
     },
     {

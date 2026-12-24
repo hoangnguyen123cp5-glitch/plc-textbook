@@ -110,7 +110,7 @@ export default {
       ],
       "explain": "Where a reference run is impossible or too slow, for example on a robot joint or a crane, an absolute encoder is used in spite of its higher price. The technology is chosen for the environment as much as for accuracy: the light path of an optical encoder suffers from dust and oil, which magnetic encoders tolerate much better.",
       "figure": {
-        "src": "/images/slides/09-high-speed-counting/PL___Slide_4_026.jpg",
+        "src": "/images/diagrams/rotary-encoder-types.svg",
         "caption": "Rotary encoders of several sizes and shaft types"
       }
     },

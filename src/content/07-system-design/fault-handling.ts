@@ -24,8 +24,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/07-system-design/PLC__Slide_7_022.png",
-      "caption": "Figure 7.5: 5-Step Systematic Control Panel Troubleshooting & Multimeter Signal Tracing Protocol"
+      "src": "/images/diagrams/plc-troubleshooting-flow.svg",
+      "caption": "Top-down PLC fault-finding workflow starting with CPU status LEDs, Diagnostic Buffer, and 24 VDC terminal power"
     }
   ],
   "quiz": [

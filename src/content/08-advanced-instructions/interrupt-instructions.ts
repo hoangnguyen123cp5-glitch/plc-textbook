@@ -24,7 +24,7 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/08-advanced-instructions/PLC___Slide__021.jpeg",
+      "src": "/images/diagrams/block-attach-detach.svg",
       "caption": "ATTACH and DETACH instruction boxes with the parameters OB_NR, EVENT, ADD and RET_VAL"
     }
   ],
@@ -76,7 +76,7 @@ export default {
       ],
       "explain": "The link between an event and its OB is first made in the device configuration. ATTACH and DETACH allow the program to change that link while the CPU runs. This is useful when a machine has operating modes: the same sensor edge can start one routine during production and a different one, or none at all, during setup.",
       "figure": {
-        "src": "/images/slides/08-advanced-instructions/PLC___Slide__021.jpeg",
+        "src": "/images/diagrams/block-attach-detach.svg",
         "caption": "ATTACH and DETACH instruction boxes with the parameters OB_NR, EVENT, ADD and RET_VAL"
       }
     },
@@ -92,7 +92,7 @@ export default {
       ],
       "explain": "A timer in the cyclic program is only evaluated once per scan, so its accuracy is no better than the scan time. A time-delay interrupt is executed when the delay expires, whatever the cyclic program is doing at that moment. It is the right tool when an action must follow an event after an exact time, such as ejecting a part a fixed time after it was detected.",
       "figure": {
-        "src": "/images/slides/08-advanced-instructions/PLC___Slide__019.jpeg",
+        "src": "/images/diagrams/block-srt-can-dint.svg",
         "caption": "SRT_DINT box with OB_NR, DTIME and SIGN, and CAN_DINT box with OB_NR"
       }
     },
@@ -123,7 +123,7 @@ export default {
       ],
       "explain": "The watchdog protects the machine against a program that hangs, for example in an endless loop. Occasionally a scan is legitimately long, such as when a large data area is processed once. RE_TRIGR tells the CPU that the program is still alive. Use it sparingly: a program that needs it in every scan has a design problem, not a watchdog problem.",
       "figure": {
-        "src": "/images/slides/08-advanced-instructions/PLC___Slide__020.png",
+        "src": "/images/diagrams/block-re-trigr.svg",
         "caption": "RE_TRIGR instruction box with EN and ENO"
       }
     },

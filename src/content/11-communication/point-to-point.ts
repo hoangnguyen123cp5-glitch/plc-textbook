@@ -107,7 +107,7 @@ export default {
       ],
       "explain": "For a fixed partner the device configuration is sufficient, and it has the advantage that the settings are visible in the project. The configuration instructions are for cases where the program must adapt at run time, for example to switch the baud rate when a different device is connected. After a restart the program must then set its values again.",
       "figure": {
-        "src": "/images/slides/11-communication/PLC___Slide__018.jpeg",
+        "src": "/images/diagrams/block-send-cfg.svg",
         "caption": "SEND_CFG box with the inputs REQ, PORT, RTSONDLY, RTSOFFDLY, BREAK and IDLELINE"
       }
     },
@@ -123,7 +123,7 @@ export default {
       ],
       "explain": "Sending is simple; receiving is where the design work lies, because the module must be told what a complete message is: a start character, an end character, a fixed length or a length field inside the message. If these conditions do not match what the device really sends, messages are cut in two or merged, although the wiring is perfectly in order.",
       "figure": {
-        "src": "/images/slides/11-communication/PLC___Slide__016.jpeg",
+        "src": "/images/diagrams/block-rcv-rst.svg",
         "caption": "RCV_RST box with the inputs REQ and PORT and the outputs DONE, ERROR and STATUS"
       }
     },

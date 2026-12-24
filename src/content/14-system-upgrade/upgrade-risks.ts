@@ -23,8 +23,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/14-system-upgrade/PLC___Slide__001.png",
-      "caption": "Figure 14.4: Front-Connector Wiring Adapters & 15-Minute Emergency Rollback Protocol"
+      "src": "/images/diagrams/upgrade-audit-fat-rollback.svg",
+      "caption": "Shutdown cutover discipline combining block-by-block FAT/SAT testing with a pre-defined rollback trigger and preserved legacy PLC"
     }
   ],
   "quiz": [
