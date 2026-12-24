@@ -147,12 +147,12 @@ export function formatTimestamp(totalSec: number): string {
  * · cc_load_policy=1 — bật sẵn phụ đề, cần thiết cho bài giảng tiếng Anh có accent
  * · modestbranding=1 — bớt logo YouTube
  */
-export function buildEmbedUrl(video: Pick<LessonVideo, 'id'>, startSec = 0): string {
+export function buildEmbedUrl(video: Pick<LessonVideo, 'id'>, startSec = 0, captions = true): string {
   const p = new URLSearchParams({
     rel: '0',
-    cc_load_policy: '1',
     modestbranding: '1',
   });
+  if (captions) p.set('cc_load_policy', '1');
   if (startSec > 0) p.set('start', String(Math.floor(startSec)));
   return `https://www.youtube-nocookie.com/embed/${video.id}?${p.toString()}`;
 }

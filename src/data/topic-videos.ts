@@ -14,6 +14,8 @@ export interface TopicVideo {
   durationSec: number;
   /** Ảnh bìa trong public/, hiện trước khi bấm phát */
   poster: string;
+  /** Phụ đề đã in sẵn trong hình: không bật thêm phụ đề YouTube */
+  burnedInCaptions?: boolean;
 }
 
 export interface TopicVideoGroup {
@@ -55,7 +57,7 @@ const topicVideos: Record<string, TopicVideoGroup[]> = {
       title: 'Watch: set up the PLC',
       afterSlide: 1,
       videos: [
-        clip('CnZdl4Hve2w', 'Add a PLC to the project', 57, 'add-a-plc-to-the-project'),
+        { ...clip('CnZdl4Hve2w', 'Add a PLC to the project', 57, 'add-a-plc-to-the-project'), burnedInCaptions: true },
         clip('Y750Y0NkYhE', 'Configure the CPU', 79, 'configure-the-cpu'),
         clip('ZdCcebahCmk', 'Name the PLC', 45, 'name-the-plc'),
       ],

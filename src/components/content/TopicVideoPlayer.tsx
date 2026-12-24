@@ -35,7 +35,7 @@ export default function TopicVideoPlayer({ video, color, narrow = false, startPl
         >
           {playing ? (
             <iframe
-              src={`${buildEmbedUrl(video)}&autoplay=1`}
+              src={`${buildEmbedUrl(video, 0, !video.burnedInCaptions)}&autoplay=1`}
               title={video.title}
               allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
               referrerPolicy="strict-origin-when-cross-origin"

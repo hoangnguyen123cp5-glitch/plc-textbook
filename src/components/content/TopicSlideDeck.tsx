@@ -20,8 +20,11 @@ import {
 
 import FitToArea from './FitToArea';
 import ProgressMark from './ProgressMark';
+import RotateHint from './RotateHint';
 import TopicVideoGroup from './TopicVideoGroup';
 import { getTopicVideos, type TopicVideo } from '@/data/topic-videos';
+const ROTATE_HINT_KEY = 'plc-rotate-hint-hidden';
+
 export interface DeckSlide {
   id: string;
   category: string;
@@ -388,19 +391,43 @@ export default function TopicSlideDeck({
   }, [currentIndex, activeKind]);
 
   // Fit the deck to the space under the site header, and switch to a stacked layout on narrow screens.
-  const [fit, setFit] = useState({ top: 64, narrow: false, wide: true });
+  // A phone held sideways is too short for the page header plus toolbars, so there the slide
+  // covers the whole screen and is scaled down to `landscapeZoom` (0 = not in this mode).
+  const [fit, setFit] = useState({ top: 64, narrow: false, wide: true, landscapeZoom: 0, rotateHint: false });
   useEffect(() => {
+    let id = 0;
     const measure = () => {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const landscapeZoom = h <= 500 && w > h ? Math.min(1, Math.max(0.55, Math.round(((h - 48) / 470) * 100) / 100)) : 0;
       const el = slideRef.current;
-      const top = el ? Math.max(0, Math.round(el.getBoundingClientRect().top + window.scrollY)) : 64;
-      const narrow = window.innerWidth < 760;
-      const wide = window.innerWidth >= 1240;
-      setFit(f => (f.top === top && f.narrow === narrow && f.wide === wide ? f : { top, narrow, wide }));
+      // While the slide covers the screen its own offset is 0: keep the old one, then measure again.
+      const covering = !!el && getComputedStyle(el).position === 'fixed';
+      const measuredTop = el && !covering ? Math.max(0, Math.round(el.getBoundingClientRect().top + window.scrollY)) : null;
+      const narrow = !landscapeZoom && w < 760;
+      const wide = w >= 1240;
+      let hidden = false;
+      try { hidden = window.localStorage.getItem(ROTATE_HINT_KEY) === '1'; } catch { /* storage blocked */ }
+      const rotateHint = !hidden && narrow && h > w && window.matchMedia('(pointer: coarse)').matches;
+      setFit(f => {
+        const top = measuredTop ?? f.top;
+        return f.top === top && f.narrow === narrow && f.wide === wide && f.landscapeZoom === landscapeZoom && f.rotateHint === rotateHint
+          ? f
+          : { top, narrow, wide, landscapeZoom, rotateHint };
+      });
+      if (covering && !landscapeZoom) id = window.requestAnimationFrame(measure);
     };
-    const id = window.requestAnimationFrame(measure);
+    id = window.requestAnimationFrame(measure);
     window.addEventListener('resize', measure);
     return () => { window.cancelAnimationFrame(id); window.removeEventListener('resize', measure); };
   }, []);
+  const hideRotateHint = () => {
+    try { window.localStorage.setItem(ROTATE_HINT_KEY, '1'); } catch { /* storage blocked */ }
+    setFit(f => ({ ...f, rotateHint: false }));
+  };
+  const landscape = fit.landscapeZoom > 0;
+  // Simulations are already scaled by FitToArea; scaling twice would break its measurements.
+  const slideZoom = landscape && !(deckMode === 'topic' && topicSlides[currentSlide]?.kind === 'simulator') ? fit.landscapeZoom : 1;
   const narrow = fit.narrow;
 
   // Topic mode on wide screens (>= 1240px, enough for the 9-topic Lesson 1): the stepper replaces the breadcrumb inside the toolbar
@@ -565,12 +592,14 @@ export default function TopicSlideDeck({
       onMouseMove={showControlsTemporarily}
       style={{
         width: '100%',
-        height: isFullscreen ? '100vh' : `calc(100dvh - ${fit.top}px)`,
-        minHeight: narrow ? '480px' : '560px',
+        height: landscape ? '100dvh' : isFullscreen ? '100vh' : `calc(100dvh - ${fit.top}px)`,
+        minHeight: landscape ? 0 : narrow ? '480px' : '560px',
         background: '#ffffff',
         display: 'flex',
         flexDirection: 'column',
-        position: 'relative',
+        position: landscape ? 'fixed' : 'relative',
+        inset: landscape ? 0 : undefined,
+        zIndex: landscape ? 60 : undefined,
         overflow: 'hidden',
         fontFamily: 'Be Vietnam Pro, system-ui, -apple-system, sans-serif',
       }}
@@ -580,7 +609,7 @@ export default function TopicSlideDeck({
         height: '46px',
         borderBottom: '1px solid #cbd5e1',
         background: '#f8fafc',
-        display: 'flex',
+        display: landscape ? 'none' : 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
         padding: narrow ? '0 8px' : '0 18px',
@@ -702,7 +731,7 @@ export default function TopicSlideDeck({
       </div>
 
       {/* ── 1B. Hàng lộ trình riêng chỉ dùng trên màn hình hẹp; màn rộng thì stepper nằm ngay trong thanh công cụ ── */}
-      {deckMode === 'topic' && topics.length > 0 && !inlineStepper && (
+      {deckMode === 'topic' && topics.length > 0 && !inlineStepper && !landscape && (
         <div style={{
           minHeight: '38px',
           background: '#ffffff',
@@ -740,12 +769,16 @@ export default function TopicSlideDeck({
         </div>
       )}
 
+      {fit.rotateHint && <RotateHint color={color} onClose={hideRotateHint} />}
+
       {/* ── 2. KHÔNG GIAN NỘI DUNG SLIDE (16:9 VIEWPORT CANVAS) ── */}
       <div style={{
         flex: 1,
-        padding: isFullscreen ? '28px 48px 72px 48px' : narrow ? '14px 16px 64px 16px' : '20px 32px 64px 32px',
+        minHeight: 0,
+        zoom: slideZoom,
+        padding: landscape ? `14px 28px ${Math.round(48 / slideZoom) + 12}px` : isFullscreen ? '28px 48px 72px 48px' : narrow ? '14px 16px 64px 16px' : '20px 32px 64px 32px',
         overflowX: 'hidden',
-        overflowY: narrow ? 'auto' : 'hidden',
+        overflowY: narrow || landscape ? 'auto' : 'hidden',
         display: 'flex',
         flexDirection: 'column',
         position: 'relative',
@@ -857,7 +890,7 @@ export default function TopicSlideDeck({
           if (activeSlide.kind === 'caseStudy' && topicContent.caseStudy) {
             const cs = topicContent.caseStudy;
             return (
-              <div style={{ display: 'flex', flexDirection: 'column', height: narrow ? 'auto' : '100%', justifyContent: 'space-between' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', height: narrow || landscape ? 'auto' : '100%', minHeight: landscape ? '100%' : undefined, flexShrink: 0, justifyContent: 'space-between' }}>
                 <div style={{ borderBottom: '1px solid #cbd5e1', paddingBottom: '8px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '2px' }}>
                     <span style={{ width: 4, height: 16, background: color, borderRadius: 2 }} />
@@ -938,7 +971,7 @@ export default function TopicSlideDeck({
                 </div>
 
                 <div style={{ width: '100%', flex: narrow ? 'none' : 1, minHeight: 0, paddingTop: '14px' }}>
-                  {narrow ? simulatorNode : <FitToArea>{simulatorNode}</FitToArea>}
+                  {narrow ? simulatorNode : <FitToArea minZoom={landscape ? 0.5 : undefined}>{simulatorNode}</FitToArea>}
                 </div>
               </div>
             );
@@ -1136,7 +1169,7 @@ export default function TopicSlideDeck({
             );
 
             return (
-              <div style={{ display: 'flex', flexDirection: 'column', height: narrow ? 'auto' : '100%' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', height: narrow || landscape ? 'auto' : '100%', minHeight: landscape ? '100%' : undefined, flexShrink: 0 }}>
                 {/* Compact Header with Inline Question Switcher */}
                 <div style={{ borderBottom: '1px solid #cbd5e1', paddingBottom: '10px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '10px', flexWrap: 'wrap', marginBottom: '6px' }}>
