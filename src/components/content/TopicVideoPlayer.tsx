@@ -10,12 +10,14 @@ interface Props {
   color: string;
   /** Màn hình hẹp: khung chạy theo chiều ngang thay vì lấp chiều cao slide */
   narrow?: boolean;
+  /** Điện thoại xoay ngang: bỏ dòng thông tin dưới video để video to hơn */
+  compact?: boolean;
   /** Phát ngay khi hiện, dùng khi người xem vừa chọn video trong danh sách */
   startPlaying?: boolean;
 }
 
 /** Hiện ảnh bìa trước; chỉ tải trình phát YouTube sau khi người xem bấm phát. */
-export default function TopicVideoPlayer({ video, color, narrow = false, startPlaying = false }: Props) {
+export default function TopicVideoPlayer({ video, color, narrow = false, compact = false, startPlaying = false }: Props) {
   const [playing, setPlaying] = useState(startPlaying);
 
   return (
@@ -57,8 +59,8 @@ export default function TopicVideoPlayer({ video, color, narrow = false, startPl
                   // Góc phải dưới: chỗ trống của thẻ mở đầu, không che tên video
                   right: '4%',
                   bottom: '6%',
-                  width: narrow ? 52 : 76,
-                  height: narrow ? 52 : 76,
+                  width: narrow || compact ? 52 : 76,
+                  height: narrow || compact ? 52 : 76,
                   borderRadius: '50%',
                   background: color,
                   border: '3px solid #ffffff',
@@ -67,7 +69,7 @@ export default function TopicVideoPlayer({ video, color, narrow = false, startPl
                   justifyContent: 'center',
                 }}
               >
-                <svg width={narrow ? 22 : 30} height={narrow ? 22 : 30} viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
+                <svg width={narrow || compact ? 22 : 30} height={narrow || compact ? 22 : 30} viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
                   <path d="M8 5v14l11-7z" />
                 </svg>
               </span>
@@ -75,7 +77,7 @@ export default function TopicVideoPlayer({ video, color, narrow = false, startPl
           )}
         </div>
       </div>
-      <div style={{ display: 'flex', gap: '14px', fontSize: '13px', color: '#475569', flexShrink: 0 }}>
+      <div style={{ display: compact ? 'none' : 'flex', gap: '14px', fontSize: '13px', color: '#475569', flexShrink: 0 }}>
         <span>{formatTimestamp(video.durationSec)} · English subtitles</span>
         <a href={buildWatchUrl(video)} target="_blank" rel="noopener noreferrer" style={{ color, fontWeight: 600 }}>
           Watch on YouTube

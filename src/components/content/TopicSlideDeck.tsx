@@ -428,8 +428,11 @@ export default function TopicSlideDeck({
     setFit(f => ({ ...f, rotateHint: false }));
   };
   const landscape = fit.landscapeZoom > 0;
-  // Simulations are already scaled by FitToArea; scaling twice would break its measurements.
-  const slideZoom = landscape && !(deckMode === 'topic' && topicSlides[currentSlide]?.kind === 'simulator') ? fit.landscapeZoom : 1;
+  const landscapeKind = landscape && deckMode === 'topic' ? topicSlides[currentSlide]?.kind : undefined;
+  // Simulations are already scaled by FitToArea, and Safari shrinks container units twice inside
+  // a zoomed box, which made videos too small. Both keep their natural scale.
+  const compactVideo = landscapeKind === 'video';
+  const slideZoom = landscape && !compactVideo && landscapeKind !== 'simulator' ? fit.landscapeZoom : 1;
   const narrow = fit.narrow;
 
   // Topic mode on wide screens (>= 1240px, enough for the 9-topic Lesson 1): the stepper replaces the breadcrumb inside the toolbar
@@ -778,7 +781,7 @@ export default function TopicSlideDeck({
         flex: 1,
         minHeight: 0,
         zoom: slideZoom,
-        padding: landscape ? `14px 28px ${Math.round(48 / slideZoom) + 12}px` : isFullscreen ? '28px 48px 72px 48px' : narrow ? '14px 16px 64px 16px' : '20px 32px 64px 32px',
+        padding: compactVideo ? '8px 20px 56px' : landscape ? `14px 28px ${Math.round(48 / slideZoom) + 12}px` : isFullscreen ? '28px 48px 72px 48px' : narrow ? '14px 16px 64px 16px' : '20px 32px 64px 32px',
         overflowX: 'hidden',
         overflowY: narrow || landscape ? 'auto' : 'hidden',
         display: 'flex',
@@ -878,11 +881,11 @@ export default function TopicSlideDeck({
           if (activeSlide.kind === 'video' && activeSlide.videos) {
             return (
               <div style={{ display: 'flex', flexDirection: 'column', height: narrow ? 'auto' : '100%' }}>
-                <h2 style={{ fontSize: isFullscreen ? '30px' : narrow ? '20px' : '25px', fontWeight: 800, color: '#0f172a', margin: 0, lineHeight: 1.25, paddingBottom: '10px', borderBottom: `2px solid ${color}` }}>
+                <h2 style={{ fontSize: compactVideo ? '16px' : isFullscreen ? '30px' : narrow ? '20px' : '25px', fontWeight: 800, color: '#0f172a', margin: 0, lineHeight: 1.25, paddingBottom: compactVideo ? '5px' : '10px', borderBottom: `2px solid ${color}` }}>
                   {activeSlide.title}
                 </h2>
-                <div style={{ flex: narrow ? 'none' : 1, minHeight: 0, marginTop: '14px' }}>
-                  <TopicVideoGroup key={activeSlide.id} videos={activeSlide.videos} color={color} narrow={narrow} />
+                <div style={{ flex: narrow ? 'none' : 1, minHeight: 0, marginTop: compactVideo ? '8px' : '14px' }}>
+                  <TopicVideoGroup key={activeSlide.id} videos={activeSlide.videos} color={color} narrow={narrow} compact={compactVideo} />
                 </div>
               </div>
             );
