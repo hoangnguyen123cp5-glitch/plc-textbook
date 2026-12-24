@@ -5,6 +5,7 @@ import React from 'react';
 
 const LessonSectionAnimation = dynamic(() => import('@/components/animations/LessonSectionAnimation'), { ssr: false });
 const S7RackExplorer = dynamic(() => import('@/components/animations/S7RackExplorer'), { ssr: false });
+const TiaPortalGuide = dynamic(() => import('@/components/animations/TiaPortalGuide'), { ssr: false });
 const TIALadderAnimation = dynamic(() => import('@/components/animations/TIALadderEditor'), { ssr: false });
 const DataTypeExplorer = dynamic(() => import('@/components/animations/LessonAnimationsNew').then(m => m.DataTypeExplorer), { ssr: false });
 const AnalogScaleAnimation = dynamic(() => import('@/components/animations/LessonAnimationsNew').then(m => m.AnalogScaleAnimation), { ssr: false });
@@ -62,6 +63,9 @@ export default function TopicAnimationWrapper({ lessonSlug, topicSlug, topicInde
 
   // Lesson 2: S7-1200 Hardware and Wiring
   if (lessonSlug === '02-s7-1200-tia-portal') {
+    if (topicSlug === 'using-tia') {
+      return <TiaPortalGuide />;
+    }
     return <S7RackExplorer />;
   }
 
