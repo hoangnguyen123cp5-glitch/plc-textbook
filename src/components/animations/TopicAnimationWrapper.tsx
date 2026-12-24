@@ -19,6 +19,11 @@ const PowerBudgetCalculator = dynamic(() => import('@/components/animations/Powe
 const S7300STLSimulator = dynamic(() => import('@/components/animations/S7300STLSimulator'), { ssr: false });
 const MigrationDecisionMatrix = dynamic(() => import('@/components/animations/MigrationDecisionMatrix'), { ssr: false });
 
+const EncoderSimulator = dynamic(() => import('@/components/animations/EncoderSimulator'), { ssr: false });
+const CompareSimulator = dynamic(() => import('@/components/animations/CompareSimulator'), { ssr: false });
+const S5TimerSimulator = dynamic(() => import('@/components/animations/S5TimerSimulator'), { ssr: false });
+const SerialLinkSimulator = dynamic(() => import('@/components/animations/SerialLinkSimulator'), { ssr: false });
+
 interface Props {
   lessonSlug: string;
   topicSlug: string;
@@ -61,6 +66,9 @@ export default function TopicAnimationWrapper({ lessonSlug, topicSlug, topicInde
 
   // Lesson 4: Data types
   if (lessonSlug === '04-numeric-operations') {
+    if (topicSlug === 'comparison') {
+      return <CompareSimulator />;
+    }
     return <DataTypeExplorer />;
   }
 
@@ -81,11 +89,17 @@ export default function TopicAnimationWrapper({ lessonSlug, topicSlug, topicInde
 
   // Lesson 8: Functions & FBs
   if (lessonSlug === '08-advanced-instructions') {
+    if (topicSlug === 'time-instructions') {
+      return <S5TimerSimulator />;
+    }
     return <FCFBVisualizer />;
   }
 
   // Lesson 9: High-Speed Counter & PWM
   if (lessonSlug === '09-high-speed-counting') {
+    if (topicSlug === 'encoder-basics') {
+      return <EncoderSimulator />;
+    }
     return <PWMVisualizer />;
   }
 
@@ -96,6 +110,9 @@ export default function TopicAnimationWrapper({ lessonSlug, topicSlug, topicInde
 
   // Lesson 11: PROFINET
   if (lessonSlug === '11-communication') {
+    if (topicSlug === 'point-to-point') {
+      return <SerialLinkSimulator />;
+    }
     return <ProfinetDemo />;
   }
 

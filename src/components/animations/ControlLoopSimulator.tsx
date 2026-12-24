@@ -1,19 +1,13 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { BLUE, buttonStyle, clamp, INK, LINE, MUTED, NAVY, ORANGE, Panel } from './simKit';
 
 /* ═════════════════════════════════════════════════════════════════════════
    SECTION 1.1: THE FIVE ELEMENTS OF A CONTROL SYSTEM
    A live oven temperature loop. Change SP or open the door and watch the
    signal travel through setpoint, comparator, controller, actuator, sensor.
 ═════════════════════════════════════════════════════════════════════════ */
-
-const NAVY = '#1a3a6b';
-const BLUE = '#0072BD';
-const ORANGE = '#c2410c';
-const INK = '#0f172a';
-const MUTED = '#475569';
-const LINE = '#cbd5e1';
 
 /* ── Oven model: first-order heating with a PI controller ── */
 const AMBIENT = 25; // °C
@@ -41,8 +35,6 @@ interface LoopState extends Sample {
   door: boolean;
   history: Sample[];
 }
-
-const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
 function initialState(): LoopState {
   const sp = 100;
@@ -290,29 +282,6 @@ export default function ControlLoopSimulator() {
         <strong>What is happening:</strong> {status}
       </p>
     </div>
-  );
-}
-
-const buttonStyle: React.CSSProperties = {
-  padding: '9px 12px',
-  borderRadius: '6px',
-  border: `1px solid ${LINE}`,
-  background: '#ffffff',
-  color: INK,
-  fontSize: '14px',
-  fontWeight: 600,
-  cursor: 'pointer',
-};
-
-function Panel({ title, aside, children }: { title: string; aside?: string; children: React.ReactNode }) {
-  return (
-    <section style={{ border: `1px solid ${LINE}`, borderRadius: '8px', background: '#ffffff', padding: '14px 16px', display: 'flex', flexDirection: 'column', gap: '11px', minHeight: '244px' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
-        <h3 style={{ margin: 0, fontSize: '15.5px', fontWeight: 700 }}>{title}</h3>
-        {aside && <span style={{ fontSize: '13px', color: MUTED }}>{aside}</span>}
-      </div>
-      {children}
-    </section>
   );
 }
 
