@@ -147,7 +147,7 @@ export function formatTimestamp(totalSec: number): string {
  * · cc_load_policy=1 — bật sẵn phụ đề, cần thiết cho bài giảng tiếng Anh có accent
  * · modestbranding=1 — bớt logo YouTube
  */
-export function buildEmbedUrl(video: LessonVideo, startSec = 0): string {
+export function buildEmbedUrl(video: Pick<LessonVideo, 'id'>, startSec = 0): string {
   const p = new URLSearchParams({
     rel: '0',
     cc_load_policy: '1',
@@ -158,7 +158,7 @@ export function buildEmbedUrl(video: LessonVideo, startSec = 0): string {
 }
 
 /** Link mở thẳng trên YouTube, có mốc thời gian. */
-export function buildWatchUrl(video: LessonVideo, startSec = 0): string {
+export function buildWatchUrl(video: Pick<LessonVideo, 'id'>, startSec = 0): string {
   const t = startSec > 0 ? `&t=${Math.floor(startSec)}s` : '';
   return `https://www.youtube.com/watch?v=${video.id}${t}`;
 }

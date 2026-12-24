@@ -20,17 +20,20 @@ import {
 
 import FitToArea from './FitToArea';
 import ProgressMark from './ProgressMark';
+import TopicVideoPlayer from './TopicVideoPlayer';
+import { getTopicVideos, type TopicVideo } from '@/data/topic-videos';
 export interface DeckSlide {
   id: string;
   category: string;
   title: string;
-  kind: 'concept' | 'diagram' | 'practice' | 'caseStudy' | 'simulator' | 'quiz' | 'milestone';
+  kind: 'concept' | 'diagram' | 'practice' | 'caseStudy' | 'simulator' | 'quiz' | 'video' | 'milestone';
   points?: string[];
   figure?: TopicFigure;
   explain?: string;
   quizIndex?: number;
   quizIndices?: number[];
   steps?: string[];
+  video?: TopicVideo;
 }
 
 interface Props {
@@ -176,6 +179,19 @@ export default function TopicSlideDeck({
       }
     }
 
+    // Video ngắn của chuyên đề: chèn từ cuối lên để vị trí của video trước không bị lệch
+    [...getTopicVideos(lessonSlug, currentTopicSlug)]
+      .sort((a, b) => b.afterSlide - a.afterSlide)
+      .forEach((video) => {
+        list.splice(video.afterSlide, 0, {
+          id: `video-${video.id}`,
+          category: 'VIDEO',
+          title: video.title,
+          kind: 'video',
+          video,
+        });
+      });
+
     // 3. Slide Case Study (nếu có dữ liệu thực)
     if (topicContent.caseStudy) {
       list.push({
@@ -208,7 +224,7 @@ export default function TopicSlideDeck({
     }
 
     return list;
-  }, [topicContent, simulatorNode, currentIndex, topics.length, lessonTitle]);
+  }, [topicContent, simulatorNode, currentIndex, topics.length, lessonTitle, lessonSlug, currentTopicSlug]);
 
   // Danh sách chuyên đề cho Chế độ Toàn chương
   const chapterTopics = useMemo(() => {
@@ -818,6 +834,20 @@ export default function TopicSlideDeck({
                       {activeSlide.figure.caption}
                     </p>
                   )}
+                </div>
+              </div>
+            );
+          }
+
+          // Slide video ngắn (YouTube)
+          if (activeSlide.kind === 'video' && activeSlide.video) {
+            return (
+              <div style={{ display: 'flex', flexDirection: 'column', height: narrow ? 'auto' : '100%' }}>
+                <h2 style={{ fontSize: isFullscreen ? '30px' : narrow ? '20px' : '25px', fontWeight: 800, color: '#0f172a', margin: 0, lineHeight: 1.25, paddingBottom: '10px', borderBottom: `2px solid ${color}` }}>
+                  {activeSlide.title}
+                </h2>
+                <div style={{ flex: narrow ? 'none' : 1, minHeight: 0, marginTop: '14px' }}>
+                  <TopicVideoPlayer key={activeSlide.id} video={activeSlide.video} color={color} narrow={narrow} />
                 </div>
               </div>
             );
