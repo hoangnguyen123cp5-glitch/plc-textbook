@@ -10,11 +10,13 @@ interface Props {
   color: string;
   /** Màn hình hẹp: khung chạy theo chiều ngang thay vì lấp chiều cao slide */
   narrow?: boolean;
+  /** Phát ngay khi hiện, dùng khi người xem vừa chọn video trong danh sách */
+  startPlaying?: boolean;
 }
 
 /** Hiện ảnh bìa trước; chỉ tải trình phát YouTube sau khi người xem bấm phát. */
-export default function TopicVideoPlayer({ video, color, narrow = false }: Props) {
-  const [playing, setPlaying] = useState(false);
+export default function TopicVideoPlayer({ video, color, narrow = false, startPlaying = false }: Props) {
+  const [playing, setPlaying] = useState(startPlaying);
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', height: narrow ? 'auto' : '100%', minHeight: 0, gap: '10px' }}>
@@ -53,11 +55,11 @@ export default function TopicVideoPlayer({ video, color, narrow = false }: Props
               <span
                 style={{
                   position: 'absolute',
-                  top: '50%',
-                  left: '50%',
-                  transform: 'translate(-50%, -50%)',
-                  width: 76,
-                  height: 76,
+                  // Góc phải dưới: chỗ trống của thẻ mở đầu, không che tên video
+                  right: '4%',
+                  bottom: '6%',
+                  width: narrow ? 52 : 76,
+                  height: narrow ? 52 : 76,
                   borderRadius: '50%',
                   background: color,
                   border: '3px solid #ffffff',
@@ -66,7 +68,7 @@ export default function TopicVideoPlayer({ video, color, narrow = false }: Props
                   justifyContent: 'center',
                 }}
               >
-                <svg width="30" height="30" viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
+                <svg width={narrow ? 22 : 30} height={narrow ? 22 : 30} viewBox="0 0 24 24" fill="#fff" aria-hidden="true">
                   <path d="M8 5v14l11-7z" />
                 </svg>
               </span>

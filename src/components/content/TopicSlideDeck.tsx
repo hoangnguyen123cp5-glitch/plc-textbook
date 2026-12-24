@@ -20,7 +20,7 @@ import {
 
 import FitToArea from './FitToArea';
 import ProgressMark from './ProgressMark';
-import TopicVideoPlayer from './TopicVideoPlayer';
+import TopicVideoGroup from './TopicVideoGroup';
 import { getTopicVideos, type TopicVideo } from '@/data/topic-videos';
 export interface DeckSlide {
   id: string;
@@ -33,7 +33,7 @@ export interface DeckSlide {
   quizIndex?: number;
   quizIndices?: number[];
   steps?: string[];
-  video?: TopicVideo;
+  videos?: TopicVideo[];
 }
 
 interface Props {
@@ -182,13 +182,13 @@ export default function TopicSlideDeck({
     // Video ngắn của chuyên đề: chèn từ cuối lên để vị trí của video trước không bị lệch
     [...getTopicVideos(lessonSlug, currentTopicSlug)]
       .sort((a, b) => b.afterSlide - a.afterSlide)
-      .forEach((video) => {
-        list.splice(video.afterSlide, 0, {
-          id: `video-${video.id}`,
+      .forEach((group) => {
+        list.splice(group.afterSlide, 0, {
+          id: `video-${group.videos[0].id}`,
           category: 'VIDEO',
-          title: video.title,
+          title: group.videos.length > 1 ? group.title : group.videos[0].title,
           kind: 'video',
-          video,
+          videos: group.videos,
         });
       });
 
@@ -840,14 +840,14 @@ export default function TopicSlideDeck({
           }
 
           // Slide video ngắn (YouTube)
-          if (activeSlide.kind === 'video' && activeSlide.video) {
+          if (activeSlide.kind === 'video' && activeSlide.videos) {
             return (
               <div style={{ display: 'flex', flexDirection: 'column', height: narrow ? 'auto' : '100%' }}>
                 <h2 style={{ fontSize: isFullscreen ? '30px' : narrow ? '20px' : '25px', fontWeight: 800, color: '#0f172a', margin: 0, lineHeight: 1.25, paddingBottom: '10px', borderBottom: `2px solid ${color}` }}>
                   {activeSlide.title}
                 </h2>
                 <div style={{ flex: narrow ? 'none' : 1, minHeight: 0, marginTop: '14px' }}>
-                  <TopicVideoPlayer key={activeSlide.id} video={activeSlide.video} color={color} narrow={narrow} />
+                  <TopicVideoGroup key={activeSlide.id} videos={activeSlide.videos} color={color} narrow={narrow} />
                 </div>
               </div>
             );
