@@ -20,14 +20,13 @@ export default function TopicVideoPlayer({ video, color, narrow = false, startPl
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', height: narrow ? 'auto' : '100%', minHeight: 0, gap: '10px' }}>
-      <div style={{ flex: narrow ? 'none' : 1, width: '100%', minHeight: 0, display: 'flex', justifyContent: 'center' }}>
+      <div style={{ flex: narrow ? 'none' : 1, width: '100%', minHeight: 0, display: 'flex', justifyContent: 'center', alignItems: 'flex-start', containerType: narrow ? undefined : 'size' }}>
         <div
           style={{
             position: 'relative',
             aspectRatio: '16 / 9',
-            width: narrow ? '100%' : undefined,
-            height: narrow ? undefined : '100%',
-            maxWidth: '100%',
+            // Khung 16:9 lớn nhất vừa vùng trống, để ảnh bìa không bị cắt và video không có viền đen
+            width: narrow ? '100%' : 'min(100cqw, calc(100cqh * 16 / 9))',
             borderRadius: '10px',
             overflow: 'hidden',
             border: '1px solid #cbd5e1',
