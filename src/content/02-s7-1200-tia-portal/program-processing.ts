@@ -138,7 +138,7 @@ export default {
       "explain": "During each scan cycle, the CPU copies physical inputs into the Process Image Input (%I) table, executes OB1, and writes the Process Image Output (%Q) table to the terminals. You can address memory either by its physical offset—such as %I0.4 or %QW0—or by a symbolic variable name in quotes like \"Sensor1\". Always define symbolic PLC tags so that if a wire moves to another terminal, you only update the tag table once.",
       "figure": {
         "src": "/images/diagrams/symbolic-vs-absolute-addressing.svg",
-        "caption": "Mapping bit, byte, and word Process Image addresses (%I0.4, %IB0, %QW0) to symbolic PLC tags"
+        "caption": "Mapping bit, byte, and word Process Image addresses (%I0.4, %IB0, %QW80) to symbolic PLC tags"
       }
     },
     {

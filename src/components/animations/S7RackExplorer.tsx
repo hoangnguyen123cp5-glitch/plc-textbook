@@ -17,7 +17,7 @@ import { useState, useId } from 'react';
    PM 1207 KHÔNG cắm backplane — chỉ gá cạnh trên cùng thanh DIN TS35.
 ═══════════════════════════════════════════════════════════════ */
 
-type Pins = { count: number; label: string; names?: string[] };
+type Pins = { count: number; label: string };
 
 type Mod = {
   id: string;
@@ -49,8 +49,7 @@ const RACK: Mod[] = [
     color: '#0891b2',
     doors: 'dsub',
     bus: true,
-    desc:
-      'Communication Module — isolated serial RS422/RS485 interface for Modbus RTU, USS drive protocols, or user-defined Freeport communication. Installs to the LEFT of the CPU (up to 3 CMs). Powered directly via the CPU backplane bus without external supply.',
+    desc: 'Communication module. Adds a serial RS422/RS485 port, for example for Modbus RTU or USS drives. It sits to the left of the CPU and takes its power from the CPU bus.',
     specs: [
       'Isolated RS422 / RS485',
       '300 bps – 115.2 kbps',
@@ -74,8 +73,7 @@ const RACK: Mod[] = [
     color: '#1a3a6b',
     doors: 'screw',
     bus: true,
-    desc:
-      'Central Processing Unit — stores user logic, executes cyclic scan (Read PII → Process OB1 → Write PIQ), manages expansion I/O over backplane, and handles PROFINET industrial Ethernet. DC/DC/RLY variant: 24VDC supply, 24VDC digital inputs, 2A electromechanical relay outputs.',
+    desc: 'Central processing unit. Stores and runs the program, reads the inputs, sets the outputs and handles PROFINET. DC/DC/RLY means 24 V DC supply, 24 V DC inputs and relay outputs.',
     specs: [
       '14 × DI 24VDC (sink/source)',
       '10 × DQ relay 2A',
@@ -112,8 +110,7 @@ const RACK: Mod[] = [
     color: '#3b82f6',
     doors: 'screw',
     bus: true,
-    desc:
-      'Digital Input Signal Module — expands the system by 8 (or 16) channels of 24VDC inputs. Mounts to the RIGHT of the CPU via backplane slide connector; addresses are auto-allocated in TIA Portal Device Configuration.',
+    desc: 'Digital input module. Adds 24 V DC inputs to the right of the CPU. TIA Portal assigns the addresses in the device configuration.',
     specs: [
       '8 × DI 24VDC',
       'IEC 61131-2 Type 1 sink',
@@ -135,8 +132,7 @@ const RACK: Mod[] = [
     color: '#ef4444',
     doors: 'screw',
     bus: true,
-    desc:
-      'Digital Output Signal Module — available in transistor (24VDC, 0.5A, high switching frequency for DC loads) and relay variants (2A, handles AC/DC loads with mechanical endurance up to 10⁵ cycles at rated load).',
+    desc: 'Digital output module. Adds outputs that switch lamps, valves and contactor coils. This one has transistor outputs; a relay version also exists.',
     specs: [
       '8 × DQ 24VDC / 0.5A',
       'Relay variant: 2A AC/DC',
@@ -157,8 +153,7 @@ const RACK: Mod[] = [
     color: '#f59e0b',
     doors: 'screw',
     bus: true,
-    desc:
-      'Analog Input Signal Module — reads voltage (±10V, ±5V, ±2.5V) or current (0–20 mA). Digitized raw values range from 0 to 27648 (unipolar), used as input to NORM_X and SCALE_X instructions.',
+    desc: 'Analog input module. Turns a voltage or a current from a sensor into a number, 0 to 27648 for the nominal range.',
     specs: [
       '4 × AI, 12-bit + sign',
       '±10V / ±5V / ±2.5V / 0–20mA',
@@ -169,7 +164,7 @@ const RACK: Mod[] = [
     ],
     leds: [{ t: 'DIAG', c: 'diag' }],
     top: [
-      { count: 8, label: 'AI 0–3', names: ['0+', '0−', '1+', '1−', '2+', '2−', '3+', '3−'] },
+      { count: 8, label: 'AI 0–3' },
     ],
   },
   {
@@ -182,8 +177,7 @@ const RACK: Mod[] = [
     color: '#8b5cf6',
     doors: 'screw',
     bus: true,
-    desc:
-      'Analog Output Signal Module — outputs ±10V (14-bit) or 0–20 mA (13-bit) to command variable frequency drives, proportional valves, and actuator positioners. Load limits: ≤ 1 kΩ for current output, ≥ 1 kΩ for voltage output.',
+    desc: 'Analog output module. Turns a number into a voltage or a current, for example the speed setpoint of a drive or the opening of a valve.',
     specs: [
       '2 × AQ',
       '±10V: 14-bit',
@@ -193,7 +187,7 @@ const RACK: Mod[] = [
       'Settling time 300 µs',
     ],
     leds: [{ t: 'DIAG', c: 'diag' }],
-    bot: [{ count: 4, label: 'AQ 0–1', names: ['0', '0M', '1', '1M'] }],
+    bot: [{ count: 4, label: 'AQ 0–1' }],
   },
 ];
 
@@ -207,8 +201,7 @@ const PSU: Mod = {
   color: '#16a34a',
   doors: 'screw',
   bus: false,
-  desc:
-    'Regulated AC/DC industrial power supply delivering stabilized 24VDC to CPU, signal modules, and field devices. CRITICAL: PM 1207 does NOT connect to the backplane bus — it mounts alongside on the DIN rail and wires externally to the CPU L+/M screw terminals.',
+  desc: 'Power supply. Turns mains voltage into 24 V DC for the CPU, the modules and the field devices. It is not on the module bus: two wires, L+ and M, go to the CPU.',
   specs: [
     'Input: 120/230 VAC (85–264 V)',
     'Output: 24 VDC ± 3%, 2.5 A',
@@ -218,8 +211,8 @@ const PSU: Mod = {
     'Does not consume backplane slot',
   ],
   leds: [{ t: 'DC OK', c: 'run' }],
-  top: [{ count: 3, label: 'AC IN', names: ['L', 'N', 'PE'] }],
-  bot: [{ count: 4, label: 'OUT 24VDC', names: ['L+', 'L+', 'M', 'M'] }],
+  top: [{ count: 3, label: 'L   N   PE' }],
+  bot: [{ count: 4, label: '24 V DC out' }],
 };
 
 /* ── Bố trí ngang: cộng dồn bề rộng thật (mm) ── */
@@ -259,9 +252,8 @@ const C = {
   door: '#767d88',
   doorEdge: '#4e555f',
   pin: '#15181c',
-  print: '#dde1e6',
-  printDim: '#a2a9b3',
-  printFaint: '#8a919b',
+  print: '#ffffff',
+  printDim: '#e8ebef',
   siemens: '#099',
   gold: '#c8a63c',
   rail: '#c2c8ce',
@@ -269,13 +261,13 @@ const C = {
 };
 
 export default function S7RackExplorer() {
-  const [selected, setSelected] = useState<string | null>(null);
+  const [selected, setSelected] = useState('cpu');
   const [running, setRunning] = useState(true);
   const uid = useId().replace(/:/g, '');
 
   const all: (Mod & { x: number })[] = [...PLACED, { ...PSU, x: PSU_X }];
-  const sel = all.find((m) => m.id === selected);
-  const pick = (id: string) => setSelected((s) => (s === id ? null : id));
+  const sel = all.find((m) => m.id === selected) ?? all[0];
+  const pick = setSelected;
 
   const renderModule = (m: Mod & { x: number }) => {
     const on = selected === m.id;
@@ -335,21 +327,18 @@ export default function S7RackExplorer() {
         {/* dải thương hiệu */}
         {isCpu ? (
           <g>
-            <rect x={4} y={BRAND_Y} width={17.6} height={5.4} rx={0.8} fill={C.siemens} />
-            <text x={12.8} y={BRAND_Y + 3.9} fontSize={3.2} fill="#fff" textAnchor="middle" fontWeight={800} letterSpacing={-0.1}>
+            <rect x={4} y={BRAND_Y} width={24} height={6.6} rx={0.8} fill={C.siemens} />
+            <text x={16} y={BRAND_Y + 4.9} fontSize={4.4} fill="#fff" textAnchor="middle" fontWeight={800}>
               SIEMENS
             </text>
-            <text x={w - 5} y={BRAND_Y + 2.6} fontSize={2.9} fill={C.printDim} textAnchor="end" fontWeight={600}>
-              SIMATIC
-            </text>
-            <text x={w - 5} y={BRAND_Y + 7} fontSize={4.2} fill={C.print} textAnchor="end" fontWeight={700} letterSpacing={-0.12}>
-              S7-1200
+            <text x={w - 5} y={BRAND_Y + 5.4} fontSize={6.6} fill={C.print} textAnchor="end" fontWeight={700}>
+              SIMATIC S7-1200
             </text>
           </g>
         ) : (
           <g>
-            <rect x={4} y={BRAND_Y + 0.6} width={12.6} height={4} rx={0.6} fill={C.siemens} opacity={0.92} />
-            <text x={10.3} y={BRAND_Y + 3.5} fontSize={2.35} fill="#fff" textAnchor="middle" fontWeight={800} letterSpacing={-0.06}>
+            <rect x={4} y={BRAND_Y} width={22} height={6.6} rx={0.8} fill={C.siemens} />
+            <text x={15} y={BRAND_Y + 4.8} fontSize={4} fill="#fff" textAnchor="middle" fontWeight={800}>
               SIEMENS
             </text>
           </g>
@@ -393,35 +382,28 @@ export default function S7RackExplorer() {
             {Array.from({ length: 4 }).map((_, i) => (
               <circle key={`b${i}`} cx={5.3 + i * 2.6} cy={5.6} r={0.5} fill={C.gold} />
             ))}
-            <text x={9} y={11.6} fontSize={2.1} fill={C.printFaint} textAnchor="middle" fontWeight={600}>
-              X20 · RS485
-            </text>
           </g>
         )}
 
         {/* LED chỉ thị */}
-        <g transform={`translate(4.4 ${MID_Y + 3})`}>
+        <g transform={`translate(${w < 40 ? 2.8 : 4.4} ${MID_Y + 3})`}>
           {m.leds.map((l, i) => {
-            const lit = l.c === 'err' ? false : l.c === 'warn' ? false : running;
-            const col =
-              l.c === 'run' || l.c === 'diag' ? (running ? '#22c55e' : '#f59e0b')
-              : l.c === 'err' ? '#ef4444'
-              : '#f59e0b';
+            const lit = l.c === 'run' || l.c === 'diag';
+            const col = l.t === 'RUN/STOP' && !running ? '#facc15' : '#22c55e';
             return (
-              <g key={l.t} transform={`translate(0 ${i * 5})`}>
-                {lit && <rect x={-0.6} y={-0.6} width={4.6} height={3} rx={1} fill={col} opacity={0.3} />}
+              <g key={l.t} transform={`translate(0 ${i * 6.6})`}>
+                {lit && <rect x={-0.6} y={-0.6} width={5.2} height={4.2} rx={1} fill={col} opacity={0.3} />}
                 <rect
                   x={0}
                   y={0}
-                  width={3.4}
-                  height={1.8}
+                  width={4}
+                  height={3}
                   rx={0.5}
                   fill={lit ? col : '#2a2f36'}
                   stroke="#181b1f"
                   strokeWidth={0.15}
-                  className={lit && l.c === 'diag' ? `s7blink-${uid}` : undefined}
                 />
-                <text x={4.6} y={1.65} fontSize={2.1} fill={C.printDim} fontWeight={600}>
+                <text x={5.4} y={3.5} fontSize={5.6} fill={C.printDim} fontWeight={600}>
                   {l.t}
                 </text>
               </g>
@@ -434,8 +416,8 @@ export default function S7RackExplorer() {
           <g>
             <rect x={w - 20} y={MID_Y + 3.4} width={13} height={2.4} rx={0.6} fill="#1c1f24" />
             <rect x={w - 19} y={MID_Y + 4} width={11} height={1.2} rx={0.3} fill="#0d0f12" />
-            <text x={w - 6.6} y={MID_Y + 10} fontSize={2.2} fill={C.printFaint} textAnchor="end" fontWeight={600}>
-              MEMORY CARD
+            <text x={w - 7} y={MID_Y + 11} fontSize={5.6} fill={C.printDim} textAnchor="end" fontWeight={600}>
+              Memory card
             </text>
           </g>
         )}
@@ -447,13 +429,10 @@ export default function S7RackExplorer() {
             {Array.from({ length: 8 }).map((_, i) => (
               <rect key={i} x={1.6 + i * 1.15} y={1.4} width={0.6} height={3.4} fill={C.gold} opacity={0.9} />
             ))}
-            <circle cx={2.6} cy={8} r={0.7} fill={running ? '#22c55e' : '#2a2f36'} />
-            <circle cx={9.2} cy={8} r={0.7} fill={running ? '#f59e0b' : '#2a2f36'} />
-            <text x={13.4} y={4.4} fontSize={2.4} fill={C.printDim} fontWeight={700}>
+            <circle cx={2.6} cy={8} r={0.7} fill="#22c55e" />
+            <circle cx={9.2} cy={8} r={0.7} fill="#f59e0b" />
+            <text x={13.6} y={7} fontSize={5.6} fill={C.printDim} fontWeight={600}>
               PROFINET
-            </text>
-            <text x={13.4} y={7.8} fontSize={2} fill={C.printFaint}>
-              X1 P1 · 10/100
             </text>
           </g>
         )}
@@ -461,28 +440,23 @@ export default function S7RackExplorer() {
         {/* tên module in trên vỏ */}
         {isCpu ? (
           <g>
-            <text x={w - 5} y={BOT_DOOR_Y - 8.4} fontSize={4} fill={C.print} textAnchor="end" fontWeight={700}>
-              CPU 1214C
+            <text x={w - 5} y={BOT_DOOR_Y - 9} fontSize={7.6} fill={C.print} textAnchor="end" fontWeight={700}>
+              {m.print}
             </text>
-            <text x={w - 5} y={BOT_DOOR_Y - 4} fontSize={2.9} fill={C.printDim} textAnchor="end" fontWeight={600}>
-              DC/DC/RLY
+            <text x={w - 5} y={BOT_DOOR_Y - 3.4} fontSize={5.6} fill={C.printDim} textAnchor="end" fontWeight={600}>
+              {m.print2}
             </text>
           </g>
         ) : (
-          <g transform={`translate(${w - 3.6} ${BOT_DOOR_Y - 2.5}) rotate(-90)`}>
-            <text x={0} y={0} fontSize={3.1} fill={C.print} fontWeight={700}>
+          <g textAnchor="middle">
+            <text x={w / 2} y={BOT_DOOR_Y - 9} fontSize={w < 40 ? 6.2 : 7.6} fill={C.print} fontWeight={700}>
               {m.print}
             </text>
-            <text x={0} y={-3.7} fontSize={2.4} fill={C.printDim} fontWeight={600}>
+            <text x={w / 2} y={BOT_DOOR_Y - 3.4} fontSize={5.6} fill={C.printDim} fontWeight={600}>
               {m.print2}
             </text>
           </g>
         )}
-
-        {/* số MLFB in mờ ở góc dưới trái */}
-        <text x={3.4} y={BOT_DOOR_Y - 2.4} fontSize={1.75} fill={C.printFaint} fontFamily="monospace">
-          {m.order}
-        </text>
 
         {/* cửa terminal dưới */}
         {m.doors === 'screw' && (
@@ -511,7 +485,7 @@ export default function S7RackExplorer() {
           </g>
         )}
 
-        {on && <rect x={0} y={TOP} width={w} height={H} rx={1.6} fill={m.color} opacity={0.13} />}
+        {on && <rect x={0} y={TOP} width={w} height={H} rx={1.6} fill="none" stroke={m.color} strokeWidth={1.8} />}
       </g>
     );
   };
@@ -522,30 +496,21 @@ export default function S7RackExplorer() {
         background: '#fafafa',
         border: '1px solid #e5e5e5',
         borderRadius: '12px',
-        padding: '24px',
-        marginBottom: '16px',
+        padding: '14px 16px',
+        marginBottom: '8px',
       }}
     >
       <style>{`
-        @keyframes s7bk-${uid} { 0%,45%{opacity:1} 55%,100%{opacity:.3} }
-        .s7blink-${uid} { animation: s7bk-${uid} 1.6s steps(1,end) infinite; }
         .s7mod-${uid} > rect:nth-of-type(2) { transition: filter .15s; }
         .s7mod-${uid}:hover > rect:nth-of-type(2) { filter: brightness(1.1); }
         .s7mod-${uid}:focus-visible > rect:nth-of-type(2) { stroke: #1a3a6b; stroke-width: 1.1; }
-        @media (prefers-reduced-motion: reduce) { .s7blink-${uid} { animation: none; } }
       `}</style>
 
-      <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap', marginBottom: '14px' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flexWrap: 'wrap', marginBottom: '10px' }}>
         <div
-          style={{
-            fontSize: '13px',
-            fontWeight: 700,
-            color: '#737373',
-            textTransform: 'uppercase',
-            letterSpacing: '0.08em',
-          }}
+          style={{ fontSize: '16px', fontWeight: 700, color: '#0f172a' }}
         >
-          SIMATIC S7-1200 Rack Explorer — Click any module
+          Click a module to see what it does
         </div>
         <div style={{ flex: 1 }} />
         <button
@@ -556,9 +521,9 @@ export default function S7RackExplorer() {
             borderRadius: '99px',
             border: `1px solid ${running ? '#16a34a44' : '#f59e0b44'}`,
             background: running ? '#16a34a12' : '#f59e0b12',
-            color: running ? '#16a34a' : '#b45309',
+            color: running ? '#15803d' : '#b45309',
             fontWeight: 700,
-            fontSize: '12px',
+            fontSize: '14px',
             cursor: 'pointer',
             display: 'flex',
             alignItems: 'center',
@@ -574,13 +539,19 @@ export default function S7RackExplorer() {
               display: 'inline-block',
             }}
           />
-          {running ? 'RUN' : 'STOP'}
+          CPU: {running ? 'RUN' : 'STOP'}
         </button>
       </div>
 
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', alignItems: 'stretch' }}>
       {/* ── RACK ── */}
       <div
         style={{
+          flex: '5 1 620px',
+          minWidth: 0,
+          boxSizing: 'border-box',
+          display: 'flex',
+          alignItems: 'center',
           overflowX: 'auto',
           background: 'linear-gradient(#f5f6f8, #e9ebef)',
           border: '1px solid #e0e2e6',
@@ -590,7 +561,7 @@ export default function S7RackExplorer() {
       >
         <svg
           viewBox={`0 0 ${VB_W} ${VB_H}`}
-          style={{ width: '100%', minWidth: '880px', display: 'block' }}
+          style={{ width: '100%', minWidth: '760px', display: 'block' }}
           role="group"
           aria-label="SIMATIC S7-1200 Rack Architecture Diagram"
         >
@@ -647,32 +618,32 @@ export default function S7RackExplorer() {
             <text
               x={PSU_X + PSU.w + GAP / 2}
               y={BOT_DOOR_Y + 1.4}
-              fontSize={2.6}
+              fontSize={5}
               fill="#dc2626"
               textAnchor="middle"
               fontWeight={800}
             >
-              L+ / M
+              L+ M
             </text>
             <text
               x={PSU_X + PSU.w + GAP / 2}
               y={MID_Y + 4}
-              fontSize={2.3}
-              fill="#9ca3af"
+              fontSize={5.4}
+              fill="#64748b"
               textAnchor="middle"
               fontWeight={700}
             >
-              NO
+              no
             </text>
             <text
               x={PSU_X + PSU.w + GAP / 2}
-              y={MID_Y + 7.4}
-              fontSize={2.3}
-              fill="#9ca3af"
+              y={MID_Y + 9.6}
+              fontSize={5.4}
+              fill="#64748b"
               textAnchor="middle"
               fontWeight={700}
             >
-              backplane
+              bus
             </text>
           </g>
 
@@ -681,12 +652,12 @@ export default function S7RackExplorer() {
             <line x1={RACK_X} y1={VB_H - 3} x2={RACK_END} y2={VB_H - 3} stroke="#9ca3af" strokeWidth={0.35} />
             <line x1={RACK_X} y1={VB_H - 4.6} x2={RACK_X} y2={VB_H - 1.4} stroke="#9ca3af" strokeWidth={0.35} />
             <line x1={RACK_END} y1={VB_H - 4.6} x2={RACK_END} y2={VB_H - 1.4} stroke="#9ca3af" strokeWidth={0.35} />
-            <rect x={(RACK_X + RACK_END) / 2 - 11} y={VB_H - 5.4} width={22} height={4.6} fill="#eceef1" />
+            <rect x={(RACK_X + RACK_END) / 2 - 13} y={VB_H - 5.8} width={26} height={5.6} fill="#eceef1" />
             <text
               x={(RACK_X + RACK_END) / 2}
-              y={VB_H - 2}
-              fontSize={2.9}
-              fill="#6b7280"
+              y={VB_H - 1.5}
+              fontSize={5.6}
+              fill="#475569"
               textAnchor="middle"
               fontWeight={700}
             >
@@ -697,72 +668,35 @@ export default function S7RackExplorer() {
       </div>
 
       {/* ── Bảng thông số ── */}
-      {sel ? (
-        <div
-          style={{
-            marginTop: '14px',
-            background: `${sel.color}08`,
-            border: `1px solid ${sel.color}33`,
-            borderRadius: '10px',
-            padding: '16px',
-          }}
-        >
-          <div style={{ display: 'flex', alignItems: 'baseline', gap: '10px', flexWrap: 'wrap', marginBottom: '10px' }}>
-            <div style={{ fontWeight: 800, fontSize: '15px', color: sel.color }}>{sel.label}</div>
-            <code
-              style={{
-                fontSize: '11px',
-                color: '#6b7280',
-                background: '#fff',
-                border: '1px solid #e5e5e5',
-                padding: '2px 8px',
-                borderRadius: '5px',
-              }}
-            >
-              {sel.order}
-            </code>
-            <span style={{ fontSize: '11px', color: '#9ca3af', fontWeight: 600 }}>{sel.w} × 100 × 75 mm</span>
-          </div>
-          <p style={{ fontSize: '13px', color: '#374151', lineHeight: 1.7, marginBottom: '12px' }}>{sel.desc}</p>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px' }}>
-            {sel.specs.map((s) => (
-              <span
-                key={s}
-                style={{
-                  fontSize: '11px',
-                  padding: '3px 10px',
-                  background: `${sel.color}15`,
-                  color: sel.color,
-                  borderRadius: '99px',
-                  fontWeight: 600,
-                  border: `1px solid ${sel.color}33`,
-                }}
-              >
-                {s}
-              </span>
-            ))}
-          </div>
-        </div>
-      ) : (
-        <div
-          style={{
-            marginTop: '14px',
-            padding: '14px',
-            background: '#f9fafb',
-            border: '1px solid #f0f0f0',
-            borderRadius: '10px',
-            textAlign: 'center',
-            color: '#9ca3af',
-            fontSize: '13px',
-          }}
-        >
-          Click any module to view engineering specifications · Rendered to 1:1 true mm scale from Siemens catalog
-        </div>
-      )}
+      <section
+        aria-live="polite"
+        style={{
+          flex: '1 1 330px',
+          minHeight: '340px',
+          minWidth: 0,
+          boxSizing: 'border-box',
+          background: '#ffffff',
+          border: '1px solid #cbd5e1',
+          borderTop: `4px solid ${sel.color}`,
+          borderRadius: '10px',
+          padding: '12px 16px',
+        }}
+      >
+        <h3 style={{ margin: 0, fontSize: '17px', fontWeight: 800, color: '#0f172a' }}>{sel.label}</h3>
+        <p style={{ margin: '2px 0 8px', fontSize: '13px', color: '#475569' }}>
+          {sel.order} · {sel.w} mm wide
+        </p>
+        <p style={{ margin: '0 0 8px', fontSize: '14px', color: '#1e293b', lineHeight: 1.5 }}>{sel.desc}</p>
+        <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '13.5px', color: '#1e293b', lineHeight: 1.5, listStyle: 'disc' }}>
+          {sel.specs.map((s) => (
+            <li key={s}>{s}</li>
+          ))}
+        </ul>
+      </section>
+      </div>
 
-      <p style={{ fontSize: '11px', color: '#a3a3a3', marginTop: '10px', lineHeight: 1.6 }}>
-        Standard mounting sequence: <strong>CM (max 3) ← CPU → SM (max 8)</strong>. The PM 1207 power supply does not occupy a backplane slot; it mounts on the TS35 DIN rail and wires L+/M to the CPU. Dimensions and specifications per{' '}
-        <em>S7-1200 System Manual</em> — verify MLFB order numbers on Siemens Industry Mall prior to ordering.
+      <p style={{ fontSize: '14px', color: '#475569', margin: '10px 0 0', lineHeight: 1.5 }}>
+        Mounting order: <strong>CM (max. 3) ← CPU → SM (max. 8)</strong>. The PM 1207 stands beside them on the DIN rail and is wired to L+ and M.
       </p>
     </div>
   );
@@ -813,13 +747,10 @@ function renderPins(groups: Pins[] | undefined, w: number, doorY: number) {
               return (
                 <g key={k}>
                   <rect x={cx - 0.75} y={doorY + 2.2} width={1.5} height={1.5} rx={0.25} fill={C.pin} />
-                  <text x={cx} y={doorY + 6.4} fontSize={1.7} fill={C.printDim} textAnchor="middle">
-                    {g.names ? g.names[k] : `.${k}`}
-                  </text>
                 </g>
               );
             })}
-            <text x={mid} y={doorY + 10.6} fontSize={2.2} fill={C.print} textAnchor="middle" fontWeight={700}>
+            <text x={mid} y={doorY + 10.4} fontSize={5.8} fill={C.print} textAnchor="middle" fontWeight={700} style={{ whiteSpace: 'pre' }}>
               {g.label}
             </text>
           </g>

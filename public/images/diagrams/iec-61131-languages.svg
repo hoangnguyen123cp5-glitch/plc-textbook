@@ -1,59 +1,72 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
-  <defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
-    </marker>
-    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
-    </marker>
-    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
-    </marker>
-    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
-    </marker>
-  </defs>
   <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
+  <path d="M 1.75 53 V 9 Q 1.75 1.75 9 1.75 H 791 Q 798.25 1.75 798.25 9 V 53 z" fill="#f8fafc"/>
   <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
   <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
-  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">The Five Programming Languages of IEC 61131-3</text>
-  <text x="30" y="44" font-size="11.5" fill="#64748b">Graphical and textual languages sharing the same PLC tags and block interfaces</text>
-  
-  
-  <rect x="32" y="86" width="232" height="148" rx="5" fill="#eff6ff" stroke="#0072BD" stroke-width="1.5"/>
-  <text x="148" y="156.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">1. LAD (Ladder Diagram)</text>
-  <text x="148" y="171.3" text-anchor="middle" font-size="10.8" fill="#475569">Graphical relay-rung contacts &amp; coils</text>
-
-  <text x="148" y="198" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#0072BD">--| Start |--|/| Stop |--( Run )--</text>
-
-  
-  <rect x="284" y="86" width="232" height="148" rx="5" fill="#eff6ff" stroke="#0072BD" stroke-width="1.5"/>
-  <text x="400" y="156.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">2. FBD (Function Block)</text>
-  <text x="400" y="171.3" text-anchor="middle" font-size="10.8" fill="#475569">Graphical AND (&amp;) / OR (&gt;=1) gates</text>
-
-  <text x="400" y="198" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#0072BD">Start ─[ &amp; ]─[ = Run ]</text>
-
-  
-  <rect x="536" y="86" width="232" height="148" rx="5" fill="#eff6ff" stroke="#0072BD" stroke-width="1.5"/>
-  <text x="652" y="156.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">3. SFC / GRAPH</text>
-  <text x="652" y="171.3" text-anchor="middle" font-size="10.8" fill="#475569">Sequential Steps &amp; Transitions</text>
-
-  <text x="652" y="198" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#0072BD">[Step 1] ─(T1)─&gt; [Step 2]</text>
-
-  
-  <rect x="126" y="258" width="258" height="150" rx="5" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="255" y="329.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">4. SCL / ST (Structured Text)</text>
-  <text x="255" y="344.3" text-anchor="middle" font-size="10.8" fill="#475569">High-level math, loops &amp; arrays</text>
-
-  <text x="255" y="370" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#15803d">Run := (Start OR Run) AND NOT Stop;</text>
-
-  
-  <rect x="416" y="258" width="258" height="150" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
-  <text x="545" y="329.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">5. STL / IL (Instruction List)</text>
-  <text x="545" y="344.3" text-anchor="middle" font-size="10.8" fill="#475569">Legacy accumulator assembly (S7-300)</text>
-
-  <text x="545" y="370" text-anchor="middle" font-family="Consolas, monospace" font-size="12" fill="#b45309">A "Start"  /  AN "Stop"  /  = "Run"</text>
-  
+  <text x="30" y="28" font-size="16" fill="#0f172a" font-weight="700">The Five Programming Languages of IEC 61131-3</text>
+  <text x="30" y="45" font-size="12.5" fill="#64748b">Siemens names first; the name used by the standard is in brackets where it differs</text>
+  <text x="400" y="78" font-size="13.5" fill="#0f172a" font-weight="600" text-anchor="middle">LAD, FBD, SCL and STL below say the same thing: the fan runs when Auto is on and there is no Fault.</text>
+  <rect x="34" y="92" width="236" height="160" rx="5" fill="#eff6ff" stroke="#0072BD" stroke-width="1.5"/>
+  <text x="48" y="115" font-size="13.8" fill="#0f172a" font-weight="700">LAD: ladder diagram</text>
+  <text x="48" y="133" font-size="12.5" fill="#475569">Drawn like a relay circuit</text>
+  <text x="48" y="241" font-size="12.5" fill="#166534" font-weight="600">On the S7-1200: yes</text>
+  <line x1="48" y1="162" x2="48" y2="212" stroke="#0072BD" stroke-width="2.5"/>
+  <line x1="256" y1="162" x2="256" y2="212" stroke="#0072BD" stroke-width="2.5"/>
+  <line x1="48" y1="192" x2="84" y2="192" stroke="#0072BD" stroke-width="2"/>
+  <line x1="84" y1="181" x2="84" y2="203" stroke="#0072BD" stroke-width="2"/>
+  <line x1="98" y1="181" x2="98" y2="203" stroke="#0072BD" stroke-width="2"/>
+  <line x1="98" y1="192" x2="144" y2="192" stroke="#0072BD" stroke-width="2"/>
+  <line x1="144" y1="181" x2="144" y2="203" stroke="#0072BD" stroke-width="2"/>
+  <line x1="158" y1="181" x2="158" y2="203" stroke="#0072BD" stroke-width="2"/>
+  <line x1="143" y1="204" x2="159" y2="180" stroke="#0072BD" stroke-width="2"/>
+  <line x1="158" y1="192" x2="204" y2="192" stroke="#0072BD" stroke-width="2"/>
+  <path d="M 210 181 Q 198 192 210 203 M 222 181 Q 234 192 222 203" fill="none" stroke="#0072BD" stroke-width="2"/>
+  <line x1="228" y1="192" x2="256" y2="192" stroke="#0072BD" stroke-width="2"/>
+  <text x="91" y="172" font-size="13" fill="#0f172a" text-anchor="middle">Auto</text>
+  <text x="151" y="172" font-size="13" fill="#0f172a" text-anchor="middle">Fault</text>
+  <text x="216" y="172" font-size="13" fill="#0f172a" text-anchor="middle">Fan</text>
+  <rect x="282" y="92" width="236" height="160" rx="5" fill="#eff6ff" stroke="#0072BD" stroke-width="1.5"/>
+  <text x="296" y="115" font-size="13.8" fill="#0f172a" font-weight="700">FBD: function block diagram</text>
+  <text x="296" y="133" font-size="12.5" fill="#475569">Drawn like logic gates</text>
+  <text x="296" y="241" font-size="12.5" fill="#166534" font-weight="600">On the S7-1200: yes</text>
+  <rect x="360" y="158" width="46" height="56" rx="2" fill="#ffffff" stroke="#0072BD" stroke-width="2"/>
+  <text x="383" y="191" font-size="16" fill="#0f172a" font-weight="700" text-anchor="middle">&amp;</text>
+  <line x1="336" y1="172" x2="360" y2="172" stroke="#0072BD" stroke-width="2"/>
+  <line x1="336" y1="200" x2="351" y2="200" stroke="#0072BD" stroke-width="2"/>
+  <circle cx="355.5" cy="200" r="4.5" fill="#ffffff" stroke="#0072BD" stroke-width="2"/>
+  <text x="331" y="176" font-size="13" fill="#0f172a" text-anchor="end">Auto</text>
+  <text x="331" y="204" font-size="13" fill="#0f172a" text-anchor="end">Fault</text>
+  <line x1="406" y1="186" x2="446" y2="186" stroke="#0072BD" stroke-width="2"/>
+  <rect x="446" y="172" width="40" height="28" rx="2" fill="#ffffff" stroke="#0072BD" stroke-width="2"/>
+  <text x="466" y="191" font-size="15" fill="#0f172a" font-weight="700" text-anchor="middle">=</text>
+  <text x="466" y="165" font-size="13" fill="#0f172a" text-anchor="middle">Fan</text>
+  <rect x="530" y="92" width="236" height="160" rx="5" fill="#eff6ff" stroke="#0072BD" stroke-width="1.5"/>
+  <text x="544" y="115" font-size="13.8" fill="#0f172a" font-weight="700">SFC: sequential function chart</text>
+  <text x="544" y="133" font-size="12.5" fill="#475569">Steps and transitions</text>
+  <text x="544" y="241" font-size="12.5" fill="#9a3412" font-weight="600">On the S7-1200: no</text>
+  <rect x="560" y="142" width="96" height="24" rx="2" fill="#ffffff" stroke="#0072BD" stroke-width="2"/>
+  <text x="608" y="159" font-size="13" fill="#0f172a" text-anchor="middle">1  Waiting</text>
+  <line x1="608" y1="166" x2="608" y2="196" stroke="#0072BD" stroke-width="2"/>
+  <line x1="596" y1="181" x2="620" y2="181" stroke="#0072BD" stroke-width="3"/>
+  <text x="628" y="185" font-size="12.5" fill="#0f172a">Auto, no Fault</text>
+  <rect x="560" y="196" width="96" height="24" rx="2" fill="#ffffff" stroke="#0072BD" stroke-width="2"/>
+  <text x="608" y="213" font-size="13" fill="#0f172a" text-anchor="middle">2  Fan on</text>
+  <rect x="34" y="264" width="360" height="166" rx="5" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="48" y="287" font-size="13.8" fill="#0f172a" font-weight="700">SCL (ST): structured text</text>
+  <text x="48" y="305" font-size="12.5" fill="#475569">Written like Pascal, good for calculations</text>
+  <text x="48" y="419" font-size="12.5" fill="#166534" font-weight="600">On the S7-1200: yes</text>
+  <rect x="48" y="318" width="332" height="60" rx="4" fill="#ffffff" stroke="#86efac" stroke-width="1.2"/>
+  <text x="214" y="353" font-size="14" fill="#166534" text-anchor="middle" font-family="Consolas, monospace">"Fan" := "Auto" AND NOT "Fault";</text>
+  <rect x="406" y="264" width="360" height="166" rx="5" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
+  <text x="420" y="287" font-size="13.8" fill="#0f172a" font-weight="700">STL (IL): instruction list</text>
+  <text x="420" y="305" font-size="12.5" fill="#475569">One simple operation per line</text>
+  <text x="420" y="419" font-size="12.5" fill="#9a3412" font-weight="600">On the S7-1200: no. Dropped from the 2025 standard.</text>
+  <rect x="420" y="314" width="332" height="72" rx="4" fill="#ffffff" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="500" y="335" font-size="14" fill="#92400e" font-family="Consolas, monospace">A</text>
+  <text x="550" y="335" font-size="14" fill="#92400e" font-family="Consolas, monospace">"Auto"</text>
+  <text x="500" y="355" font-size="14" fill="#92400e" font-family="Consolas, monospace">AN</text>
+  <text x="550" y="355" font-size="14" fill="#92400e" font-family="Consolas, monospace">"Fault"</text>
+  <text x="500" y="375" font-size="14" fill="#92400e" font-family="Consolas, monospace">=</text>
+  <text x="550" y="375" font-size="14" fill="#92400e" font-family="Consolas, monospace">"Fan"</text>
 </svg>
