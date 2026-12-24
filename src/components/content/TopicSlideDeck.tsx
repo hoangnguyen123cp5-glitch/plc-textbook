@@ -399,7 +399,9 @@ export default function TopicSlideDeck({
     const measure = () => {
       const w = window.innerWidth;
       const h = window.innerHeight;
-      const landscapeZoom = h <= 500 && w > h ? Math.min(1, Math.max(0.55, Math.round(((h - 48) / 470) * 100) / 100)) : 0;
+      // Touch screens only: a short browser window on a computer keeps the normal page.
+      const touch = window.matchMedia('(pointer: coarse)').matches;
+      const landscapeZoom = touch && h <= 500 && w > h ? Math.min(1, Math.max(0.55, Math.round(((h - 48) / 470) * 100) / 100)) : 0;
       const el = slideRef.current;
       // While the slide covers the screen its own offset is 0: keep the old one, then measure again.
       const covering = !!el && getComputedStyle(el).position === 'fixed';
@@ -408,7 +410,7 @@ export default function TopicSlideDeck({
       const wide = w >= 1240;
       let hidden = false;
       try { hidden = window.localStorage.getItem(ROTATE_HINT_KEY) === '1'; } catch { /* storage blocked */ }
-      const rotateHint = !hidden && narrow && h > w && window.matchMedia('(pointer: coarse)').matches;
+      const rotateHint = !hidden && narrow && h > w && touch;
       setFit(f => {
         const top = measuredTop ?? f.top;
         return f.top === top && f.narrow === narrow && f.wide === wide && f.landscapeZoom === landscapeZoom && f.rotateHint === rotateHint
