@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 322" width="800" height="322" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker><marker id="b" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#00578a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#b3261e"/></marker></defs>
+  <rect width="800" height="322" fill="#fff"/>
+  <defs><linearGradient id="s1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b9caa"/><stop offset="1" stop-color="#657685"/></linearGradient><linearGradient id="s2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3b3c0"/><stop offset=".45" stop-color="#7b8c9a"/><stop offset="1" stop-color="#4f5e6b"/></linearGradient><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfcfd"/><stop offset="1" stop-color="#cfd5da"/></linearGradient><linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d666f"/><stop offset="1" stop-color="#343b42"/></linearGradient><linearGradient id="gm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4e8eb"/><stop offset="1" stop-color="#9aa4ad"/></linearGradient><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c6f93"/><stop offset="1" stop-color="#123f58"/></linearGradient><linearGradient id="gt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f93a8"/><stop offset="1" stop-color="#3f6076"/></linearGradient><linearGradient id="gy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4d06a"/><stop offset="1" stop-color="#d79a1c"/></linearGradient><linearGradient id="gh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b959d"/><stop offset=".3" stop-color="#f4f6f7"/><stop offset="1" stop-color="#7d878f"/></linearGradient><linearGradient id="gv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8b959d"/><stop offset=".35" stop-color="#f4f6f7"/><stop offset="1" stop-color="#7d878f"/></linearGradient><radialGradient id="gr" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#fafbfc"/><stop offset=".55" stop-color="#b9c1c8"/><stop offset="1" stop-color="#76818a"/></radialGradient></defs>
+  <rect x="198" y="40" width="7" height="200" rx="0" fill="url(#gv)" stroke="#3a434b" stroke-width="1"/>
+  <path d="M198 120.0H190 V126.0M198 160.0H190V154.0" fill="none" stroke="#59636c" stroke-width="3.2"/>
+  <text x="130" y="284" font-size="15" fill="#111111" text-anchor="middle" font-weight="700">1  Hook the top</text>
+  <text x="130" y="303" font-size="15" fill="#111111" text-anchor="middle" font-weight="700">over the rail</text>
+  <g transform="translate(202 75) scale(1.3) rotate(22 -9 30)"><path d="M0 0H-52Q-72 2 -75 20V82Q-72 98 -52 100H0V72H-6V64H0V36H-9V28H0Z" fill="url(#s1)" stroke="#3d4852" stroke-width="1.2"/><path d="M-74 36H-14M-74 64H-14" fill="none" stroke="#4f5e6b" stroke-width="1.4"/></g>
+  <rect x="463" y="40" width="7" height="200" rx="0" fill="url(#gv)" stroke="#3a434b" stroke-width="1"/>
+  <path d="M463 120.0H455 V126.0M463 160.0H455V154.0" fill="none" stroke="#59636c" stroke-width="3.2"/>
+  <text x="395" y="284" font-size="15" fill="#111111" text-anchor="middle" font-weight="700">2  Swing the</text>
+  <text x="395" y="303" font-size="15" fill="#111111" text-anchor="middle" font-weight="700">module down</text>
+  <g transform="translate(467 75) scale(1.3) rotate(9 -9 30)"><path d="M0 0H-52Q-72 2 -75 20V82Q-72 98 -52 100H0V72H-6V64H0V36H-9V28H0Z" fill="url(#s1)" stroke="#3d4852" stroke-width="1.2"/><path d="M-74 36H-14M-74 64H-14" fill="none" stroke="#4f5e6b" stroke-width="1.4"/></g>
+  <rect x="728" y="40" width="7" height="200" rx="0" fill="url(#gv)" stroke="#3a434b" stroke-width="1"/>
+  <path d="M728 120.0H720 V126.0M728 160.0H720V154.0" fill="none" stroke="#59636c" stroke-width="3.2"/>
+  <text x="660" y="284" font-size="15" fill="#111111" text-anchor="middle" font-weight="700">3  The clip</text>
+  <text x="660" y="303" font-size="15" fill="#111111" text-anchor="middle" font-weight="700">locks below</text>
+  <g transform="translate(732 75) scale(1.3) rotate(0 -9 30)"><path d="M0 0H-52Q-72 2 -75 20V82Q-72 98 -52 100H0V72H-6V64H0V36H-9V28H0Z" fill="url(#s1)" stroke="#3d4852" stroke-width="1.2"/><path d="M-74 36H-14M-74 64H-14" fill="none" stroke="#4f5e6b" stroke-width="1.4"/></g>
+  <path d="M66 140C48 170 52 200 76 222" fill="none" stroke="#00578a" stroke-width="2.6" marker-end="url(#b)"/>
+  <path d="M330 170C322 190 326 208 340 222" fill="none" stroke="#00578a" stroke-width="2.6" marker-end="url(#b)"/>
+  <path d="M700 214V236" fill="none" stroke="#c8372d" stroke-width="2.6" marker-end="url(#r)"/>
+  <rect x="694" y="196" width="16" height="9" rx="0" fill="#c8372d" stroke="#7a1d17" stroke-width="1"/>
+</svg>

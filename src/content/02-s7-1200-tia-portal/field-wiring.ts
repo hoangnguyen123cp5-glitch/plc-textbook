@@ -78,7 +78,7 @@ export default {
       "answer": 1,
       "explain": "With 1M at 0 V the input expects a PNP sensor that switches +24 V. An NPN sensor switches to 0 V, so there is no voltage across the input. Rewire 1M to +24 V (whole group) or use a PNP sensor.",
       "figure": {
-        "src": "/images/slides/02-s7-1200-tia-portal/PLC___Slide__016.png",
+        "src": "/images/diagrams/di-wiring-relay-pnp-npn.svg",
         "caption": "Comparison of 24 VDC input common topologies for relay, PNP, and NPN sensors"
       }
     }
@@ -116,7 +116,7 @@ export default {
       ],
       "explain": "Digital inputs on the S7-1200 are grouped around a shared common terminal labeled 1M. Tying 1M to 0 VDC (M) configures the group as sinking inputs, which expect +24 VDC from dry relay contacts, pushbuttons, or PNP proximity sensors. If a machine uses NPN sensors—which pull their signal wire to 0 V when active—you must wire 1M to +24 VDC (L+) so current flows out of the PLC input.",
       "figure": {
-        "src": "/images/slides/02-s7-1200-tia-portal/PLC___Slide__016.png",
+        "src": "/images/diagrams/di-wiring-relay-pnp-npn.svg",
         "caption": "Connecting 24 VDC digital inputs to external devices: (a) relay-output sensor with common M at 0 V, (b) PNP sensor with common M at 0 V, and (c) NPN sensor with common L at +24 V"
       }
     },
@@ -131,18 +131,18 @@ export default {
       ],
       "explain": "When wiring actuators to PLC outputs, match the output hardware type to the load. Relay outputs are dry contacts that can switch either 24 VDC or 220 VAC contactor coils, but their mechanical life and switching speed are limited. Transistor outputs on DC/DC/DC CPUs switch 24 VDC silently up to 100 kHz for pulse outputs, while triac stages handle fast AC switching.",
       "figure": {
-        "src": "/images/slides/02-s7-1200-tia-portal/PLC___Slide__017.jpeg",
-        "caption": "Internal optocoupler isolation and output stages: transistor, relay, and triac"
+        "src": "/images/diagrams/do-stages-relay-transistor-triac.svg",
+        "caption": "Inside an output channel: relay, transistor and triac, and how each separates the CPU from the load circuit"
       }
     },
     {
       "kind": "diagram",
       "title": "Actuator Output & CPU Terminal Wiring Schematics",
       "figure": {
-        "src": "/images/slides/02-s7-1200-tia-portal/PLC___Slide__018.jpeg",
-        "caption": "Wiring actuators to 24 VDC, relay, and AC output groups alongside full CPU I/O terminals"
+        "src": "/images/diagrams/do-wiring-actuators.svg",
+        "caption": "Wiring a lamp H1 and a contactor coil K1 to transistor, relay and triac outputs"
       },
-      "explain": "Compare the three output terminal blocks at the top: transistor outputs require a 24 VDC supply on L+ and M, whereas relay common terminals (L) can be fed from either a DC battery or a 220 VAC line to drive lamps and interposing contactors."
+      "explain": "Compare the three output terminal blocks: transistor outputs require a 24 VDC supply on L+ and M, whereas relay common terminals (L) can be fed from either a DC battery or a 220 VAC line to drive lamps and interposing contactors."
     },
     {
       "kind": "quiz",

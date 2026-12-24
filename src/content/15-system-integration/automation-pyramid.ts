@@ -23,8 +23,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/15-system-integration/PLC___Slide__023.png",
-      "caption": "Figure 15.1: The ISA-95 Industrial Automation Pyramid: Field, Control, SCADA, MES, and ERP Layers"
+      "src": "/images/diagrams/isa95-data-flow-levels.svg",
+      "caption": "Signals, protocols, and response-time scales from millisecond 24 V / 4–20 mA field I/O up to PROFINET SCADA, MES, and ERP"
     }
   ],
   "quiz": [

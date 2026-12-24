@@ -24,7 +24,7 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/03-binary-operations/03-bin_carved_034.png",
+      "src": "/images/diagrams/block-ctu.svg",
       "caption": "IEC CTU counter block (SInt) showing inputs CU, R, PV and outputs Q and CV"
     }
   ],
@@ -59,7 +59,7 @@ export default {
       ],
       "explain": "Every IEC counter block in TIA Portal stores its current count value (CV) and edge-detection memory inside a dedicated instance Data Block. Because CU is strictly rising-edge triggered, a part sitting stationary in front of a photoelectric sensor holds CU at 1 without causing runaway counting on subsequent scans.",
       "figure": {
-        "src": "/images/slides/03-binary-operations/03-bin_carved_034.png",
+        "src": "/images/diagrams/block-ctu.svg",
         "caption": "IEC CTU counter block (SInt) showing inputs CU, R, PV and outputs Q and CV"
       }
     },
@@ -89,7 +89,7 @@ export default {
       ],
       "explain": "Bidirectional counters track live inventory inside accumulation buffers, intermediate silos, or parking bays where items enter at one sensor (CU) and exit at another (CD). Having independent QU (buffer full) and QD (buffer empty) outputs lets the PLC throttle upstream and downstream conveyors automatically.",
       "figure": {
-        "src": "/images/slides/03-binary-operations/03-bin_carved_042.png",
+        "src": "/images/diagrams/block-ctud.svg",
         "caption": "IEC CTUD counter block (SInt) with inputs CU, CD, R, LOAD, PV and outputs QU, QD, CV"
       }
     },

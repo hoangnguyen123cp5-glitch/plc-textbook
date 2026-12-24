@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 350" width="800" height="350" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker><marker id="b" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#00578a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#b3261e"/></marker></defs>
+  <rect width="800" height="350" fill="#fff"/>
+  <path d="M20.0 20H780.0" fill="none" stroke="#111111" stroke-width="1.8"/>
+  <text x="278" y="40.48" font-size="16" fill="#111111" font-weight="700">CPU 1211C</text>
+  <text x="448" y="40.48" font-size="16" fill="#111111" font-weight="700">CPU 1212C</text>
+  <text x="618" y="40.48" font-size="16" fill="#111111" font-weight="700">CPU 1214C</text>
+  <path d="M20.0 51H780.0" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="28" y="71.48" font-size="16" fill="#111111" font-weight="700">Work memory</text>
+  <text x="278" y="71.48" font-size="16" fill="#111111">50 KB</text>
+  <text x="448" y="71.48" font-size="16" fill="#111111">75 KB</text>
+  <text x="618" y="71.48" font-size="16" fill="#111111">100 KB</text>
+  <path d="M20.0 82H780.0" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="28" y="102.48" font-size="16" fill="#111111" font-weight="700">Load memory</text>
+  <text x="278" y="102.48" font-size="16" fill="#111111">1 MB</text>
+  <text x="448" y="102.48" font-size="16" fill="#111111">2 MB</text>
+  <text x="618" y="102.48" font-size="16" fill="#111111">4 MB</text>
+  <path d="M20.0 113H780.0" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="28" y="133.48" font-size="16" fill="#111111" font-weight="700">Retentive memory</text>
+  <text x="278" y="133.48" font-size="16" fill="#111111">10 KB</text>
+  <text x="448" y="133.48" font-size="16" fill="#111111">10 KB</text>
+  <text x="618" y="133.48" font-size="16" fill="#111111">10 KB</text>
+  <path d="M20.0 144H780.0" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="28" y="164.48" font-size="16" fill="#111111" font-weight="700">Digital I/O on board</text>
+  <text x="278" y="164.48" font-size="16" fill="#111111">6 in / 4 out</text>
+  <text x="448" y="164.48" font-size="16" fill="#111111">8 in / 6 out</text>
+  <text x="618" y="164.48" font-size="16" fill="#111111">14 in / 10 out</text>
+  <path d="M20.0 175H780.0" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="28" y="195.48" font-size="16" fill="#111111" font-weight="700">Analog inputs on board</text>
+  <text x="278" y="195.48" font-size="16" fill="#111111">2</text>
+  <text x="448" y="195.48" font-size="16" fill="#111111">2</text>
+  <text x="618" y="195.48" font-size="16" fill="#111111">2</text>
+  <path d="M20.0 206H780.0" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="28" y="226.48" font-size="16" fill="#111111" font-weight="700">Bit memory (M)</text>
+  <text x="278" y="226.48" font-size="16" fill="#111111">4096 bytes</text>
+  <text x="448" y="226.48" font-size="16" fill="#111111">4096 bytes</text>
+  <text x="618" y="226.48" font-size="16" fill="#111111">8192 bytes</text>
+  <path d="M20.0 237H780.0" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="28" y="257.48" font-size="16" fill="#111111" font-weight="700">Signal modules (SM)</text>
+  <text x="278" y="257.48" font-size="16" fill="#111111">none</text>
+  <text x="448" y="257.48" font-size="16" fill="#111111">2</text>
+  <text x="618" y="257.48" font-size="16" fill="#111111">8</text>
+  <path d="M20.0 268H780.0" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="28" y="288.48" font-size="16" fill="#111111" font-weight="700">Communication modules (CM)</text>
+  <text x="278" y="288.48" font-size="16" fill="#111111">3</text>
+  <text x="448" y="288.48" font-size="16" fill="#111111">3</text>
+  <text x="618" y="288.48" font-size="16" fill="#111111">3</text>
+  <path d="M20.0 299H780.0" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="28" y="319.48" font-size="16" fill="#111111" font-weight="700">Width</text>
+  <text x="278" y="319.48" font-size="16" fill="#111111">90 mm</text>
+  <text x="448" y="319.48" font-size="16" fill="#111111">90 mm</text>
+  <text x="618" y="319.48" font-size="16" fill="#111111">110 mm</text>
+  <path d="M20.0 330H780.0" fill="none" stroke="#111111" stroke-width="1.8"/>
+</svg>

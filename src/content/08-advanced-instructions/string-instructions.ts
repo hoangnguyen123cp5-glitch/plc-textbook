@@ -24,7 +24,7 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/08-advanced-instructions/PLC___Slide__030.png",
+      "src": "/images/diagrams/block-s-conv.svg",
       "caption": "S_CONV instruction box with the parameters EN, IN, ENO and OUT"
     }
   ],
@@ -40,7 +40,7 @@ export default {
       "answer": 1,
       "explain": "Siemens strings use a 2-byte header: the first byte defines allocated capacity, and the second byte holds the actual character count.",
       "figure": {
-        "src": "/images/slides/08-advanced-instructions/PLC___Slide__030.png",
+        "src": "/images/diagrams/s7-string-memory-layout.svg",
         "caption": "Siemens String variable declaration and character storage in a Data Block"
       }
     }
@@ -80,7 +80,7 @@ export default {
       ],
       "explain": "S_CONV is the first choice when the format is not critical, for example when a quantity typed by an operator must become an integer. Always evaluate ENO after the conversion. A string that does not contain a valid number produces 0 at OUT, and without the check the program would continue as if the operator had entered zero.",
       "figure": {
-        "src": "/images/slides/08-advanced-instructions/PLC___Slide__030.png",
+        "src": "/images/diagrams/block-s-conv.svg",
         "caption": "S_CONV instruction box with the parameters EN, IN, ENO and OUT"
       }
     },
@@ -96,7 +96,7 @@ export default {
       ],
       "explain": "These two instructions are used when a number is part of a longer text. Because VAL_STRG writes into an existing string at a chosen position, a message can be prepared once and only the number is refreshed. The comma option matters for devices and countries that write decimal numbers with a comma instead of a period.",
       "figure": {
-        "src": "/images/slides/08-advanced-instructions/PLC___Slide__029.png",
+        "src": "/images/diagrams/block-val-strg.svg",
         "caption": "VAL_STRG instruction box with the parameters IN, SIZE, PREC, FORMAT, P and OUT"
       }
     },
@@ -135,8 +135,8 @@ export default {
       "kind": "diagram",
       "title": "The FORMAT Word of VAL_STRG",
       "figure": {
-        "src": "/images/slides/08-advanced-instructions/PLC___Slide__027.png",
-        "caption": "Bit layout of the FORMAT word: all bits 0 except the three lowest, labelled s, f and r"
+        "src": "/images/diagrams/val-strg-format-word.svg",
+        "caption": "FORMAT word of VAL_STRG: bits 15 to 3 are 0, bit 2 (s) sets the sign, bit 1 (f) the notation and bit 0 (r) the decimal mark"
       },
       "explain": "Only the three lowest bits are used. Bit r selects a period or a comma as the decimal point, bit f selects fixed-point or exponential notation, and bit s decides whether a plus sign is written. All other bits must be 0."
     },

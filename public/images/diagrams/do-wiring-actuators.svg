@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 334" width="800" height="334" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker><marker id="b" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#00578a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#b3261e"/></marker></defs>
+  <rect width="800" height="334" fill="#fff"/>
+  <defs><linearGradient id="s1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b9caa"/><stop offset="1" stop-color="#657685"/></linearGradient><linearGradient id="s2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3b3c0"/><stop offset=".45" stop-color="#7b8c9a"/><stop offset="1" stop-color="#4f5e6b"/></linearGradient><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfcfd"/><stop offset="1" stop-color="#cfd5da"/></linearGradient><linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d666f"/><stop offset="1" stop-color="#343b42"/></linearGradient><linearGradient id="gm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4e8eb"/><stop offset="1" stop-color="#9aa4ad"/></linearGradient><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c6f93"/><stop offset="1" stop-color="#123f58"/></linearGradient><linearGradient id="gt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f93a8"/><stop offset="1" stop-color="#3f6076"/></linearGradient><linearGradient id="gy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4d06a"/><stop offset="1" stop-color="#d79a1c"/></linearGradient><linearGradient id="gh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b959d"/><stop offset=".3" stop-color="#f4f6f7"/><stop offset="1" stop-color="#7d878f"/></linearGradient><linearGradient id="gv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8b959d"/><stop offset=".35" stop-color="#f4f6f7"/><stop offset="1" stop-color="#7d878f"/></linearGradient><radialGradient id="gr" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#fafbfc"/><stop offset=".55" stop-color="#b9c1c8"/><stop offset="1" stop-color="#76818a"/></radialGradient></defs>
+  <text x="130" y="24" font-size="16" fill="#111111" text-anchor="middle" font-weight="700">DC transistor outputs</text>
+  <rect x="46" y="62" width="40" height="160" rx="2" fill="url(#s1)" stroke="#2c353d" stroke-width="1.4"/>
+  <text x="66" y="52" font-size="14" fill="#111111" text-anchor="middle" font-weight="700"></text>
+  <circle cx="59" cy="85" r="7" fill="#dfe4e8" stroke="#222" stroke-width="1.2"/>
+  <path d="M54.5 89.5L63.5 80.5" fill="none" stroke="#222" stroke-width="1.6"/>
+  <text x="40" y="90" font-size="14" fill="#111111" text-anchor="end" font-weight="700">3L+</text>
+  <circle cx="59" cy="123" r="7" fill="#dfe4e8" stroke="#222" stroke-width="1.2"/>
+  <path d="M54.5 127.5L63.5 118.5" fill="none" stroke="#222" stroke-width="1.6"/>
+  <text x="40" y="128" font-size="14" fill="#111111" text-anchor="end" font-weight="700">3M</text>
+  <circle cx="59" cy="161" r="7" fill="#dfe4e8" stroke="#222" stroke-width="1.2"/>
+  <path d="M54.5 165.5L63.5 156.5" fill="none" stroke="#222" stroke-width="1.6"/>
+  <text x="40" y="166" font-size="14" fill="#111111" text-anchor="end" font-weight="700">Q0.0</text>
+  <circle cx="59" cy="199" r="7" fill="#dfe4e8" stroke="#222" stroke-width="1.2"/>
+  <path d="M54.5 203.5L63.5 194.5" fill="none" stroke="#222" stroke-width="1.6"/>
+  <text x="40" y="204" font-size="14" fill="#111111" text-anchor="end" font-weight="700">Q0.1</text>
+  <path d="M66 85H230" fill="none" stroke="#c8372d" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="234" cy="85" r="4.5" fill="#fff" stroke="#111111" stroke-width="1.5"/>
+  <text x="232" y="73" font-size="14" fill="#c8372d" text-anchor="end" font-weight="700">+24 V</text>
+  <path d="M66 123H230" fill="none" stroke="#00578a" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="234" cy="123" r="4.5" fill="#fff" stroke="#111111" stroke-width="1.5"/>
+  <circle cx="212" cy="123" r="3" fill="#00578a" stroke="#00578a" stroke-width="1.4"/>
+  <text x="232" y="143" font-size="14" fill="#00578a" text-anchor="middle" font-weight="700">0 V</text>
+  <path d="M66 161H212" fill="none" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M66 199H116V233H212" fill="none" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="155" cy="161" r="12" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <path d="M146.6 152.6L163.4 169.4M163.4 152.6L146.6 169.4" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <text x="155" y="142" font-size="14" fill="#111111" text-anchor="middle">H1</text>
+  <rect x="140" y="222" width="30" height="22" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="155" y="215" font-size="14" fill="#111111" text-anchor="middle">K1</text>
+  <path d="M212 123V233" fill="none" stroke="#00578a" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="212" cy="233" r="3" fill="#00578a" stroke="#00578a" stroke-width="1.4"/>
+  <text x="130" y="318" font-size="14" fill="#111111" text-anchor="middle">supply on 3L+ and 3M</text>
+  <text x="398" y="24" font-size="16" fill="#111111" text-anchor="middle" font-weight="700">Relay outputs</text>
+  <rect x="314" y="62" width="40" height="122" rx="2" fill="url(#s1)" stroke="#2c353d" stroke-width="1.4"/>
+  <text x="334" y="52" font-size="14" fill="#111111" text-anchor="middle" font-weight="700"></text>
+  <circle cx="327" cy="85" r="7" fill="#dfe4e8" stroke="#222" stroke-width="1.2"/>
+  <path d="M322.5 89.5L331.5 80.5" fill="none" stroke="#222" stroke-width="1.6"/>
+  <text x="308" y="90" font-size="14" fill="#111111" text-anchor="end" font-weight="700">1L</text>
+  <circle cx="327" cy="123" r="7" fill="#dfe4e8" stroke="#222" stroke-width="1.2"/>
+  <path d="M322.5 127.5L331.5 118.5" fill="none" stroke="#222" stroke-width="1.6"/>
+  <text x="308" y="128" font-size="14" fill="#111111" text-anchor="end" font-weight="700">Q0.0</text>
+  <circle cx="327" cy="161" r="7" fill="#dfe4e8" stroke="#222" stroke-width="1.2"/>
+  <path d="M322.5 165.5L331.5 156.5" fill="none" stroke="#222" stroke-width="1.6"/>
+  <text x="308" y="166" font-size="14" fill="#111111" text-anchor="end" font-weight="700">Q0.1</text>
+  <path d="M334 85H498" fill="none" stroke="#c8372d" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="502" cy="85" r="4.5" fill="#fff" stroke="#111111" stroke-width="1.5"/>
+  <text x="500" y="73" font-size="14" fill="#c8372d" text-anchor="end" font-weight="700">24 V or L</text>
+  <path d="M334 123H480" fill="none" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M334 161H384V195H480" fill="none" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="423" cy="123" r="12" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <path d="M414.6 114.6L431.4 131.4M431.4 114.6L414.6 131.4" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <text x="423" y="104" font-size="14" fill="#111111" text-anchor="middle">H1</text>
+  <rect x="408" y="184" width="30" height="22" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="423" y="177" font-size="14" fill="#111111" text-anchor="middle">K1</text>
+  <path d="M480 123V270H498" fill="none" stroke="#00578a" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="480" cy="195" r="3" fill="#00578a" stroke="#00578a" stroke-width="1.4"/>
+  <circle cx="502" cy="270" r="4.5" fill="#fff" stroke="#111111" stroke-width="1.5"/>
+  <text x="490" y="292" font-size="14" fill="#00578a" text-anchor="middle" font-weight="700">0 V or N</text>
+  <text x="398" y="318" font-size="14" fill="#111111" text-anchor="middle">one common for the group</text>
+  <text x="666" y="24" font-size="16" fill="#111111" text-anchor="middle" font-weight="700">AC triac outputs</text>
+  <rect x="582" y="62" width="40" height="122" rx="2" fill="url(#s1)" stroke="#2c353d" stroke-width="1.4"/>
+  <text x="602" y="52" font-size="14" fill="#111111" text-anchor="middle" font-weight="700"></text>
+  <circle cx="595" cy="85" r="7" fill="#dfe4e8" stroke="#222" stroke-width="1.2"/>
+  <path d="M590.5 89.5L599.5 80.5" fill="none" stroke="#222" stroke-width="1.6"/>
+  <text x="576" y="90" font-size="14" fill="#111111" text-anchor="end" font-weight="700">L</text>
+  <circle cx="595" cy="123" r="7" fill="#dfe4e8" stroke="#222" stroke-width="1.2"/>
+  <path d="M590.5 127.5L599.5 118.5" fill="none" stroke="#222" stroke-width="1.6"/>
+  <text x="576" y="128" font-size="14" fill="#111111" text-anchor="end" font-weight="700">Q0.0</text>
+  <circle cx="595" cy="161" r="7" fill="#dfe4e8" stroke="#222" stroke-width="1.2"/>
+  <path d="M590.5 165.5L599.5 156.5" fill="none" stroke="#222" stroke-width="1.6"/>
+  <text x="576" y="166" font-size="14" fill="#111111" text-anchor="end" font-weight="700">Q0.1</text>
+  <path d="M602 85H766" fill="none" stroke="#6b3f1d" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="770" cy="85" r="4.5" fill="#fff" stroke="#111111" stroke-width="1.5"/>
+  <text x="768" y="73" font-size="14" fill="#6b3f1d" text-anchor="end" font-weight="700">L</text>
+  <path d="M602 123H748" fill="none" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M602 161H652V195H748" fill="none" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="691" cy="123" r="12" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <path d="M682.6 114.6L699.4 131.4M699.4 114.6L682.6 131.4" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <text x="691" y="104" font-size="14" fill="#111111" text-anchor="middle">H1</text>
+  <rect x="676" y="184" width="30" height="22" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="691" y="177" font-size="14" fill="#111111" text-anchor="middle">K1</text>
+  <path d="M748 123V270H766" fill="none" stroke="#00578a" stroke-width="2" stroke-linejoin="round"/>
+  <circle cx="748" cy="195" r="3" fill="#00578a" stroke="#00578a" stroke-width="1.4"/>
+  <circle cx="770" cy="270" r="4.5" fill="#fff" stroke="#111111" stroke-width="1.5"/>
+  <text x="758" y="292" font-size="14" fill="#00578a" text-anchor="middle" font-weight="700">N</text>
+  <text x="666" y="318" font-size="14" fill="#111111" text-anchor="middle">mains only</text>
+</svg>

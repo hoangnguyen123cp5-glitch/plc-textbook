@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 244" width="800" height="244" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker><marker id="b" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#00578a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#b3261e"/></marker></defs>
+  <rect width="800" height="244" fill="#fff"/>
+  <rect x="110" y="30" width="230" height="166" rx="0" fill="#eef1f7" stroke="#8c97a8" stroke-width="1.4"/>
+  <rect x="110" y="30" width="230" height="34" rx="0" fill="#ccd5e4" stroke="#8c97a8" stroke-width="1.4"/>
+  <text x="225" y="54" font-size="18" fill="#111111" text-anchor="middle" font-weight="700">SRT_DINT</text>
+  <text x="119" y="91" font-size="17" fill="#111111">EN</text>
+  <path d="M110 85.0h-28" fill="none" stroke="#111111" stroke-width="2.6"/>
+  <text x="119" y="121" font-size="17" fill="#111111">OB_NR</text>
+  <path d="M110 115.0h-28" fill="none" stroke="#e39a1f" stroke-width="2.6"/>
+  <text x="119" y="151" font-size="17" fill="#111111">DTIME</text>
+  <path d="M110 145.0h-28" fill="none" stroke="#e39a1f" stroke-width="2.6"/>
+  <text x="119" y="181" font-size="17" fill="#111111">SIGN</text>
+  <path d="M110 175.0h-28" fill="none" stroke="#e39a1f" stroke-width="2.6"/>
+  <text x="331" y="91" font-size="17" fill="#111111" text-anchor="end">ENO</text>
+  <path d="M340 85.0h28" fill="none" stroke="#111111" stroke-width="2.6"/>
+  <text x="331" y="121" font-size="17" fill="#111111" text-anchor="end">RET_VAL</text>
+  <path d="M340 115.0h28" fill="none" stroke="#e39a1f" stroke-width="2.6"/>
+  <rect x="460" y="30" width="230" height="106" rx="0" fill="#eef1f7" stroke="#8c97a8" stroke-width="1.4"/>
+  <rect x="460" y="30" width="230" height="34" rx="0" fill="#ccd5e4" stroke="#8c97a8" stroke-width="1.4"/>
+  <text x="575" y="54" font-size="18" fill="#111111" text-anchor="middle" font-weight="700">CAN_DINT</text>
+  <text x="469" y="91" font-size="17" fill="#111111">EN</text>
+  <path d="M460 85.0h-28" fill="none" stroke="#111111" stroke-width="2.6"/>
+  <text x="469" y="121" font-size="17" fill="#111111">OB_NR</text>
+  <path d="M460 115.0h-28" fill="none" stroke="#e39a1f" stroke-width="2.6"/>
+  <text x="681" y="91" font-size="17" fill="#111111" text-anchor="end">ENO</text>
+  <path d="M690 85.0h28" fill="none" stroke="#111111" stroke-width="2.6"/>
+  <text x="681" y="121" font-size="17" fill="#111111" text-anchor="end">RET_VAL</text>
+  <path d="M690 115.0h28" fill="none" stroke="#e39a1f" stroke-width="2.6"/>
+  <text x="225" y="226" font-size="15" fill="#111111" text-anchor="middle">starts a time-delay interrupt</text>
+  <text x="575" y="226" font-size="15" fill="#111111" text-anchor="middle">cancels it before it runs</text>
+</svg>

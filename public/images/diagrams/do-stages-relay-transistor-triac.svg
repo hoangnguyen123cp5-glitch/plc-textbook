@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" width="800" height="320" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker><marker id="b" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#00578a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#b3261e"/></marker></defs>
+  <rect width="800" height="320" fill="#fff"/>
+  <defs><linearGradient id="s1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b9caa"/><stop offset="1" stop-color="#657685"/></linearGradient><linearGradient id="s2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3b3c0"/><stop offset=".45" stop-color="#7b8c9a"/><stop offset="1" stop-color="#4f5e6b"/></linearGradient><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfcfd"/><stop offset="1" stop-color="#cfd5da"/></linearGradient><linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d666f"/><stop offset="1" stop-color="#343b42"/></linearGradient><linearGradient id="gm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4e8eb"/><stop offset="1" stop-color="#9aa4ad"/></linearGradient><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c6f93"/><stop offset="1" stop-color="#123f58"/></linearGradient><linearGradient id="gt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f93a8"/><stop offset="1" stop-color="#3f6076"/></linearGradient><linearGradient id="gy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4d06a"/><stop offset="1" stop-color="#d79a1c"/></linearGradient><linearGradient id="gh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b959d"/><stop offset=".3" stop-color="#f4f6f7"/><stop offset="1" stop-color="#7d878f"/></linearGradient><linearGradient id="gv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8b959d"/><stop offset=".35" stop-color="#f4f6f7"/><stop offset="1" stop-color="#7d878f"/></linearGradient><radialGradient id="gr" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#fafbfc"/><stop offset=".55" stop-color="#b9c1c8"/><stop offset="1" stop-color="#76818a"/></radialGradient></defs>
+  <text x="130" y="24" font-size="17" fill="#111111" text-anchor="middle" font-weight="700">Relay</text>
+  <text x="130" y="284" font-size="15" fill="#111111" text-anchor="middle">AC or DC, up to 2 A</text>
+  <text x="130" y="304" font-size="15" fill="#666666" text-anchor="middle">slow, the contact wears</text>
+  <text x="36" y="68" font-size="14" fill="#666666" text-anchor="middle">CPU</text>
+  <circle cx="206" cy="60" r="4.5" fill="#fff" stroke="#111111" stroke-width="1.5"/>
+  <circle cx="206" cy="200" r="4.5" fill="#fff" stroke="#111111" stroke-width="1.5"/>
+  <text x="398" y="24" font-size="17" fill="#111111" text-anchor="middle" font-weight="700">Transistor</text>
+  <text x="398" y="284" font-size="15" fill="#111111" text-anchor="middle">24 V DC, 0.5 A</text>
+  <text x="398" y="304" font-size="15" fill="#666666" text-anchor="middle">fast, no wear</text>
+  <text x="304" y="68" font-size="14" fill="#666666" text-anchor="middle">CPU</text>
+  <circle cx="474" cy="60" r="4.5" fill="#fff" stroke="#111111" stroke-width="1.5"/>
+  <circle cx="474" cy="200" r="4.5" fill="#fff" stroke="#111111" stroke-width="1.5"/>
+  <text x="666" y="24" font-size="17" fill="#111111" text-anchor="middle" font-weight="700">Triac</text>
+  <text x="666" y="284" font-size="15" fill="#111111" text-anchor="middle">AC only</text>
+  <text x="666" y="304" font-size="15" fill="#666666" text-anchor="middle">fast, no wear</text>
+  <text x="572" y="68" font-size="14" fill="#666666" text-anchor="middle">CPU</text>
+  <circle cx="742" cy="60" r="4.5" fill="#fff" stroke="#111111" stroke-width="1.5"/>
+  <circle cx="742" cy="200" r="4.5" fill="#fff" stroke="#111111" stroke-width="1.5"/>
+  <rect x="58" y="112" width="40" height="34" fill="#fff" stroke="#111111" stroke-width="1.6"/>
+  <path d="M58 146L98 112" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <path d="M36 78V96H78V112M78 146V166H36V182" fill="none" stroke="#111111" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M36 182v8M25 190h22M29 195h14M33 200h6" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <text x="78" y="94" font-size="14" fill="#111111" text-anchor="middle"></text>
+  <path d="M98 129H158" fill="none" stroke="#666666" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <path d="M206 64V112M206 196V146" fill="none" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M206 146L184 110" fill="none" stroke="#111111" stroke-width="2.4"/>
+  <text x="218" y="65" font-size="15" fill="#111111" font-weight="700">1L</text>
+  <text x="218" y="205" font-size="15" fill="#111111" font-weight="700">Q0.0</text>
+  <path d="M158 129H194" fill="none" stroke="#666666" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <rect x="326" y="100" width="74" height="56" rx="0" fill="#fff" stroke="#666666" stroke-width="1.2"/>
+  <path d="M334 120h22l-11 16zM334 136h22M345 120V100M345 136V156" fill="none" stroke="#111111" stroke-width="1.6"/>
+  <path d="M359 124h13" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#a)"/>
+  <path d="M359 132h13" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#a)"/>
+  <path d="M304 78V88H345V100M345 156V166H304V182" fill="none" stroke="#111111" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M304 182v8M293 190h22M297 195h14M301 200h6" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <path d="M380 114V142" fill="none" stroke="#111111" stroke-width="3"/>
+  <path d="M380 122L394 112V92H474M380 134L394 144H436" fill="none" stroke="#111111" stroke-width="1.6"/>
+  <circle cx="474" cy="92" r="3" fill="#111111" stroke="#111111" stroke-width="1.4"/>
+  <path d="M436 112V146" fill="none" stroke="#111111" stroke-width="2"/>
+  <path d="M444 110V120M444 124V134M444 138V148" fill="none" stroke="#111111" stroke-width="3"/>
+  <path d="M444 115H474M444 143H474" fill="none" stroke="#111111" stroke-width="2"/>
+  <path d="M474 64V115M474 143V196" fill="none" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
+  <text x="486" y="65" font-size="15" fill="#111111" font-weight="700">3L+</text>
+  <text x="486" y="205" font-size="15" fill="#111111" font-weight="700">Q0.0</text>
+  <rect x="594" y="100" width="74" height="56" rx="0" fill="#fff" stroke="#666666" stroke-width="1.2"/>
+  <path d="M602 120h22l-11 16zM602 136h22M613 120V100M613 136V156" fill="none" stroke="#111111" stroke-width="1.6"/>
+  <path d="M627 124h13" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#a)"/>
+  <path d="M627 132h13" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#a)"/>
+  <path d="M572 78V88H613V100M613 156V166H572V182" fill="none" stroke="#111111" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M572 182v8M561 190h22M565 195h14M569 200h6" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <path d="M644 116h18l-9 12zM644 140h18l-9 -12z" fill="none" stroke="#111111" stroke-width="1.5"/>
+  <path d="M653 116V88H704M653 140V148H684L692 140" fill="none" stroke="#111111" stroke-width="1.5"/>
+  <path d="M688 118h16l-8 14zM720 134h-16l8 -16z" fill="none" stroke="#111111" stroke-width="1.7"/>
+  <path d="M688 134H720M688 118H720" fill="none" stroke="#111111" stroke-width="1.7"/>
+  <path d="M742 64V88H704V118M704 134V172H742V196" fill="none" stroke="#111111" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M742 88V104" fill="none" stroke="#111111" stroke-width="1.5"/>
+  <rect x="736" y="104" width="12" height="24" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <path d="M742 128V140M731 140H753M731 147H753M742 147V172" fill="none" stroke="#111111" stroke-width="1.5"/>
+  <text x="754" y="65" font-size="15" fill="#111111" font-weight="700">L</text>
+  <text x="754" y="205" font-size="15" fill="#111111" font-weight="700">Q</text>
+  <text x="756" y="122" font-size="13" fill="#666666">RC</text>
+  <text x="130" y="240" font-size="14" fill="#666666" text-anchor="middle">the contact separates</text>
+  <text x="130" y="257" font-size="14" fill="#666666" text-anchor="middle">the two circuits</text>
+  <text x="398" y="240" font-size="14" fill="#666666" text-anchor="middle">light separates the CPU</text>
+  <text x="398" y="257" font-size="14" fill="#666666" text-anchor="middle">from the 24 V circuit</text>
+  <text x="666" y="240" font-size="14" fill="#666666" text-anchor="middle">light separates the CPU</text>
+  <text x="666" y="257" font-size="14" fill="#666666" text-anchor="middle">from the mains</text>
+</svg>

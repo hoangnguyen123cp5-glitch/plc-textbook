@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 319" width="800" height="319" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker><marker id="b" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#00578a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#b3261e"/></marker></defs>
+  <rect width="800" height="319" fill="#fff"/>
+  <path d="M40.0 20H760.0" fill="none" stroke="#111111" stroke-width="1.8"/>
+  <text x="48" y="40.48" font-size="16" fill="#111111" font-weight="700">Element</text>
+  <text x="238" y="40.48" font-size="16" fill="#111111" font-weight="700">Data type</text>
+  <text x="378" y="40.48" font-size="16" fill="#111111" font-weight="700">Size</text>
+  <text x="508" y="40.48" font-size="16" fill="#111111" font-weight="700">Valid range</text>
+  <path d="M40.0 51H760.0" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="48" y="71.48" font-size="16" fill="#111111" font-weight="700">YEAR</text>
+  <text x="238" y="71.48" font-size="16" fill="#111111">UInt</text>
+  <text x="378" y="71.48" font-size="16" fill="#111111">16 bit</text>
+  <text x="508" y="71.48" font-size="16" fill="#111111">1970 to 2554</text>
+  <path d="M40.0 82H760.0" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="48" y="102.48" font-size="16" fill="#111111" font-weight="700">MONTH</text>
+  <text x="238" y="102.48" font-size="16" fill="#111111">USInt</text>
+  <text x="378" y="102.48" font-size="16" fill="#111111">8 bit</text>
+  <text x="508" y="102.48" font-size="16" fill="#111111">1 to 12</text>
+  <path d="M40.0 113H760.0" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="48" y="133.48" font-size="16" fill="#111111" font-weight="700">DAY</text>
+  <text x="238" y="133.48" font-size="16" fill="#111111">USInt</text>
+  <text x="378" y="133.48" font-size="16" fill="#111111">8 bit</text>
+  <text x="508" y="133.48" font-size="16" fill="#111111">1 to 31</text>
+  <path d="M40.0 144H760.0" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="48" y="164.48" font-size="16" fill="#111111" font-weight="700">WEEKDAY</text>
+  <text x="238" y="164.48" font-size="16" fill="#111111">USInt</text>
+  <text x="378" y="164.48" font-size="16" fill="#111111">8 bit</text>
+  <text x="508" y="164.48" font-size="16" fill="#111111">1 = Sunday to 7 = Saturday</text>
+  <path d="M40.0 175H760.0" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="48" y="195.48" font-size="16" fill="#111111" font-weight="700">HOUR</text>
+  <text x="238" y="195.48" font-size="16" fill="#111111">USInt</text>
+  <text x="378" y="195.48" font-size="16" fill="#111111">8 bit</text>
+  <text x="508" y="195.48" font-size="16" fill="#111111">0 to 23</text>
+  <path d="M40.0 206H760.0" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="48" y="226.48" font-size="16" fill="#111111" font-weight="700">MINUTE</text>
+  <text x="238" y="226.48" font-size="16" fill="#111111">USInt</text>
+  <text x="378" y="226.48" font-size="16" fill="#111111">8 bit</text>
+  <text x="508" y="226.48" font-size="16" fill="#111111">0 to 59</text>
+  <path d="M40.0 237H760.0" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="48" y="257.48" font-size="16" fill="#111111" font-weight="700">SECOND</text>
+  <text x="238" y="257.48" font-size="16" fill="#111111">USInt</text>
+  <text x="378" y="257.48" font-size="16" fill="#111111">8 bit</text>
+  <text x="508" y="257.48" font-size="16" fill="#111111">0 to 59</text>
+  <path d="M40.0 268H760.0" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="48" y="288.48" font-size="16" fill="#111111" font-weight="700">NANOSECOND</text>
+  <text x="238" y="288.48" font-size="16" fill="#111111">UDInt</text>
+  <text x="378" y="288.48" font-size="16" fill="#111111">32 bit</text>
+  <text x="508" y="288.48" font-size="16" fill="#111111">0 to 999 999 999</text>
+  <path d="M40.0 299H760.0" fill="none" stroke="#111111" stroke-width="1.8"/>
+</svg>

@@ -122,8 +122,8 @@ export default {
       ],
       "explain": "Industrial PLC installation follows a strict commissioning workflow: mechanical inspection, panel mounting, point-to-point wiring checks, and functional testing before handover. Because S7-1200 modules rely on natural convection rather than cooling fans, always leave at least 25 mm of free space above and below the rack so heat can dissipate.",
       "figure": {
-        "src": "/images/slides/02-s7-1200-tia-portal/PLC___Slide__070.png",
-        "caption": "Minimum 25 mm thermal clearance required above and below the S7-1200 rack for horizontal and vertical mounting"
+        "src": "/images/diagrams/s7-1200-clearance.svg",
+        "caption": "25 mm of free space above, below and in front of the S7-1200, so that air can cool it"
       }
     },
     {
@@ -137,7 +137,7 @@ export default {
       ],
       "explain": "To mount an S7-1200 CPU, de-energize the cabinet, hook the rear slot over the top of a 35 mm DIN rail, pull down the lower locking clip, swing the unit flush against the rail, and push the clip back in until it clicks. Before removing a CPU that has a Signal Module attached on its right, always press down and slide the inter-module bus connector to the right with a flat-blade screwdriver so you do not bend the backplane pins.",
       "figure": {
-        "src": "/images/slides/02-s7-1200-tia-portal/PLC___Slide__075.png",
+        "src": "/images/diagrams/din-rail-mounting-steps.svg",
         "caption": "Hooking the S7-1200 CPU onto the 35 mm DIN rail and swinging it down to engage the lower locking clip"
       }
     },
@@ -145,8 +145,8 @@ export default {
       "kind": "diagram",
       "title": "Disengaging the Backplane Bus Connector",
       "figure": {
-        "src": "/images/slides/02-s7-1200-tia-portal/PLC___Slide__080.png",
-        "caption": "Pressing down with a screwdriver and sliding the top bus tab right to disconnect an adjacent Signal Module"
+        "src": "/images/diagrams/sm-bus-connector-release.svg",
+        "caption": "Releasing the bus connector of a signal module: press the tab down, then slide it to the right"
       },
       "explain": "Never pry a CPU or Signal Module off the DIN rail while the side bus latch is still engaged. Retracting the top slide tab disconnects the high-speed backplane pins cleanly so a single unit can be swapped without disturbing adjacent wiring."
     },

@@ -40,7 +40,7 @@ export default {
       "answer": 0,
       "explain": "In safety-critical design, Reset Dominance ensures that an active STOP/RESET command always overrides a START command if both trigger together.",
       "figure": {
-        "src": "/images/slides/03-binary-operations/03-bin_carved_009.jpg",
+        "src": "/images/diagrams/block-rs-sr.svg",
         "caption": "Bistable latch instruction block in Ladder Diagram"
       }
     }
@@ -101,7 +101,7 @@ export default {
       "kind": "diagram",
       "title": "Comparing RS and SR Flip-Flop Blocks",
       "figure": {
-        "src": "/images/slides/03-binary-operations/03-bin_carved_009.jpg",
+        "src": "/images/diagrams/block-rs-sr.svg",
         "caption": "Bistable flip-flop function blocks: Set-dominant RS (R, S1, Q) and Reset-dominant SR (S, R1, Q)"
       },
       "explain": "Inspect the lower input pin on each block: RS labels its lower pin S1 (Set-dominant when both R and S1 are 1), whereas SR labels its lower pin R1 (Reset-dominant when both S and R1 are 1). For motor stop and safety interlocks, ensure the stop signal drives the dominant reset input."
