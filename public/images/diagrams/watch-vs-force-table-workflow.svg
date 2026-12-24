@@ -1,48 +1,57 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
-  <defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
-    </marker>
-    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
-    </marker>
-    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
-    </marker>
-    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
-    </marker>
-  </defs>
-  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
-  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
-  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
-  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">TIA Portal Watch Table (Monitor / Modify) vs Force Table (Override)</text>
-  <text x="30" y="44" font-size="11.5" fill="#64748b">Observing tags safely online vs hard-overriding I/O points with CPU MAINT warning active</text>
-  
-  <rect x="34" y="80" width="352" height="338" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
-  <text x="210" y="108" text-anchor="middle" font-size="14" font-weight="700" fill="#1e40af">Watch Table — Observe &amp; Modify</text>
-  <text x="52" y="142" font-size="12" fill="#0f172a">• Non-invasive live monitor of %I, %Q, %M, DB tags</text>
-  <text x="52" y="172" font-size="12" fill="#0f172a">• Choose format: Bool, Dec, Hex, Floating-point</text>
-  <text x="52" y="202" font-size="12" fill="#0072BD" font-weight="700">• Modify Value (Lightning bolt button):</text>
-  <text x="52" y="224" font-size="11.5" fill="#334155">  Writes value ONCE into %M or DB tag.</text>
-  <text x="52" y="246" font-size="11.5" fill="#334155">  If OB1 writes that tag on the next scan,</text>
-  <text x="52" y="268" font-size="11.5" fill="#334155">  the program value immediately overwrites it!</text>
-  <rect x="54" y="302" width="312" height="88" rx="4" fill="#ffffff" stroke="#0072BD"/>
-  <text x="210" y="330" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" fill="#0f172a">"Setpoint"  %MW10  Monitor: 50  Modify: 75</text>
-  <text x="210" y="356" text-anchor="middle" font-size="11.5" fill="#15803d">Safe for tuning setpoints &amp; testing step logic</text>
-
-  <rect x="414" y="80" width="352" height="338" rx="6" fill="#fff7ed" stroke="#fb923c" stroke-width="1.5"/>
-  <text x="590" y="108" text-anchor="middle" font-size="14" font-weight="700" fill="#9a3412">Force Table — Hard Peripheral Override</text>
-  <text x="432" y="142" font-size="12" fill="#0f172a">• Targets peripheral inputs (%I:P) &amp; outputs (%Q:P)</text>
-  <text x="432" y="172" font-size="12" fill="#b91c1c" font-weight="700">• Locks pin state permanently across ALL scans!</text>
-  <text x="432" y="202" font-size="12" fill="#0f172a">• Red "F" badge shown + amber CPU MAINT LED lit</text>
-  <text x="432" y="232" font-size="12" fill="#b91c1c">• Survives disconnecting the laptop from the PLC!</text>
-  <rect x="434" y="268" width="312" height="122" rx="4" fill="#fef2f2" stroke="#dc2626"/>
-  <text x="590" y="294" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b91c1c">Mandatory Safety Rules for Forces:</text>
-  <text x="448" y="318" font-size="11.5" fill="#7f1d1d">1. NEVER force E-Stop, limit switches or guards</text>
-  <text x="448" y="340" font-size="11.5" fill="#7f1d1d">2. Station a spotter at moving machinery</text>
-  <text x="448" y="362" font-size="11.5" fill="#7f1d1d">3. Click "Stop forcing" &amp; verify MAINT LED OFF</text>
-  
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 383" width="800" height="383" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker><marker id="b" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#00578a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#b3261e"/></marker></defs>
+  <rect width="800" height="383" fill="#fff"/>
+  <path d="M20 46H780" fill="none" stroke="#111111" stroke-width="1.8"/>
+  <text x="38" y="65.7" font-size="15" fill="#111111" text-anchor="middle" font-weight="700">i</text>
+  <text x="64" y="65.7" font-size="15" fill="#111111" font-weight="700">Name</text>
+  <text x="234" y="65.7" font-size="15" fill="#111111" font-weight="700">Address</text>
+  <text x="334" y="65.7" font-size="15" fill="#111111" font-weight="700">Display format</text>
+  <text x="464" y="65.7" font-size="15" fill="#111111" font-weight="700">Monitor value</text>
+  <text x="614" y="65.7" font-size="15" fill="#111111" font-weight="700">Modify value</text>
+  <path d="M20 77H780" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="38" y="96.7" font-size="15" fill="#111111" text-anchor="middle">1</text>
+  <text x="64" y="96.7" font-size="15" fill="#111111">"Start_PB"</text>
+  <text x="234" y="96.7" font-size="15" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">%I0.0</text>
+  <text x="334" y="96.7" font-size="15" fill="#111111">Bool</text>
+  <text x="464" y="96.7" font-size="15" fill="#00578a">FALSE</text>
+  <path d="M20 108H780" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="38" y="127.7" font-size="15" fill="#111111" text-anchor="middle">2</text>
+  <text x="64" y="127.7" font-size="15" fill="#111111">"Belt"</text>
+  <text x="234" y="127.7" font-size="15" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">%Q0.0</text>
+  <text x="334" y="127.7" font-size="15" fill="#111111">Bool</text>
+  <text x="464" y="127.7" font-size="15" fill="#00578a">TRUE</text>
+  <path d="M20 139H780" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="38" y="158.7" font-size="15" fill="#111111" text-anchor="middle">3</text>
+  <text x="64" y="158.7" font-size="15" fill="#111111">"Step"</text>
+  <text x="234" y="158.7" font-size="15" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">%MW10</text>
+  <text x="334" y="158.7" font-size="15" fill="#111111">DEC</text>
+  <text x="464" y="158.7" font-size="15" fill="#00578a">2</text>
+  <path d="M20 170H780" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="38" y="189.7" font-size="15" fill="#111111" text-anchor="middle">4</text>
+  <text x="64" y="189.7" font-size="15" fill="#111111">"Bag_data".Count</text>
+  <text x="334" y="189.7" font-size="15" fill="#111111">DEC</text>
+  <text x="464" y="189.7" font-size="15" fill="#00578a">7</text>
+  <path d="M20 201H780" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="38" y="220.7" font-size="15" fill="#111111" text-anchor="middle">5</text>
+  <text x="64" y="220.7" font-size="15" fill="#111111">"Speed_set"</text>
+  <text x="234" y="220.7" font-size="15" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">%MW20</text>
+  <text x="334" y="220.7" font-size="15" fill="#111111">DEC</text>
+  <text x="464" y="220.7" font-size="15" fill="#00578a">1200</text>
+  <text x="614" y="220.7" font-size="15" fill="#111111">1500</text>
+  <path d="M20 232H780" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="38" y="251.7" font-size="15" fill="#111111" text-anchor="middle">6</text>
+  <text x="64" y="251.7" font-size="15" fill="#111111">"AI_raw"</text>
+  <text x="234" y="251.7" font-size="15" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">%IW64</text>
+  <text x="334" y="251.7" font-size="15" fill="#111111">DEC</text>
+  <text x="464" y="251.7" font-size="15" fill="#00578a">13824</text>
+  <path d="M20 263H780" fill="none" stroke="#111111" stroke-width="1.8"/>
+  <text x="20" y="32" font-size="15" fill="#111111" font-weight="700">Watch table “Conveyor”, online</text>
+  <path d="M530 311V269" fill="none" stroke="#00578a" stroke-width="1.4" marker-end="url(#b)"/>
+  <text x="530" y="329" font-size="14" fill="#00578a" text-anchor="middle">live values from the CPU</text>
+  <path d="M690 311V269" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#a)"/>
+  <text x="690" y="329" font-size="14" fill="#111111" text-anchor="middle">written once on request</text>
+  <path d="M130 311V269" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#a)"/>
+  <text x="130" y="329" font-size="14" fill="#111111" text-anchor="middle">any tags you choose</text>
+  <text x="20" y="367" font-size="14" fill="#666666">One table per machine function keeps the list short. Monitoring does not change the program.</text>
 </svg>

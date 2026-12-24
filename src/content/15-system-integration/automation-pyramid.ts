@@ -39,7 +39,7 @@ export default {
       "answer": 0,
       "explain": "SCADA (Supervisory Control and Data Acquisition) bridges factory floor real-time PLCs with high-level manufacturing execution and enterprise ERP systems.",
       "figure": {
-        "src": "/images/diagrams/profinet-network-diagram.jpg",
+        "src": "/images/diagrams/profinet-network-diagram.svg",
         "caption": "Industrial Ethernet / PROFINET plant network linking field drives, S7-1200 PLC, HMI, and SCADA station"
       }
     }
@@ -94,8 +94,8 @@ export default {
       ],
       "explain": "A real installation never uses only one of the techniques of this course. A single line needs temperatures held by PID, lengths measured with high-speed counters, pressures read through analog inputs and a network that reports all of it to the control room. Integration is the skill of making these parts work together in one program and one project.",
       "figure": {
-        "src": "/images/diagrams/profinet-network-diagram.jpg",
-        "caption": "Unified PROFINET and Modbus TCP plant architecture combining PID loops, high-speed counting, analog drives, and SCADA supervision"
+        "src": "/images/diagrams/profinet-network-diagram.svg",
+        "caption": "One Industrial Ethernet network with PROFINET and Modbus TCP linking the PLC, distributed I/O, drive, HMI and SCADA"
       }
     },
     {

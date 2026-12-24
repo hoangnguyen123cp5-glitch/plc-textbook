@@ -75,7 +75,7 @@ export default {
       "explain": "A fault that comes and goes is harder to find than one that stays. Keeping a simple log of when it occurs frequently reveals a pattern that points to an external cause. Comparing the program in the controller with the backup answers a second question that otherwise remains open: is the machine still running the program that was commissioned?",
       "figure": {
         "src": "/images/diagrams/intermittent-emi-fault-log.svg",
-        "caption": "Correlating sporadic fault timestamps with heavy switching events, improving shielding, and comparing online memory with backup"
+        "caption": "Comparing the times of sporadic faults with the times at which large loads are switched on"
       }
     },
     {
@@ -89,7 +89,7 @@ export default {
       ],
       "explain": "The input terminal divides the problem into two halves. A meter at the terminal tells at once whether the fault lies in the field or in the controller. Find out first where the supply of the device comes from, since the input module normally does not provide it; a missing sensor supply is a frequent cause and is easy to overlook.",
       "figure": {
-        "src": "/images/diagrams/plc-wiring-di.jpg",
+        "src": "/images/diagrams/plc-wiring-di.svg",
         "caption": "Splitting a digital input fault in half by measuring 24 VDC directly between input terminal I0.0 and common 1M"
       }
     },

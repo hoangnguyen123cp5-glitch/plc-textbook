@@ -1,49 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
-  <defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
-    </marker>
-    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
-    </marker>
-    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
-    </marker>
-    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
-    </marker>
-  </defs>
-  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
-  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
-  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
-  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">Why Normal Software Counters (CTU) Miss High-Speed Pulses</text>
-  <text x="30" y="44" font-size="11.5" fill="#64748b">Hardware High-Speed Counters (HSC) count in dedicated silicon up to 100 kHz–1 MHz independent of OB1</text>
-  
-  <rect x="36" y="84" width="348" height="332" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
-  <text x="210" y="112" text-anchor="middle" font-size="14" font-weight="700" fill="#b91c1c">Software Counter (CTU in OB1)</text>
-  
-  <rect x="70" y="134" width="280" height="62" rx="5" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
-  <text x="210" y="161.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Polled Once per Scan (~5–10 ms)</text>
-  <text x="210" y="176.3" text-anchor="middle" font-size="10.8" fill="#475569">Max reliable rate: ~50–100 Hz</text>
-
-  <text x="60" y="232" font-size="12" fill="#0f172a">• Depends on Process Image (%I) update</text>
-  <text x="60" y="262" font-size="12" fill="#0f172a">• Default digital input filter (6.4 ms) blocks</text>
-  <text x="60" y="282" font-size="12" fill="#475569">  fast encoder pulses completely</text>
-  <text x="60" y="314" font-size="12" font-weight="700" fill="#b91c1c">• 1000 PPR encoder at 1500 RPM = 25,000 Hz</text>
-  <text x="60" y="336" font-size="12" fill="#7f1d1d">  -> CTU misses &gt;99% of pulses!</text>
-
-  <rect x="416" y="84" width="348" height="332" rx="6" fill="#f0fdf4" stroke="#86efac"/>
-  <text x="590" y="112" text-anchor="middle" font-size="14" font-weight="700" fill="#15803d">Hardware Counter (S7-1200 HSC1..6)</text>
-  
-  <rect x="450" y="134" width="280" height="62" rx="5" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="590" y="161.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Dedicated On-Chip Counter Hardware</text>
-  <text x="590" y="176.3" text-anchor="middle" font-size="10.8" fill="#475569">100 kHz (1 MHz on CPU 1217C)</text>
-
-  <text x="440" y="232" font-size="12" fill="#0f172a">• Wired directly to fast DI pins (%I0.0..%I0.5)</text>
-  <text x="440" y="262" font-size="12" fill="#0f172a">• Lower input filter to 0.1 microsecond in Device View</text>
-  <text x="440" y="292" font-size="12" fill="#0f172a">• OB1 reads 32-bit count live from <tspan font-family="Consolas, monospace" font-weight="700" fill="#0072BD">%ID1000</tspan></text>
-  <text x="440" y="324" font-size="12" font-weight="700" fill="#15803d">• Fires OB40 instantly when CV == RV preset!</text>
-  
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 382" width="800" height="382" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker><marker id="b" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#00578a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#b3261e"/></marker></defs>
+  <rect width="800" height="382" fill="#fff"/>
+  <path d="M160 40V300" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M160 30V52" fill="none" stroke="#00578a" stroke-width="1.4" marker-end="url(#b)"/>
+  <path d="M360 40V300" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M360 30V52" fill="none" stroke="#00578a" stroke-width="1.4" marker-end="url(#b)"/>
+  <path d="M560 40V300" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M560 30V52" fill="none" stroke="#00578a" stroke-width="1.4" marker-end="url(#b)"/>
+  <path d="M760 40V300" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M760 30V52" fill="none" stroke="#00578a" stroke-width="1.4" marker-end="url(#b)"/>
+  <text x="168" y="44" font-size="14" fill="#00578a">the scan reads the input</text>
+  <path d="M360 70H560" fill="none" stroke="#111111" stroke-width="1" marker-start="url(#a)" marker-end="url(#a)"/>
+  <path d="M360 64V76M560 64V76" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="460" y="64" font-size="13" fill="#111111" text-anchor="middle">one scan</text>
+  <path d="M150 126H175V90H188V126H201V90H214V126H227V90H240V126H253V90H266V126H279V90H292V126H305V90H318V126H331V90H344V126H357V90H370V126H383V90H396V126H409V90H422V126H435V90H448V126H461V90H474V126H487V90H500V126H513V90H526V126H539V90H552V126H565V90H578V126H591V90H604V126H617V90H630V126H643V90H656V126H669V90H682V126H695V90H708V126H721V90H734V126H770" fill="none" stroke="#111111" stroke-width="1.8"/>
+  <text x="138" y="120" font-size="15" fill="#111111" text-anchor="end" font-weight="700">Encoder pulses</text>
+  <path d="M150 201H360V165H560V201H770" fill="none" stroke="#00578a" stroke-width="2.4"/>
+  <text x="138" y="195" font-size="15" fill="#111111" text-anchor="end" font-weight="700">Image %I</text>
+  <text x="138" y="255" font-size="15" fill="#111111" text-anchor="end" font-weight="700">CTU count</text>
+  <text x="138" y="295" font-size="15" fill="#111111" text-anchor="end" font-weight="700">HSC count</text>
+  <path d="M150 230H770M150 272H770M150 308H770" fill="none" stroke="#aaa" stroke-width="0.8"/>
+  <text x="260" y="256" font-size="17" fill="#b3261e" text-anchor="middle" font-weight="700">0</text>
+  <text x="260" y="297" font-size="17" fill="#00578a" text-anchor="middle" font-weight="700">8</text>
+  <text x="460" y="256" font-size="17" fill="#b3261e" text-anchor="middle" font-weight="700">1</text>
+  <text x="460" y="297" font-size="17" fill="#00578a" text-anchor="middle" font-weight="700">15</text>
+  <text x="660" y="256" font-size="17" fill="#b3261e" text-anchor="middle" font-weight="700">1</text>
+  <text x="660" y="297" font-size="17" fill="#00578a" text-anchor="middle" font-weight="700">22</text>
+  <text x="20" y="345" font-size="14" fill="#111111">The program sees only the state at each reading, so CTU misses nearly all pulses.</text>
+  <text x="20" y="367" font-size="14" fill="#111111">The high-speed counter works in hardware and counts every pulse, up to 100 kHz on a CPU 1214C.</text>
 </svg>

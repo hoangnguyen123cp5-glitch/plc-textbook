@@ -1,43 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
-  <defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
-    </marker>
-    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
-    </marker>
-    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
-    </marker>
-    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
-    </marker>
-  </defs>
-  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
-  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
-  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
-  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">Pulse Timer (TP) vs On-Delay Timer (TON) Waveforms</text>
-  <text x="30" y="44" font-size="11.5" fill="#64748b">TP locks a fixed-width output pulse; TON requires IN to remain TRUE for the full PT</text>
-  
-  <text x="34" y="102" font-size="12" font-weight="700" fill="#0f172a">IN</text>
-  <polyline points="96,110 150,110 150,82 200,82 200,110 310,110 310,82 540,82 540,110 750,110" fill="none" stroke="#0f172a" stroke-width="2.2"/>
-  <text x="175" y="74" text-anchor="middle" font-size="10.5" fill="#64748b">Short pulse (&lt; PT)</text>
-  <text x="425" y="74" text-anchor="middle" font-size="10.5" fill="#64748b">Sustained signal (&gt; PT)</text>
-
-  <text x="34" y="198" font-size="12" font-weight="700" fill="#0072BD">TP (Q)</text>
-  <polyline points="96,208 150,208 150,168 270,168 270,208 310,208 310,168 430,168 430,208 750,208" fill="none" stroke="#0072BD" stroke-width="2.5"/>
-  <text x="210" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="#0072BD">Exact width PT</text>
-  <text x="370" y="160" text-anchor="middle" font-size="11" font-weight="700" fill="#0072BD">Exact width PT</text>
-
-  <text x="34" y="304" font-size="12" font-weight="700" fill="#16a34a">TON (Q)</text>
-  <polyline points="96,314 430,314 430,274 540,274 540,314 750,314" fill="none" stroke="#16a34a" stroke-width="2.5"/>
-  <text x="185" y="298" text-anchor="middle" font-size="11" fill="#dc2626">Aborted (ET reset to 0)</text>
-  <text x="370" y="266" text-anchor="middle" font-size="11" fill="#475569">&lt;-- Delay PT --&gt;</text>
-  <text x="485" y="266" text-anchor="middle" font-size="11" font-weight="700" fill="#16a34a">Q = 1 while IN stays 1</text>
-
-  <rect x="64" y="362" width="672" height="52" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="400" y="393" text-anchor="middle" font-size="12" fill="#334155">TP ignores input bounce during PT  |  TON acts as a debounce / startup delay requiring uninterrupted IN = 1</text>
-  
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 370" width="800" height="370" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker><marker id="b" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#00578a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#b3261e"/></marker></defs>
+  <rect width="800" height="370" fill="#fff"/>
+  <path d="M180 40V345" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M240 40V345" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M420 40V345" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M680 40V345" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M130 86H180V50H240V86H420V50H680V86H755" fill="none" stroke="#111111" stroke-width="2.2"/>
+  <text x="118" y="80" font-size="15" fill="#111111" text-anchor="end" font-weight="700">IN</text>
+  <text x="150" y="42" font-size="14" fill="#666666">shorter than PT</text>
+  <text x="550" y="42" font-size="14" fill="#666666" text-anchor="middle">longer than PT</text>
+  <path d="M130 161H180V125H300V161H420V125H540V161H755" fill="none" stroke="#00578a" stroke-width="2.4"/>
+  <text x="118" y="155" font-size="15" fill="#111111" text-anchor="end" font-weight="700">TP Q</text>
+  <path d="M180 182H300" fill="none" stroke="#111111" stroke-width="1" marker-start="url(#a)" marker-end="url(#a)"/>
+  <path d="M180 176V188M300 176V188" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="240" y="176" font-size="13" fill="#111111" text-anchor="middle">PT</text>
+  <path d="M420 182H540" fill="none" stroke="#111111" stroke-width="1" marker-start="url(#a)" marker-end="url(#a)"/>
+  <path d="M420 176V188M540 176V188" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="480" y="176" font-size="13" fill="#111111" text-anchor="middle">PT</text>
+  <text x="548" y="150" font-size="14" fill="#666666">always exactly PT</text>
+  <path d="M130 276H540V240H680V276H755" fill="none" stroke="#00578a" stroke-width="2.4"/>
+  <text x="118" y="270" font-size="15" fill="#111111" text-anchor="end" font-weight="700">TON Q</text>
+  <path d="M420 297H540" fill="none" stroke="#111111" stroke-width="1" marker-start="url(#a)" marker-end="url(#a)"/>
+  <path d="M420 291V303M540 291V303" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="480" y="291" font-size="13" fill="#111111" text-anchor="middle">PT</text>
+  <text x="252" y="262" font-size="14" fill="#666666">Q stays 0</text>
+  <text x="180" y="302" font-size="14" fill="#666666">time PT not reached</text>
+  <path d="M130 345H766" fill="none" stroke="#111111" stroke-width="1.1" marker-end="url(#a)"/>
+  <text x="771" y="350" font-size="15" fill="#111111" font-style="italic">t</text>
 </svg>

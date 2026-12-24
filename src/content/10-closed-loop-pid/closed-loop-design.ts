@@ -40,7 +40,7 @@ export default {
       "answer": 0,
       "explain": "The integral action integrates the error over time, forcing control effort to increase until steady-state error is driven precisely to zero.",
       "figure": {
-        "src": "/images/diagrams/pid-block-diagram.jpg",
+        "src": "/images/diagrams/pid-block-diagram.svg",
         "caption": "Standard closed-loop PID feedback block diagram comparing Setpoint and Process Variable"
       }
     }

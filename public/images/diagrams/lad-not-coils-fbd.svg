@@ -1,51 +1,59 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
-  <defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
-    </marker>
-    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
-    </marker>
-    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
-    </marker>
-    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
-    </marker>
-  </defs>
-  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
-  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
-  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
-  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">RLO Inversion (NOT) and Output Coils (LAD) vs Assignment Boxes (FBD)</text>
-  <text x="30" y="44" font-size="11.5" fill="#64748b">Equivalent bit output representations in Siemens TIA Portal</text>
-  
-  
-  <rect x="36" y="84" width="348" height="148" rx="5" fill="#eff6ff" stroke="#0072BD" stroke-width="1.5"/>
-  <text x="210" y="154.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">RLO Inversion: -|NOT|-</text>
-  <text x="210" y="169.3" text-anchor="middle" font-size="10.8" fill="#475569">Flips Result of Logic Operation (0 -&gt; 1, 1 -&gt; 0)</text>
-
-  <text x="210" y="196" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#0f172a">--| I0.0 |--| NOT |--( Q0.0 )--</text>
-
-  
-  <rect x="416" y="84" width="348" height="148" rx="5" fill="#eff6ff" stroke="#0072BD" stroke-width="1.5"/>
-  <text x="590" y="154.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Negated Output Coil: -(/)-</text>
-  <text x="590" y="169.3" text-anchor="middle" font-size="10.8" fill="#475569">Writes inverted RLO directly to target bit</text>
-
-  <text x="590" y="196" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#0f172a">--| I0.0 |-----------( / Q0.0 )--</text>
-
-  <rect x="36" y="256" width="728" height="162" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="400" y="284" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">LAD Output Coils vs FBD Assignment Boxes</text>
-  
-  <rect x="68" y="306" width="300" height="88" rx="5" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="218" y="346.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">LAD:  --( )--   %Q0.1</text>
-  <text x="218" y="361.3" text-anchor="middle" font-size="10.8" fill="#475569">Energised while rung RLO = 1</text>
-
-  
-  <rect x="432" y="306" width="300" height="88" rx="5" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="582" y="346.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">FBD:  ──[ = ]── %Q0.1</text>
-  <text x="582" y="361.3" text-anchor="middle" font-size="10.8" fill="#475569">Assignment box driven by gate output</text>
-
-  
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 425" width="800" height="425" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker><marker id="b" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#00578a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#b3261e"/></marker></defs>
+  <rect width="800" height="425" fill="#fff"/>
+  <path d="M20 22H780" fill="none" stroke="#111111" stroke-width="1.8"/>
+  <text x="28" y="44" font-size="14" fill="#111111" font-weight="700">Instruction</text>
+  <text x="200" y="44" font-size="14" fill="#111111" font-weight="700">LAD</text>
+  <text x="430" y="44" font-size="14" fill="#111111" font-weight="700">FBD</text>
+  <text x="630" y="44" font-size="14" fill="#111111" font-weight="700">OUT is written as</text>
+  <path d="M20 54H780" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="28" y="131" font-size="15" fill="#111111">Output coil</text>
+  <path d="M200 94V154" fill="none" stroke="#111111" stroke-width="2.4"/>
+  <path d="M200 126H390" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <rect x="243" y="123" width="14" height="6" fill="#fff"/>
+  <path d="M243 115V137M257 115V137" fill="none" stroke="#111111" stroke-width="1.6"/>
+  <text x="250" y="108" font-size="14" fill="#111111" text-anchor="middle">%I0.0</text>
+  <rect x="324" y="123" width="22" height="6" fill="#fff"/>
+  <path d="M329 115Q317 126 329 137M341 115Q353 126 341 137" fill="none" stroke="#111111" stroke-width="1.6"/>
+  <text x="335" y="108" font-size="14" fill="#111111" text-anchor="middle">OUT</text>
+  <path d="M430 126H500" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <text x="430" y="118" font-size="14" fill="#111111">%I0.0</text>
+  <rect x="500" y="106" width="56" height="40" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="528" y="132.48" font-size="18" fill="#111111" text-anchor="middle">=</text>
+  <text x="528" y="98" font-size="14" fill="#111111" text-anchor="middle">OUT</text>
+  <text x="630" y="131" font-size="16" fill="#00578a" font-weight="700">RLO</text>
+  <text x="28" y="251" font-size="15" fill="#111111">Negated coil</text>
+  <path d="M200 214V274" fill="none" stroke="#111111" stroke-width="2.4"/>
+  <path d="M200 246H390" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <rect x="243" y="243" width="14" height="6" fill="#fff"/>
+  <path d="M243 235V257M257 235V257" fill="none" stroke="#111111" stroke-width="1.6"/>
+  <text x="250" y="228" font-size="14" fill="#111111" text-anchor="middle">%I0.0</text>
+  <rect x="324" y="243" width="22" height="6" fill="#fff"/>
+  <path d="M329 235Q317 246 329 257M341 235Q353 246 341 257" fill="none" stroke="#111111" stroke-width="1.6"/>
+  <text x="335" y="228" font-size="14" fill="#111111" text-anchor="middle">OUT</text>
+  <path d="M331 255L339 237" fill="none" stroke="#111111" stroke-width="1.6"/>
+  <path d="M430 246H500" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <text x="430" y="238" font-size="14" fill="#111111">%I0.0</text>
+  <rect x="500" y="226" width="56" height="40" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="528" y="252.48" font-size="18" fill="#111111" text-anchor="middle">/=</text>
+  <text x="528" y="218" font-size="14" fill="#111111" text-anchor="middle">OUT</text>
+  <text x="630" y="251" font-size="16" fill="#00578a" font-weight="700">NOT RLO</text>
+  <path d="M20 174H780" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <path d="M20 294H780" fill="none" stroke="#111111" stroke-width="1.8"/>
+  <path d="M110 322H380" fill="none" stroke="#111111" stroke-width="1.8"/>
+  <text x="155" y="343" font-size="14" fill="#111111" text-anchor="middle" font-weight="700">I0.0</text>
+  <text x="245" y="343" font-size="14" fill="#111111" text-anchor="middle" font-weight="700">coil</text>
+  <text x="335" y="343" font-size="14" fill="#111111" text-anchor="middle" font-weight="700">negated</text>
+  <path d="M110 352H380" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="155" y="373" font-size="15" fill="#111111" text-anchor="middle">0</text>
+  <text x="245" y="373" font-size="15" fill="#111111" text-anchor="middle">0</text>
+  <text x="335" y="373" font-size="15" fill="#00578a" text-anchor="middle" font-weight="700">1</text>
+  <text x="155" y="399" font-size="15" fill="#111111" text-anchor="middle">1</text>
+  <text x="245" y="399" font-size="15" fill="#00578a" text-anchor="middle" font-weight="700">1</text>
+  <text x="335" y="399" font-size="15" fill="#111111" text-anchor="middle">0</text>
+  <path d="M110 410H380" fill="none" stroke="#111111" stroke-width="1.8"/>
+  <text x="430" y="345" font-size="14" fill="#111111">OUT is written in every scan, so use each output</text>
+  <text x="430" y="366" font-size="14" fill="#111111">in only one coil. With two coils on the same</text>
+  <text x="430" y="387" font-size="14" fill="#111111">address the last one in the program wins.</text>
 </svg>

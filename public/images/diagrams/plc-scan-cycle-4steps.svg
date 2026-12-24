@@ -1,40 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
-  <defs>
-    <marker id="blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/></marker>
-    <marker id="green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/></marker>
-    <marker id="violet" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/></marker>
-    <marker id="amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/></marker>
-  </defs>
-  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-  <path d="M 1.75 53 V 9 Q 1.75 1.75 9 1.75 H 791 Q 798.25 1.75 798.25 9 V 53 z" fill="#f8fafc"/>
-  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
-  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
-  <text x="30" y="28" font-size="16" fill="#0f172a" font-weight="700">One PLC Scan in Four Steps</text>
-  <text x="30" y="45" font-size="12.5" fill="#64748b">Repeated continuously while the CPU is in RUN</text>
-  <rect x="262" y="70" width="276" height="72" rx="5" fill="#eff6ff" stroke="#0072BD" stroke-width="1.5"/>
-  <text x="400.0" y="94" font-size="15" fill="#1e40af" font-weight="700" text-anchor="middle">1. Read the inputs</text>
-  <text x="400.0" y="114" font-size="13" fill="#475569" text-anchor="middle">Copy the terminals into the</text>
-  <text x="400.0" y="131" font-size="13" fill="#475569" text-anchor="middle">process image (%I)</text>
-  <rect x="520" y="196" width="246" height="72" rx="5" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="643.0" y="220" font-size="15" fill="#166534" font-weight="700" text-anchor="middle">2. Execute the program</text>
-  <text x="643.0" y="240" font-size="13" fill="#475569" text-anchor="middle">OB1, network by network,</text>
-  <text x="643.0" y="257" font-size="13" fill="#475569" text-anchor="middle">from top to bottom</text>
-  <rect x="262" y="322" width="276" height="72" rx="5" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
-  <text x="400.0" y="346" font-size="15" fill="#92400e" font-weight="700" text-anchor="middle">3. System tasks</text>
-  <text x="400.0" y="366" font-size="13" fill="#475569" text-anchor="middle">Communication (HMI, PROFINET)</text>
-  <text x="400.0" y="383" font-size="13" fill="#475569" text-anchor="middle">and self-test</text>
-  <rect x="34" y="196" width="246" height="72" rx="5" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
-  <text x="157.0" y="220" font-size="15" fill="#5b21b6" font-weight="700" text-anchor="middle">4. Write the outputs</text>
-  <text x="157.0" y="240" font-size="13" fill="#475569" text-anchor="middle">Copy the process image (%Q)</text>
-  <text x="157.0" y="257" font-size="13" fill="#475569" text-anchor="middle">to the terminals</text>
-  <path d="M 538 106 Q 643 106 643 193" fill="none" stroke="#0072BD" stroke-width="2.5" marker-end="url(#blue)"/>
-  <path d="M 643 268 Q 643 358 541 358" fill="none" stroke="#16a34a" stroke-width="2.5" marker-end="url(#green)"/>
-  <path d="M 262 358 Q 157 358 157 271" fill="none" stroke="#b45309" stroke-width="2.5" marker-end="url(#amber)"/>
-  <path d="M 157 196 Q 157 106 259 106" fill="none" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#violet)"/>
-  <circle cx="400" cy="232" r="66" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-  <text x="400" y="217" font-size="15" fill="#0f172a" font-weight="700" text-anchor="middle">Watchdog</text>
-  <text x="400" y="238" font-size="13" fill="#475569" text-anchor="middle">max. 150 ms</text>
-  <text x="400" y="255" font-size="13" fill="#475569" text-anchor="middle">(default)</text>
-  <text x="400" y="424" font-size="13" fill="#475569" text-anchor="middle">The S7-1200 begins each scan at step 4, then does 1, 2 and 3. The order around the loop is the same.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 455" width="800" height="455" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker><marker id="b" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#00578a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#b3261e"/></marker></defs>
+  <rect width="800" height="455" fill="#fff"/>
+  <rect x="130" y="30" width="210" height="56" fill="#fff" stroke="#111111" stroke-width="1.6"/>
+  <text x="235" y="63.4" font-size="15" fill="#111111" text-anchor="middle">Read the inputs</text>
+  <text x="104" y="64" font-size="18" fill="#111111" font-weight="700">1</text>
+  <text x="364" y="64" font-size="15" fill="#111111">Input terminals are copied to the process image %I</text>
+  <path d="M235 86V120" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#a)"/>
+  <rect x="130" y="120" width="210" height="56" fill="#fff" stroke="#111111" stroke-width="1.6"/>
+  <text x="235" y="153.4" font-size="15" fill="#111111" text-anchor="middle">Execute the program</text>
+  <text x="104" y="154" font-size="18" fill="#111111" font-weight="700">2</text>
+  <text x="364" y="154" font-size="15" fill="#111111">OB1 runs from the first to the last network</text>
+  <path d="M235 176V210" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#a)"/>
+  <rect x="130" y="210" width="210" height="56" fill="#fff" stroke="#111111" stroke-width="1.6"/>
+  <text x="235" y="243.4" font-size="15" fill="#111111" text-anchor="middle">Communication, self-test</text>
+  <text x="104" y="244" font-size="18" fill="#111111" font-weight="700">3</text>
+  <text x="364" y="244" font-size="15" fill="#111111">HMI and network messages, CPU checks</text>
+  <path d="M235 266V300" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#a)"/>
+  <rect x="130" y="300" width="210" height="56" fill="#fff" stroke="#111111" stroke-width="1.6"/>
+  <text x="235" y="333.4" font-size="15" fill="#111111" text-anchor="middle">Write the outputs</text>
+  <text x="104" y="334" font-size="18" fill="#111111" font-weight="700">4</text>
+  <text x="364" y="334" font-size="15" fill="#111111">Process image %Q is copied to the output terminals</text>
+  <path d="M235 356V384H50V14H235V30" fill="none" stroke="#00578a" stroke-width="1.4" marker-end="url(#b)"/>
+  <text x="200" y="407" font-size="14" fill="#00578a" text-anchor="middle">back to step 1 while the CPU is in RUN</text>
+  <text x="364" y="372" font-size="14" fill="#666666">One pass = one scan, normally a few ms.</text>
+  <text x="364" y="391" font-size="14" fill="#666666">Longer than 150 ms (default): watchdog error.</text>
+  <text x="20" y="440" font-size="14" fill="#666666">The S7-1200 counts the scan from step 4: write outputs, read inputs, execute the program.</text>
 </svg>

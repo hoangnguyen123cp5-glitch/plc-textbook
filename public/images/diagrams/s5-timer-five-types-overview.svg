@@ -1,77 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
-  <defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
-    </marker>
-    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
-    </marker>
-    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
-    </marker>
-    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
-    </marker>
-  </defs>
-  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
-  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
-  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
-  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">Legacy SIMATIC S7-300 S5 Timers: Five Types &amp; Hardware Timer Pool (Tx)</text>
-  <text x="30" y="44" font-size="11.5" fill="#64748b">Delay = BCD Preset (0..999) × Time Base (10 ms, 100 ms, 1 s, 10 s) addressed via T0 .. T255</text>
-  
-  
-  <rect x="30" y="88" width="138" height="118" rx="5" fill="#eff6ff" stroke="#0072BD" stroke-width="1.5"/>
-  <text x="99" y="129.3" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">SP (Pulse)</text>
-  <text x="99" y="143.8" text-anchor="middle" font-size="10.8" fill="#475569">Q = 1 while S = 1,</text>
-  <text x="99" y="158.3" text-anchor="middle" font-size="10.8" fill="#475569">capped at max PT</text>
-  <text x="99" y="172.8" text-anchor="middle" font-size="10.8" fill="#475569">Drops early if S=0</text>
-
-  
-  <rect x="182" y="88" width="138" height="118" rx="5" fill="#eff6ff" stroke="#0072BD" stroke-width="1.5"/>
-  <text x="251" y="129.3" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">SE (Ext. Pulse)</text>
-  <text x="251" y="143.8" text-anchor="middle" font-size="10.8" fill="#475569">Rising edge holds</text>
-  <text x="251" y="158.3" text-anchor="middle" font-size="10.8" fill="#475569">Q = 1 for full PT</text>
-  <text x="251" y="172.8" text-anchor="middle" font-size="10.8" fill="#475569">even if S drops 0</text>
-
-  
-  <rect x="334" y="88" width="138" height="118" rx="5" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="403" y="129.3" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">SD (On-Delay)</text>
-  <text x="403" y="143.8" text-anchor="middle" font-size="10.8" fill="#475569">Waits PT while S=1</text>
-  <text x="403" y="158.3" text-anchor="middle" font-size="10.8" fill="#475569">before Q turns 1</text>
-  <text x="403" y="172.8" text-anchor="middle" font-size="10.8" fill="#475569">Clears if S=0</text>
-
-  
-  <rect x="486" y="88" width="138" height="118" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
-  <text x="555" y="129.3" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">SS (Ret. On-Delay)</text>
-  <text x="555" y="143.8" text-anchor="middle" font-size="10.8" fill="#475569">Latches start edge;</text>
-  <text x="555" y="158.3" text-anchor="middle" font-size="10.8" fill="#475569">times to PT even if</text>
-  <text x="555" y="172.8" text-anchor="middle" font-size="10.8" fill="#475569">S=0; needs R=1!</text>
-
-  
-  <rect x="638" y="88" width="132" height="118" rx="5" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.5"/>
-  <text x="704" y="129.3" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">SF (Off-Delay)</text>
-  <text x="704" y="143.8" text-anchor="middle" font-size="10.8" fill="#475569">Q=1 immediately;</text>
-  <text x="704" y="158.3" text-anchor="middle" font-size="10.8" fill="#475569">falling edge of S</text>
-  <text x="704" y="172.8" text-anchor="middle" font-size="10.8" fill="#475569">holds Q for PT</text>
-
-
-  <rect x="30" y="236" width="740" height="176" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="400" y="264" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Dual Meaning of Timer Address Tx (e.g., T5) &amp; Four Time Bases</text>
-  
-  <rect x="54" y="286" width="326" height="102" rx="5" fill="#ffffff" stroke="#0072BD" stroke-width="1.5"/>
-  <text x="217" y="319.3" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Dual Operand Access to T5</text>
-  <text x="217" y="333.8" text-anchor="middle" font-size="10.8" fill="#475569">Bit context (A T5 / ---[ T5 ]---): Boolean done status</text>
-  <text x="217" y="348.3" text-anchor="middle" font-size="10.8" fill="#475569">Word context (L T5 / LC T5): remaining time value</text>
-  <text x="217" y="362.8" text-anchor="middle" font-size="10.8" fill="#475569">Fixed CPU hardware pool (typically T0..T127 / T255)</text>
-
-  
-  <rect x="412" y="286" width="334" height="102" rx="5" fill="#ffffff" stroke="#d97706" stroke-width="1.5"/>
-  <text x="579" y="319.3" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Delay = PV (0..999 BCD) × Time Base</text>
-  <text x="579" y="333.8" text-anchor="middle" font-size="10.8" fill="#475569">00: 10 ms  (max 9.99 s)   |  01: 100 ms (max 1m 39.9s)</text>
-  <text x="579" y="348.3" text-anchor="middle" font-size="10.8" fill="#475569">10: 1 s    (max 16m 39s)  |  11: 10 s   (max 2h 46m 30s)</text>
-  <text x="579" y="362.8" text-anchor="middle" font-size="10.8" fill="#475569">Max possible S5TIME span = 999 × 10 s = 2h 46m 30s</text>
-
-  
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 494" width="800" height="494" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker><marker id="b" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#00578a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#b3261e"/></marker></defs>
+  <rect width="800" height="494" fill="#fff"/>
+  <path d="M190 36V440" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M390 36V440" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M480 36V440" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M540 36V440" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M140 75H190V45H390V75H480V45H540V75H755" fill="none" stroke="#111111" stroke-width="2.2"/>
+  <text x="128" y="69" font-size="15" fill="#111111" text-anchor="end" font-weight="700">S</text>
+  <path d="M140 125H420V95H445V125H700V95H730V125H755" fill="none" stroke="#111111" stroke-width="2.2"/>
+  <text x="128" y="119" font-size="15" fill="#111111" text-anchor="end" font-weight="700">R</text>
+  <path d="M140 198H190V168H310V198H480V168H540V198H755" fill="none" stroke="#00578a" stroke-width="2.4"/>
+  <text x="20" y="182" font-size="15" fill="#111111" font-weight="700">SP</text>
+  <text x="20" y="199" font-size="13" fill="#666666">pulse, ends with S</text>
+  <path d="M140 252H190V222H310V252H480V222H600V252H755" fill="none" stroke="#00578a" stroke-width="2.4"/>
+  <text x="20" y="236" font-size="15" fill="#111111" font-weight="700">SE</text>
+  <text x="20" y="253" font-size="13" fill="#666666">extended pulse</text>
+  <path d="M140 306H310V276H390V306H755" fill="none" stroke="#00578a" stroke-width="2.4"/>
+  <text x="20" y="290" font-size="15" fill="#111111" font-weight="700">SD</text>
+  <text x="20" y="307" font-size="13" fill="#666666">on-delay</text>
+  <path d="M140 360H310V330H420V360H600V330H700V360H755" fill="none" stroke="#00578a" stroke-width="2.4"/>
+  <text x="20" y="344" font-size="15" fill="#111111" font-weight="700">SS</text>
+  <text x="20" y="361" font-size="13" fill="#666666">on-delay, latched</text>
+  <path d="M140 414H190V384H420V414H480V384H660V414H755" fill="none" stroke="#00578a" stroke-width="2.4"/>
+  <text x="20" y="398" font-size="15" fill="#111111" font-weight="700">SF</text>
+  <text x="20" y="415" font-size="13" fill="#666666">off-delay</text>
+  <path d="M190 152H310" fill="none" stroke="#111111" stroke-width="1" marker-start="url(#a)" marker-end="url(#a)"/>
+  <path d="M190 146V158M310 146V158" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="250" y="146" font-size="13" fill="#111111" text-anchor="middle">T</text>
+  <path d="M480 152H600" fill="none" stroke="#111111" stroke-width="1" marker-start="url(#a)" marker-end="url(#a)"/>
+  <path d="M480 146V158M600 146V158" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="540" y="146" font-size="13" fill="#111111" text-anchor="middle">T</text>
+  <path d="M140 448H765" fill="none" stroke="#111111" stroke-width="1.1" marker-end="url(#a)"/>
+  <text x="770" y="453" font-size="15" fill="#111111" font-style="italic">t</text>
+  <text x="20" y="480" font-size="14" fill="#111111">T = value × time base, for example 127 × 1 s = 127 s. The value is 0 to 999, the base 10 ms, 100 ms, 1 s or 10 s.</text>
 </svg>

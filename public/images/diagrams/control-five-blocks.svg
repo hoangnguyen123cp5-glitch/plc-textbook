@@ -1,71 +1,35 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
-  <defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
-    </marker>
-    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
-    </marker>
-    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
-    </marker>
-    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
-    </marker>
-  </defs>
-  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
-  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
-  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
-  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">The Five Functional Building Blocks of a Control System</text>
-  <text x="30" y="44" font-size="11.5" fill="#64748b">Universal feedback structure showing where the industrial PLC sits in the loop</text>
-  
-  <rect x="210" y="112" width="236" height="118" rx="8" fill="#eff6ff" stroke="#0072BD" stroke-dasharray="6 3" stroke-width="1.5"/>
-  <text x="328" y="132" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0072BD">PLC DOMAIN (CPU + SOFTWARE)</text>
-
-  
-  <rect x="28" y="150" width="120" height="56" rx="5" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
-  <text x="88" y="174.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">1. Setpoint (SP)</text>
-  <text x="88" y="189.3" text-anchor="middle" font-size="10.8" fill="#475569">Target value</text>
-
-  <circle cx="195" cy="178" r="22" fill="#ffffff" stroke="#0072BD" stroke-width="2"/>
-  <text x="195" y="183" text-anchor="middle" font-size="16" font-weight="700" fill="#0072BD">Σ</text>
-  <text x="195" y="146" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">2. Comparator</text>
-  <text x="166" y="172" font-size="13" font-weight="700" fill="#16a34a">+</text>
-  <text x="184" y="213" font-size="15" font-weight="700" fill="#dc2626">−</text>
-
-  
-  <rect x="274" y="150" width="156" height="56" rx="5" fill="#ffffff" stroke="#0072BD" stroke-width="1.5"/>
-  <text x="352" y="174.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0072BD">3. Controller</text>
-  <text x="352" y="189.3" text-anchor="middle" font-size="10.8" fill="#475569">PLC Logic / PID</text>
-
-  
-  <rect x="482" y="150" width="130" height="56" rx="5" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="547" y="174.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">4. Actuator</text>
-  <text x="547" y="189.3" text-anchor="middle" font-size="10.8" fill="#475569">Valve / VFD / Coil</text>
-
-  
-  <rect x="654" y="150" width="118" height="56" rx="5" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
-  <text x="713" y="174.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Process</text>
-  <text x="713" y="189.3" text-anchor="middle" font-size="10.8" fill="#475569">Plant / Machine</text>
-
-  
-  <rect x="360" y="314" width="180" height="56" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
-  <text x="450" y="338.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">5. Sensor / Transmitter</text>
-  <text x="450" y="353.3" text-anchor="middle" font-size="10.8" fill="#475569">Measures actual PV</text>
-
-
-  <line x1="148" y1="178" x2="171" y2="178" stroke="#334155" stroke-width="2" marker-end="url(#arrDark)"/>
-  <line x1="217" y1="178" x2="272" y2="178" stroke="#0072BD" stroke-width="2" marker-end="url(#arr)"/>
-  <text x="245" y="170" text-anchor="middle" font-size="11" font-family="Consolas, monospace" fill="#0072BD">e(t)</text>
-  <line x1="430" y1="178" x2="480" y2="178" stroke="#0072BD" stroke-width="2" marker-end="url(#arr)"/>
-  <text x="456" y="170" text-anchor="middle" font-size="11" font-family="Consolas, monospace" fill="#0072BD">u(t)</text>
-  <line x1="612" y1="178" x2="652" y2="178" stroke="#16a34a" stroke-width="2" marker-end="url(#arrGreen)"/>
-
-  <polyline points="713,206 713,342 542,342" fill="none" stroke="#334155" stroke-width="2" marker-end="url(#arrDark)"/>
-  <text x="738" y="276" font-size="11.5" font-weight="700" fill="#334155">Output PV</text>
-  <polyline points="360,342 195,342 195,202" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#arrRed)"/>
-  <text x="275" y="333" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">Measured Feedback (4-20 mA / 24 VDC)</text>
-  
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Arial, Helvetica, sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker></defs>
+  <rect width="800" height="450" fill="#fff"/>
+  <text x="18" y="167" font-size="15" fill="#111111" text-anchor="start">Setpoint</text>
+  <path d="M18 180H128" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#a)"/>
+  <circle cx="146" cy="180" r="17" fill="#fff" stroke="#111" stroke-width="1.4"/>
+  <path d="M134 168L158 192M158 168L134 192" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="118" y="172" font-size="16" fill="#111111" text-anchor="start">+</text>
+  <text x="154" y="218" font-size="16" fill="#111111" text-anchor="start">−</text>
+  <path d="M163 180H232" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#a)"/>
+  <text x="197" y="171" font-size="14" fill="#111111" text-anchor="middle" font-style="italic">error</text>
+  <rect x="232" y="150" width="110" height="60" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="287.0" y="185.5" font-size="15" fill="#111111" text-anchor="middle">Controller</text>
+  <path d="M342 180H414" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#a)"/>
+  <text x="388" y="171" font-size="14" fill="#111111" text-anchor="middle" font-style="italic">output</text>
+  <rect x="414" y="150" width="110" height="60" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="469.0" y="185.5" font-size="15" fill="#111111" text-anchor="middle">Actuator</text>
+  <path d="M524 180H580" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#a)"/>
+  <rect x="580" y="150" width="110" height="60" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="635.0" y="185.5" font-size="15" fill="#111111" text-anchor="middle">Process</text>
+  <path d="M690 180H782" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#a)"/>
+  <text x="782" y="167" font-size="15" fill="#111111" text-anchor="end">Actual value</text>
+  <path d="M635 96V150" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#a)"/>
+  <text x="635" y="86" font-size="15" fill="#111111" text-anchor="middle">Disturbance</text>
+  <path d="M738 180V310H524" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#a)"/>
+  <circle cx="738" cy="180" r="3" fill="#111"/>
+  <rect x="414" y="280" width="110" height="60" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="469.0" y="315.5" font-size="15" fill="#111111" text-anchor="middle">Sensor</text>
+  <path d="M414 310H146V197" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#a)"/>
+  <text x="280" y="301" font-size="14" fill="#111111" text-anchor="middle" font-style="italic">measured value</text>
+  <path d="M104 122H362V240H104z" fill="none" stroke="#00578a" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="108" y="114" font-size="15" fill="#00578a" text-anchor="start">Done in the PLC program</text>
+  <text x="400" y="400" font-size="14" fill="#666666" text-anchor="middle">Example: tank level. Sensor = level transmitter, actuator = valve, process = tank.</text>
 </svg>

@@ -24,7 +24,7 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/diagrams/ladder-start-stop.jpg",
+      "src": "/images/diagrams/ladder-start-stop.svg",
       "caption": "Figure 3.1: Start/Stop Motor Latch Circuit (Seal-in Network) in TIA Portal Ladder Diagram"
     }
   ],
@@ -40,7 +40,7 @@ export default {
       "answer": 1,
       "explain": "Parallel branches create alternative conduction paths: virtual power flow passes if either Branch A OR Branch B evaluates to TRUE.",
       "figure": {
-        "src": "/images/diagrams/ladder-start-stop.jpg",
+        "src": "/images/diagrams/ladder-start-stop.svg",
         "caption": "Ladder Diagram network combining series and parallel contact branches"
       }
     },
@@ -127,7 +127,7 @@ export default {
       "kind": "diagram",
       "title": "Start/Stop Motor Seal-In Network in LAD",
       "figure": {
-        "src": "/images/diagrams/ladder-start-stop.jpg",
+        "src": "/images/diagrams/ladder-start-stop.svg",
         "caption": "Network 1 Start/Stop motor latch circuit with Start I0.0, self-hold Q0.0, Stop I0.1, and Motor Q0.0"
       },
       "explain": "Follow the virtual power flow from the 24V DC rail: pressing Start (I0.0) energizes coil Q0.0, which closes the parallel self-hold contact Q0.0 (OR branch) so the motor stays running after I0.0 is released. Opening the series Stop contact (I0.1) breaks the AND path and drops Q0.0."

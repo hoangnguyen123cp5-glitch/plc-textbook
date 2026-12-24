@@ -52,7 +52,7 @@ export default {
       "answer": 1,
       "explain": "In a Sinking DI circuit, terminal 1M is bonded to 0VDC (M). External PNP sensors switch positive +24VDC into the input channels (%I0.0–%I1.5).",
       "figure": {
-        "src": "/images/diagrams/plc-wiring-di.jpg",
+        "src": "/images/diagrams/plc-wiring-di.svg",
         "caption": "24 VDC digital input loop connected to S7-1200 terminals I0.0 and common 1M"
       }
     },

@@ -1,47 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
-  <defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
-    </marker>
-    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
-    </marker>
-    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
-    </marker>
-    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
-    </marker>
-  </defs>
-  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
-  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
-  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
-  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">Hardware Interrupt Preemption (OB40) &amp; Critical Section Locking</text>
-  <text x="30" y="44" font-size="11.5" fill="#64748b">Sub-millisecond event reaction with DIS_AIRT / EN_AIRT protecting shared multi-word data</text>
-  
-  <text x="38" y="108" font-size="12.5" font-weight="700" fill="#0f172a">OB40 (Priority 16)</text>
-  <rect x="330" y="86" width="90" height="36" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
-  <text x="375" y="109" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">OB40 ISR</text>
-
-  <text x="38" y="182" font-size="12.5" font-weight="700" fill="#0f172a">Main OB1 (Prio 1)</text>
-  <rect x="180" y="160" width="150" height="36" rx="4" fill="#dbeafe" stroke="#0072BD" stroke-width="1.5"/>
-  <text x="255" y="183" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">OB1 Running</text>
-  <rect x="330" y="160" width="90" height="36" rx="4" fill="#f1f5f9" stroke="#94a3b8" stroke-dasharray="4 3"/>
-  <text x="375" y="183" text-anchor="middle" font-size="11" fill="#64748b">Paused</text>
-  <rect x="420" y="160" width="290" height="36" rx="4" fill="#dbeafe" stroke="#0072BD" stroke-width="1.5"/>
-  <text x="565" y="183" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">OB1 Resumes Exactly Where Interrupted</text>
-
-  <line x1="330" y1="160" x2="330" y2="124" stroke="#dc2626" stroke-width="2" marker-end="url(#arrRed)"/>
-  <text x="275" y="142" font-size="11" font-weight="700" fill="#dc2626">%I0.0 Rising Edge!</text>
-  <line x1="420" y1="122" x2="420" y2="158" stroke="#16a34a" stroke-width="2" marker-end="url(#arrGreen)"/>
-
-  <rect x="38" y="242" width="724" height="168" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="62" y="272" font-size="13.5" font-weight="700" fill="#0f172a">Protecting Shared Data in OB1 with DIS_AIRT and EN_AIRT</text>
-  <text x="62" y="306" font-family="Consolas, monospace" font-size="12.5" fill="#0072BD">1. DIS_AIRT()   // Delay queued interrupts before updating shared recipe struct</text>
-  <text x="62" y="336" font-family="Consolas, monospace" font-size="12.5" fill="#15803d">2. Copy Pos_Target, Speed_Target, Cut_Length atomically (no torn half-updated struct)</text>
-  <text x="62" y="366" font-family="Consolas, monospace" font-size="12.5" fill="#0072BD">3. EN_AIRT()    // Re-enable immediately -> pending OB40 fires right away (never lost!)</text>
-  <text x="62" y="394" font-size="11.5" fill="#475569">Use immediate output write %Q0.0:P inside OB40 so the physical pin reacts within microseconds</text>
-  
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 342" width="800" height="342" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker><marker id="b" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#00578a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#b3261e"/></marker></defs>
+  <rect width="800" height="342" fill="#fff"/>
+  <path d="M430 40V280" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M520 40V280" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M120 80H430V50H580V80H770" fill="none" stroke="#111111" stroke-width="2.2"/>
+  <text x="108" y="74" font-size="15" fill="#111111" text-anchor="end" font-weight="700">%I0.0</text>
+  <text x="424" y="44" font-size="14" fill="#b3261e" text-anchor="end">edge</text>
+  <text x="108" y="142" font-size="15" fill="#111111" text-anchor="end" font-weight="700">OB40</text>
+  <text x="108" y="222" font-size="15" fill="#111111" text-anchor="end" font-weight="700">OB1</text>
+  <rect x="430" y="120" width="90" height="34" fill="#d6e4ee" stroke="#00578a" stroke-width="1.4"/>
+  <text x="475" y="142" font-size="14" fill="#111111" text-anchor="middle">runs</text>
+  <rect x="120" y="200" width="310" height="34" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="275" y="222" font-size="14" fill="#111111" text-anchor="middle">networks 1 to 7</text>
+  <rect x="520" y="200" width="250" height="34" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="645" y="222" font-size="14" fill="#111111" text-anchor="middle">networks 8 to 20</text>
+  <path d="M430 217H520" fill="none" stroke="#666666" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="475" y="254" font-size="14" fill="#666666" text-anchor="middle">stopped</text>
+  <path d="M430 80V118" fill="none" stroke="#b3261e" stroke-width="1.4" marker-end="url(#r)"/>
+  <path d="M520 154V198" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#a)"/>
+  <text x="530" y="182" font-size="14" fill="#111111">continues where it stopped</text>
+  <path d="M120 290H775" fill="none" stroke="#111111" stroke-width="1.1" marker-end="url(#a)"/>
+  <text x="780" y="295" font-size="15" fill="#111111" font-style="italic">t</text>
+  <text x="20" y="326" font-size="14" fill="#111111">Without the interrupt, OB1 would see the edge only at the next reading of the inputs.</text>
 </svg>

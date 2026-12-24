@@ -1,55 +1,82 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
-  <defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
-    </marker>
-    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
-    </marker>
-    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
-    </marker>
-    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
-    </marker>
-  </defs>
-  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
-  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
-  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
-  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">IEC 61131-3 Timer Function Blocks &amp; IEC_Timer Instance DB</text>
-  <text x="30" y="44" font-size="11.5" fill="#64748b">Every S7-1200 timer stores PT, ET, IN and Q inside a dedicated 16-byte IEC_Timer DB</text>
-  
-  
-  <rect x="36" y="86" width="166" height="146" rx="5" fill="#eff6ff" stroke="#0072BD" stroke-width="1.5"/>
-  <text x="119" y="148.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">TP (Pulse)</text>
-  <text x="119" y="163" text-anchor="middle" font-size="10.8" fill="#475569">IN -&gt; Q = 1 for exact PT</text>
-  <text x="119" y="177.5" text-anchor="middle" font-size="10.8" fill="#475569">PT: TIME (e.g. T#2s)</text>
-
-  
-  <rect x="222" y="86" width="166" height="146" rx="5" fill="#eff6ff" stroke="#0072BD" stroke-width="1.5"/>
-  <text x="305" y="148.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">TON (On-Delay)</text>
-  <text x="305" y="163" text-anchor="middle" font-size="10.8" fill="#475569">Delays rising edge by PT</text>
-  <text x="305" y="177.5" text-anchor="middle" font-size="10.8" fill="#475569">Resets if IN drops early</text>
-
-  
-  <rect x="408" y="86" width="166" height="146" rx="5" fill="#eff6ff" stroke="#0072BD" stroke-width="1.5"/>
-  <text x="491" y="148.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">TOF (Off-Delay)</text>
-  <text x="491" y="163" text-anchor="middle" font-size="10.8" fill="#475569">Q = 1 with IN; delays</text>
-  <text x="491" y="177.5" text-anchor="middle" font-size="10.8" fill="#475569">falling edge by PT</text>
-
-  
-  <rect x="594" y="86" width="170" height="146" rx="5" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="679" y="148.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">TONR (Retentive)</text>
-  <text x="679" y="163" text-anchor="middle" font-size="10.8" fill="#475569">Accumulates ET across</text>
-  <text x="679" y="177.5" text-anchor="middle" font-size="10.8" fill="#475569">runs; cleared by R / -(RT)-</text>
-
-
-  <rect x="36" y="258" width="728" height="156" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="400" y="286" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">IEC_Timer Instance Data Block Structure (%DB1)</text>
-  <text x="400" y="316" text-anchor="middle" font-family="Consolas, monospace" font-size="12.5" fill="#0072BD">PT : Time (32-bit ms)   |   ET : Time (Elapsed ms)   |   IN : Bool   |   Q : Bool</text>
-  <text x="400" y="348" text-anchor="middle" font-size="12" fill="#475569">TIME literal examples:  T#500ms  ·  T#5s  ·  T#1m_30s  ·  --( RT )-- resets target timer DB</text>
-  <text x="400" y="376" text-anchor="middle" font-size="12" fill="#15803d">No hardware timer count limit — bounded only by CPU work memory</text>
-  
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 458" width="800" height="458" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker><marker id="b" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#00578a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#b3261e"/></marker></defs>
+  <rect width="800" height="458" fill="#fff"/>
+  <rect x="70" y="50" width="110" height="130" fill="#fff" stroke="#111111" stroke-width="1.5"/>
+  <text x="125" y="70" font-size="15" fill="#111111" text-anchor="middle" font-weight="700">TP</text>
+  <text x="125" y="87" font-size="13" fill="#666666" text-anchor="middle">Time</text>
+  <text x="125" y="42" font-size="14" fill="#111111" text-anchor="middle">%DB1</text>
+  <text x="76" y="107" font-size="14" fill="#111111">IN</text>
+  <path d="M52 102H70" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <text x="47" y="107" font-size="14" fill="#111111" text-anchor="end">"Run"</text>
+  <text x="76" y="133" font-size="14" fill="#111111">PT</text>
+  <path d="M52 128H70" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <text x="47" y="133" font-size="14" fill="#111111" text-anchor="end">T#5s</text>
+  <text x="174" y="107" font-size="14" fill="#111111" text-anchor="end">Q</text>
+  <path d="M180 102H198" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <text x="203" y="107" font-size="14" fill="#111111">"Out"</text>
+  <text x="174" y="133" font-size="14" fill="#111111" text-anchor="end">ET</text>
+  <path d="M180 128H198" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <text x="203" y="133" font-size="14" fill="#111111">"Time"</text>
+  <text x="265" y="150" font-size="14" fill="#111111">Pulse: Q is on</text>
+  <text x="265" y="169" font-size="14" fill="#111111">for the time PT</text>
+  <rect x="470" y="50" width="110" height="130" fill="#fff" stroke="#111111" stroke-width="1.5"/>
+  <text x="525" y="70" font-size="15" fill="#111111" text-anchor="middle" font-weight="700">TON</text>
+  <text x="525" y="87" font-size="13" fill="#666666" text-anchor="middle">Time</text>
+  <text x="525" y="42" font-size="14" fill="#111111" text-anchor="middle">%DB2</text>
+  <text x="476" y="107" font-size="14" fill="#111111">IN</text>
+  <path d="M452 102H470" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <text x="447" y="107" font-size="14" fill="#111111" text-anchor="end">"Run"</text>
+  <text x="476" y="133" font-size="14" fill="#111111">PT</text>
+  <path d="M452 128H470" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <text x="447" y="133" font-size="14" fill="#111111" text-anchor="end">T#5s</text>
+  <text x="574" y="107" font-size="14" fill="#111111" text-anchor="end">Q</text>
+  <path d="M580 102H598" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <text x="603" y="107" font-size="14" fill="#111111">"Out"</text>
+  <text x="574" y="133" font-size="14" fill="#111111" text-anchor="end">ET</text>
+  <path d="M580 128H598" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <text x="603" y="133" font-size="14" fill="#111111">"Time"</text>
+  <text x="665" y="150" font-size="14" fill="#111111">On-delay: Q comes</text>
+  <text x="665" y="169" font-size="14" fill="#111111">on PT after IN</text>
+  <rect x="70" y="250" width="110" height="130" fill="#fff" stroke="#111111" stroke-width="1.5"/>
+  <text x="125" y="270" font-size="15" fill="#111111" text-anchor="middle" font-weight="700">TOF</text>
+  <text x="125" y="287" font-size="13" fill="#666666" text-anchor="middle">Time</text>
+  <text x="125" y="242" font-size="14" fill="#111111" text-anchor="middle">%DB3</text>
+  <text x="76" y="307" font-size="14" fill="#111111">IN</text>
+  <path d="M52 302H70" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <text x="47" y="307" font-size="14" fill="#111111" text-anchor="end">"Run"</text>
+  <text x="76" y="333" font-size="14" fill="#111111">PT</text>
+  <path d="M52 328H70" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <text x="47" y="333" font-size="14" fill="#111111" text-anchor="end">T#5s</text>
+  <text x="174" y="307" font-size="14" fill="#111111" text-anchor="end">Q</text>
+  <path d="M180 302H198" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <text x="203" y="307" font-size="14" fill="#111111">"Out"</text>
+  <text x="174" y="333" font-size="14" fill="#111111" text-anchor="end">ET</text>
+  <path d="M180 328H198" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <text x="203" y="333" font-size="14" fill="#111111">"Time"</text>
+  <text x="265" y="350" font-size="14" fill="#111111">Off-delay: Q goes</text>
+  <text x="265" y="369" font-size="14" fill="#111111">off PT after IN</text>
+  <rect x="470" y="250" width="110" height="130" fill="#fff" stroke="#111111" stroke-width="1.5"/>
+  <text x="525" y="270" font-size="15" fill="#111111" text-anchor="middle" font-weight="700">TONR</text>
+  <text x="525" y="287" font-size="13" fill="#666666" text-anchor="middle">Time</text>
+  <text x="525" y="242" font-size="14" fill="#111111" text-anchor="middle">%DB4</text>
+  <text x="476" y="307" font-size="14" fill="#111111">IN</text>
+  <path d="M452 302H470" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <text x="447" y="307" font-size="14" fill="#111111" text-anchor="end">"Run"</text>
+  <text x="476" y="333" font-size="14" fill="#111111">R</text>
+  <path d="M452 328H470" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <text x="447" y="333" font-size="14" fill="#111111" text-anchor="end">"Clear"</text>
+  <text x="476" y="359" font-size="14" fill="#111111">PT</text>
+  <path d="M452 354H470" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <text x="447" y="359" font-size="14" fill="#111111" text-anchor="end">T#5s</text>
+  <text x="574" y="307" font-size="14" fill="#111111" text-anchor="end">Q</text>
+  <path d="M580 302H598" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <text x="603" y="307" font-size="14" fill="#111111">"Out"</text>
+  <text x="574" y="333" font-size="14" fill="#111111" text-anchor="end">ET</text>
+  <path d="M580 328H598" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <text x="603" y="333" font-size="14" fill="#111111">"Time"</text>
+  <text x="665" y="350" font-size="14" fill="#111111">Adds up the on-times</text>
+  <text x="665" y="369" font-size="14" fill="#111111">of IN; R clears them</text>
+  <path d="M20 420H780" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="20" y="444" font-size="14" fill="#111111">%DB1 … %DB4: each timer has its own data block for PT, ET, IN and Q.   PT and ET are of type Time.</text>
 </svg>

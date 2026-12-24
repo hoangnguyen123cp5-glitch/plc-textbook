@@ -1,62 +1,77 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
-  <defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
-    </marker>
-    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
-    </marker>
-    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
-    </marker>
-    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
-    </marker>
-  </defs>
-  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
-  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
-  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
-  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">Origin of the PLC: From the 1968 GM Specification to Modern IEC Controllers</text>
-  <text x="30" y="44" font-size="11.5" fill="#64748b">Replacing annual automotive relay-panel scrapping with software-programmable Ladder Diagram logic</text>
-  
-  
-  <rect x="32" y="114" width="168" height="118" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
-  <text x="116" y="155.3" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Pre-1968: Relay Cabinets</text>
-  <text x="116" y="169.8" text-anchor="middle" font-size="10.8" fill="#475569">Hundreds of wired relays</text>
-  <text x="116" y="184.3" text-anchor="middle" font-size="10.8" fill="#475569">Model-year change meant</text>
-  <text x="116" y="198.8" text-anchor="middle" font-size="10.8" fill="#475569">scrapping &amp; rewiring panels</text>
-
-  
-  <rect x="224" y="114" width="168" height="118" rx="5" fill="#eff6ff" stroke="#0072BD" stroke-width="1.5"/>
-  <text x="308" y="155.3" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">1968: GM Hydramatic</text>
-  <text x="308" y="169.8" text-anchor="middle" font-size="10.8" fill="#475569">Standard Machine Controller</text>
-  <text x="308" y="184.3" text-anchor="middle" font-size="10.8" fill="#475569">specification: solid-state,</text>
-  <text x="308" y="198.8" text-anchor="middle" font-size="10.8" fill="#475569">shop-floor reprogrammable</text>
-
-  
-  <rect x="416" y="114" width="168" height="118" rx="5" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="500" y="155.3" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">1969: Modicon 084</text>
-  <text x="500" y="169.8" text-anchor="middle" font-size="10.8" fill="#475569">Dick Morley &amp; Bedford Assoc.</text>
-  <text x="500" y="184.3" text-anchor="middle" font-size="10.8" fill="#475569">125-word core memory,</text>
-  <text x="500" y="198.8" text-anchor="middle" font-size="10.8" fill="#475569">rack ruggedized for plant</text>
-
-  
-  <rect x="608" y="114" width="160" height="118" rx="5" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.5"/>
-  <text x="688" y="155.3" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Modern S7-1200 PLC</text>
-  <text x="688" y="169.8" text-anchor="middle" font-size="10.8" fill="#475569">IEC 61131-3 LAD/FBD/SCL</text>
-  <text x="688" y="184.3" text-anchor="middle" font-size="10.8" fill="#475569">PROFINET, PID, HSC</text>
-  <text x="688" y="198.8" text-anchor="middle" font-size="10.8" fill="#475569">in compact DIN housing</text>
-
-  <line x1="200" y1="173" x2="222" y2="173" stroke="#334155" stroke-width="2" marker-end="url(#arrDark)"/>
-  <line x1="392" y1="173" x2="414" y2="173" stroke="#0072BD" stroke-width="2" marker-end="url(#arr)"/>
-  <line x1="584" y1="173" x2="606" y2="173" stroke="#16a34a" stroke-width="2" marker-end="url(#arrGreen)"/>
-
-  <rect x="44" y="274" width="712" height="128" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-  <text x="400" y="302" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Why Ladder Diagram (LAD) Survived Over 55 Years</text>
-  <text x="400" y="328" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#0072BD">|----[ Start %I0.0 ]----+----[/ Stop %I0.1 ]----( Motor %Q0.0 )----|</text>
-  <text x="400" y="352" text-anchor="middle" font-family="Consolas, monospace" font-size="13" fill="#0072BD">|----[ Motor %Q0.0 ]----+                                          |</text>
-  <text x="400" y="382" text-anchor="middle" font-size="11.5" fill="#475569">Plant electricians could troubleshoot virtual contacts &amp; coils immediately without learning computer assembly code</text>
-  
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 385" width="800" height="385" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker><marker id="b" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#00578a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#b3261e"/></marker></defs>
+  <rect width="800" height="385" fill="#fff"/>
+  <path d="M40 120H780" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#a)"/>
+  <path d="M50.0 115v10" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="50" y="144" font-size="13" fill="#666666" text-anchor="middle">1960</text>
+  <path d="M158.0 115v10" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="158" y="144" font-size="13" fill="#666666" text-anchor="middle">1970</text>
+  <path d="M266.0 115v10" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="266" y="144" font-size="13" fill="#666666" text-anchor="middle">1980</text>
+  <path d="M374.0 115v10" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="374" y="144" font-size="13" fill="#666666" text-anchor="middle">1990</text>
+  <path d="M482.0 115v10" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="482" y="144" font-size="13" fill="#666666" text-anchor="middle">2000</text>
+  <path d="M590.0 115v10" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="590" y="144" font-size="13" fill="#666666" text-anchor="middle">2010</text>
+  <path d="M698.0 115v10" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="698" y="144" font-size="13" fill="#666666" text-anchor="middle">2020</text>
+  <circle cx="136.4" cy="120" r="3" fill="#00578a" stroke="#00578a" stroke-width="1.4"/>
+  <path d="M136.4 117V104" fill="none" stroke="#00578a" stroke-width="1"/>
+  <text x="136.4" y="36" font-size="14" fill="#111111" text-anchor="end" font-weight="700">1968</text>
+  <text x="136.4" y="55" font-size="14" fill="#111111" text-anchor="end">General Motors</text>
+  <text x="136.4" y="74" font-size="14" fill="#111111" text-anchor="end">asks for a relay</text>
+  <text x="136.4" y="93" font-size="14" fill="#111111" text-anchor="end">replacement</text>
+  <circle cx="147.2" cy="120" r="3" fill="#00578a" stroke="#00578a" stroke-width="1.4"/>
+  <path d="M147.2 117V104" fill="none" stroke="#00578a" stroke-width="1"/>
+  <text x="147.2" y="36" font-size="14" fill="#111111" font-weight="700">1969</text>
+  <text x="147.2" y="55" font-size="14" fill="#111111">Modicon 084</text>
+  <text x="147.2" y="74" font-size="14" fill="#111111">meets that</text>
+  <text x="147.2" y="93" font-size="14" fill="#111111">specification</text>
+  <circle cx="406.4" cy="120" r="3" fill="#00578a" stroke="#00578a" stroke-width="1.4"/>
+  <path d="M406.40000000000003 117V104" fill="none" stroke="#00578a" stroke-width="1"/>
+  <text x="406.4" y="55" font-size="14" fill="#111111" text-anchor="middle" font-weight="700">1993</text>
+  <text x="406.4" y="74" font-size="14" fill="#111111" text-anchor="middle">IEC 61131-3 defines the</text>
+  <text x="406.4" y="93" font-size="14" fill="#111111" text-anchor="middle">programming languages</text>
+  <circle cx="579.2" cy="120" r="3" fill="#00578a" stroke="#00578a" stroke-width="1.4"/>
+  <path d="M579.2 117V104" fill="none" stroke="#00578a" stroke-width="1"/>
+  <text x="579.2" y="55" font-size="14" fill="#111111" text-anchor="middle" font-weight="700">2009</text>
+  <text x="579.2" y="74" font-size="14" fill="#111111" text-anchor="middle">Siemens</text>
+  <text x="579.2" y="93" font-size="14" fill="#111111" text-anchor="middle">S7-1200</text>
+  <text x="20" y="196" font-size="15" fill="#111111" font-weight="700">The relay circuit …</text>
+  <text x="420" y="196" font-size="15" fill="#111111" font-weight="700">… and the ladder diagram kept its shape</text>
+  <path d="M30 220V340M370 220V340" fill="none" stroke="#111111" stroke-width="2"/>
+  <path d="M30 262H370" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <rect x="85" y="259" width="30" height="6" fill="#fff"/>
+  <path d="M85 262L113 248M85 262h1M115 262h-1M100 254V238M92 238H108" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <text x="100" y="231" font-size="14" fill="#111111" text-anchor="middle">Start</text>
+  <path d="M60 262V318H145V262" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <rect x="87" y="315" width="30" height="6" fill="#fff"/>
+  <path d="M87 318L115 304M117 318h-1" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <text x="102" y="298" font-size="14" fill="#111111" text-anchor="middle">K1</text>
+  <circle cx="60" cy="262" r="3" fill="#111111" stroke="#111111" stroke-width="1.4"/>
+  <circle cx="145" cy="262" r="3" fill="#111111" stroke="#111111" stroke-width="1.4"/>
+  <rect x="186" y="259" width="29" height="6" fill="#fff"/>
+  <path d="M185 262L216 251M213 262V249M200 256V238M192 238H208" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <text x="200" y="231" font-size="14" fill="#111111" text-anchor="middle">Stop</text>
+  <rect x="297" y="247" width="26" height="30" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="310" y="240" font-size="14" fill="#111111" text-anchor="middle">K1</text>
+  <path d="M430 220V340" fill="none" stroke="#111111" stroke-width="2.4"/>
+  <path d="M430 262H770" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <rect x="493" y="259" width="14" height="6" fill="#fff"/>
+  <path d="M493 251V273M507 251V273" fill="none" stroke="#111111" stroke-width="1.6"/>
+  <text x="500" y="244" font-size="14" fill="#111111" text-anchor="middle">Start</text>
+  <path d="M460 262V318H545V262" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <rect x="495" y="315" width="14" height="6" fill="#fff"/>
+  <path d="M495 307V329M509 307V329" fill="none" stroke="#111111" stroke-width="1.6"/>
+  <text x="502" y="300" font-size="14" fill="#111111" text-anchor="middle">Motor</text>
+  <rect x="603" y="259" width="14" height="6" fill="#fff"/>
+  <path d="M603 251V273M617 251V273" fill="none" stroke="#111111" stroke-width="1.6"/>
+  <text x="610" y="244" font-size="14" fill="#111111" text-anchor="middle">Stop</text>
+  <rect x="709" y="259" width="22" height="6" fill="#fff"/>
+  <path d="M714 251Q702 262 714 273M726 251Q738 262 726 273" fill="none" stroke="#111111" stroke-width="1.6"/>
+  <text x="720" y="244" font-size="14" fill="#111111" text-anchor="middle">Motor</text>
+  <path d="M770 220V340" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="400" y="368" font-size="14" fill="#666666" text-anchor="middle">Electricians could read the first PLC programs because they looked like the circuits they knew.</text>
 </svg>

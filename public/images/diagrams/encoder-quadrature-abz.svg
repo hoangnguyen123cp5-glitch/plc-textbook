@@ -1,45 +1,70 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
-  <defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
-    </marker>
-    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
-    </marker>
-    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
-    </marker>
-    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
-    </marker>
-  </defs>
-  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
-  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
-  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
-  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">Incremental Rotary Encoder: 90° Quadrature Tracks A, B &amp; Index Z</text>
-  <text x="30" y="44" font-size="11.5" fill="#64748b">Phase lead between Track A and Track B reveals shaft direction; 4x edge evaluation quadruples resolution</text>
-  
-  <rect x="36" y="78" width="350" height="270" rx="6" fill="#f0fdf4" stroke="#86efac"/>
-  <text x="211" y="104" text-anchor="middle" font-size="13" font-weight="700" fill="#15803d">Forward Rotation (A Leads B by 90°)</text>
-  <text x="52" y="152" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#0072BD">A</text>
-  <polyline points="80,162 120,162 120,126 200,126 200,162 280,162 280,126 360,126" fill="none" stroke="#0072BD" stroke-width="2.5"/>
-  <text x="52" y="218" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#16a34a">B</text>
-  <polyline points="80,228 160,228 160,192 240,192 240,228 320,228 320,192 360,192" fill="none" stroke="#16a34a" stroke-width="2.5"/>
-  <text x="52" y="284" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#d97706">Z</text>
-  <polyline points="80,294 270,294 270,262 292,262 292,294 360,294" fill="none" stroke="#d97706" stroke-width="2.3"/>
-  <text x="211" y="330" text-anchor="middle" font-size="11.5" fill="#166534">At A rising edge, B = 0 -> HSC Counts UP (+1)</text>
-
-  <rect x="414" y="78" width="350" height="270" rx="6" fill="#fff7ed" stroke="#fdba74"/>
-  <text x="589" y="104" text-anchor="middle" font-size="13" font-weight="700" fill="#9a3412">Reverse Rotation (B Leads A by 90°)</text>
-  <text x="430" y="152" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#0072BD">A</text>
-  <polyline points="458,162 538,162 538,126 618,126 618,162 698,162 698,126 738,126" fill="none" stroke="#0072BD" stroke-width="2.5"/>
-  <text x="430" y="218" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#ea580c">B</text>
-  <polyline points="458,228 498,228 498,192 578,192 578,228 658,228 658,192 738,192" fill="none" stroke="#ea580c" stroke-width="2.5"/>
-  <text x="589" y="330" text-anchor="middle" font-size="11.5" fill="#9a3412">At A rising edge, B = 1 -> HSC Counts DOWN (-1)</text>
-
-  <rect x="36" y="364" width="728" height="54" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="400" y="396" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">1000 PPR encoder in 4x Quadrature mode delivers 4000 counts/rev; Index Z gives 1 pulse/rev for precision homing</text>
-  
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 395" width="800" height="395" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker><marker id="b" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#00578a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#b3261e"/></marker></defs>
+  <rect width="800" height="395" fill="#fff"/>
+  <circle cx="100" cy="120" r="78" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <circle cx="100" cy="120" r="8" fill="#111111" stroke="#111111" stroke-width="1.4"/>
+  <path d="M158.0 120.0L172.0 120.0" fill="none" stroke="#111111" stroke-width="5"/>
+  <path d="M156.0 135.0L169.5 138.6" fill="none" stroke="#111111" stroke-width="5"/>
+  <path d="M150.2 149.0L162.4 156.0" fill="none" stroke="#111111" stroke-width="5"/>
+  <path d="M141.0 161.0L150.9 170.9" fill="none" stroke="#111111" stroke-width="5"/>
+  <path d="M129.0 170.2L136.0 182.4" fill="none" stroke="#111111" stroke-width="5"/>
+  <path d="M115.0 176.0L118.6 189.5" fill="none" stroke="#111111" stroke-width="5"/>
+  <path d="M100.0 178.0L100.0 192.0" fill="none" stroke="#111111" stroke-width="5"/>
+  <path d="M85.0 176.0L81.4 189.5" fill="none" stroke="#111111" stroke-width="5"/>
+  <path d="M71.0 170.2L64.0 182.4" fill="none" stroke="#111111" stroke-width="5"/>
+  <path d="M59.0 161.0L49.1 170.9" fill="none" stroke="#111111" stroke-width="5"/>
+  <path d="M49.8 149.0L37.6 156.0" fill="none" stroke="#111111" stroke-width="5"/>
+  <path d="M44.0 135.0L30.5 138.6" fill="none" stroke="#111111" stroke-width="5"/>
+  <path d="M42.0 120.0L28.0 120.0" fill="none" stroke="#111111" stroke-width="5"/>
+  <path d="M44.0 105.0L30.5 101.4" fill="none" stroke="#111111" stroke-width="5"/>
+  <path d="M49.8 91.0L37.6 84.0" fill="none" stroke="#111111" stroke-width="5"/>
+  <path d="M59.0 79.0L49.1 69.1" fill="none" stroke="#111111" stroke-width="5"/>
+  <path d="M71.0 69.8L64.0 57.6" fill="none" stroke="#111111" stroke-width="5"/>
+  <path d="M85.0 64.0L81.4 50.5" fill="none" stroke="#111111" stroke-width="5"/>
+  <path d="M100.0 62.0L100.0 48.0" fill="none" stroke="#111111" stroke-width="5"/>
+  <path d="M115.0 64.0L118.6 50.5" fill="none" stroke="#111111" stroke-width="5"/>
+  <path d="M129.0 69.8L136.0 57.6" fill="none" stroke="#111111" stroke-width="5"/>
+  <path d="M141.0 79.0L150.9 69.1" fill="none" stroke="#111111" stroke-width="5"/>
+  <path d="M150.2 91.0L162.4 84.0" fill="none" stroke="#111111" stroke-width="5"/>
+  <path d="M156.0 105.0L169.5 101.4" fill="none" stroke="#111111" stroke-width="5"/>
+  <path d="M100 78V88" fill="none" stroke="#111111" stroke-width="6"/>
+  <text x="100" y="232" font-size="14" fill="#111111" text-anchor="middle">Disc with slots</text>
+  <text x="100" y="252" font-size="14" fill="#111111" text-anchor="middle">and one index mark</text>
+  <text x="300" y="28" font-size="15" fill="#111111" font-weight="700">Forward: A leads B</text>
+  <path d="M300 80H310V50H350V80H390V50H430V80H470V50H510V80H550V50H590V80H630V50H670V80H710V50H750V80H770" fill="none" stroke="#111111" stroke-width="2.2"/>
+  <path d="M300 135H330V105H370V135H410V105H450V135H490V105H530V135H570V105H610V135H650V105H690V135H730V105H770" fill="none" stroke="#00578a" stroke-width="2.2"/>
+  <path d="M300 190H470V160H490V190H770" fill="none" stroke="#111111" stroke-width="2.2"/>
+  <text x="284" y="74" font-size="16" fill="#111111" text-anchor="end" font-weight="700">A</text>
+  <text x="284" y="129" font-size="16" fill="#00578a" text-anchor="end" font-weight="700">B</text>
+  <text x="284" y="184" font-size="16" fill="#111111" text-anchor="end" font-weight="700">Z</text>
+  <path d="M310 42V150" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M330 42V150" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M470 42V200" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M310 212H390" fill="none" stroke="#111111" stroke-width="1" marker-start="url(#a)" marker-end="url(#a)"/>
+  <path d="M310 206V218M390 206V218" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="350" y="206" font-size="13" fill="#111111" text-anchor="middle">1 period</text>
+  <text x="500" y="182" font-size="14" fill="#666666">one pulse per revolution</text>
+  <path d="M550 212H570" fill="none" stroke="#111111" stroke-width="1" marker-start="url(#a)" marker-end="url(#a)"/>
+  <path d="M550 206V218M570 206V218" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="560" y="206" font-size="13" fill="#111111" text-anchor="middle"></text>
+  <text x="578" y="217" font-size="13" fill="#111111">¼ period = 90°</text>
+  <path d="M390 42V212" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M550 100V212" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M570 100V212" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <text x="300" y="262" font-size="15" fill="#111111" font-weight="700">Reverse: B leads A</text>
+  <path d="M300 312H330V282H370V312H410V282H450V312H490V282H530V312H570V282H610V312H650V282H690V312H730V282H770" fill="none" stroke="#111111" stroke-width="2.2"/>
+  <path d="M300 367H310V337H350V367H390V337H430V367H470V337H510V367H550V337H590V367H630V337H670V367H710V337H750V367H770" fill="none" stroke="#00578a" stroke-width="2.2"/>
+  <text x="284" y="306" font-size="16" fill="#111111" text-anchor="end" font-weight="700">A</text>
+  <text x="284" y="361" font-size="16" fill="#00578a" text-anchor="end" font-weight="700">B</text>
+  <path d="M330 276V376" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M410 276V376" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M490 276V376" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M570 276V376" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M650 276V376" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M730 276V376" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <text x="20" y="300" font-size="15" fill="#111111">Look at B when A</text>
+  <text x="20" y="321" font-size="15" fill="#111111">switches on:</text>
+  <text x="20" y="342" font-size="15" fill="#111111">B = 0  forward</text>
+  <text x="20" y="363" font-size="15" fill="#111111">B = 1  reverse</text>
 </svg>

@@ -1,45 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
-  <defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
-    </marker>
-    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
-    </marker>
-    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
-    </marker>
-    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
-    </marker>
-  </defs>
-  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
-  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
-  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
-  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">Retentive On-Delay Timer (TONR) &amp; Reset (R / RT)</text>
-  <text x="30" y="44" font-size="11.5" fill="#64748b">Accumulates elapsed time ET across multiple ON intervals until total runtime reaches PT</text>
-  
-  <text x="38" y="106" font-size="12" font-weight="700" fill="#0f172a">IN</text>
-  <polyline points="110,114 160,114 160,82 240,82 240,114 320,114 320,82 410,82 410,114 480,114 480,82 560,82 560,114 740,114" fill="none" stroke="#0f172a" stroke-width="2.3"/>
-
-  <text x="38" y="166" font-size="12" font-weight="700" fill="#dc2626">R (Reset)</text>
-  <polyline points="110,174 640,174 640,144 675,144 675,174 740,174" fill="none" stroke="#dc2626" stroke-width="2.3"/>
-
-  <text x="38" y="256" font-size="12" font-weight="700" fill="#0072BD">ET</text>
-  <line x1="110" y1="202" x2="740" y2="202" stroke="#94a3b8" stroke-dasharray="4 3"/>
-  <text x="748" y="206" font-size="11" fill="#475569">PT</text>
-  <polyline points="110,272 160,272 240,248 320,248 410,220 480,220 535,202 640,202 640,272 740,272" fill="none" stroke="#0072BD" stroke-width="2.5"/>
-  <text x="280" y="240" text-anchor="middle" font-size="10.5" fill="#0072BD">ET held</text>
-  <text x="445" y="213" text-anchor="middle" font-size="10.5" fill="#0072BD">ET held</text>
-
-  <text x="38" y="336" font-size="12" font-weight="700" fill="#16a34a">TONR (Q)</text>
-  <polyline points="110,346 535,346 535,308 640,308 640,346 740,346" fill="none" stroke="#16a34a" stroke-width="2.6"/>
-  <text x="588" y="298" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">Q latches at ET = PT</text>
-  <text x="676" y="332" font-size="11" font-weight="700" fill="#dc2626">Cleared by R = 1</text>
-
-  <rect x="64" y="374" width="672" height="44" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="400" y="401" text-anchor="middle" font-size="12" fill="#334155">Ideal for maintenance hour-meters: tracks cumulative pump or heater duty across machine stops</text>
-  
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 428" width="800" height="428" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker><marker id="b" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#00578a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#b3261e"/></marker></defs>
+  <rect width="800" height="428" fill="#fff"/>
+  <path d="M170 40V395" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M250 40V395" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M330 40V395" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M390 40V395" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M470 40V395" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M520 40V395" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M650 40V395" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M130 84H170V50H250V84H330V50H390V84H470V50H560V84H760" fill="none" stroke="#111111" stroke-width="2.2"/>
+  <text x="118" y="78" font-size="15" fill="#111111" text-anchor="end" font-weight="700">IN</text>
+  <path d="M130 200L170 200L250 166.316L330 166.316L390 141.053L470 141.053L520 120L650 120L650 200H760" fill="none" stroke="#111111" stroke-width="2"/>
+  <text x="118" y="196" font-size="15" fill="#111111" text-anchor="end" font-weight="700">ET</text>
+  <path d="M130 120H760" fill="none" stroke="#666666" stroke-width="0.9" stroke-dasharray="5 4"/>
+  <text x="118" y="125" font-size="13" fill="#666666" text-anchor="end">PT</text>
+  <path d="M130 269H520V235H650V269H760" fill="none" stroke="#00578a" stroke-width="2.4"/>
+  <text x="118" y="263" font-size="15" fill="#111111" text-anchor="end" font-weight="700">Q</text>
+  <path d="M130 339H650V305H675V339H760" fill="none" stroke="#111111" stroke-width="2.2"/>
+  <text x="118" y="333" font-size="15" fill="#111111" text-anchor="end" font-weight="700">R</text>
+  <path d="M130 375H770" fill="none" stroke="#111111" stroke-width="1.1" marker-end="url(#a)"/>
+  <text x="775" y="380" font-size="15" fill="#111111" font-style="italic">t</text>
+  <text x="210" y="42" font-size="15" fill="#111111" text-anchor="middle" font-style="italic">t1</text>
+  <text x="360" y="42" font-size="15" fill="#111111" text-anchor="middle" font-style="italic">t2</text>
+  <text x="495" y="42" font-size="15" fill="#111111" text-anchor="middle" font-style="italic">t3</text>
+  <text x="256" y="158" font-size="14" fill="#666666">kept</text>
+  <text x="396" y="133" font-size="14" fill="#666666">kept</text>
+  <text x="528" y="228" font-size="14" fill="#00578a">on when t1 + t2 + t3 = PT</text>
+  <text x="682" y="325" font-size="14" fill="#666666">R clears</text>
+  <text x="20" y="412" font-size="14" fill="#111111">Example: operating hours of a pump that is switched on and off many times.</text>
 </svg>

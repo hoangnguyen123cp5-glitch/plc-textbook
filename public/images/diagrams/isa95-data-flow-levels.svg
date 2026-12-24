@@ -1,46 +1,49 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
-  <defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
-    </marker>
-    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
-    </marker>
-    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
-    </marker>
-    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
-    </marker>
-  </defs>
-  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
-  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
-  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
-  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">The ISA-95 Automation Stack: Levels, Cycle Times &amp; Information Flow</text>
-  <text x="30" y="44" font-size="11.5" fill="#64748b">Commands travel downward from ERP to actuators; status and telemetry aggregate upward</text>
-  
-  
-      <rect x="250" y="74" width="300" height="56" rx="5" fill="#6d28d915" stroke="#6d28d9" stroke-width="1.8"/>
-      <text x="400" y="97" text-anchor="middle" font-size="13" font-weight="700" fill="#6d28d9">Level 4 — ERP (Business Planning)  [Days / Shifts]</text>
-      <text x="400" y="117" text-anchor="middle" font-size="11.5" fill="#334155">Production schedules, BOM, inventory</text>
-    
-      <rect x="195" y="142" width="410" height="56" rx="5" fill="#0284c715" stroke="#0284c7" stroke-width="1.8"/>
-      <text x="400" y="165" text-anchor="middle" font-size="13" font-weight="700" fill="#0284c7">Level 3 — MES (Manufacturing Execution)  [Minutes / Sec]</text>
-      <text x="400" y="185" text-anchor="middle" font-size="11.5" fill="#334155">Batch recipes, OEE, quality genealogy</text>
-    
-      <rect x="140" y="210" width="520" height="56" rx="5" fill="#0072BD15" stroke="#0072BD" stroke-width="1.8"/>
-      <text x="400" y="233" text-anchor="middle" font-size="13" font-weight="700" fill="#0072BD">Level 2 — SCADA / WinCC HMI Supervision  [100 ms – 2 s]</text>
-      <text x="400" y="253" text-anchor="middle" font-size="11.5" fill="#334155">Setpoints, alarm logs, operator trends</text>
-    
-      <rect x="85" y="278" width="630" height="56" rx="5" fill="#16a34a15" stroke="#16a34a" stroke-width="1.8"/>
-      <text x="400" y="301" text-anchor="middle" font-size="13" font-weight="700" fill="#16a34a">Level 1 — Control (S7-1200 / S7-1500 PLC)  [1 – 20 ms]</text>
-      <text x="400" y="321" text-anchor="middle" font-size="11.5" fill="#334155">Deterministic OB1 logic, OB30 PID, interlocks</text>
-    
-      <rect x="30" y="346" width="740" height="56" rx="5" fill="#d9770615" stroke="#d97706" stroke-width="1.8"/>
-      <text x="400" y="369" text-anchor="middle" font-size="13" font-weight="700" fill="#d97706">Level 0 — Field Sensors, Encoders &amp; Actuators  [Microseconds]</text>
-      <text x="400" y="389" text-anchor="middle" font-size="11.5" fill="#334155">24 V DC bits, 4–20 mA, 100 kHz pulses, VFDs</text>
-    
-  
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 470" width="800" height="470" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker><marker id="b" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#00578a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#b3261e"/></marker></defs>
+  <rect width="800" height="470" fill="#fff"/>
+  <text x="105" y="26" font-size="14" fill="#666666" text-anchor="middle">Reaction time</text>
+  <text x="40" y="26" font-size="14" fill="#111111"></text>
+  <rect x="200" y="40" width="400" height="44" fill="#fff" stroke="#111111" stroke-width="1.6"/>
+  <text x="212" y="68" font-size="16" fill="#666666">4</text>
+  <text x="240" y="68" font-size="16" fill="#111111" font-weight="700">ERP</text>
+  <text x="588" y="68" font-size="14" fill="#111111" text-anchor="end">planning, orders</text>
+  <text x="105" y="68" font-size="14" fill="#111111" text-anchor="middle">days, hours</text>
+  <path d="M300 84V132" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#a)"/>
+  <text x="308" y="113" font-size="14" fill="#111111">orders</text>
+  <path d="M480 132V84" fill="none" stroke="#00578a" stroke-width="1.4" marker-end="url(#b)"/>
+  <text x="488" y="113" font-size="14" fill="#00578a">quantities, quality data</text>
+  <rect x="200" y="132" width="400" height="44" fill="#fff" stroke="#111111" stroke-width="1.6"/>
+  <text x="212" y="160" font-size="16" fill="#666666">3</text>
+  <text x="240" y="160" font-size="16" fill="#111111" font-weight="700">MES</text>
+  <text x="588" y="160" font-size="14" fill="#111111" text-anchor="end">production control, quality</text>
+  <text x="105" y="160" font-size="14" fill="#111111" text-anchor="middle">hours, minutes</text>
+  <path d="M300 176V224" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#a)"/>
+  <text x="308" y="205" font-size="14" fill="#111111">recipes, job data</text>
+  <path d="M480 224V176" fill="none" stroke="#00578a" stroke-width="1.4" marker-end="url(#b)"/>
+  <text x="488" y="205" font-size="14" fill="#00578a">results, downtimes</text>
+  <rect x="200" y="224" width="400" height="44" fill="#fff" stroke="#111111" stroke-width="1.6"/>
+  <text x="212" y="252" font-size="16" fill="#666666">2</text>
+  <text x="240" y="252" font-size="16" fill="#111111" font-weight="700">SCADA, HMI</text>
+  <text x="588" y="252" font-size="14" fill="#111111" text-anchor="end">operation, supervision</text>
+  <text x="105" y="252" font-size="14" fill="#111111" text-anchor="middle">seconds</text>
+  <path d="M300 268V316" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#a)"/>
+  <text x="308" y="297" font-size="14" fill="#111111">setpoints, commands</text>
+  <path d="M480 316V268" fill="none" stroke="#00578a" stroke-width="1.4" marker-end="url(#b)"/>
+  <text x="488" y="297" font-size="14" fill="#00578a">process values, states, alarms</text>
+  <rect x="200" y="316" width="400" height="44" fill="#fff" stroke="#111111" stroke-width="1.6"/>
+  <text x="212" y="344" font-size="16" fill="#666666">1</text>
+  <text x="240" y="344" font-size="16" fill="#111111" font-weight="700">PLC</text>
+  <text x="588" y="344" font-size="14" fill="#111111" text-anchor="end">control program</text>
+  <text x="105" y="344" font-size="14" fill="#111111" text-anchor="middle">1 to 100 ms</text>
+  <path d="M300 360V408" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#a)"/>
+  <text x="308" y="389" font-size="14" fill="#111111">24 V, 0 to 10 V, pulses</text>
+  <path d="M480 408V360" fill="none" stroke="#00578a" stroke-width="1.4" marker-end="url(#b)"/>
+  <text x="488" y="389" font-size="14" fill="#00578a">24 V, 4 to 20 mA</text>
+  <rect x="200" y="408" width="400" height="44" fill="#fff" stroke="#111111" stroke-width="1.6"/>
+  <text x="212" y="436" font-size="16" fill="#666666">0</text>
+  <text x="240" y="436" font-size="16" fill="#111111" font-weight="700">Field</text>
+  <text x="588" y="436" font-size="14" fill="#111111" text-anchor="end">sensors, actuators</text>
+  <text x="105" y="436" font-size="14" fill="#111111" text-anchor="middle">ms and less</text>
+  <text x="292" y="26" font-size="14" fill="#111111"></text>
 </svg>

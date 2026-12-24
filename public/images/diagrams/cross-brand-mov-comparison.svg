@@ -1,57 +1,57 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
-  <defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
-    </marker>
-    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
-    </marker>
-    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
-    </marker>
-    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
-    </marker>
-  </defs>
-  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
-  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
-  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
-  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">Data Transfer Across PLC Platforms: Siemens MOVE vs Mitsubishi &amp; Omron MOV</text>
-  <text x="30" y="44" font-size="11.5" fill="#64748b">Copying source data into a destination register without altering the source operand</text>
-  
-  
-  <rect x="32" y="92" width="224" height="196" rx="5" fill="#eff6ff" stroke="#0072BD" stroke-width="1.5"/>
-  <text x="144" y="157.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0072BD">Siemens S7-1200 (TIA Portal)</text>
-  <text x="144" y="172.3" text-anchor="middle" font-size="10.8" fill="#475569">Instruction: MOVE Box</text>
-  <text x="144" y="186.8" text-anchor="middle" font-size="10.8" fill="#475569">EN  ----[ ]----  ENO</text>
-  <text x="144" y="201.3" text-anchor="middle" font-size="10.8" fill="#475569">100 --- IN   OUT1 --- %MW10</text>
-  <text x="144" y="215.8" text-anchor="middle" font-size="10.8" fill="#475569">Supports Byte, Word, Int,</text>
-  <text x="144" y="230.3" text-anchor="middle" font-size="10.8" fill="#475569">DInt, Real, Struct &amp; Array</text>
-
-  
-  <rect x="288" y="92" width="224" height="196" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
-  <text x="400" y="157.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#9a3412">Mitsubishi MELSEC FX / Q</text>
-  <text x="400" y="172.3" text-anchor="middle" font-size="10.8" fill="#475569">Instruction: [MOV S D]</text>
-  <text x="400" y="186.8" text-anchor="middle" font-size="10.8" fill="#475569">|--[ X0 ]----[ MOV K100 D0 ]--|</text>
-  <text x="400" y="201.3" text-anchor="middle" font-size="10.8" fill="#475569">K100 = Decimal constant 100</text>
-  <text x="400" y="215.8" text-anchor="middle" font-size="10.8" fill="#475569">H64  = Hex constant 16#64</text>
-  <text x="400" y="230.3" text-anchor="middle" font-size="10.8" fill="#475569">32-bit version: [DMOV S D]</text>
-
-  
-  <rect x="544" y="92" width="224" height="196" rx="5" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="656" y="157.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15803d">Omron CJ / CP (CX-Programmer)</text>
-  <text x="656" y="172.3" text-anchor="middle" font-size="10.8" fill="#475569">Instruction: MOV(021) S D</text>
-  <text x="656" y="186.8" text-anchor="middle" font-size="10.8" fill="#475569">|--[ 0.00 ]--[ MOV #0064 D10 ]|</text>
-  <text x="656" y="201.3" text-anchor="middle" font-size="10.8" fill="#475569">&amp;100 = Decimal constant</text>
-  <text x="656" y="215.8" text-anchor="middle" font-size="10.8" fill="#475569">#0064 = BCD/Hex constant</text>
-  <text x="656" y="230.3" text-anchor="middle" font-size="10.8" fill="#475569">Copies 16-bit channel word</text>
-
-
-  <rect x="32" y="316" width="736" height="94" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="400" y="346" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Universal Behavior of MOV on Every Industrial PLC</text>
-  <text x="400" y="372" text-anchor="middle" font-size="11.5" fill="#475569">1. Non-destructive copy: Source retains its original value  |  2. Executes every scan while rung condition is TRUE</text>
-  <text x="400" y="394" text-anchor="middle" font-size="11.5" fill="#475569">3. Use edge-triggered contact (P / PLS / @MOV) when loading a preset only once on an event</text>
-  
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 410" width="800" height="410" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker><marker id="b" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#00578a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#b3261e"/></marker></defs>
+  <rect width="800" height="410" fill="#fff"/>
+  <path d="M20 20H780" fill="none" stroke="#111111" stroke-width="1.8"/>
+  <path d="M20 145H780" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <path d="M20 255H780" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <path d="M20 365H780" fill="none" stroke="#111111" stroke-width="1.8"/>
+  <text x="28" y="85" font-size="16" fill="#111111" font-weight="700">Siemens</text>
+  <text x="28" y="105" font-size="14" fill="#666666">S7-1200</text>
+  <text x="28" y="200" font-size="16" fill="#111111" font-weight="700">Mitsubishi</text>
+  <text x="28" y="220" font-size="14" fill="#666666">FX, Q</text>
+  <text x="28" y="310" font-size="16" fill="#111111" font-weight="700">Omron</text>
+  <text x="28" y="330" font-size="14" fill="#666666">CJ, CP</text>
+  <path d="M170 40V130" fill="none" stroke="#111111" stroke-width="2.4"/>
+  <path d="M170 80H342" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <rect x="233" y="77" width="14" height="6" fill="#fff"/>
+  <path d="M233 69V91M247 69V91" fill="none" stroke="#111111" stroke-width="1.6"/>
+  <text x="240" y="62" font-size="14" fill="#111111" text-anchor="middle">"Load"</text>
+  <rect x="360" y="38" width="120" height="94" fill="#fff" stroke="#111111" stroke-width="1.5"/>
+  <text x="420" y="58" font-size="15" fill="#111111" text-anchor="middle" font-weight="700">MOVE</text>
+  <text x="366" y="85" font-size="14" fill="#111111">EN</text>
+  <path d="M342 80H360" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <text x="366" y="111" font-size="14" fill="#111111">IN</text>
+  <path d="M342 106H360" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <text x="337" y="111" font-size="14" fill="#111111" text-anchor="end">100</text>
+  <text x="474" y="85" font-size="14" fill="#111111" text-anchor="end">ENO</text>
+  <path d="M480 80H498" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <text x="474" y="111" font-size="14" fill="#111111" text-anchor="end">OUT1</text>
+  <path d="M480 106H498" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <text x="503" y="111" font-size="14" fill="#111111">"Speed"</text>
+  <text x="600" y="85" font-size="14" fill="#111111">IN: source</text>
+  <text x="600" y="105" font-size="14" fill="#111111">OUT1: destination</text>
+  <path d="M170 165V240" fill="none" stroke="#111111" stroke-width="2.4"/>
+  <path d="M170 205H560M560 170V240" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <rect x="233" y="202" width="14" height="6" fill="#fff"/>
+  <path d="M233 194V216M247 194V216" fill="none" stroke="#111111" stroke-width="1.6"/>
+  <text x="240" y="187" font-size="14" fill="#111111" text-anchor="middle">X0</text>
+  <rect x="360" y="202" width="160" height="6" fill="#fff"/>
+  <path d="M368 191H360V219H368M512 191H520V219H512" fill="none" stroke="#111111" stroke-width="1.6"/>
+  <text x="440" y="210" font-size="15" fill="#111111" text-anchor="middle" font-family="Consolas, 'Liberation Mono', monospace">MOV K100 D0</text>
+  <text x="600" y="198" font-size="14" fill="#111111">K100: decimal 100</text>
+  <text x="600" y="218" font-size="14" fill="#111111">D0: data register</text>
+  <path d="M170 272V355" fill="none" stroke="#111111" stroke-width="2.4"/>
+  <path d="M170 312H342" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <rect x="233" y="309" width="14" height="6" fill="#fff"/>
+  <path d="M233 301V323M247 301V323" fill="none" stroke="#111111" stroke-width="1.6"/>
+  <text x="240" y="294" font-size="14" fill="#111111" text-anchor="middle">0.00</text>
+  <rect x="342" y="270" width="120" height="82" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <path d="M342 298H462M342 325H462" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="402" y="290" font-size="14" fill="#111111" text-anchor="middle">MOV(021)</text>
+  <text x="402" y="317" font-size="15" fill="#111111" text-anchor="middle" font-family="Consolas, 'Liberation Mono', monospace">&amp;100</text>
+  <text x="402" y="344" font-size="15" fill="#111111" text-anchor="middle" font-family="Consolas, 'Liberation Mono', monospace">D10</text>
+  <text x="600" y="305" font-size="14" fill="#111111">&amp;100: decimal 100</text>
+  <text x="600" y="325" font-size="14" fill="#111111">D10: data memory</text>
+  <text x="20" y="395" font-size="14" fill="#666666">In all three the source keeps its value, and the copy is repeated in every scan while the contact is on.</text>
 </svg>

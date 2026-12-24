@@ -1,56 +1,52 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
-  <defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
-    </marker>
-    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
-    </marker>
-    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
-    </marker>
-    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
-    </marker>
-  </defs>
-  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
-  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
-  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
-  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">Steel Rolling Mill Timing &amp; Safety Interlock Sequence</text>
-  <text x="30" y="44" font-size="11.5" fill="#64748b">Coordinating billet entry sensor S1, roll motor KM1, cooling spray YV1 and exit delay</text>
-  
-  
-  <rect x="40" y="110" width="148" height="66" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
-  <text x="114" y="139.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Billet Sensor S1</text>
-  <text x="114" y="154.3" text-anchor="middle" font-size="10.8" fill="#475569">%I0.2 detects hot slab</text>
-
-  
-  <rect x="232" y="110" width="152" height="66" rx="5" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
-  <text x="308" y="139.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Safety &amp; Ready</text>
-  <text x="308" y="154.3" text-anchor="middle" font-size="10.8" fill="#475569">E-Stop NC &amp; Guard OK</text>
-
-  
-  <rect x="428" y="110" width="152" height="66" rx="5" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="504" y="139.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Roll Drive KM1</text>
-  <text x="504" y="154.3" text-anchor="middle" font-size="10.8" fill="#475569">%Q0.0 main mill motor</text>
-
-  
-  <rect x="620" y="110" width="144" height="66" rx="5" fill="#eff6ff" stroke="#0072BD" stroke-width="1.5"/>
-  <text x="692" y="139.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Cooling Valve YV1</text>
-  <text x="692" y="154.3" text-anchor="middle" font-size="10.8" fill="#475569">%Q0.2 descaling spray</text>
-
-
-  <line x1="188" y1="143" x2="230" y2="143" stroke="#334155" stroke-width="2" marker-end="url(#arrDark)"/>
-  <line x1="384" y1="143" x2="426" y2="143" stroke="#16a34a" stroke-width="2" marker-end="url(#arrGreen)"/>
-  <line x1="580" y1="143" x2="618" y2="143" stroke="#0072BD" stroke-width="2" marker-end="url(#arr)"/>
-
-  <rect x="40" y="218" width="724" height="190" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="64" y="248" font-size="13.5" font-weight="700" fill="#0f172a">Interlock &amp; Timer Rules in OB1</text>
-  <text x="64" y="280" font-family="Consolas, monospace" font-size="12.5" fill="#0072BD">1. Startup Warning (TON 3 s): Horn %Q0.1 sounds for 3 s before KM1 closes</text>
-  <text x="64" y="312" font-family="Consolas, monospace" font-size="12.5" fill="#15803d">2. Active Spray Interlock:    YV1 (%Q0.2) opens ONLY while KM1 = 1 AND S1 = 1</text>
-  <text x="64" y="344" font-family="Consolas, monospace" font-size="12.5" fill="#b45309">3. Roll Clearing (TOF 5 s):   Rolls keep turning 5 s after exit sensor S2 clears</text>
-  <text x="64" y="376" font-family="Consolas, monospace" font-size="12.5" fill="#b91c1c">4. Fault Trip Priority (SR):  Overload %I0.7 dominates Reset on all actuators</text>
-  
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 498" width="800" height="498" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker><marker id="b" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#00578a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#b3261e"/></marker></defs>
+  <rect width="800" height="498" fill="#fff"/>
+  <rect x="20" y="70" width="130" height="80" fill="#fff" stroke="#111111" stroke-width="1.8"/>
+  <text x="85" y="115" font-size="15" fill="#111111" text-anchor="middle">Furnace</text>
+  <path d="M85 70V48M125 70V48" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <circle cx="85" cy="34" r="14" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="85" y="39" font-size="13" fill="#111111" text-anchor="middle">TT</text>
+  <circle cx="125" cy="34" r="14" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="125" y="39" font-size="13" fill="#111111" text-anchor="middle">PT</text>
+  <path d="M150 110H790" fill="none" stroke="#b3261e" stroke-width="3"/>
+  <text x="156" y="102" font-size="14" fill="#b3261e">hot strip</text>
+  <circle cx="290" cy="92" r="17" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <circle cx="290" cy="128" r="17" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="290" y="64" font-size="14" fill="#111111" text-anchor="middle">Stand 1</text>
+  <circle cx="410" cy="92" r="17" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <circle cx="410" cy="128" r="17" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="410" y="64" font-size="14" fill="#111111" text-anchor="middle">Stand 2</text>
+  <circle cx="530" cy="92" r="17" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <circle cx="530" cy="128" r="17" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="530" y="64" font-size="14" fill="#111111" text-anchor="middle">Stand 3</text>
+  <circle cx="650" cy="92" r="17" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <circle cx="650" cy="128" r="17" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="650" y="64" font-size="14" fill="#111111" text-anchor="middle">Stand 4</text>
+  <text x="20" y="186" font-size="14" fill="#111111">Ready to start = temperature TT in range AND pressure PT in range AND no fault</text>
+  <path d="M170 246H190V220H745" fill="none" stroke="#111111" stroke-width="2"/>
+  <text x="158" y="240" font-size="15" fill="#111111" text-anchor="end" font-weight="700">Ready</text>
+  <path d="M170 291H310V265H745" fill="none" stroke="#00578a" stroke-width="2.2"/>
+  <text x="158" y="285" font-size="15" fill="#111111" text-anchor="end" font-weight="700">Drive 1</text>
+  <path d="M170 336H400V310H745" fill="none" stroke="#00578a" stroke-width="2.2"/>
+  <text x="158" y="330" font-size="15" fill="#111111" text-anchor="end" font-weight="700">Drive 2</text>
+  <path d="M170 381H490V355H745" fill="none" stroke="#00578a" stroke-width="2.2"/>
+  <text x="158" y="375" font-size="15" fill="#111111" text-anchor="end" font-weight="700">Drive 3</text>
+  <path d="M170 426H580V400H745" fill="none" stroke="#00578a" stroke-width="2.2"/>
+  <text x="158" y="420" font-size="15" fill="#111111" text-anchor="end" font-weight="700">Drive 4</text>
+  <path d="M190 262H310" fill="none" stroke="#111111" stroke-width="1" marker-start="url(#a)" marker-end="url(#a)"/>
+  <path d="M190 256V268M310 256V268" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="250" y="256" font-size="13" fill="#111111" text-anchor="middle">soak time</text>
+  <path d="M310 306H400" fill="none" stroke="#111111" stroke-width="1" marker-start="url(#a)" marker-end="url(#a)"/>
+  <path d="M310 300V312M400 300V312" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="355" y="300" font-size="13" fill="#111111" text-anchor="middle">t1</text>
+  <path d="M400 351H490" fill="none" stroke="#111111" stroke-width="1" marker-start="url(#a)" marker-end="url(#a)"/>
+  <path d="M400 345V357M490 345V357" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="445" y="345" font-size="13" fill="#111111" text-anchor="middle">t2</text>
+  <path d="M490 396H580" fill="none" stroke="#111111" stroke-width="1" marker-start="url(#a)" marker-end="url(#a)"/>
+  <path d="M490 390V402M580 390V402" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="535" y="390" font-size="13" fill="#111111" text-anchor="middle">t3</text>
+  <path d="M170 445H757" fill="none" stroke="#111111" stroke-width="1.1" marker-end="url(#a)"/>
+  <text x="762" y="450" font-size="15" fill="#111111" font-style="italic">t</text>
+  <text x="20" y="482" font-size="14" fill="#111111">Timers start the stands one after the other as the strip arrives. A fault or emergency stop resets all four drives.</text>
 </svg>

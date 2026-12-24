@@ -89,8 +89,8 @@ export default {
       ],
       "explain": "A pressure loop uses the complete analog chain in both directions: measurement, scaling, control, output. It also shows why monitoring belongs with control. A transmitter with a broken wire reports a low pressure, the controller responds by opening fully, and only a check of the raw value prevents the fault from becoming an incident.",
       "figure": {
-        "src": "/images/diagrams/pid-block-diagram.jpg",
-        "caption": "Closed-loop 4–20 mA pressure transmitter, NORM_X/SCALE_X conversion, PID regulator, and analog valve/pump output loop"
+        "src": "/images/diagrams/pid-block-diagram.svg",
+        "caption": "PID control loop: for pressure, the measured value is the scaled transmitter signal and u(t) drives the valve or pump"
       }
     },
     {

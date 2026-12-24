@@ -1,61 +1,97 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
-  <defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
-    </marker>
-    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
-    </marker>
-    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
-    </marker>
-    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
-    </marker>
-  </defs>
-  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
-  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
-  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
-  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">Why Hard-Wired Complexity Scales Badly When Rules Change</text>
-  <text x="30" y="44" font-size="11.5" fill="#64748b">Combining sequential start and sequential stop of Motors M1 and M2 requires a new circuit</text>
-  
-  <rect x="34" y="84" width="342" height="330" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-  <text x="205" y="110" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">Original Requirement: Sequential Start</text>
-  <text x="205" y="130" text-anchor="middle" font-size="11.5" fill="#64748b">M1 starts first; M2 can start only while M1 runs</text>
-  
-  <rect x="68" y="152" width="274" height="52" rx="5" fill="#ffffff" stroke="#0072BD" stroke-width="1.5"/>
-  <text x="205" y="174.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Rung 1: Start_1 Latches KM1</text>
-  <text x="205" y="189.3" text-anchor="middle" font-size="10.8" fill="#475569">KM1 NO contact seals in Motor 1</text>
-
-  
-  <rect x="68" y="222" width="274" height="52" rx="5" fill="#ffffff" stroke="#0072BD" stroke-width="1.5"/>
-  <text x="205" y="244.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Rung 2: KM1 NO Enables KM2</text>
-  <text x="205" y="259.3" text-anchor="middle" font-size="10.8" fill="#475569">Series interlock contact from KM1</text>
-
-  <text x="205" y="312" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">Hardware count: 2 contactors, 4 push buttons</text>
-  <text x="205" y="334" text-anchor="middle" font-size="11.5" fill="#64748b">14 wire terminations</text>
-
-  <rect x="424" y="84" width="342" height="330" rx="6" fill="#fff7ed" stroke="#fb923c" stroke-width="1.5"/>
-  <text x="595" y="110" text-anchor="middle" font-size="13.5" font-weight="700" fill="#9a3412">Added Rule: Timed Sequential Stop</text>
-  <text x="595" y="130" text-anchor="middle" font-size="11.5" fill="#7c2d12">M2 must stop first; M1 stops 5 s after M2 stops</text>
-  
-  <rect x="458" y="152" width="274" height="48" rx="5" fill="#ffffff" stroke="#ea580c" stroke-width="1.5"/>
-  <text x="595" y="172.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Add Auxiliary Control Relay KA1</text>
-  <text x="595" y="187.3" text-anchor="middle" font-size="10.8" fill="#475569">Holds stop request state</text>
-
-  
-  <rect x="458" y="212" width="274" height="48" rx="5" fill="#ffffff" stroke="#ea580c" stroke-width="1.5"/>
-  <text x="595" y="232.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Add Pneumatic / Electronic Timer KT1</text>
-  <text x="595" y="247.3" text-anchor="middle" font-size="10.8" fill="#475569">Delays KM1 dropout by 5 s</text>
-
-  
-  <rect x="458" y="272" width="274" height="48" rx="5" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
-  <text x="595" y="292.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Re-wire KM1 &amp; KM2 Holding Paths</text>
-  <text x="595" y="307.3" text-anchor="middle" font-size="10.8" fill="#475569">Cross-interlock NC/NO contacts</text>
-
-  <text x="595" y="352" text-anchor="middle" font-size="12" font-weight="700" fill="#b91c1c">+2 physical devices, +12 new wire points</text>
-  <text x="595" y="374" text-anchor="middle" font-size="11.5" fill="#15803d">In a PLC: 0 new wires — add 1 TON block in OB1</text>
-  
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 445" width="800" height="445" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker><marker id="b" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#00578a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#b3261e"/></marker></defs>
+  <rect width="800" height="445" fill="#fff"/>
+  <text x="15" y="28" font-size="15" fill="#111111" font-weight="700">Sequential start: M1 first, then M2</text>
+  <text x="415" y="28" font-size="15" fill="#111111" font-weight="700">The same, plus sequential stop</text>
+  <path d="M400 14V440" fill="none" stroke="#999" stroke-width="0.8"/>
+  <path d="M15 60V300M385 60V300" fill="none" stroke="#111111" stroke-width="2"/>
+  <path d="M15 120H385" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <rect x="41" y="117" width="29" height="6" fill="#fff"/>
+  <path d="M40 120L71 109M68 120V107M55 114V96M47 96H63" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <text x="55" y="89" font-size="14" fill="#111111" text-anchor="middle">S0</text>
+  <rect x="130" y="117" width="30" height="6" fill="#fff"/>
+  <path d="M130 120L158 106M130 120h1M160 120h-1M145 112V96M137 96H153" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <text x="145" y="89" font-size="14" fill="#111111" text-anchor="middle">S1</text>
+  <path d="M105 120V170H187V120" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <rect x="131" y="167" width="30" height="6" fill="#fff"/>
+  <path d="M131 170L159 156M161 170h-1" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <text x="146" y="150" font-size="14" fill="#111111" text-anchor="middle">KM1</text>
+  <circle cx="105" cy="120" r="3" fill="#111111" stroke="#111111" stroke-width="1.4"/>
+  <circle cx="187" cy="120" r="3" fill="#111111" stroke="#111111" stroke-width="1.4"/>
+  <rect x="322" y="105" width="26" height="30" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="335" y="98" font-size="14" fill="#111111" text-anchor="middle">KM1</text>
+  <path d="M15 240H385" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <rect x="130" y="237" width="30" height="6" fill="#fff"/>
+  <path d="M130 240L158 226M130 240h1M160 240h-1M145 232V216M137 216H153" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <text x="145" y="209" font-size="14" fill="#111111" text-anchor="middle">S2</text>
+  <path d="M105 240V285H187V240" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <rect x="131" y="282" width="30" height="6" fill="#fff"/>
+  <path d="M131 285L159 271M161 285h-1" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <text x="146" y="265" font-size="14" fill="#111111" text-anchor="middle">KM2</text>
+  <circle cx="105" cy="240" r="3" fill="#111111" stroke="#111111" stroke-width="1.4"/>
+  <circle cx="187" cy="240" r="3" fill="#111111" stroke="#111111" stroke-width="1.4"/>
+  <rect x="215" y="237" width="30" height="6" fill="#fff"/>
+  <path d="M215 240L243 226M245 240h-1" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <text x="230" y="220" font-size="14" fill="#111111" text-anchor="middle">KM1</text>
+  <rect x="322" y="225" width="26" height="30" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="335" y="218" font-size="14" fill="#111111" text-anchor="middle">KM2</text>
+  <path d="M415 60V430M785 60V430" fill="none" stroke="#111111" stroke-width="2"/>
+  <path d="M415 120H785" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <rect x="441" y="117" width="29" height="6" fill="#fff"/>
+  <path d="M440 120L471 109M468 120V107M455 114V96M447 96H463" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <text x="455" y="89" font-size="14" fill="#111111" text-anchor="middle">S0</text>
+  <rect x="530" y="117" width="30" height="6" fill="#fff"/>
+  <path d="M530 120L558 106M530 120h1M560 120h-1M545 112V96M537 96H553" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <text x="545" y="89" font-size="14" fill="#111111" text-anchor="middle">S1</text>
+  <path d="M505 120V170H587V120" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <rect x="531" y="167" width="30" height="6" fill="#fff"/>
+  <path d="M531 170L559 156M561 170h-1" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <text x="546" y="150" font-size="14" fill="#111111" text-anchor="middle">KM1</text>
+  <circle cx="505" cy="120" r="3" fill="#111111" stroke="#111111" stroke-width="1.4"/>
+  <circle cx="587" cy="120" r="3" fill="#111111" stroke="#111111" stroke-width="1.4"/>
+  <rect x="722" y="105" width="26" height="30" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="735" y="98" font-size="14" fill="#111111" text-anchor="middle">KM1</text>
+  <path d="M415 240H785" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <rect x="530" y="237" width="30" height="6" fill="#fff"/>
+  <path d="M530 240L558 226M530 240h1M560 240h-1M545 232V216M537 216H553" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <text x="545" y="209" font-size="14" fill="#111111" text-anchor="middle">S2</text>
+  <path d="M505 240V285H587V240" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <rect x="531" y="282" width="30" height="6" fill="#fff"/>
+  <path d="M531 285L559 271M561 285h-1" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <text x="546" y="265" font-size="14" fill="#111111" text-anchor="middle">KM2</text>
+  <circle cx="505" cy="240" r="3" fill="#111111" stroke="#111111" stroke-width="1.4"/>
+  <circle cx="587" cy="240" r="3" fill="#111111" stroke="#111111" stroke-width="1.4"/>
+  <rect x="615" y="237" width="30" height="6" fill="#fff"/>
+  <path d="M615 240L643 226M645 240h-1" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <text x="630" y="220" font-size="14" fill="#111111" text-anchor="middle">KM1</text>
+  <rect x="722" y="225" width="26" height="30" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="735" y="218" font-size="14" fill="#111111" text-anchor="middle">KM2</text>
+  <rect x="633" y="117" width="29" height="6" fill="#fff"/>
+  <path d="M632 120L663 109M660 120V107" fill="none" stroke="#00578a" stroke-width="1.4"/>
+  <text x="647" y="100" font-size="14" fill="#00578a" text-anchor="middle">KT 5 s</text>
+  <rect x="441" y="237" width="29" height="6" fill="#fff"/>
+  <path d="M440 240L471 229M468 240V227" fill="none" stroke="#00578a" stroke-width="1.4"/>
+  <text x="455" y="220" font-size="14" fill="#00578a" text-anchor="middle">K1</text>
+  <path d="M415 350H785" fill="none" stroke="#00578a" stroke-width="1.4"/>
+  <rect x="530" y="347" width="30" height="6" fill="#fff"/>
+  <path d="M530 350L558 336M530 350h1M560 350h-1M545 342V326M537 326H553" fill="none" stroke="#00578a" stroke-width="1.4"/>
+  <text x="545" y="319" font-size="14" fill="#00578a" text-anchor="middle">S3</text>
+  <path d="M505 350V398H587V350" fill="none" stroke="#00578a" stroke-width="1.4"/>
+  <rect x="531" y="395" width="30" height="6" fill="#fff"/>
+  <path d="M531 398L559 384M561 398h-1" fill="none" stroke="#00578a" stroke-width="1.4"/>
+  <text x="546" y="378" font-size="14" fill="#00578a" text-anchor="middle">K1</text>
+  <rect x="615" y="347" width="30" height="6" fill="#fff"/>
+  <path d="M615 350L643 336M645 350h-1" fill="none" stroke="#00578a" stroke-width="1.4"/>
+  <text x="630" y="330" font-size="14" fill="#00578a" text-anchor="middle">KM1</text>
+  <rect x="692" y="335" width="26" height="30" fill="#fff" stroke="#00578a" stroke-width="1.4"/>
+  <text x="705" y="328" font-size="14" fill="#00578a" text-anchor="middle">K1</text>
+  <circle cx="673" cy="350" r="3" fill="#00578a" stroke="#00578a" stroke-width="1.4"/>
+  <circle cx="745" cy="350" r="3" fill="#00578a" stroke="#00578a" stroke-width="1.4"/>
+  <path d="M673 350V402H745V350" fill="none" stroke="#00578a" stroke-width="1.4"/>
+  <rect x="692" y="387" width="26" height="30" fill="#fff" stroke="#00578a" stroke-width="1.4"/>
+  <text x="705" y="407" font-size="13" fill="#00578a" text-anchor="middle">KT</text>
+  <text x="15" y="340" font-size="14" fill="#111111">Pressing S3 stops M2 at once. M1 stops when</text>
+  <text x="15" y="361" font-size="14" fill="#111111">the timing relay KT has run out.</text>
+  <text x="15" y="382" font-size="14" fill="#111111">Blue: devices, contacts and wires to be added.</text>
 </svg>

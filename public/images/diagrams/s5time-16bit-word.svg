@@ -1,62 +1,97 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
-  <defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
-    </marker>
-    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
-    </marker>
-    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
-    </marker>
-    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
-    </marker>
-  </defs>
-  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
-  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
-  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
-  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">Legacy S5 Timer 16-Bit Word Format (S5TIME) &amp; S5T# Syntax</text>
-  <text x="30" y="44" font-size="11.5" fill="#64748b">2-bit Time Base + 3-digit BCD value (000..999) found in S7-300 / migrated programs</text>
-  
-  <text x="48" y="96" font-size="12.5" font-weight="700" fill="#0f172a">16-Bit S5TIME Register Layout (Bits 15 .. 0):</text>
-  
-    <rect x="48" y="112" width="96" height="68" rx="4" fill="#94a3b815" stroke="#94a3b8" stroke-width="1.8"/>
-    <text x="96" y="136" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#94a3b8">Bits 15 .. 14</text>
-    <text x="96" y="162" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Unused (00)</text>
-  
-    <rect x="148" y="112" width="128" height="68" rx="4" fill="#dc262615" stroke="#dc2626" stroke-width="1.8"/>
-    <text x="212" y="136" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#dc2626">Bits 13 .. 12</text>
-    <text x="212" y="162" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Time Base</text>
-  
-    <rect x="280" y="112" width="154" height="68" rx="4" fill="#0072BD15" stroke="#0072BD" stroke-width="1.8"/>
-    <text x="357" y="136" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#0072BD">Bits 11 .. 8</text>
-    <text x="357" y="162" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">BCD Hundreds</text>
-  
-    <rect x="438" y="112" width="154" height="68" rx="4" fill="#0072BD15" stroke="#0072BD" stroke-width="1.8"/>
-    <text x="515" y="136" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#0072BD">Bits 7 .. 4</text>
-    <text x="515" y="162" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">BCD Tens</text>
-  
-    <rect x="596" y="112" width="156" height="68" rx="4" fill="#0072BD15" stroke="#0072BD" stroke-width="1.8"/>
-    <text x="674" y="136" text-anchor="middle" font-family="Consolas, monospace" font-size="11.5" font-weight="700" fill="#0072BD">Bits 3 .. 0</text>
-    <text x="674" y="162" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">BCD Units</text>
-  
-
-  <rect x="48" y="206" width="336" height="198" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="216" y="234" text-anchor="middle" font-size="13" font-weight="700" fill="#b91c1c">Time Base Encoding (Bits 13..12)</text>
-  <text x="76" y="266" font-family="Consolas, monospace" font-size="12.5" fill="#0f172a">00 = 10 ms    (0.01 s .. 9.99 s)</text>
-  <text x="76" y="296" font-family="Consolas, monospace" font-size="12.5" fill="#0f172a">01 = 100 ms   (0.1 s  .. 99.9 s)</text>
-  <text x="76" y="326" font-family="Consolas, monospace" font-size="12.5" fill="#0f172a">10 = 1 s      (1 s    .. 999 s)</text>
-  <text x="76" y="356" font-family="Consolas, monospace" font-size="12.5" fill="#0f172a">11 = 10 s     (10 s   .. 2h46m30s)</text>
-
-  <rect x="408" y="206" width="344" height="198" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
-  <text x="580" y="234" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">Five S5 Types &amp; S5T# Literals</text>
-  <text x="430" y="266" font-family="Consolas, monospace" font-size="12" fill="#0f172a">SP (Pulse) · SE (Extended Pulse)</text>
-  <text x="430" y="292" font-family="Consolas, monospace" font-size="12" fill="#0f172a">SD (On-Delay) · SS (Latched On-Delay)</text>
-  <text x="430" y="318" font-family="Consolas, monospace" font-size="12" fill="#0f172a">SF (Off-Delay)</text>
-  <text x="430" y="354" font-family="Consolas, monospace" font-size="12.5" font-weight="700" fill="#0072BD">S5T#2s_500ms -> Base 00 (10ms) × 250</text>
-  <text x="430" y="382" font-size="11.5" fill="#15803d">S7-1200 replaces S5TIME with 32-bit IEC TIME</text>
-  
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 354" width="800" height="354" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker><marker id="b" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#00578a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#b3261e"/></marker></defs>
+  <rect width="800" height="354" fill="#fff"/>
+  <text x="40" y="30" font-size="20" fill="#111111" font-weight="700" font-family="Consolas, 'Liberation Mono', monospace">W#16#2127</text>
+  <text x="62.5" y="62" font-size="13" fill="#666666" text-anchor="middle">15</text>
+  <rect x="40" y="70" width="45" height="40" fill="#fff" stroke="#111111" stroke-width="0.8"/>
+  <text x="62.5" y="96" font-size="18" fill="#111111" text-anchor="middle">0</text>
+  <text x="107.5" y="62" font-size="13" fill="#666666" text-anchor="middle">14</text>
+  <rect x="85" y="70" width="45" height="40" fill="#fff" stroke="#111111" stroke-width="0.8"/>
+  <text x="107.5" y="96" font-size="18" fill="#111111" text-anchor="middle">0</text>
+  <text x="152.5" y="62" font-size="13" fill="#666666" text-anchor="middle">13</text>
+  <rect x="130" y="70" width="45" height="40" fill="#d6e4ee" stroke="#111111" stroke-width="0.8"/>
+  <text x="152.5" y="96" font-size="18" fill="#111111" text-anchor="middle">1</text>
+  <text x="197.5" y="62" font-size="13" fill="#666666" text-anchor="middle">12</text>
+  <rect x="175" y="70" width="45" height="40" fill="#d6e4ee" stroke="#111111" stroke-width="0.8"/>
+  <text x="197.5" y="96" font-size="18" fill="#111111" text-anchor="middle">0</text>
+  <text x="242.5" y="62" font-size="13" fill="#666666" text-anchor="middle">11</text>
+  <rect x="220" y="70" width="45" height="40" fill="#fff" stroke="#111111" stroke-width="0.8"/>
+  <text x="242.5" y="96" font-size="18" fill="#111111" text-anchor="middle">0</text>
+  <text x="287.5" y="62" font-size="13" fill="#666666" text-anchor="middle">10</text>
+  <rect x="265" y="70" width="45" height="40" fill="#fff" stroke="#111111" stroke-width="0.8"/>
+  <text x="287.5" y="96" font-size="18" fill="#111111" text-anchor="middle">0</text>
+  <text x="332.5" y="62" font-size="13" fill="#666666" text-anchor="middle">9</text>
+  <rect x="310" y="70" width="45" height="40" fill="#fff" stroke="#111111" stroke-width="0.8"/>
+  <text x="332.5" y="96" font-size="18" fill="#111111" text-anchor="middle">0</text>
+  <text x="377.5" y="62" font-size="13" fill="#666666" text-anchor="middle">8</text>
+  <rect x="355" y="70" width="45" height="40" fill="#fff" stroke="#111111" stroke-width="0.8"/>
+  <text x="377.5" y="96" font-size="18" fill="#111111" text-anchor="middle">1</text>
+  <text x="422.5" y="62" font-size="13" fill="#666666" text-anchor="middle">7</text>
+  <rect x="400" y="70" width="45" height="40" fill="#fff" stroke="#111111" stroke-width="0.8"/>
+  <text x="422.5" y="96" font-size="18" fill="#111111" text-anchor="middle">0</text>
+  <text x="467.5" y="62" font-size="13" fill="#666666" text-anchor="middle">6</text>
+  <rect x="445" y="70" width="45" height="40" fill="#fff" stroke="#111111" stroke-width="0.8"/>
+  <text x="467.5" y="96" font-size="18" fill="#111111" text-anchor="middle">0</text>
+  <text x="512.5" y="62" font-size="13" fill="#666666" text-anchor="middle">5</text>
+  <rect x="490" y="70" width="45" height="40" fill="#fff" stroke="#111111" stroke-width="0.8"/>
+  <text x="512.5" y="96" font-size="18" fill="#111111" text-anchor="middle">1</text>
+  <text x="557.5" y="62" font-size="13" fill="#666666" text-anchor="middle">4</text>
+  <rect x="535" y="70" width="45" height="40" fill="#fff" stroke="#111111" stroke-width="0.8"/>
+  <text x="557.5" y="96" font-size="18" fill="#111111" text-anchor="middle">0</text>
+  <text x="602.5" y="62" font-size="13" fill="#666666" text-anchor="middle">3</text>
+  <rect x="580" y="70" width="45" height="40" fill="#fff" stroke="#111111" stroke-width="0.8"/>
+  <text x="602.5" y="96" font-size="18" fill="#111111" text-anchor="middle">0</text>
+  <text x="647.5" y="62" font-size="13" fill="#666666" text-anchor="middle">2</text>
+  <rect x="625" y="70" width="45" height="40" fill="#fff" stroke="#111111" stroke-width="0.8"/>
+  <text x="647.5" y="96" font-size="18" fill="#111111" text-anchor="middle">1</text>
+  <text x="692.5" y="62" font-size="13" fill="#666666" text-anchor="middle">1</text>
+  <rect x="670" y="70" width="45" height="40" fill="#fff" stroke="#111111" stroke-width="0.8"/>
+  <text x="692.5" y="96" font-size="18" fill="#111111" text-anchor="middle">1</text>
+  <text x="737.5" y="62" font-size="13" fill="#666666" text-anchor="middle">0</text>
+  <rect x="715" y="70" width="45" height="40" fill="#fff" stroke="#111111" stroke-width="0.8"/>
+  <text x="737.5" y="96" font-size="18" fill="#111111" text-anchor="middle">1</text>
+  <rect x="40" y="70" width="180" height="40" fill="none" stroke="#111111" stroke-width="2"/>
+  <rect x="220" y="70" width="180" height="40" fill="none" stroke="#111111" stroke-width="2"/>
+  <rect x="400" y="70" width="180" height="40" fill="none" stroke="#111111" stroke-width="2"/>
+  <rect x="580" y="70" width="180" height="40" fill="none" stroke="#111111" stroke-width="2"/>
+  <path d="M44 118v10H126v-10" fill="none" stroke="#111111" stroke-width="1.6"/>
+  <text x="85" y="148" font-size="15" fill="#111111" text-anchor="middle" font-weight="700">not used</text>
+  <path d="M134 118v10H216v-10" fill="none" stroke="#00578a" stroke-width="1.6"/>
+  <text x="175" y="148" font-size="15" fill="#00578a" text-anchor="middle" font-weight="700">10</text>
+  <text x="175" y="168" font-size="15" fill="#00578a" text-anchor="middle">time base</text>
+  <path d="M224 118v10H396v-10" fill="none" stroke="#111111" stroke-width="1.6"/>
+  <text x="310" y="148" font-size="15" fill="#111111" text-anchor="middle" font-weight="700">1</text>
+  <text x="310" y="168" font-size="15" fill="#111111" text-anchor="middle">hundreds</text>
+  <path d="M404 118v10H576v-10" fill="none" stroke="#111111" stroke-width="1.6"/>
+  <text x="490" y="148" font-size="15" fill="#111111" text-anchor="middle" font-weight="700">2</text>
+  <text x="490" y="168" font-size="15" fill="#111111" text-anchor="middle">tens</text>
+  <path d="M584 118v10H756v-10" fill="none" stroke="#111111" stroke-width="1.6"/>
+  <text x="670" y="148" font-size="15" fill="#111111" text-anchor="middle" font-weight="700">7</text>
+  <text x="670" y="168" font-size="15" fill="#111111" text-anchor="middle">units</text>
+  <path d="M40 205H390" fill="none" stroke="#111111" stroke-width="1.8"/>
+  <text x="48" y="222.7" font-size="15" fill="#111111" font-weight="700">Bits</text>
+  <text x="128" y="222.7" font-size="15" fill="#111111" font-weight="700">Base</text>
+  <text x="228" y="222.7" font-size="15" fill="#111111" font-weight="700">Longest time</text>
+  <path d="M40 232H390" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="48" y="249.7" font-size="15" fill="#111111">00</text>
+  <text x="128" y="249.7" font-size="15" fill="#111111">10 ms</text>
+  <text x="228" y="249.7" font-size="15" fill="#111111">9.99 s</text>
+  <path d="M40 259H390" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="48" y="276.7" font-size="15" fill="#111111">01</text>
+  <text x="128" y="276.7" font-size="15" fill="#111111">100 ms</text>
+  <text x="228" y="276.7" font-size="15" fill="#111111">99.9 s</text>
+  <path d="M40 286H390" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="48" y="303.7" font-size="15" fill="#00578a">10</text>
+  <text x="128" y="303.7" font-size="15" fill="#00578a">1 s</text>
+  <text x="228" y="303.7" font-size="15" fill="#00578a">999 s</text>
+  <path d="M40 313H390" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="48" y="330.7" font-size="15" fill="#111111">11</text>
+  <text x="128" y="330.7" font-size="15" fill="#111111">10 s</text>
+  <text x="228" y="330.7" font-size="15" fill="#111111">9990 s</text>
+  <path d="M40 340H390" fill="none" stroke="#111111" stroke-width="1.8"/>
+  <text x="440" y="240" font-size="18" fill="#00578a" font-weight="700">127 × 1 s = 127 s</text>
+  <text x="440" y="276" font-size="15" fill="#111111">The same as S5T#2m7s.</text>
+  <text x="440" y="312" font-size="14" fill="#666666">A coarse base reaches longer times</text>
+  <text x="440" y="331" font-size="14" fill="#666666">but with larger steps.</text>
 </svg>

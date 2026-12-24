@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" width="800" height="430" font-family="Arial, Helvetica, sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker></defs>
+  <rect width="800" height="430" fill="#fff"/>
+  <path d="M200 40V384" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M250 40V384" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M380 40V384" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M600 40V384" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M130 96H200V62H250V96H380V62H600V96H745" fill="none" stroke="#111111" stroke-width="2.2"/>
+  <text x="118" y="89" font-size="16" fill="#111111" text-anchor="end" font-weight="700">IN</text>
+  
+  <path d="M130 184H200V150H290V184H380V150H470V184H745" fill="none" stroke="#00578a" stroke-width="2.2"/>
+  <text x="118" y="177" font-size="16" fill="#111111" text-anchor="end" font-weight="700">TP   Q</text>
+  
+  <path d="M130 272H470V238H600V272H745" fill="none" stroke="#00578a" stroke-width="2.2"/>
+  <text x="118" y="265" font-size="16" fill="#111111" text-anchor="end" font-weight="700">TON  Q</text>
+  
+  <path d="M130 360H200V326H340V360H380V326H690V360H745" fill="none" stroke="#00578a" stroke-width="2.2"/>
+  <text x="118" y="353" font-size="16" fill="#111111" text-anchor="end" font-weight="700">TOF  Q</text>
+  
+  <path d="M200 200H290" fill="none" stroke="#111111" stroke-width="1" marker-start="url(#a)" marker-end="url(#a)"/>
+  <path d="M200 194V206M290 194V206" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="245.0" y="195" font-size="13" fill="#111111" text-anchor="middle">PT</text>
+  <path d="M380 200H470" fill="none" stroke="#111111" stroke-width="1" marker-start="url(#a)" marker-end="url(#a)"/>
+  <path d="M380 194V206M470 194V206" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="425.0" y="195" font-size="13" fill="#111111" text-anchor="middle">PT</text>
+  <path d="M380 264H470" fill="none" stroke="#111111" stroke-width="1" marker-start="url(#a)" marker-end="url(#a)"/>
+  <path d="M380 258V270M470 258V270" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="425.0" y="259" font-size="13" fill="#111111" text-anchor="middle">PT</text>
+  <path d="M250 376H340" fill="none" stroke="#111111" stroke-width="1" marker-start="url(#a)" marker-end="url(#a)"/>
+  <path d="M250 370V382M340 370V382" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="295.0" y="371" font-size="13" fill="#111111" text-anchor="middle">PT</text>
+  <path d="M600 376H690" fill="none" stroke="#111111" stroke-width="1" marker-start="url(#a)" marker-end="url(#a)"/>
+  <path d="M600 370V382M690 370V382" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="645.0" y="371" font-size="13" fill="#111111" text-anchor="middle">PT</text>
+  <path d="M130 408H760" fill="none" stroke="#111111" stroke-width="1.2" marker-end="url(#a)"/>
+  <text x="766" y="413" font-size="16" fill="#111111" text-anchor="start" font-style="italic">t</text>
+  
+  <text x="256" y="262" font-size="13" fill="#666666" text-anchor="start">IN &lt; PT: Q stays 0</text>
+</svg>

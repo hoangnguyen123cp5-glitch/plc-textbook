@@ -76,7 +76,7 @@ export default {
       "explain": "A conversion that ends without an error message is not a finished program. The list of what is left out is known in advance, so the effort can be estimated: every wizard, every library and every use of special memory in the old program is an item that must be replaced by hand. Counting these items is the realistic basis for the schedule.",
       "figure": {
         "src": "/images/diagrams/unconverted-items-gap-list.svg",
-        "caption": "Five legacy code and hardware categories skipped by automated converters that require manual TIA Portal engineering"
+        "caption": "Legacy code and hardware skipped by the conversion tools, and the manual work that replaces each item"
       }
     },
     {

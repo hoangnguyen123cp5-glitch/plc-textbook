@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 390" width="800" height="390" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker><marker id="b" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#00578a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#b3261e"/></marker></defs>
+  <rect width="800" height="390" fill="#fff"/>
+  <text x="10" y="167" font-size="14" fill="#111111">Setpoint</text>
+  <path d="M10 180H93" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#a)"/>
+  <circle cx="110" cy="180" r="17" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <path d="M98 168L122 192M122 168L98 192" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="84" y="172" font-size="16" fill="#111111">+</text>
+  <text x="119" y="216" font-size="16" fill="#111111">−</text>
+  <path d="M127 180H210" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <text x="160" y="171" font-size="14" fill="#111111" text-anchor="middle" font-style="italic">e(t)</text>
+  <circle cx="200" cy="180" r="3" fill="#111111" stroke="#111111" stroke-width="1.4"/>
+  <rect x="182" y="50" width="320" height="286" fill="none" stroke="#00578a" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="188" y="42" font-size="14" fill="#00578a">PID controller</text>
+  <path d="M200 180V90H235" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#a)"/>
+  <rect x="235" y="65" width="130" height="50" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="300" y="95.76" font-size="16" fill="#111111" text-anchor="middle">Kp · e</text>
+  <text x="300" y="132" font-size="13" fill="#666666" text-anchor="middle">present error</text>
+  <path d="M200 180H235" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#a)"/>
+  <rect x="235" y="155" width="130" height="50" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="300" y="185.76" font-size="16" fill="#111111" text-anchor="middle">Ki · ∫ e dt</text>
+  <text x="300" y="222" font-size="13" fill="#666666" text-anchor="middle">sum of past error</text>
+  <path d="M200 180V270H235" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#a)"/>
+  <rect x="235" y="245" width="130" height="50" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="300" y="275.76" font-size="16" fill="#111111" text-anchor="middle">Kd · de/dt</text>
+  <text x="300" y="312" font-size="13" fill="#666666" text-anchor="middle">rate of change</text>
+  <path d="M365 180H433" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#a)"/>
+  <path d="M365 90H450V163" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#a)"/>
+  <path d="M365 270H450V197" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#a)"/>
+  <circle cx="450" cy="180" r="17" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <path d="M438 168L462 192M462 168L438 192" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="458" y="158" font-size="14" fill="#111111">+</text>
+  <text x="422" y="172" font-size="14" fill="#111111">+</text>
+  <text x="458" y="214" font-size="14" fill="#111111">+</text>
+  <path d="M467 180H560" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#a)"/>
+  <text x="532" y="171" font-size="14" fill="#111111" text-anchor="middle" font-style="italic">u(t)</text>
+  <rect x="560" y="150" width="110" height="60" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="615" y="185.4" font-size="15" fill="#111111" text-anchor="middle">Process</text>
+  <path d="M670 180H790" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#a)"/>
+  <text x="790" y="167" font-size="14" fill="#111111" text-anchor="end">Actual value</text>
+  <circle cx="735" cy="180" r="3" fill="#111111" stroke="#111111" stroke-width="1.4"/>
+  <path d="M735 180V368H110V197" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#a)"/>
+  <text x="420" y="359" font-size="14" fill="#111111" text-anchor="middle" font-style="italic">measured value</text>
+</svg>

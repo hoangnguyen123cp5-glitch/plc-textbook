@@ -1,69 +1,51 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
-  <defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
-    </marker>
-    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
-    </marker>
-    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
-    </marker>
-    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
-    </marker>
-  </defs>
-  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
-  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
-  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
-  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">Why the Process Image Guarantees Consistency Within a Scan</text>
-  <text x="30" y="44" font-size="11.5" fill="#64748b">All rungs in OB1 see the exact same frozen snapshot of %I0.0 until the next cycle</text>
-  
-  
-  <rect x="36" y="130" width="148" height="86" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
-  <text x="110" y="162.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Physical Terminal</text>
-  <text x="110" y="177" text-anchor="middle" font-size="10.8" fill="#475569">Sensor flickers</text>
-  <text x="110" y="191.5" text-anchor="middle" font-size="10.8" fill="#475569">0 -&gt; 1 mid-scan</text>
-
-  
-  <rect x="236" y="130" width="156" height="86" rx="5" fill="#eff6ff" stroke="#0072BD" stroke-width="1.5"/>
-  <text x="314" y="162.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0072BD">Process Image %I</text>
-  <text x="314" y="177" text-anchor="middle" font-size="10.8" fill="#475569">Frozen at Start of Scan</text>
-  <text x="314" y="191.5" text-anchor="middle" font-size="10.8" fill="#475569">%I0.0 = 0 for full scan</text>
-
-  
-  <rect x="444" y="96" width="150" height="52" rx="5" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
-  <text x="519" y="118.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">OB1 Network 1</text>
-  <text x="519" y="133.3" text-anchor="middle" font-size="10.8" fill="#475569">Reads %I0.0 = 0</text>
-
-  
-  <rect x="444" y="162" width="150" height="52" rx="5" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
-  <text x="519" y="184.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">OB1 Network 12</text>
-  <text x="519" y="199.3" text-anchor="middle" font-size="10.8" fill="#475569">Reads %I0.0 = 0</text>
-
-  
-  <rect x="444" y="228" width="150" height="52" rx="5" fill="#ffffff" stroke="#334155" stroke-width="1.5"/>
-  <text x="519" y="250.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">OB1 Network 40</text>
-  <text x="519" y="265.3" text-anchor="middle" font-size="10.8" fill="#475569">Reads %I0.0 = 0</text>
-
-  
-  <rect x="636" y="130" width="132" height="86" rx="5" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="702" y="162.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Process Image %Q</text>
-  <text x="702" y="177" text-anchor="middle" font-size="10.8" fill="#475569">Transferred together</text>
-  <text x="702" y="191.5" text-anchor="middle" font-size="10.8" fill="#475569">at End of Scan</text>
-
-
-  <line x1="184" y1="173" x2="234" y2="173" stroke="#0072BD" stroke-width="2" marker-end="url(#arr)"/>
-  <text x="209" y="160" text-anchor="middle" font-size="10" font-weight="700" fill="#0072BD">Gate at t=0</text>
-  <line x1="392" y1="160" x2="442" y2="122" stroke="#0072BD" stroke-width="1.8" marker-end="url(#arr)"/>
-  <line x1="392" y1="173" x2="442" y2="188" stroke="#0072BD" stroke-width="1.8" marker-end="url(#arr)"/>
-  <line x1="392" y1="186" x2="442" y2="254" stroke="#0072BD" stroke-width="1.8" marker-end="url(#arr)"/>
-  <line x1="594" y1="188" x2="634" y2="173" stroke="#16a34a" stroke-width="2" marker-end="url(#arrGreen)"/>
-
-  <rect x="64" y="322" width="672" height="68" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="400" y="348" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Without a frozen Process Image, Network 1 and Network 40 could make contradictory decisions on the same sensor</text>
-  <text x="400" y="370" text-anchor="middle" font-size="11.5" fill="#475569">Immediate peripheral read (%I0.0:P) bypasses PII only when sub-scan reaction is explicitly required</text>
-  
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" width="800" height="380" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker><marker id="b" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#00578a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#b3261e"/></marker></defs>
+  <rect width="800" height="380" fill="#fff"/>
+  <path d="M190 40V330" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M480 40V330" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M150 94H330V60H760" fill="none" stroke="#111111" stroke-width="2.2"/>
+  <text x="138" y="88" font-size="15" fill="#111111" text-anchor="end" font-weight="700">Terminal I0.0</text>
+  <text x="338" y="52" font-size="14" fill="#666666">sensor switches on</text>
+  <text x="138" y="157" font-size="15" fill="#111111" text-anchor="end" font-weight="700">OB1</text>
+  <rect x="210" y="132" width="82" height="40" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="251" y="157.04" font-size="14" fill="#111111" text-anchor="middle">Network 1</text>
+  <rect x="294" y="132" width="82" height="40" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="335" y="157.04" font-size="14" fill="#111111" text-anchor="middle">Network 12</text>
+  <rect x="378" y="132" width="82" height="40" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="419" y="157.04" font-size="14" fill="#111111" text-anchor="middle">Network 40</text>
+  <path d="M190 152H210" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <path d="M190 112V200" fill="none" stroke="#00578a" stroke-width="1.4" marker-end="url(#b)"/>
+  <text x="184" y="126" font-size="14" fill="#00578a" text-anchor="end">read inputs</text>
+  <rect x="500" y="132" width="82" height="40" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="541" y="157.04" font-size="14" fill="#111111" text-anchor="middle">Network 1</text>
+  <rect x="584" y="132" width="82" height="40" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="625" y="157.04" font-size="14" fill="#111111" text-anchor="middle">Network 12</text>
+  <rect x="668" y="132" width="82" height="40" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="709" y="157.04" font-size="14" fill="#111111" text-anchor="middle">Network 40</text>
+  <path d="M480 152H500" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <path d="M480 112V200" fill="none" stroke="#00578a" stroke-width="1.4" marker-end="url(#b)"/>
+  <text x="474" y="126" font-size="14" fill="#00578a" text-anchor="end">read inputs</text>
+  <path d="M150 240H480V206H760" fill="none" stroke="#00578a" stroke-width="2.4"/>
+  <text x="138" y="234" font-size="15" fill="#111111" text-anchor="end" font-weight="700">Image %I0.0</text>
+  <path d="M251 172V238" fill="none" stroke="#666666" stroke-width="1" marker-end="url(#a)"/>
+  <text x="251" y="262" font-size="14" fill="#111111" text-anchor="middle">reads 0</text>
+  <path d="M335 172V238" fill="none" stroke="#666666" stroke-width="1" marker-end="url(#a)"/>
+  <text x="335" y="262" font-size="14" fill="#111111" text-anchor="middle">reads 0</text>
+  <path d="M419 172V238" fill="none" stroke="#666666" stroke-width="1" marker-end="url(#a)"/>
+  <text x="419" y="262" font-size="14" fill="#111111" text-anchor="middle">reads 0</text>
+  <path d="M541 172V204" fill="none" stroke="#666666" stroke-width="1" marker-end="url(#a)"/>
+  <text x="541" y="262" font-size="14" fill="#111111" text-anchor="middle">reads 1</text>
+  <path d="M625 172V204" fill="none" stroke="#666666" stroke-width="1" marker-end="url(#a)"/>
+  <text x="625" y="262" font-size="14" fill="#111111" text-anchor="middle">reads 1</text>
+  <path d="M709 172V204" fill="none" stroke="#666666" stroke-width="1" marker-end="url(#a)"/>
+  <text x="709" y="262" font-size="14" fill="#111111" text-anchor="middle">reads 1</text>
+  <path d="M190 300H480" fill="none" stroke="#111111" stroke-width="1" marker-start="url(#a)" marker-end="url(#a)"/>
+  <path d="M190 294V306M480 294V306" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="335" y="294" font-size="13" fill="#111111" text-anchor="middle">scan 1</text>
+  <path d="M480 300H760" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="620" y="294" font-size="13" fill="#111111" text-anchor="middle">scan 2</text>
+  <path d="M150 330H770" fill="none" stroke="#111111" stroke-width="1.1" marker-end="url(#a)"/>
+  <text x="775" y="335" font-size="15" fill="#111111" font-style="italic">t</text>
+  <text x="20" y="365" font-size="14" fill="#111111">All networks of one scan see the same value, even though the terminal changed in between.</text>
 </svg>

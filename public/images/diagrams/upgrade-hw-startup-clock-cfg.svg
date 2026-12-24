@@ -1,57 +1,41 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
-  <defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
-    </marker>
-    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
-    </marker>
-    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
-    </marker>
-    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
-    </marker>
-  </defs>
-  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
-  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
-  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
-  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">Subtle Hardware &amp; CPU Configuration Details After Migration</text>
-  <text x="30" y="44" font-size="11.5" fill="#64748b">Preventing post-power-loss STOP lockups, shifted I/O channels and %M memory collisions</text>
-  
-  
-  <rect x="34" y="90" width="226" height="214" rx="5" fill="#fff7ed" stroke="#ea580c" stroke-width="1.5"/>
-  <text x="147" y="164.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">1. Shifted I/O Addresses</text>
-  <text x="147" y="179.3" text-anchor="middle" font-size="10.8" fill="#475569">S7-1200 onboard DI spans</text>
-  <text x="147" y="193.8" text-anchor="middle" font-size="10.8" fill="#475569">%I0.0..%I1.5; expansion SM1</text>
-  <text x="147" y="208.3" text-anchor="middle" font-size="10.8" fill="#475569">starts at %I8.0 (not %I2.0)!</text>
-  <text x="147" y="222.8" text-anchor="middle" font-size="10.8" fill="#475569">Either re-map PLC tags or</text>
-  <text x="147" y="237.3" text-anchor="middle" font-size="10.8" fill="#475569">rewire field terminals cleanly</text>
-
-  
-  <rect x="287" y="90" width="226" height="214" rx="5" fill="#eff6ff" stroke="#0072BD" stroke-width="1.5"/>
-  <text x="400" y="157.5" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0072BD">2. CPU Startup After Power On</text>
-  <text x="400" y="172" text-anchor="middle" font-size="10.8" fill="#475569">Default S7-1200 setting may</text>
-  <text x="400" y="186.5" text-anchor="middle" font-size="10.8" fill="#475569">stay in STOP or Warm Restart</text>
-  <text x="400" y="201" text-anchor="middle" font-size="10.8" fill="#475569">to previous mode!</text>
-  <text x="400" y="215.5" text-anchor="middle" font-size="10.8" fill="#475569">Set explicitly to:</text>
-  <text x="400" y="230" text-anchor="middle" font-size="10.8" fill="#475569">&quot;Warm restart - RUN&quot;</text>
-  <text x="400" y="244.5" text-anchor="middle" font-size="10.8" fill="#475569">if unattended restart required</text>
-
-  
-  <rect x="540" y="90" width="226" height="214" rx="5" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="653" y="164.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#15803d">3. System &amp; Clock Memory Byte</text>
-  <text x="653" y="179.3" text-anchor="middle" font-size="10.8" fill="#475569">Replaces S7-200 SM0.0 / SM0.5</text>
-  <text x="653" y="193.8" text-anchor="middle" font-size="10.8" fill="#475569">1 Hz / 10 Hz clock pulses.</text>
-  <text x="653" y="208.3" text-anchor="middle" font-size="10.8" fill="#475569">Assign above %MB32 (e.g. %MB100)</text>
-  <text x="653" y="222.8" text-anchor="middle" font-size="10.8" fill="#475569">so it NEVER overwrites</text>
-  <text x="653" y="237.3" text-anchor="middle" font-size="10.8" fill="#475569">converted %M0..%M31 flags!</text>
-
-
-  <rect x="34" y="330" width="732" height="80" rx="6" fill="#fffbeb" stroke="#fcd34d"/>
-  <text x="400" y="358" text-anchor="middle" font-size="12.5" font-weight="700" fill="#92400e">Power-Cycle Test Before Signing Off Commissioning</text>
-  <text x="400" y="384" text-anchor="middle" font-size="11.5" fill="#78350f">Always pull main 24 VDC / 230 VAC cabinet power during SAT and verify the CPU returns to green RUN with retained setpoints</text>
-  
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 392" width="800" height="392" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker><marker id="b" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#00578a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#b3261e"/></marker></defs>
+  <rect width="800" height="392" fill="#fff"/>
+  <text x="20" y="28" font-size="15" fill="#111111" font-weight="700">1  Shifted addresses</text>
+  <text x="30" y="69" font-size="14" fill="#111111">S7-200</text>
+  <rect x="130" y="44" width="200" height="38" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="230" y="68.04" font-size="14" fill="#111111" text-anchor="middle">CPU: I0.0 to I1.5</text>
+  <rect x="360" y="44" width="240" height="38" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="480" y="68.04" font-size="14" fill="#111111" text-anchor="middle">Module 1: I2.0 to I2.7</text>
+  <text x="30" y="125" font-size="14" fill="#111111">S7-1200</text>
+  <rect x="130" y="100" width="200" height="38" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="230" y="124.04" font-size="14" fill="#111111" text-anchor="middle">CPU: %I0.0 to %I1.5</text>
+  <rect x="360" y="100" width="240" height="38" fill="#fff" stroke="#b3261e" stroke-width="1.4"/>
+  <text x="480" y="124.04" font-size="14" fill="#111111" text-anchor="middle">Module 1: %I8.0 to %I8.7</text>
+  <path d="M480 82V98" fill="none" stroke="#b3261e" stroke-width="1.4" marker-end="url(#r)"/>
+  <text x="620" y="86" font-size="14" fill="#b3261e">change the address</text>
+  <text x="620" y="105" font-size="14" fill="#b3261e">or the wiring</text>
+  <path d="M20 158H780" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="20" y="184" font-size="15" fill="#111111" font-weight="700">2  Startup after power on</text>
+  <circle cx="40" cy="206" r="6.5" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="56" y="211" font-size="14" fill="#111111">No restart (remain in STOP)</text>
+  <circle cx="40" cy="230" r="6.5" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <circle cx="40" cy="230" r="3.2" fill="#00578a" stroke="#00578a" stroke-width="1.4"/>
+  <text x="56" y="235" font-size="14" fill="#00578a">Warm restart - RUN</text>
+  <circle cx="40" cy="254" r="6.5" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="56" y="259" font-size="14" fill="#111111">Warm restart - mode before POWER OFF</text>
+  <text x="420" y="216" font-size="14" fill="#00578a">Choose this if the machine must start again</text>
+  <text x="420" y="235" font-size="14" fill="#00578a">on its own and this is safe.</text>
+  <path d="M20 276H780" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="20" y="302" font-size="15" fill="#111111" font-weight="700">3  System and clock memory</text>
+  <rect x="30" y="322" width="360" height="34" fill="#fff" stroke="#111111" stroke-width="1.6"/>
+  <text x="210" y="344" font-size="14" fill="#111111" text-anchor="middle">%MB0 to %MB31: used by the converted program</text>
+  <rect x="390" y="322" width="120" height="34" fill="#fff" stroke="#111111" stroke-width="1.6"/>
+  <text x="450" y="344" font-size="14" fill="#666666" text-anchor="middle">free</text>
+  <rect x="510" y="322" width="130" height="34" fill="#d6e4ee" stroke="#00578a" stroke-width="1.6"/>
+  <text x="575" y="344" font-size="14" fill="#00578a" text-anchor="middle" font-weight="700">%MB100</text>
+  <rect x="640" y="322" width="130" height="34" fill="#fff" stroke="#111111" stroke-width="1.6"/>
+  <text x="705" y="344" font-size="14" fill="#666666" text-anchor="middle">free</text>
+  <text x="575" y="376" font-size="14" fill="#00578a" text-anchor="middle">clock byte, for example here</text>
 </svg>

@@ -1,89 +1,69 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
-  <defs>
-    <marker id="blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/></marker>
-    <marker id="green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/></marker>
-  </defs>
-  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-  <path d="M 1.75 53 V 9 Q 1.75 1.75 9 1.75 H 791 Q 798.25 1.75 798.25 9 V 53 z" fill="#f8fafc"/>
-  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
-  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
-  <text x="30" y="28" font-size="16" fill="#0f172a" font-weight="700">From Absolute Address to PLC Tag</text>
-  <text x="30" y="45" font-size="12.5" fill="#64748b">The same input seen as an address, as a tag and as a contact in the program</text>
-  <rect x="34" y="70" width="232" height="194" rx="5" fill="#eff6ff" stroke="#0072BD" stroke-width="1.5"/>
-  <text x="150" y="95" font-size="15" fill="#0f172a" font-weight="700" text-anchor="middle">1. Absolute address</text>
-  <rect x="284" y="70" width="232" height="194" rx="5" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
-  <text x="400" y="95" font-size="15" fill="#0f172a" font-weight="700" text-anchor="middle">2. PLC tag table</text>
-  <rect x="534" y="70" width="232" height="194" rx="5" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="650" y="95" font-size="15" fill="#0f172a" font-weight="700" text-anchor="middle">3. Program with names</text>
-  <line x1="266" y1="167" x2="281" y2="167" stroke="#0072BD" stroke-width="2" marker-end="url(#blue)"/>
-  <line x1="516" y1="167" x2="531" y2="167" stroke="#16a34a" stroke-width="2" marker-end="url(#green)"/>
-  <text x="150" y="136" font-size="26" fill="#0072BD" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">%I0.4</text>
-  <line x1="135.5" y1="143" x2="84" y2="155" stroke="#94a3b8" stroke-width="1.2"/>
-  <text x="84" y="169" font-size="13" fill="#0f172a" font-weight="600" text-anchor="middle">input</text>
-  <line x1="150" y1="143" x2="150" y2="155" stroke="#94a3b8" stroke-width="1.2"/>
-  <text x="150" y="169" font-size="13" fill="#0f172a" font-weight="600" text-anchor="middle">byte 0</text>
-  <line x1="178.5" y1="143" x2="216" y2="155" stroke="#94a3b8" stroke-width="1.2"/>
-  <text x="216" y="169" font-size="13" fill="#0f172a" font-weight="600" text-anchor="middle">bit 4</text>
-  <text x="52" y="199" font-size="13.5" fill="#0072BD" font-weight="700" font-family="Consolas, monospace">%IB0</text>
-  <text x="108" y="199" font-size="13" fill="#475569">byte, 8 bits</text>
-  <text x="52" y="220" font-size="13.5" fill="#0072BD" font-weight="700" font-family="Consolas, monospace">%IW64</text>
-  <text x="108" y="220" font-size="13" fill="#475569">word, 16 bits</text>
-  <text x="52" y="241" font-size="13.5" fill="#0072BD" font-weight="700" font-family="Consolas, monospace">%MD20</text>
-  <text x="108" y="241" font-size="13" fill="#475569">double word, 32 bits</text>
-  <rect x="294" y="108" width="212" height="104" rx="3" fill="#ffffff" stroke="#fcd34d" stroke-width="1.2"/>
-  <line x1="294" y1="134" x2="506" y2="134" stroke="#fcd34d" stroke-width="1.2"/>
-  <text x="302" y="126" font-size="12" fill="#475569" font-weight="600">Name</text>
-  <text x="392" y="126" font-size="12" fill="#475569" font-weight="600">Type</text>
-  <text x="446" y="126" font-size="12" fill="#475569" font-weight="600">Address</text>
-  <text x="302" y="152" font-size="12.5" fill="#0f172a" font-weight="600">Sensor1</text>
-  <text x="392" y="152" font-size="12.5" fill="#0f172a" font-weight="600">Bool</text>
-  <text x="446" y="152" font-size="12.5" fill="#0f172a" font-weight="600" font-family="Consolas, monospace">%I0.4</text>
-  <text x="302" y="178" font-size="12.5" fill="#0f172a">Clamp</text>
-  <text x="392" y="178" font-size="12.5" fill="#0f172a">Bool</text>
-  <text x="446" y="178" font-size="12.5" fill="#0f172a" font-family="Consolas, monospace">%Q0.0</text>
-  <text x="302" y="204" font-size="12.5" fill="#0f172a">DriveSpeed</text>
-  <text x="392" y="204" font-size="12.5" fill="#0f172a">Int</text>
-  <text x="446" y="204" font-size="12.5" fill="#0f172a" font-family="Consolas, monospace">%QW80</text>
-  <text x="400" y="235" font-size="13" fill="#475569" text-anchor="middle">If the wiring changes, edit</text>
-  <text x="400" y="252" font-size="13" fill="#475569" text-anchor="middle">the address here, once.</text>
-  <line x1="552" y1="136" x2="552" y2="190" stroke="#16a34a" stroke-width="2.5"/>
-  <line x1="748" y1="136" x2="748" y2="190" stroke="#16a34a" stroke-width="2.5"/>
-  <line x1="552" y1="166" x2="596" y2="166" stroke="#16a34a" stroke-width="2"/>
-  <line x1="596" y1="154" x2="596" y2="178" stroke="#16a34a" stroke-width="2"/>
-  <line x1="612" y1="154" x2="612" y2="178" stroke="#16a34a" stroke-width="2"/>
-  <line x1="612" y1="166" x2="680" y2="166" stroke="#16a34a" stroke-width="2"/>
-  <path d="M 687 154 Q 674 166 687 178 M 701 154 Q 714 166 701 178" fill="none" stroke="#16a34a" stroke-width="2"/>
-  <line x1="707" y1="166" x2="748" y2="166" stroke="#16a34a" stroke-width="2"/>
-  <text x="606" y="144" font-size="13" fill="#0f172a" font-weight="600" text-anchor="middle">"Sensor1"</text>
-  <text x="694" y="144" font-size="13" fill="#0f172a" font-weight="600" text-anchor="middle">"Clamp"</text>
-  <text x="650" y="235" font-size="13" fill="#475569" text-anchor="middle">The rung reads like a sentence:</text>
-  <text x="650" y="252" font-size="13" fill="#475569" text-anchor="middle">Sensor1 is on, so Clamp is on.</text>
-  <rect x="34" y="280" width="732" height="150" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
-  <text x="400" y="304" font-size="15" fill="#0f172a" font-weight="700" text-anchor="middle">Input byte %IB0 holds eight inputs</text>
-  <rect x="62" y="318" width="81" height="56" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
-  <text x="102.5" y="341" font-size="14" fill="#334155" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">%I0.7</text>
-  <text x="102.5" y="362" font-size="12.5" fill="#475569" text-anchor="middle">bit 7</text>
-  <rect x="147" y="318" width="81" height="56" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
-  <text x="187.5" y="341" font-size="14" fill="#334155" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">%I0.6</text>
-  <text x="187.5" y="362" font-size="12.5" fill="#475569" text-anchor="middle">bit 6</text>
-  <rect x="232" y="318" width="81" height="56" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
-  <text x="272.5" y="341" font-size="14" fill="#334155" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">%I0.5</text>
-  <text x="272.5" y="362" font-size="12.5" fill="#475569" text-anchor="middle">bit 5</text>
-  <rect x="317" y="318" width="81" height="56" rx="4" fill="#dbeafe" stroke="#0072BD" stroke-width="2.2"/>
-  <text x="357.5" y="341" font-size="14" fill="#0072BD" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">%I0.4</text>
-  <text x="357.5" y="362" font-size="12.5" fill="#1e40af" font-weight="600" text-anchor="middle">Sensor1</text>
-  <rect x="402" y="318" width="81" height="56" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
-  <text x="442.5" y="341" font-size="14" fill="#334155" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">%I0.3</text>
-  <text x="442.5" y="362" font-size="12.5" fill="#475569" text-anchor="middle">bit 3</text>
-  <rect x="487" y="318" width="81" height="56" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
-  <text x="527.5" y="341" font-size="14" fill="#334155" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">%I0.2</text>
-  <text x="527.5" y="362" font-size="12.5" fill="#475569" text-anchor="middle">bit 2</text>
-  <rect x="572" y="318" width="81" height="56" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
-  <text x="612.5" y="341" font-size="14" fill="#334155" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">%I0.1</text>
-  <text x="612.5" y="362" font-size="12.5" fill="#475569" text-anchor="middle">bit 1</text>
-  <rect x="657" y="318" width="81" height="56" rx="4" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
-  <text x="697.5" y="341" font-size="14" fill="#334155" font-weight="700" text-anchor="middle" font-family="Consolas, monospace">%I0.0</text>
-  <text x="697.5" y="362" font-size="12.5" fill="#475569" text-anchor="middle">bit 0</text>
-  <text x="400" y="409" font-size="13" fill="#475569" text-anchor="middle">A word joins two bytes: %IW0 = %IB0 (high byte) + %IB1 (low byte)</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 394" width="800" height="394" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker><marker id="b" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#00578a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#b3261e"/></marker></defs>
+  <rect width="800" height="394" fill="#fff"/>
+  <text x="20" y="30" font-size="15" fill="#111111" font-weight="700">Absolute addresses</text>
+  <rect x="20" y="60" width="46" height="30" fill="#fff" stroke="#111111" stroke-width="1"/>
+  <text x="43" y="80" font-size="14" fill="#111111" text-anchor="middle">7</text>
+  <rect x="66" y="60" width="46" height="30" fill="#fff" stroke="#111111" stroke-width="1"/>
+  <text x="89" y="80" font-size="14" fill="#111111" text-anchor="middle">6</text>
+  <rect x="112" y="60" width="46" height="30" fill="#fff" stroke="#111111" stroke-width="1"/>
+  <text x="135" y="80" font-size="14" fill="#111111" text-anchor="middle">5</text>
+  <rect x="158" y="60" width="46" height="30" fill="#d6e4ee" stroke="#111111" stroke-width="1"/>
+  <text x="181" y="80" font-size="14" fill="#111111" text-anchor="middle">4</text>
+  <rect x="204" y="60" width="46" height="30" fill="#fff" stroke="#111111" stroke-width="1"/>
+  <text x="227" y="80" font-size="14" fill="#111111" text-anchor="middle">3</text>
+  <rect x="250" y="60" width="46" height="30" fill="#fff" stroke="#111111" stroke-width="1"/>
+  <text x="273" y="80" font-size="14" fill="#111111" text-anchor="middle">2</text>
+  <rect x="296" y="60" width="46" height="30" fill="#fff" stroke="#111111" stroke-width="1"/>
+  <text x="319" y="80" font-size="14" fill="#111111" text-anchor="middle">1</text>
+  <rect x="342" y="60" width="46" height="30" fill="#fff" stroke="#111111" stroke-width="1"/>
+  <text x="365" y="80" font-size="14" fill="#111111" text-anchor="middle">0</text>
+  <rect x="20" y="60" width="368" height="30" fill="none" stroke="#111111" stroke-width="1.8"/>
+  <text x="204" y="52" font-size="14" fill="#111111" text-anchor="middle">%IB0: input byte 0, bits 7 to 0</text>
+  <path d="M181 122V92" fill="none" stroke="#00578a" stroke-width="1.4" marker-end="url(#b)"/>
+  <text x="181" y="138" font-size="15" fill="#00578a" text-anchor="middle">%I0.4 is byte 0, bit 4</text>
+  <text x="430" y="30" font-size="15" fill="#111111" font-weight="700">Sizes</text>
+  <text x="430" y="58" font-size="15" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">%I0.4</text>
+  <text x="430" y="82" font-size="15" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">%IB0</text>
+  <text x="430" y="106" font-size="15" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">%IW64</text>
+  <text x="430" y="130" font-size="15" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">%MD20</text>
+  <text x="510" y="58" font-size="15" fill="#111111">1 bit</text>
+  <text x="510" y="82" font-size="15" fill="#111111">byte, 8 bits</text>
+  <text x="510" y="106" font-size="15" fill="#111111">word, 16 bits</text>
+  <text x="510" y="130" font-size="15" fill="#111111">double word, 32 bits</text>
+  <text x="20" y="186" font-size="15" fill="#111111" font-weight="700">PLC tag table</text>
+  <path d="M20 196H340" fill="none" stroke="#111111" stroke-width="1.8"/>
+  <text x="28" y="214.92" font-size="14" fill="#111111" font-weight="700">Name</text>
+  <text x="158" y="214.92" font-size="14" fill="#111111" font-weight="700">Data type</text>
+  <text x="238" y="214.92" font-size="14" fill="#111111" font-weight="700">Address</text>
+  <path d="M20 227H340" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="28" y="245.92" font-size="14" fill="#00578a">Sensor1</text>
+  <text x="158" y="245.92" font-size="14" fill="#111111">Bool</text>
+  <text x="238" y="245.92" font-size="14" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">%I0.4</text>
+  <path d="M20 258H340" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="28" y="276.92" font-size="14" fill="#111111">Clamp</text>
+  <text x="158" y="276.92" font-size="14" fill="#111111">Bool</text>
+  <text x="238" y="276.92" font-size="14" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">%Q0.0</text>
+  <path d="M20 289H340" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="28" y="307.92" font-size="14" fill="#111111">DriveSpeed</text>
+  <text x="158" y="307.92" font-size="14" fill="#111111">Int</text>
+  <text x="238" y="307.92" font-size="14" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">%QW80</text>
+  <path d="M20 320H340" fill="none" stroke="#111111" stroke-width="1.8"/>
+  <text x="430" y="186" font-size="15" fill="#111111" font-weight="700">The same rung, without and with names</text>
+  <path d="M440 210V350" fill="none" stroke="#111111" stroke-width="2.4"/>
+  <path d="M440 250H760M440 330H760" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <rect x="523" y="247" width="14" height="6" fill="#fff"/>
+  <path d="M523 239V261M537 239V261" fill="none" stroke="#111111" stroke-width="1.6"/>
+  <text x="530" y="232" font-size="14" fill="#111111" text-anchor="middle">%I0.4</text>
+  <rect x="679" y="247" width="22" height="6" fill="#fff"/>
+  <path d="M684 239Q672 250 684 261M696 239Q708 250 696 261" fill="none" stroke="#111111" stroke-width="1.6"/>
+  <text x="690" y="232" font-size="14" fill="#111111" text-anchor="middle">%Q0.0</text>
+  <rect x="523" y="327" width="14" height="6" fill="#fff"/>
+  <path d="M523 319V341M537 319V341" fill="none" stroke="#00578a" stroke-width="1.6"/>
+  <text x="530" y="312" font-size="14" fill="#00578a" text-anchor="middle">"Sensor1"</text>
+  <rect x="679" y="327" width="22" height="6" fill="#fff"/>
+  <path d="M684 319Q672 330 684 341M696 319Q708 330 696 341" fill="none" stroke="#00578a" stroke-width="1.6"/>
+  <text x="690" y="312" font-size="14" fill="#00578a" text-anchor="middle">"Clamp"</text>
+  <text x="20" y="378" font-size="14" fill="#666666">If a wire moves to another terminal, only the address in the tag table is changed.</text>
 </svg>

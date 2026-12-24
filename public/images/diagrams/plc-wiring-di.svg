@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 370" width="800" height="370" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker><marker id="b" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#00578a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#b3261e"/></marker></defs>
+  <rect width="800" height="370" fill="#fff"/>
+  <rect x="40" y="90" width="120" height="200" fill="#fff" stroke="#111111" stroke-width="1.6"/>
+  <text x="100" y="180" font-size="15" fill="#111111" text-anchor="middle">Power</text>
+  <text x="100" y="199" font-size="15" fill="#111111" text-anchor="middle">supply</text>
+  <text x="100" y="218" font-size="15" fill="#111111" text-anchor="middle">24 V DC</text>
+  <circle cx="160" cy="130" r="4.5" fill="#fff" stroke="#111111" stroke-width="1.5"/>
+  <circle cx="160" cy="250" r="4.5" fill="#fff" stroke="#111111" stroke-width="1.5"/>
+  <text x="150" y="135" font-size="14" fill="#111111" text-anchor="end">L+</text>
+  <text x="150" y="255" font-size="14" fill="#111111" text-anchor="end">M</text>
+  <rect x="560" y="60" width="200" height="260" fill="#fff" stroke="#111111" stroke-width="1.6"/>
+  <text x="660" y="45" font-size="15" fill="#111111" text-anchor="middle">CPU 1214C</text>
+  <circle cx="560" cy="130" r="4.5" fill="#fff" stroke="#111111" stroke-width="1.5"/>
+  <circle cx="560" cy="170" r="4.5" fill="#fff" stroke="#111111" stroke-width="1.5"/>
+  <circle cx="560" cy="250" r="4.5" fill="#fff" stroke="#111111" stroke-width="1.5"/>
+  <text x="572" y="123" font-size="14" fill="#111111" font-weight="700">I0.0</text>
+  <text x="574" y="175" font-size="14" fill="#111111">I0.1</text>
+  <text x="572" y="243" font-size="14" fill="#111111" font-weight="700">1M</text>
+  <path d="M165 130H555" fill="none" stroke="#b3261e" stroke-width="2"/>
+  <path d="M165 250H555" fill="none" stroke="#00578a" stroke-width="2"/>
+  <rect x="330" y="124" width="34" height="12" fill="#fff"/>
+  <rect x="332" y="127" width="30" height="6" fill="#fff"/>
+  <path d="M332 130L360 116M332 130h1M362 130h-1M347 122V106M339 106H355" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <text x="347" y="99" font-size="14" fill="#111111" text-anchor="middle">S1, normally open</text>
+  <path d="M565 130H650V160M650 220V250H565" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <rect x="620" y="160" width="60" height="60" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <path d="M650 160V178M650 202V220M638 178H662L650 202zM638 202H662" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <text x="690" y="195" font-size="14" fill="#666666">input</text>
+  <text x="690" y="212" font-size="14" fill="#666666">circuit</text>
+  <text x="250" y="120" font-size="14" fill="#b3261e" text-anchor="middle">+24 V</text>
+  <text x="347" y="272" font-size="14" fill="#00578a" text-anchor="middle">0 V, common</text>
+  <text x="400" y="350" font-size="14" fill="#111111" text-anchor="middle">S1 pressed: 24 V between I0.0 and 1M, the input is 1.   S1 released: 0 V, the input is 0.</text>
+</svg>

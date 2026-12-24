@@ -1,146 +1,148 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
-  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-  <path d="M 1.75 53 V 9 Q 1.75 1.75 9 1.75 H 791 Q 798.25 1.75 798.25 9 V 53 z" fill="#f8fafc"/>
-  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
-  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
-  <text x="30" y="28" font-size="16" fill="#0f172a" font-weight="700">Common S7-1200 Data Types and Their Size</text>
-  <text x="30" y="45" font-size="12.5" fill="#64748b">Choose a type that is large enough: a value that does not fit causes an overflow</text>
-  <text x="36" y="82" font-size="13" fill="#0f172a" font-weight="700">Data type</text>
-  <text x="196" y="82" font-size="13" fill="#0f172a" font-weight="700">Size (1 box = 1 bit)</text>
-  <text x="538" y="82" font-size="13" fill="#0f172a" font-weight="700">Values</text>
-  <line x1="34" y1="92" x2="766" y2="92" stroke="#cbd5e1" stroke-width="1.2"/>
-  <text x="36" y="122" font-size="14.5" fill="#0072BD" font-weight="700">Bool</text>
-  <text x="36" y="140" font-size="12.5" fill="#475569">1 bit</text>
-  <rect x="196" y="115" width="9" height="20" rx="1" fill="#0072BD33" stroke="#0072BD" stroke-width="1"/>
-  <text x="538" y="120" font-size="13" fill="#0f172a">FALSE or TRUE</text>
-  <text x="538" y="139" font-size="13" fill="#0f172a">Inputs, outputs, flags</text>
-  <line x1="34" y1="153" x2="766" y2="153" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="36" y="178" font-size="14.5" fill="#0369a1" font-weight="700">Byte, SInt, USInt</text>
-  <text x="36" y="196" font-size="12.5" fill="#475569">8 bits</text>
-  <rect x="196" y="171" width="9" height="20" rx="1" fill="#0369a133" stroke="#0369a1" stroke-width="1"/>
-  <rect x="206" y="171" width="9" height="20" rx="1" fill="#0369a133" stroke="#0369a1" stroke-width="1"/>
-  <rect x="216" y="171" width="9" height="20" rx="1" fill="#0369a133" stroke="#0369a1" stroke-width="1"/>
-  <rect x="226" y="171" width="9" height="20" rx="1" fill="#0369a133" stroke="#0369a1" stroke-width="1"/>
-  <rect x="236" y="171" width="9" height="20" rx="1" fill="#0369a133" stroke="#0369a1" stroke-width="1"/>
-  <rect x="246" y="171" width="9" height="20" rx="1" fill="#0369a133" stroke="#0369a1" stroke-width="1"/>
-  <rect x="256" y="171" width="9" height="20" rx="1" fill="#0369a133" stroke="#0369a1" stroke-width="1"/>
-  <rect x="266" y="171" width="9" height="20" rx="1" fill="#0369a133" stroke="#0369a1" stroke-width="1"/>
-  <text x="538" y="176" font-size="13" fill="#0f172a">SInt: −128 to 127</text>
-  <text x="538" y="195" font-size="13" fill="#0f172a">USInt: 0 to 255</text>
-  <line x1="34" y1="209" x2="766" y2="209" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="36" y="234" font-size="14.5" fill="#16a34a" font-weight="700">Word, Int, UInt</text>
-  <text x="36" y="252" font-size="12.5" fill="#475569">16 bits</text>
-  <rect x="196" y="227" width="9" height="20" rx="1" fill="#16a34a33" stroke="#16a34a" stroke-width="1"/>
-  <rect x="206" y="227" width="9" height="20" rx="1" fill="#16a34a33" stroke="#16a34a" stroke-width="1"/>
-  <rect x="216" y="227" width="9" height="20" rx="1" fill="#16a34a33" stroke="#16a34a" stroke-width="1"/>
-  <rect x="226" y="227" width="9" height="20" rx="1" fill="#16a34a33" stroke="#16a34a" stroke-width="1"/>
-  <rect x="236" y="227" width="9" height="20" rx="1" fill="#16a34a33" stroke="#16a34a" stroke-width="1"/>
-  <rect x="246" y="227" width="9" height="20" rx="1" fill="#16a34a33" stroke="#16a34a" stroke-width="1"/>
-  <rect x="256" y="227" width="9" height="20" rx="1" fill="#16a34a33" stroke="#16a34a" stroke-width="1"/>
-  <rect x="266" y="227" width="9" height="20" rx="1" fill="#16a34a33" stroke="#16a34a" stroke-width="1"/>
-  <rect x="278" y="227" width="9" height="20" rx="1" fill="#16a34a33" stroke="#16a34a" stroke-width="1"/>
-  <rect x="288" y="227" width="9" height="20" rx="1" fill="#16a34a33" stroke="#16a34a" stroke-width="1"/>
-  <rect x="298" y="227" width="9" height="20" rx="1" fill="#16a34a33" stroke="#16a34a" stroke-width="1"/>
-  <rect x="308" y="227" width="9" height="20" rx="1" fill="#16a34a33" stroke="#16a34a" stroke-width="1"/>
-  <rect x="318" y="227" width="9" height="20" rx="1" fill="#16a34a33" stroke="#16a34a" stroke-width="1"/>
-  <rect x="328" y="227" width="9" height="20" rx="1" fill="#16a34a33" stroke="#16a34a" stroke-width="1"/>
-  <rect x="338" y="227" width="9" height="20" rx="1" fill="#16a34a33" stroke="#16a34a" stroke-width="1"/>
-  <rect x="348" y="227" width="9" height="20" rx="1" fill="#16a34a33" stroke="#16a34a" stroke-width="1"/>
-  <text x="538" y="232" font-size="13" fill="#0f172a">Int: −32,768 to 32,767</text>
-  <text x="538" y="251" font-size="13" fill="#0f172a">UInt: 0 to 65,535</text>
-  <line x1="34" y1="265" x2="766" y2="265" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="36" y="290" font-size="14.5" fill="#7c3aed" font-weight="700">DWord, DInt, Real</text>
-  <text x="36" y="308" font-size="12.5" fill="#475569">32 bits</text>
-  <rect x="196" y="283" width="9" height="20" rx="1" fill="#7c3aed33" stroke="#7c3aed" stroke-width="1"/>
-  <rect x="206" y="283" width="9" height="20" rx="1" fill="#7c3aed33" stroke="#7c3aed" stroke-width="1"/>
-  <rect x="216" y="283" width="9" height="20" rx="1" fill="#7c3aed33" stroke="#7c3aed" stroke-width="1"/>
-  <rect x="226" y="283" width="9" height="20" rx="1" fill="#7c3aed33" stroke="#7c3aed" stroke-width="1"/>
-  <rect x="236" y="283" width="9" height="20" rx="1" fill="#7c3aed33" stroke="#7c3aed" stroke-width="1"/>
-  <rect x="246" y="283" width="9" height="20" rx="1" fill="#7c3aed33" stroke="#7c3aed" stroke-width="1"/>
-  <rect x="256" y="283" width="9" height="20" rx="1" fill="#7c3aed33" stroke="#7c3aed" stroke-width="1"/>
-  <rect x="266" y="283" width="9" height="20" rx="1" fill="#7c3aed33" stroke="#7c3aed" stroke-width="1"/>
-  <rect x="278" y="283" width="9" height="20" rx="1" fill="#7c3aed33" stroke="#7c3aed" stroke-width="1"/>
-  <rect x="288" y="283" width="9" height="20" rx="1" fill="#7c3aed33" stroke="#7c3aed" stroke-width="1"/>
-  <rect x="298" y="283" width="9" height="20" rx="1" fill="#7c3aed33" stroke="#7c3aed" stroke-width="1"/>
-  <rect x="308" y="283" width="9" height="20" rx="1" fill="#7c3aed33" stroke="#7c3aed" stroke-width="1"/>
-  <rect x="318" y="283" width="9" height="20" rx="1" fill="#7c3aed33" stroke="#7c3aed" stroke-width="1"/>
-  <rect x="328" y="283" width="9" height="20" rx="1" fill="#7c3aed33" stroke="#7c3aed" stroke-width="1"/>
-  <rect x="338" y="283" width="9" height="20" rx="1" fill="#7c3aed33" stroke="#7c3aed" stroke-width="1"/>
-  <rect x="348" y="283" width="9" height="20" rx="1" fill="#7c3aed33" stroke="#7c3aed" stroke-width="1"/>
-  <rect x="360" y="283" width="9" height="20" rx="1" fill="#7c3aed33" stroke="#7c3aed" stroke-width="1"/>
-  <rect x="370" y="283" width="9" height="20" rx="1" fill="#7c3aed33" stroke="#7c3aed" stroke-width="1"/>
-  <rect x="380" y="283" width="9" height="20" rx="1" fill="#7c3aed33" stroke="#7c3aed" stroke-width="1"/>
-  <rect x="390" y="283" width="9" height="20" rx="1" fill="#7c3aed33" stroke="#7c3aed" stroke-width="1"/>
-  <rect x="400" y="283" width="9" height="20" rx="1" fill="#7c3aed33" stroke="#7c3aed" stroke-width="1"/>
-  <rect x="410" y="283" width="9" height="20" rx="1" fill="#7c3aed33" stroke="#7c3aed" stroke-width="1"/>
-  <rect x="420" y="283" width="9" height="20" rx="1" fill="#7c3aed33" stroke="#7c3aed" stroke-width="1"/>
-  <rect x="430" y="283" width="9" height="20" rx="1" fill="#7c3aed33" stroke="#7c3aed" stroke-width="1"/>
-  <rect x="442" y="283" width="9" height="20" rx="1" fill="#7c3aed33" stroke="#7c3aed" stroke-width="1"/>
-  <rect x="452" y="283" width="9" height="20" rx="1" fill="#7c3aed33" stroke="#7c3aed" stroke-width="1"/>
-  <rect x="462" y="283" width="9" height="20" rx="1" fill="#7c3aed33" stroke="#7c3aed" stroke-width="1"/>
-  <rect x="472" y="283" width="9" height="20" rx="1" fill="#7c3aed33" stroke="#7c3aed" stroke-width="1"/>
-  <rect x="482" y="283" width="9" height="20" rx="1" fill="#7c3aed33" stroke="#7c3aed" stroke-width="1"/>
-  <rect x="492" y="283" width="9" height="20" rx="1" fill="#7c3aed33" stroke="#7c3aed" stroke-width="1"/>
-  <rect x="502" y="283" width="9" height="20" rx="1" fill="#7c3aed33" stroke="#7c3aed" stroke-width="1"/>
-  <rect x="512" y="283" width="9" height="20" rx="1" fill="#7c3aed33" stroke="#7c3aed" stroke-width="1"/>
-  <text x="538" y="288" font-size="13" fill="#0f172a">DInt: about ±2.1 billion</text>
-  <text x="538" y="307" font-size="13" fill="#0f172a">Real: decimals, e.g. 23.5</text>
-  <line x1="34" y1="321" x2="766" y2="321" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="36" y="346" font-size="14.5" fill="#b45309" font-weight="700">Time</text>
-  <text x="36" y="364" font-size="12.5" fill="#475569">32 bits, signed, in ms</text>
-  <rect x="196" y="339" width="9" height="20" rx="1" fill="#b4530933" stroke="#b45309" stroke-width="1"/>
-  <rect x="206" y="339" width="9" height="20" rx="1" fill="#b4530933" stroke="#b45309" stroke-width="1"/>
-  <rect x="216" y="339" width="9" height="20" rx="1" fill="#b4530933" stroke="#b45309" stroke-width="1"/>
-  <rect x="226" y="339" width="9" height="20" rx="1" fill="#b4530933" stroke="#b45309" stroke-width="1"/>
-  <rect x="236" y="339" width="9" height="20" rx="1" fill="#b4530933" stroke="#b45309" stroke-width="1"/>
-  <rect x="246" y="339" width="9" height="20" rx="1" fill="#b4530933" stroke="#b45309" stroke-width="1"/>
-  <rect x="256" y="339" width="9" height="20" rx="1" fill="#b4530933" stroke="#b45309" stroke-width="1"/>
-  <rect x="266" y="339" width="9" height="20" rx="1" fill="#b4530933" stroke="#b45309" stroke-width="1"/>
-  <rect x="278" y="339" width="9" height="20" rx="1" fill="#b4530933" stroke="#b45309" stroke-width="1"/>
-  <rect x="288" y="339" width="9" height="20" rx="1" fill="#b4530933" stroke="#b45309" stroke-width="1"/>
-  <rect x="298" y="339" width="9" height="20" rx="1" fill="#b4530933" stroke="#b45309" stroke-width="1"/>
-  <rect x="308" y="339" width="9" height="20" rx="1" fill="#b4530933" stroke="#b45309" stroke-width="1"/>
-  <rect x="318" y="339" width="9" height="20" rx="1" fill="#b4530933" stroke="#b45309" stroke-width="1"/>
-  <rect x="328" y="339" width="9" height="20" rx="1" fill="#b4530933" stroke="#b45309" stroke-width="1"/>
-  <rect x="338" y="339" width="9" height="20" rx="1" fill="#b4530933" stroke="#b45309" stroke-width="1"/>
-  <rect x="348" y="339" width="9" height="20" rx="1" fill="#b4530933" stroke="#b45309" stroke-width="1"/>
-  <rect x="360" y="339" width="9" height="20" rx="1" fill="#b4530933" stroke="#b45309" stroke-width="1"/>
-  <rect x="370" y="339" width="9" height="20" rx="1" fill="#b4530933" stroke="#b45309" stroke-width="1"/>
-  <rect x="380" y="339" width="9" height="20" rx="1" fill="#b4530933" stroke="#b45309" stroke-width="1"/>
-  <rect x="390" y="339" width="9" height="20" rx="1" fill="#b4530933" stroke="#b45309" stroke-width="1"/>
-  <rect x="400" y="339" width="9" height="20" rx="1" fill="#b4530933" stroke="#b45309" stroke-width="1"/>
-  <rect x="410" y="339" width="9" height="20" rx="1" fill="#b4530933" stroke="#b45309" stroke-width="1"/>
-  <rect x="420" y="339" width="9" height="20" rx="1" fill="#b4530933" stroke="#b45309" stroke-width="1"/>
-  <rect x="430" y="339" width="9" height="20" rx="1" fill="#b4530933" stroke="#b45309" stroke-width="1"/>
-  <rect x="442" y="339" width="9" height="20" rx="1" fill="#b4530933" stroke="#b45309" stroke-width="1"/>
-  <rect x="452" y="339" width="9" height="20" rx="1" fill="#b4530933" stroke="#b45309" stroke-width="1"/>
-  <rect x="462" y="339" width="9" height="20" rx="1" fill="#b4530933" stroke="#b45309" stroke-width="1"/>
-  <rect x="472" y="339" width="9" height="20" rx="1" fill="#b4530933" stroke="#b45309" stroke-width="1"/>
-  <rect x="482" y="339" width="9" height="20" rx="1" fill="#b4530933" stroke="#b45309" stroke-width="1"/>
-  <rect x="492" y="339" width="9" height="20" rx="1" fill="#b4530933" stroke="#b45309" stroke-width="1"/>
-  <rect x="502" y="339" width="9" height="20" rx="1" fill="#b4530933" stroke="#b45309" stroke-width="1"/>
-  <rect x="512" y="339" width="9" height="20" rx="1" fill="#b4530933" stroke="#b45309" stroke-width="1"/>
-  <text x="538" y="344" font-size="13" fill="#0f172a">up to about 24 days</text>
-  <text x="538" y="363" font-size="13" fill="#0f172a">e.g. T#500ms, T#1m30s</text>
-  <line x1="34" y1="377" x2="766" y2="377" stroke="#e2e8f0" stroke-width="1"/>
-  <text x="36" y="402" font-size="14.5" fill="#334155" font-weight="700">String</text>
-  <text x="36" y="420" font-size="12.5" fill="#475569">up to 256 bytes</text>
-  <rect x="196" y="390" width="44" height="24" rx="2" fill="#e2e8f0" stroke="#334155" stroke-width="1.2"/>
-  <text x="218" y="407" font-size="12.5" fill="#0f172a" text-anchor="middle">max</text>
-  <rect x="242" y="390" width="44" height="24" rx="2" fill="#e2e8f0" stroke="#334155" stroke-width="1.2"/>
-  <text x="264" y="407" font-size="12.5" fill="#0f172a" text-anchor="middle">len</text>
-  <rect x="288" y="390" width="44" height="24" rx="2" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
-  <text x="310" y="407" font-size="12.5" fill="#0f172a" text-anchor="middle">c1</text>
-  <rect x="334" y="390" width="44" height="24" rx="2" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
-  <text x="356" y="407" font-size="12.5" fill="#0f172a" text-anchor="middle">c2</text>
-  <rect x="380" y="390" width="44" height="24" rx="2" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
-  <text x="402" y="407" font-size="12.5" fill="#0f172a" text-anchor="middle">c3</text>
-  <rect x="426" y="390" width="44" height="24" rx="2" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
-  <text x="448" y="407" font-size="12.5" fill="#0f172a" text-anchor="middle">…</text>
-  <rect x="472" y="390" width="44" height="24" rx="2" fill="#ffffff" stroke="#334155" stroke-width="1.2"/>
-  <text x="494" y="407" font-size="12.5" fill="#0f172a" text-anchor="middle">c254</text>
-  <text x="196" y="427" font-size="12" fill="#475569">here 1 box = 1 byte</text>
-  <text x="538" y="400" font-size="13" fill="#0f172a">2 length bytes, then</text>
-  <text x="538" y="419" font-size="13" fill="#0f172a">up to 254 characters</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 370" width="800" height="370" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker><marker id="b" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#00578a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#b3261e"/></marker></defs>
+  <rect width="800" height="370" fill="#fff"/>
+  <path d="M20 20H780" fill="none" stroke="#111111" stroke-width="1.8"/>
+  <text x="28" y="42" font-size="14" fill="#111111" font-weight="700">Type</text>
+  <text x="200" y="42" font-size="14" fill="#111111" font-weight="700">Size: 1 box = 1 bit</text>
+  <text x="550" y="42" font-size="14" fill="#111111" font-weight="700">Values</text>
+  <path d="M20 52H780" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="28" y="76" font-size="15" fill="#111111">Bool</text>
+  <rect x="200" y="62" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="1.5"/>
+  <text x="550" y="76" font-size="14" fill="#111111">FALSE or TRUE</text>
+  <path d="M20 90H780" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="28" y="121" font-size="15" fill="#111111">Byte, SInt, USInt</text>
+  <rect x="200" y="107" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="210" y="107" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="220" y="107" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="230" y="107" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="240" y="107" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="250" y="107" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="260" y="107" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="270" y="107" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="200" y="107" width="80" height="18" fill="none" stroke="#111111" stroke-width="1.5"/>
+  <text x="550" y="111.5" font-size="14" fill="#111111">SInt: −128 to 127</text>
+  <text x="550" y="130.5" font-size="14" fill="#111111">USInt: 0 to 255</text>
+  <path d="M20 142H780" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="28" y="173" font-size="15" fill="#111111">Word, Int, UInt</text>
+  <rect x="200" y="159" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="210" y="159" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="220" y="159" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="230" y="159" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="240" y="159" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="250" y="159" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="260" y="159" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="270" y="159" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="280" y="159" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="290" y="159" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="300" y="159" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="310" y="159" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="320" y="159" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="330" y="159" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="340" y="159" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="350" y="159" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="200" y="159" width="80" height="18" fill="none" stroke="#111111" stroke-width="1.5"/>
+  <rect x="280" y="159" width="80" height="18" fill="none" stroke="#111111" stroke-width="1.5"/>
+  <text x="550" y="163.5" font-size="14" fill="#111111">Int: −32 768 to 32 767</text>
+  <text x="550" y="182.5" font-size="14" fill="#111111">UInt: 0 to 65 535</text>
+  <path d="M20 194H780" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="28" y="225" font-size="15" fill="#111111">DWord, DInt, Real</text>
+  <rect x="200" y="211" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="210" y="211" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="220" y="211" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="230" y="211" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="240" y="211" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="250" y="211" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="260" y="211" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="270" y="211" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="280" y="211" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="290" y="211" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="300" y="211" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="310" y="211" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="320" y="211" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="330" y="211" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="340" y="211" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="350" y="211" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="360" y="211" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="370" y="211" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="380" y="211" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="390" y="211" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="400" y="211" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="410" y="211" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="420" y="211" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="430" y="211" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="440" y="211" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="450" y="211" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="460" y="211" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="470" y="211" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="480" y="211" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="490" y="211" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="500" y="211" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="510" y="211" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="200" y="211" width="80" height="18" fill="none" stroke="#111111" stroke-width="1.5"/>
+  <rect x="280" y="211" width="80" height="18" fill="none" stroke="#111111" stroke-width="1.5"/>
+  <rect x="360" y="211" width="80" height="18" fill="none" stroke="#111111" stroke-width="1.5"/>
+  <rect x="440" y="211" width="80" height="18" fill="none" stroke="#111111" stroke-width="1.5"/>
+  <text x="550" y="215.5" font-size="14" fill="#111111">DInt: about ±2.1 billion</text>
+  <text x="550" y="234.5" font-size="14" fill="#111111">Real: decimals, e.g. 23.5</text>
+  <path d="M20 246H780" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="28" y="277" font-size="15" fill="#111111">Time</text>
+  <rect x="200" y="263" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="210" y="263" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="220" y="263" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="230" y="263" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="240" y="263" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="250" y="263" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="260" y="263" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="270" y="263" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="280" y="263" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="290" y="263" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="300" y="263" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="310" y="263" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="320" y="263" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="330" y="263" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="340" y="263" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="350" y="263" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="360" y="263" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="370" y="263" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="380" y="263" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="390" y="263" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="400" y="263" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="410" y="263" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="420" y="263" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="430" y="263" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="440" y="263" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="450" y="263" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="460" y="263" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="470" y="263" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="480" y="263" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="490" y="263" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="500" y="263" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="510" y="263" width="10" height="18" fill="#fff" stroke="#111111" stroke-width="0.6"/>
+  <rect x="200" y="263" width="80" height="18" fill="none" stroke="#111111" stroke-width="1.5"/>
+  <rect x="280" y="263" width="80" height="18" fill="none" stroke="#111111" stroke-width="1.5"/>
+  <rect x="360" y="263" width="80" height="18" fill="none" stroke="#111111" stroke-width="1.5"/>
+  <rect x="440" y="263" width="80" height="18" fill="none" stroke="#111111" stroke-width="1.5"/>
+  <text x="550" y="267.5" font-size="14" fill="#111111">in ms, up to about 24 days</text>
+  <text x="550" y="286.5" font-size="14" fill="#111111">e.g. T#1m_30s</text>
+  <path d="M20 298H780" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="28" y="335" font-size="15" fill="#111111">String</text>
+  <text x="200" y="314" font-size="13" fill="#666666">here 1 box = 1 byte</text>
+  <rect x="200" y="320" width="40" height="22" fill="#d6e4ee" stroke="#111111" stroke-width="1"/>
+  <text x="220" y="336" font-size="13" fill="#111111" text-anchor="middle">max</text>
+  <rect x="240" y="320" width="40" height="22" fill="#d6e4ee" stroke="#111111" stroke-width="1"/>
+  <text x="260" y="336" font-size="13" fill="#111111" text-anchor="middle">len</text>
+  <rect x="280" y="320" width="34" height="22" fill="#fff" stroke="#111111" stroke-width="1"/>
+  <text x="297" y="336" font-size="13" fill="#111111" text-anchor="middle">c1</text>
+  <rect x="314" y="320" width="34" height="22" fill="#fff" stroke="#111111" stroke-width="1"/>
+  <text x="331" y="336" font-size="13" fill="#111111" text-anchor="middle">c2</text>
+  <rect x="348" y="320" width="34" height="22" fill="#fff" stroke="#111111" stroke-width="1"/>
+  <text x="365" y="336" font-size="13" fill="#111111" text-anchor="middle">c3</text>
+  <rect x="382" y="320" width="60" height="22" fill="#fff" stroke="#111111" stroke-width="1"/>
+  <text x="412" y="336" font-size="13" fill="#111111" text-anchor="middle">…</text>
+  <rect x="442" y="320" width="44" height="22" fill="#fff" stroke="#111111" stroke-width="1"/>
+  <text x="464" y="336" font-size="13" fill="#111111" text-anchor="middle">c254</text>
+  <text x="550" y="326" font-size="14" fill="#111111">up to 254 characters,</text>
+  <text x="550" y="345" font-size="14" fill="#111111">plus 2 length bytes</text>
+  <path d="M20 358H780" fill="none" stroke="#111111" stroke-width="1.8"/>
 </svg>

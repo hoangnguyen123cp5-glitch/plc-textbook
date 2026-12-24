@@ -1,57 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
-  <defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
-    </marker>
-    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
-    </marker>
-    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
-    </marker>
-    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
-    </marker>
-  </defs>
-  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
-  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
-  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
-  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">Open-Loop Control System (No Process Feedback)</text>
-  <text x="30" y="44" font-size="11.5" fill="#64748b">Controller commands the actuator on a fixed schedule without measuring the result</text>
-  
-  
-  <rect x="42" y="165" width="130" height="62" rx="5" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
-  <text x="107" y="192.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Fixed Schedule</text>
-  <text x="107" y="207.3" text-anchor="middle" font-size="10.8" fill="#475569">18:00 ON / 06:00 OFF</text>
-
-  
-  <rect x="224" y="165" width="146" height="62" rx="5" fill="#eff6ff" stroke="#0072BD" stroke-width="1.5"/>
-  <text x="297" y="192.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Time Controller</text>
-  <text x="297" y="207.3" text-anchor="middle" font-size="10.8" fill="#475569">Timer / Open-Loop PLC</text>
-
-  
-  <rect x="422" y="165" width="136" height="62" rx="5" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>
-  <text x="490" y="192.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Contactor KM1</text>
-  <text x="490" y="207.3" text-anchor="middle" font-size="10.8" fill="#475569">Switching actuator</text>
-
-  
-  <rect x="610" y="165" width="148" height="62" rx="5" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="684" y="192.8" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Street Lamps</text>
-  <text x="684" y="207.3" text-anchor="middle" font-size="10.8" fill="#475569">Controlled process</text>
-
-  <line x1="172" y1="196" x2="222" y2="196" stroke="#0072BD" stroke-width="2" marker-end="url(#arr)"/>
-  <line x1="370" y1="196" x2="420" y2="196" stroke="#0072BD" stroke-width="2" marker-end="url(#arr)"/>
-  <line x1="558" y1="196" x2="608" y2="196" stroke="#16a34a" stroke-width="2" marker-end="url(#arrGreen)"/>
-
-  <rect x="588" y="78" width="176" height="44" rx="5" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
-  <text x="676" y="97" text-anchor="middle" font-size="11.5" font-weight="700" fill="#b91c1c">Disturbance: Dark Storm</text>
-  <text x="676" y="113" text-anchor="middle" font-size="10.5" fill="#7f1d1d">Daylight drops at 15:00</text>
-  <line x1="684" y1="122" x2="684" y2="163" stroke="#dc2626" stroke-width="2" marker-end="url(#arrRed)"/>
-
-  <rect x="140" y="294" width="520" height="76" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="5 4"/>
-  <text x="400" y="322" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">No feedback path from actual light level to controller</text>
-  <text x="400" y="346" text-anchor="middle" font-size="12" fill="#64748b">Simple, low cost, never oscillates — but cannot compensate for unexpected disturbances</text>
-  
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 375" width="800" height="375" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker><marker id="b" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#00578a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#b3261e"/></marker></defs>
+  <rect width="800" height="375" fill="#fff"/>
+  <rect x="30" y="40" width="130" height="56" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="95" y="73.4" font-size="15" fill="#111111" text-anchor="middle">Time clock</text>
+  <path d="M160 68H215" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#a)"/>
+  <rect x="215" y="40" width="130" height="56" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="280" y="73.4" font-size="15" fill="#111111" text-anchor="middle">Controller</text>
+  <path d="M345 68H400" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#a)"/>
+  <rect x="400" y="40" width="130" height="56" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="465" y="73.4" font-size="15" fill="#111111" text-anchor="middle">Contactor</text>
+  <path d="M530 68H585" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#a)"/>
+  <rect x="585" y="40" width="130" height="56" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="650" y="73.4" font-size="15" fill="#111111" text-anchor="middle">Street lamps</text>
+  <text x="30" y="124" font-size="14" fill="#666666">There is no line back from the lamps or the street to the controller.</text>
+  <path d="M280 160V372" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M505 160V372" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M580 160V372" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <text x="118" y="186" font-size="15" fill="#111111" text-anchor="end" font-weight="700">Daylight</text>
+  <path d="M130 218H255C280 218 292.5 168 330 168H492.5C505 168 505 212 517.5 212H592.5L605 218H720" fill="none" stroke="#111111" stroke-width="2"/>
+  <text x="350" y="204" font-size="14" fill="#666666">normal day</text>
+  <text x="523.5" y="160" font-size="14" fill="#b3261e">storm</text>
+  <path d="M130 262H280V302H580V262H720" fill="none" stroke="#00578a" stroke-width="2.2"/>
+  <text x="118" y="296" font-size="15" fill="#111111" text-anchor="end" font-weight="700">Lamps</text>
+  <text x="509" y="292" font-size="14" fill="#b3261e">still off</text>
+  <path d="M130 330H735" fill="none" stroke="#111111" stroke-width="1.1" marker-end="url(#a)"/>
+  <text x="130" y="350" font-size="14" fill="#111111" text-anchor="middle">0:00</text>
+  <text x="280" y="350" font-size="14" fill="#111111" text-anchor="middle">6:00</text>
+  <text x="430" y="350" font-size="14" fill="#111111" text-anchor="middle">12:00</text>
+  <text x="505" y="350" font-size="14" fill="#111111" text-anchor="middle">15:00</text>
+  <text x="580" y="350" font-size="14" fill="#111111" text-anchor="middle">18:00</text>
 </svg>

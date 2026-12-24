@@ -1,55 +1,53 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
-  <defs>
-    <marker id="blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/></marker>
-    <marker id="orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#c2410c"/></marker>
-    <marker id="amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/></marker>
-  </defs>
-  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-  <path d="M 1.75 53 V 9 Q 1.75 1.75 9 1.75 H 791 Q 798.25 1.75 798.25 9 V 53 z" fill="#f8fafc"/>
-  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
-  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
-  <text x="30" y="28" font-size="16" fill="#0f172a" font-weight="700">Galvanic Isolation in a PLC Digital Input</text>
-  <text x="30" y="45" font-size="12.5" fill="#64748b">The signal crosses the barrier as infrared light, so there is no electrical path into the CPU</text>
-  <rect x="34" y="72" width="262" height="300" rx="6" fill="#fff7ed" stroke="#fdba74" stroke-width="1.5"/>
-  <rect x="310" y="72" width="180" height="300" rx="6" fill="#fefce8" stroke="#ca8a04" stroke-width="1.5" stroke-dasharray="6 4"/>
-  <rect x="504" y="72" width="262" height="300" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
-  <text x="165" y="98" font-size="15" fill="#9a3412" font-weight="700" text-anchor="middle">Field side, 24 V DC</text>
-  <text x="400" y="98" font-size="15" fill="#854d0e" font-weight="700" text-anchor="middle">Optocoupler</text>
-  <text x="400" y="117" font-size="13" fill="#854d0e" text-anchor="middle">light only, no wire</text>
-  <text x="635" y="98" font-size="15" fill="#1e40af" font-weight="700" text-anchor="middle">CPU side, 3.3 V or 5 V</text>
-  <rect x="54" y="118" width="222" height="80" rx="5" fill="#ffffff" stroke="#c2410c" stroke-width="1.5"/>
-  <text x="165" y="143" font-size="14.5" fill="#0f172a" font-weight="700" text-anchor="middle">Push button or sensor</text>
-  <text x="165" y="164" font-size="13" fill="#475569" text-anchor="middle">Wired to %I0.0 and 1M</text>
-  <text x="165" y="182" font-size="13" fill="#475569" text-anchor="middle">24 V = on, 0 V = off</text>
-  <rect x="54" y="234" width="222" height="80" rx="5" fill="#ffffff" stroke="#c2410c" stroke-width="1.5"/>
-  <text x="165" y="259" font-size="14.5" fill="#0f172a" font-weight="700" text-anchor="middle">Input circuit</text>
-  <text x="165" y="280" font-size="13" fill="#475569" text-anchor="middle">Limits the current</text>
-  <text x="165" y="298" font-size="13" fill="#475569" text-anchor="middle">that drives the LED</text>
-  <rect x="524" y="234" width="222" height="80" rx="5" fill="#ffffff" stroke="#0072BD" stroke-width="1.5"/>
-  <text x="635" y="259" font-size="14.5" fill="#0f172a" font-weight="700" text-anchor="middle">Signal conditioning</text>
-  <text x="635" y="280" font-size="13" fill="#475569" text-anchor="middle">Input filter gives</text>
-  <text x="635" y="298" font-size="13" fill="#475569" text-anchor="middle">a clean 0 or 1</text>
-  <rect x="524" y="118" width="222" height="80" rx="5" fill="#ffffff" stroke="#0072BD" stroke-width="1.5"/>
-  <text x="635" y="143" font-size="14.5" fill="#0f172a" font-weight="700" text-anchor="middle">Process image %I</text>
-  <text x="635" y="164" font-size="13" fill="#475569" text-anchor="middle">The CPU copies the state</text>
-  <text x="635" y="182" font-size="13" fill="#475569" text-anchor="middle">once in every scan</text>
-  <line x1="165" y1="198" x2="165" y2="231" stroke="#c2410c" stroke-width="2.2" marker-end="url(#orange)"/>
-  <line x1="635" y1="234" x2="635" y2="201" stroke="#0072BD" stroke-width="2.2" marker-end="url(#blue)"/>
-  <path d="M 276 250 H 350 V 263 M 350 285 V 298 H 276" fill="none" stroke="#c2410c" stroke-width="2"/>
-  <path d="M 338 263 H 362 L 350 285 z" fill="#fed7aa" stroke="#c2410c" stroke-width="2"/>
-  <line x1="338" y1="285" x2="362" y2="285" stroke="#c2410c" stroke-width="2.5"/>
-  <line x1="372" y1="268" x2="412" y2="268" stroke="#b45309" stroke-width="2.2" marker-end="url(#amber)"/>
-  <line x1="372" y1="280" x2="412" y2="280" stroke="#b45309" stroke-width="2.2" marker-end="url(#amber)"/>
-  <line x1="432" y1="258" x2="432" y2="290" stroke="#0072BD" stroke-width="3.5"/>
-  <path d="M 432 268 L 452 254 V 250 H 524" fill="none" stroke="#0072BD" stroke-width="2"/>
-  <path d="M 432 280 L 452 294 V 298 H 524" fill="none" stroke="#0072BD" stroke-width="2"/>
-  <path d="M 451.5 293.5 L 441 291.5 L 446.5 284 z" fill="#0072BD" stroke="#0072BD" stroke-width="1"/>
-  <text x="350" y="324" font-size="12.5" fill="#c2410c" font-weight="600" text-anchor="middle">Infrared</text>
-  <text x="350" y="340" font-size="12.5" fill="#c2410c" font-weight="600" text-anchor="middle">LED</text>
-  <text x="442" y="324" font-size="12.5" fill="#1e40af" font-weight="600" text-anchor="middle">Photo-</text>
-  <text x="442" y="340" font-size="12.5" fill="#1e40af" font-weight="600" text-anchor="middle">transistor</text>
-  <text x="165" y="350" font-size="13" fill="#9a3412" font-weight="600" text-anchor="middle">Noise and wiring faults stay here</text>
-  <text x="635" y="350" font-size="13" fill="#1e40af" font-weight="600" text-anchor="middle">Only the on/off state arrives</text>
-  <text x="400" y="413" font-size="13" fill="#475569" text-anchor="middle">The LED of each channel on the front of the PLC shows its present state.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 425" width="800" height="425" font-family="Arial, Helvetica, sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker></defs>
+  <rect width="800" height="425" fill="#fff"/>
+  <path d="M60 190V130H112" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <path d="M112 130L146 114M146 130H215" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <path d="M128 122V100M118 100H138" fill="none" stroke="#111111" stroke-width="1.2"/>
+  <text x="128" y="90" font-size="14" fill="#111111" text-anchor="middle">S1</text>
+  <path d="M42 190H78" fill="none" stroke="#111111" stroke-width="1.6"/>
+  <path d="M51 200H69" fill="none" stroke="#111111" stroke-width="3.4"/>
+  <text x="84" y="200" font-size="14" fill="#111111" text-anchor="start">24 V DC</text>
+  <path d="M60 201V290H215" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <path d="M220 130H262" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <rect x="262" y="122" width="48" height="16" fill="#fff" stroke="#111" stroke-width="1.4"/>
+  <path d="M310 130H390V160M390 260V290H220" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <circle cx="220" cy="130" r="5" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <circle cx="220" cy="290" r="5" fill="#fff" stroke="#111" stroke-width="1.6"/>
+  <text x="220" y="115" font-size="14" fill="#111111" text-anchor="middle" font-weight="700">I0.0</text>
+  <text x="220" y="315" font-size="14" fill="#111111" text-anchor="middle" font-weight="700">1M</text>
+  <text x="286" y="113" font-size="14" fill="#111111" text-anchor="middle">R</text>
+  <path d="M390 160H366V196M366 222V260H390M390 160H414V196M414 222V260H390" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <path d="M354 196H378L366 222z" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <path d="M354 222H378" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <path d="M402 222H426L414 196z" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <path d="M402 196H426" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <path d="M438 200L472 200" fill="none" stroke="#00578a" stroke-width="1.4" marker-end="url(#a)"/>
+  <path d="M438 214L472 214" fill="none" stroke="#00578a" stroke-width="1.4" marker-end="url(#a)"/>
+  <path d="M455 60V178M455 236V380" fill="none" stroke="#00578a" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="445" y="52" font-size="15" fill="#00578a" text-anchor="end">Field side</text>
+  <text x="465" y="52" font-size="15" fill="#00578a" text-anchor="start">CPU side</text>
+  <path d="M492 186V228" fill="none" stroke="#111111" stroke-width="3"/>
+  <path d="M492 198L520 180V150M492 216L520 234V290M508 290H532" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <path d="M520 234L508 231.5L513.5 223z" fill="#111111" stroke="#111111" stroke-width="1"/>
+  <text x="520" y="310" font-size="14" fill="#111111" text-anchor="middle">0 V</text>
+  <rect x="512" y="98" width="16" height="42" fill="#fff" stroke="#111" stroke-width="1.4"/>
+  <path d="M520 140V150M520 98V84M510 84H530" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <text x="536" y="88" font-size="14" fill="#111111" text-anchor="start">3.3 V</text>
+  <circle cx="520" cy="160" r="3" fill="#111"/>
+  <path d="M520 160H590V190H612" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <path d="M612 164V216L660 190z" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <circle cx="665" cy="190" r="5" fill="#fff" stroke="#111" stroke-width="1.4"/>
+  <path d="M622 197h9v-13h9" fill="none" stroke="#111111" stroke-width="1.1"/>
+  <path d="M670 190H728" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#a)"/>
+  <text x="734" y="186" font-size="14" fill="#111111" text-anchor="start">to the</text>
+  <text x="734" y="203" font-size="14" fill="#111111" text-anchor="start">CPU</text>
+  <text x="398" y="340" font-size="13" fill="#666666" text-anchor="end">two LEDs, so the current</text>
+  <text x="398" y="357" font-size="13" fill="#666666" text-anchor="end">may flow either way</text>
+  <path d="M390 326L384 266" fill="none" stroke="#666666" stroke-width="0.9"/>
+  <text x="476" y="350" font-size="13" fill="#666666" text-anchor="start">phototransistor</text>
+  <path d="M486 336L491 234" fill="none" stroke="#666666" stroke-width="0.9"/>
+  <text x="612" y="240" font-size="13" fill="#666666" text-anchor="start">Schmitt trigger</text>
+  <text x="400" y="410" font-size="14" fill="#666666" text-anchor="middle">Simplified circuit of one input channel</text>
 </svg>

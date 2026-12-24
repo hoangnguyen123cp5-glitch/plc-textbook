@@ -23,7 +23,7 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/diagrams/plc-scan-cycle.jpg",
+      "src": "/images/diagrams/plc-scan-cycle.svg",
       "caption": "Figure 1.8: Deterministic 4-Phase PLC Scan Cycle & Process Image Registers (PII / PIQ)"
     }
   ],
@@ -50,7 +50,7 @@ export default {
       "answer": 3,
       "explain": "The CPU writes the entire contents of the Process Image Output (PIQ) table to the physical output hardware simultaneously during Phase 4.",
       "figure": {
-        "src": "/images/diagrams/plc-scan-cycle.jpg",
+        "src": "/images/diagrams/plc-scan-cycle.svg",
         "caption": "Cyclic PLC execution loop between input sampling and output updates"
       }
     },

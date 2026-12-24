@@ -1,46 +1,58 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
-  <defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
-    </marker>
-    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
-    </marker>
-    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
-    </marker>
-    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
-    </marker>
-  </defs>
-  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
-  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
-  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
-  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">TIA Portal String Parsing &amp; Editing Instructions</text>
-  <text x="30" y="44" font-size="11.5" fill="#64748b">Extracting fields from barcode frames and assembling serial / HMI messages</text>
-  
-  <rect x="34" y="82" width="352" height="334" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
-  <text x="210" y="110" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e40af">Inspecting &amp; Taking Strings Apart</text>
-  <text x="52" y="140" font-family="Consolas, monospace" font-size="12" font-weight="700" fill="#0f172a">Input IN = 'PUMP2_ERR404'</text>
-  <text x="52" y="178" font-family="Consolas, monospace" font-size="12" fill="#0072BD">LEN(IN)             -> 12</text>
-  <text x="52" y="210" font-family="Consolas, monospace" font-size="12" fill="#0072BD">LEFT(IN, L:=5)      -> 'PUMP2'</text>
-  <text x="52" y="242" font-family="Consolas, monospace" font-size="12" fill="#0072BD">RIGHT(IN, L:=3)     -> '404'</text>
-  <text x="52" y="274" font-family="Consolas, monospace" font-size="12" fill="#0072BD">MID(IN, L:=3, P:=7) -> 'ERR'</text>
-  <text x="52" y="306" font-family="Consolas, monospace" font-size="12" fill="#0072BD">FIND(IN1:=IN, IN2:='_') -> 6</text>
-  <text x="52" y="352" font-size="11.5" fill="#475569">Note: Character index P starts at 1 (not 0!).</text>
-  <text x="52" y="374" font-size="11.5" fill="#475569">FIND returns 0 when the substring is not present.</text>
-
-  <rect x="414" y="82" width="352" height="334" rx="6" fill="#f0fdf4" stroke="#86efac"/>
-  <text x="590" y="110" text-anchor="middle" font-size="13.5" font-weight="700" fill="#166534">Building &amp; Modifying Strings</text>
-  <text x="432" y="148" font-family="Consolas, monospace" font-size="12" fill="#15803d">CONCAT('BATCH_', '09') -> 'BATCH_09'</text>
-  <text x="432" y="186" font-family="Consolas, monospace" font-size="12" fill="#15803d">INSERT('AB', '12', P:=1) -> 'A12B'</text>
-  <text x="432" y="224" font-family="Consolas, monospace" font-size="12" fill="#15803d">DELETE('A12B', L:=2, P:=2) -> 'AB'</text>
-  <text x="432" y="262" font-family="Consolas, monospace" font-size="12" fill="#15803d">REPLACE('V1.0', '2', L:=1, P:=2) -> 'V2.0'</text>
-  <rect x="432" y="306" width="316" height="84" rx="5" fill="#ffffff" stroke="#16a34a"/>
-  <text x="590" y="334" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Target Capacity Check:</text>
-  <text x="590" y="356" text-anchor="middle" font-size="11.5" fill="#475569">OUT String[Max] must fit the combined length,</text>
-  <text x="590" y="374" text-anchor="middle" font-size="11.5" fill="#b91c1c">or excess characters truncate &amp; ENO = 0</text>
-  
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 284" width="800" height="284" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker><marker id="b" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#00578a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#b3261e"/></marker></defs>
+  <rect width="800" height="284" fill="#fff"/>
+  <text x="20" y="99" font-size="16" fill="#111111" font-weight="700">IN</text>
+  <rect x="124" y="76" width="46" height="36" fill="#fff" stroke="#111111" stroke-width="1"/>
+  <text x="147" y="101" font-size="20" fill="#111111" text-anchor="middle" font-family="Consolas, 'Liberation Mono', monospace">P</text>
+  <text x="147" y="68" font-size="14" fill="#666666" text-anchor="middle">1</text>
+  <rect x="170" y="76" width="46" height="36" fill="#fff" stroke="#111111" stroke-width="1"/>
+  <text x="193" y="101" font-size="20" fill="#111111" text-anchor="middle" font-family="Consolas, 'Liberation Mono', monospace">U</text>
+  <text x="193" y="68" font-size="14" fill="#666666" text-anchor="middle">2</text>
+  <rect x="216" y="76" width="46" height="36" fill="#fff" stroke="#111111" stroke-width="1"/>
+  <text x="239" y="101" font-size="20" fill="#111111" text-anchor="middle" font-family="Consolas, 'Liberation Mono', monospace">M</text>
+  <text x="239" y="68" font-size="14" fill="#666666" text-anchor="middle">3</text>
+  <rect x="262" y="76" width="46" height="36" fill="#fff" stroke="#111111" stroke-width="1"/>
+  <text x="285" y="101" font-size="20" fill="#111111" text-anchor="middle" font-family="Consolas, 'Liberation Mono', monospace">P</text>
+  <text x="285" y="68" font-size="14" fill="#666666" text-anchor="middle">4</text>
+  <rect x="308" y="76" width="46" height="36" fill="#fff" stroke="#111111" stroke-width="1"/>
+  <text x="331" y="101" font-size="20" fill="#111111" text-anchor="middle" font-family="Consolas, 'Liberation Mono', monospace">2</text>
+  <text x="331" y="68" font-size="14" fill="#666666" text-anchor="middle">5</text>
+  <rect x="354" y="76" width="46" height="36" fill="#fff" stroke="#111111" stroke-width="1"/>
+  <text x="377" y="101" font-size="20" fill="#111111" text-anchor="middle" font-family="Consolas, 'Liberation Mono', monospace">_</text>
+  <text x="377" y="68" font-size="14" fill="#666666" text-anchor="middle">6</text>
+  <rect x="400" y="76" width="46" height="36" fill="#fff" stroke="#111111" stroke-width="1"/>
+  <text x="423" y="101" font-size="20" fill="#111111" text-anchor="middle" font-family="Consolas, 'Liberation Mono', monospace">E</text>
+  <text x="423" y="68" font-size="14" fill="#666666" text-anchor="middle">7</text>
+  <rect x="446" y="76" width="46" height="36" fill="#fff" stroke="#111111" stroke-width="1"/>
+  <text x="469" y="101" font-size="20" fill="#111111" text-anchor="middle" font-family="Consolas, 'Liberation Mono', monospace">R</text>
+  <text x="469" y="68" font-size="14" fill="#666666" text-anchor="middle">8</text>
+  <rect x="492" y="76" width="46" height="36" fill="#fff" stroke="#111111" stroke-width="1"/>
+  <text x="515" y="101" font-size="20" fill="#111111" text-anchor="middle" font-family="Consolas, 'Liberation Mono', monospace">R</text>
+  <text x="515" y="68" font-size="14" fill="#666666" text-anchor="middle">9</text>
+  <rect x="538" y="76" width="46" height="36" fill="#fff" stroke="#111111" stroke-width="1"/>
+  <text x="561" y="101" font-size="20" fill="#111111" text-anchor="middle" font-family="Consolas, 'Liberation Mono', monospace">4</text>
+  <text x="561" y="68" font-size="14" fill="#666666" text-anchor="middle">10</text>
+  <rect x="584" y="76" width="46" height="36" fill="#fff" stroke="#111111" stroke-width="1"/>
+  <text x="607" y="101" font-size="20" fill="#111111" text-anchor="middle" font-family="Consolas, 'Liberation Mono', monospace">0</text>
+  <text x="607" y="68" font-size="14" fill="#666666" text-anchor="middle">11</text>
+  <rect x="630" y="76" width="46" height="36" fill="#fff" stroke="#111111" stroke-width="1"/>
+  <text x="653" y="101" font-size="20" fill="#111111" text-anchor="middle" font-family="Consolas, 'Liberation Mono', monospace">4</text>
+  <text x="653" y="68" font-size="14" fill="#666666" text-anchor="middle">12</text>
+  <text x="20" y="68" font-size="14" fill="#666666">position</text>
+  <path d="M128 120v10H350v-10" fill="none" stroke="#00578a" stroke-width="1.8"/>
+  <text x="239" y="150" font-size="15" fill="#111111" text-anchor="middle">LEFT, L = 5</text>
+  <text x="239" y="171" font-size="16" fill="#00578a" text-anchor="middle" font-family="Consolas, 'Liberation Mono', monospace">'PUMP2'</text>
+  <path d="M404 120v10H534v-10" fill="none" stroke="#00578a" stroke-width="1.8"/>
+  <text x="469" y="150" font-size="15" fill="#111111" text-anchor="middle">MID, L = 3, P = 7</text>
+  <text x="469" y="171" font-size="16" fill="#00578a" text-anchor="middle" font-family="Consolas, 'Liberation Mono', monospace">'ERR'</text>
+  <path d="M542 120v10H672v-10" fill="none" stroke="#00578a" stroke-width="1.8"/>
+  <text x="607" y="150" font-size="15" fill="#111111" text-anchor="middle">RIGHT, L = 3</text>
+  <text x="607" y="171" font-size="16" fill="#00578a" text-anchor="middle" font-family="Consolas, 'Liberation Mono', monospace">'404'</text>
+  <path d="M377.0 34V52" fill="none" stroke="#00578a" stroke-width="1.4" marker-end="url(#b)"/>
+  <text x="377" y="26" font-size="15" fill="#111111" text-anchor="middle">FIND, IN2 = '_', gives 6</text>
+  <path d="M124 204H676" fill="none" stroke="#111111" stroke-width="1" marker-start="url(#a)" marker-end="url(#a)"/>
+  <path d="M124 196v16M676 196v16" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="400" y="226" font-size="15" fill="#111111" text-anchor="middle">LEN gives 12</text>
+  <text x="20" y="268" font-size="14" fill="#111111">Positions are counted from 1. FIND gives 0 if the text is not found.</text>
 </svg>

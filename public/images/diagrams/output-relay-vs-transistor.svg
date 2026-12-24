@@ -1,48 +1,64 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
-  <defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
-    </marker>
-    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
-    </marker>
-    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
-    </marker>
-    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
-    </marker>
-  </defs>
-  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
-  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
-  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
-  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">Selecting PLC Output Stages: Relay Contacts vs MOSFET Transistors</text>
-  <text x="30" y="44" font-size="11.5" fill="#64748b">Matching voltage, switching frequency and inductive surge protection prevents module failure</text>
-  
-  <rect x="36" y="82" width="348" height="334" rx="6" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
-  <text x="210" y="110" text-anchor="middle" font-size="14" font-weight="700" fill="#92400e">Relay Output CPU / SM (RLY)</text>
-  <text x="60" y="146" font-size="12.5" fill="#0f172a">• Switches both 24 V DC and 120/230 V AC</text>
-  <text x="60" y="176" font-size="12.5" fill="#0f172a">• Higher current: up to 2.0 A per point</text>
-  <text x="60" y="206" font-size="12.5" fill="#0f172a">• Galvanic dry-contact isolation</text>
-  <text x="60" y="242" font-size="12.5" font-weight="700" fill="#b91c1c">• Slow (~10 ms, max ~1 Hz) — NO PWM/PTO!</text>
-  <text x="60" y="272" font-size="12.5" font-weight="700" fill="#b91c1c">• Finite mechanical life (~10^5–10^6 cycles)</text>
-  <rect x="56" y="306" width="308" height="86" rx="5" fill="#ffffff" stroke="#d97706"/>
-  <text x="210" y="334" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">Protection Required on Inductive Coils:</text>
-  <text x="210" y="358" text-anchor="middle" font-size="11.5" fill="#475569">RC snubber / MOV across AC contactor</text>
-  <text x="210" y="378" text-anchor="middle" font-size="11.5" fill="#475569">Flyback diode across 24 V DC solenoid</text>
-
-  <rect x="416" y="82" width="348" height="334" rx="6" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
-  <text x="590" y="110" text-anchor="middle" font-size="14" font-weight="700" fill="#1e40af">Transistor Output CPU / SM (DC/DC/DC)</text>
-  <text x="440" y="146" font-size="12.5" fill="#0f172a">• 24 V DC sourcing loads ONLY (0.5 A max)</text>
-  <text x="440" y="176" font-size="12.5" fill="#15803d" font-weight="700">• Ultra-fast: 100 kHz PTO / PWM pulse trains</text>
-  <text x="440" y="206" font-size="12.5" fill="#15803d" font-weight="700">• Solid-state: unlimited switching cycles</text>
-  <text x="440" y="242" font-size="12.5" fill="#0f172a">• Required for stepper/servo drives &amp; SSR PID</text>
-  <text x="440" y="272" font-size="12.5" font-weight="700" fill="#b91c1c">• Damaged instantly by AC mains or short-circuit</text>
-  <rect x="436" y="306" width="308" height="86" rx="5" fill="#ffffff" stroke="#0072BD"/>
-  <text x="590" y="334" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">Best Engineering Practice:</text>
-  <text x="590" y="358" text-anchor="middle" font-size="11.5" fill="#475569">Drive interposing slim relays for heavy loads;</text>
-  <text x="590" y="378" text-anchor="middle" font-size="11.5" fill="#475569">budget 15–20% spare I/O channels on day one</text>
-  
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 381" width="800" height="381" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker><marker id="b" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#00578a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#b3261e"/></marker></defs>
+  <rect width="800" height="381" fill="#fff"/>
+  <text x="20" y="28" font-size="16" fill="#111111" font-weight="700">Relay output</text>
+  <text x="420" y="28" font-size="16" fill="#111111" font-weight="700">Transistor output</text>
+  <path d="M400 14V205" fill="none" stroke="#999" stroke-width="0.8"/>
+  <rect x="40" y="50" width="170" height="150" fill="#fff" stroke="#111111" stroke-width="1.6"/>
+  <rect x="68" y="105" width="24" height="30" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <path d="M80 70V105M80 135V180" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <text x="50" y="66" font-size="14" fill="#111111"></text>
+  <path d="M93 120H140" fill="none" stroke="#111111" stroke-width="1" stroke-dasharray="5 4"/>
+  <path d="M210 85H160V105M160 135V165H210" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <path d="M160 135L146 107M160 105v1" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <circle cx="210" cy="85" r="4.5" fill="#fff" stroke="#111111" stroke-width="1.5"/>
+  <circle cx="210" cy="165" r="4.5" fill="#fff" stroke="#111111" stroke-width="1.5"/>
+  <text x="200" y="78" font-size="14" fill="#111111" text-anchor="end">1L</text>
+  <text x="200" y="186" font-size="14" fill="#111111" text-anchor="end">Q0.0</text>
+  <path d="M214 85H350" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <text x="300" y="75" font-size="14" fill="#111111" text-anchor="middle">24 V DC or 230 V AC</text>
+  <path d="M214 165H350" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <rect x="262" y="148" width="60" height="34" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="292" y="170.04" font-size="14" fill="#111111" text-anchor="middle">Load</text>
+  <text x="350" y="190" font-size="14" fill="#111111" text-anchor="middle">0 V / N</text>
+  <rect x="440" y="50" width="170" height="150" fill="#fff" stroke="#111111" stroke-width="1.6"/>
+  <path d="M546 107V143" fill="none" stroke="#111111" stroke-width="1.6"/>
+  <path d="M552 105V117M552 119V131M552 133V145" fill="none" stroke="#111111" stroke-width="2.4"/>
+  <path d="M552 111H560V91M552 139H560V159M552 125H560V139" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <path d="M530 125H546" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <path d="M560 91V85H610M560 159V165H610" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <path d="M480 125H530" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <text x="488" y="115" font-size="14" fill="#111111" text-anchor="middle">CPU</text>
+  <circle cx="610" cy="85" r="4.5" fill="#fff" stroke="#111111" stroke-width="1.5"/>
+  <circle cx="610" cy="165" r="4.5" fill="#fff" stroke="#111111" stroke-width="1.5"/>
+  <text x="600" y="78" font-size="14" fill="#111111" text-anchor="end">3L+</text>
+  <text x="600" y="186" font-size="14" fill="#111111" text-anchor="end">Q0.0</text>
+  <path d="M614 85H750" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <text x="680" y="75" font-size="14" fill="#111111" text-anchor="middle">24 V DC</text>
+  <path d="M614 165H750" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <rect x="662" y="148" width="60" height="34" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="692" y="170.04" font-size="14" fill="#111111" text-anchor="middle">Load</text>
+  <text x="750" y="190" font-size="14" fill="#111111" text-anchor="middle">0 V</text>
+  <path d="M20 222H780" fill="none" stroke="#111111" stroke-width="1.8"/>
+  <text x="28" y="239.92" font-size="14" fill="#111111" font-weight="700">CPU 1214C</text>
+  <text x="218" y="239.92" font-size="14" fill="#111111" font-weight="700">Relay output</text>
+  <text x="503" y="239.92" font-size="14" fill="#111111" font-weight="700">Transistor output</text>
+  <path d="M20 251H780" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="28" y="268.92" font-size="14" fill="#111111">Load voltage</text>
+  <text x="218" y="268.92" font-size="14" fill="#111111">5 to 30 V DC or 5 to 250 V AC</text>
+  <text x="503" y="268.92" font-size="14" fill="#111111">20.4 to 28.8 V DC only</text>
+  <path d="M20 280H780" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="28" y="297.92" font-size="14" fill="#111111">Current per output</text>
+  <text x="218" y="297.92" font-size="14" fill="#111111">2 A</text>
+  <text x="503" y="297.92" font-size="14" fill="#111111">0.5 A</text>
+  <path d="M20 309H780" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="28" y="326.92" font-size="14" fill="#111111">Switching</text>
+  <text x="218" y="326.92" font-size="14" fill="#111111">slow, contacts wear</text>
+  <text x="503" y="326.92" font-size="14" fill="#111111">fast, no contacts, up to 100 kHz</text>
+  <path d="M20 338H780" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="28" y="355.92" font-size="14" fill="#111111">Use for</text>
+  <text x="218" y="355.92" font-size="14" fill="#111111">contactors, valves, AC loads</text>
+  <text x="503" y="355.92" font-size="14" fill="#111111">pulse trains, frequent switching</text>
+  <path d="M20 367H780" fill="none" stroke="#111111" stroke-width="1.8"/>
 </svg>

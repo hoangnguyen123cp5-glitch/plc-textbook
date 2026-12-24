@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 502" width="800" height="502" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker><marker id="b" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#00578a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#b3261e"/></marker></defs>
+  <rect width="800" height="502" fill="#fff"/>
+  <text x="30" y="30" font-size="15" fill="#111111" font-weight="700">Network 1: start and stop the motor</text>
+  <path d="M40 50V270" fill="none" stroke="#111111" stroke-width="2.4"/>
+  <path d="M40 130H770" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <rect x="163" y="127" width="14" height="6" fill="#fff"/>
+  <path d="M163 119V141M177 119V141" fill="none" stroke="#111111" stroke-width="1.6"/>
+  <text x="170" y="96" font-size="14" fill="#111111" text-anchor="middle">%I0.0</text>
+  <text x="170" y="112" font-size="14" fill="#111111" text-anchor="middle">"Start"</text>
+  <path d="M95 130V225H250V130" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <rect x="165" y="222" width="14" height="6" fill="#fff"/>
+  <path d="M165 214V236M179 214V236" fill="none" stroke="#111111" stroke-width="1.6"/>
+  <text x="172" y="191" font-size="14" fill="#111111" text-anchor="middle">%Q0.0</text>
+  <text x="172" y="207" font-size="14" fill="#111111" text-anchor="middle">"Motor"</text>
+  <rect x="393" y="127" width="14" height="6" fill="#fff"/>
+  <path d="M393 119V141M407 119V141" fill="none" stroke="#111111" stroke-width="1.6"/>
+  <text x="400" y="96" font-size="14" fill="#111111" text-anchor="middle">%I0.1</text>
+  <text x="400" y="112" font-size="14" fill="#111111" text-anchor="middle">"Stop"</text>
+  <rect x="639" y="127" width="22" height="6" fill="#fff"/>
+  <path d="M644 119Q632 130 644 141M656 119Q668 130 656 141" fill="none" stroke="#111111" stroke-width="1.6"/>
+  <text x="650" y="96" font-size="14" fill="#111111" text-anchor="middle">%Q0.0</text>
+  <text x="650" y="112" font-size="14" fill="#111111" text-anchor="middle">"Motor"</text>
+  <text x="262" y="230" font-size="14" fill="#00578a">holds the motor on after Start is released</text>
+  <path d="M150 328H210V300H250V328H760" fill="none" stroke="#111111" stroke-width="2"/>
+  <text x="138" y="322" font-size="15" fill="#111111" text-anchor="end" font-weight="700">Start</text>
+  <path d="M150 350H560V378H600V350H760" fill="none" stroke="#111111" stroke-width="2"/>
+  <text x="138" y="372" font-size="15" fill="#111111" text-anchor="end" font-weight="700">Stop</text>
+  <path d="M150 428H210V400H560V428H760" fill="none" stroke="#00578a" stroke-width="2.4"/>
+  <text x="138" y="422" font-size="15" fill="#111111" text-anchor="end" font-weight="700">Motor</text>
+  <path d="M210 290V436" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M560 290V436" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <text x="222" y="452" font-size="14" fill="#666666">Start pressed</text>
+  <text x="566" y="452" font-size="14" fill="#666666">Stop pressed: I0.1 = 0</text>
+  <text x="30" y="488" font-size="14" fill="#111111">The Stop button is wired normally closed: I0.1 is 1 until it is pressed, so the program uses a normally open contact.</text>
+</svg>

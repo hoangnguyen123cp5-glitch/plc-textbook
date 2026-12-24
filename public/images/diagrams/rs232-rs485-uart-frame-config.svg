@@ -1,72 +1,72 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
-  <defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
-    </marker>
-    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
-    </marker>
-    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
-    </marker>
-    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
-    </marker>
-  </defs>
-  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
-  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
-  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
-  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">Point-to-Point Serial Port Configuration (CM 1241 / CB 1241)</text>
-  <text x="30" y="44" font-size="11.5" fill="#64748b">Both communication partners must match baud rate, data bits, parity, stop bits and flow control</text>
-  
-  <rect x="36" y="84" width="728" height="148" rx="6" fill="#f8fafc" stroke="#cbd5e1"/>
-  <text x="400" y="110" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Asynchronous UART Character Frame on the Wire (e.g. 9600, 8, E, 1)</text>
-  
-    <rect x="60" y="132" width="68" height="52" rx="4" fill="#e2e8f0" stroke="#64748b" stroke-width="1.6"/>
-    <text x="94" y="162" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Idle (1)</text>
-  
-    <rect x="132" y="132" width="74" height="52" rx="4" fill="#dbeafe" stroke="#0072BD" stroke-width="1.6"/>
-    <text x="169" y="162" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Start (0)</text>
-  
-    <rect x="210" y="132" width="286" height="52" rx="4" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
-    <text x="353" y="162" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">8 Data Bits (D0 .. D7, LSB first)</text>
-  
-    <rect x="500" y="132" width="104" height="52" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
-    <text x="552" y="162" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Parity (N/E/O)</text>
-  
-    <rect x="608" y="132" width="84" height="52" rx="4" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
-    <text x="650" y="162" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Stop (1/2)</text>
-  
-    <rect x="696" y="132" width="48" height="52" rx="4" fill="#e2e8f0" stroke="#64748b" stroke-width="1.6"/>
-    <text x="720" y="162" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">Idle</text>
-  
-  <text x="400" y="212" text-anchor="middle" font-size="11" fill="#dc2626">One mismatched setting between PLC and barcode/scale/VFD produces framing errors or garbled bytes</text>
-
-  
-  <rect x="36" y="256" width="224" height="152" rx="5" fill="#eff6ff" stroke="#0072BD" stroke-width="1.5"/>
-  <text x="148" y="307" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Speed &amp; Framing</text>
-  <text x="148" y="321.5" text-anchor="middle" font-size="10.8" fill="#475569">Baud: 300 .. 115.2 kbit/s</text>
-  <text x="148" y="336" text-anchor="middle" font-size="10.8" fill="#475569">(TIA default: 9.6 kbit/s)</text>
-  <text x="148" y="350.5" text-anchor="middle" font-size="10.8" fill="#475569">Data bits: 7 or 8 bits</text>
-  <text x="148" y="365" text-anchor="middle" font-size="10.8" fill="#475569">Stop bits: 1 (default) or 2</text>
-
-  
-  <rect x="288" y="256" width="224" height="152" rx="5" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
-  <text x="400" y="307" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Parity Error Check</text>
-  <text x="400" y="321.5" text-anchor="middle" font-size="10.8" fill="#475569">None (default)</text>
-  <text x="400" y="336" text-anchor="middle" font-size="10.8" fill="#475569">Even (common on Modbus)</text>
-  <text x="400" y="350.5" text-anchor="middle" font-size="10.8" fill="#475569">Odd, Mark or Space</text>
-  <text x="400" y="365" text-anchor="middle" font-size="10.8" fill="#475569">Detects single-bit line noise</text>
-
-  
-  <rect x="540" y="256" width="224" height="152" rx="5" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="652" y="307" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f172a">Flow Control (RS232 Only)</text>
-  <text x="652" y="321.5" text-anchor="middle" font-size="10.8" fill="#475569">Hardware: RTS / CTS lines</text>
-  <text x="652" y="336" text-anchor="middle" font-size="10.8" fill="#475569">Software: XON / XOFF chars</text>
-  <text x="652" y="350.5" text-anchor="middle" font-size="10.8" fill="#475569">(RS485 half-duplex uses</text>
-  <text x="652" y="365" text-anchor="middle" font-size="10.8" fill="#475569">direction turnaround time)</text>
-
-  
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 404" width="800" height="404" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker><marker id="b" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#00578a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#b3261e"/></marker></defs>
+  <rect width="800" height="404" fill="#fff"/>
+  <text x="20" y="28" font-size="14" fill="#111111">Character ‘A’ (41 hex) with 9600 baud, 8 data bits, even parity, 1 stop bit</text>
+  <path d="M90 55V176" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <text x="118" y="146" font-size="16" fill="#111111" text-anchor="middle" font-weight="700">0</text>
+  <text x="118" y="170" font-size="14" fill="#00578a" text-anchor="middle">Start</text>
+  <path d="M146 55V176" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <text x="174" y="146" font-size="16" fill="#111111" text-anchor="middle" font-weight="700">1</text>
+  <text x="174" y="170" font-size="14" fill="#111111" text-anchor="middle">D0</text>
+  <path d="M202 55V176" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <text x="230" y="146" font-size="16" fill="#111111" text-anchor="middle" font-weight="700">0</text>
+  <text x="230" y="170" font-size="14" fill="#111111" text-anchor="middle">D1</text>
+  <path d="M258 55V176" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <text x="286" y="146" font-size="16" fill="#111111" text-anchor="middle" font-weight="700">0</text>
+  <text x="286" y="170" font-size="14" fill="#111111" text-anchor="middle">D2</text>
+  <path d="M314 55V176" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <text x="342" y="146" font-size="16" fill="#111111" text-anchor="middle" font-weight="700">0</text>
+  <text x="342" y="170" font-size="14" fill="#111111" text-anchor="middle">D3</text>
+  <path d="M370 55V176" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <text x="398" y="146" font-size="16" fill="#111111" text-anchor="middle" font-weight="700">0</text>
+  <text x="398" y="170" font-size="14" fill="#111111" text-anchor="middle">D4</text>
+  <path d="M426 55V176" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <text x="454" y="146" font-size="16" fill="#111111" text-anchor="middle" font-weight="700">0</text>
+  <text x="454" y="170" font-size="14" fill="#111111" text-anchor="middle">D5</text>
+  <path d="M482 55V176" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <text x="510" y="146" font-size="16" fill="#111111" text-anchor="middle" font-weight="700">1</text>
+  <text x="510" y="170" font-size="14" fill="#111111" text-anchor="middle">D6</text>
+  <path d="M538 55V176" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <text x="566" y="146" font-size="16" fill="#111111" text-anchor="middle" font-weight="700">0</text>
+  <text x="566" y="170" font-size="14" fill="#111111" text-anchor="middle">D7</text>
+  <path d="M594 55V176" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <text x="622" y="146" font-size="16" fill="#111111" text-anchor="middle" font-weight="700">0</text>
+  <text x="622" y="170" font-size="14" fill="#00578a" text-anchor="middle">Parity</text>
+  <path d="M650 55V176" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <text x="678" y="146" font-size="16" fill="#111111" text-anchor="middle" font-weight="700">1</text>
+  <text x="678" y="170" font-size="14" fill="#00578a" text-anchor="middle">Stop</text>
+  <path d="M706 55V176" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M20 70H90V120H146V70H202V120H258H314H370H426H482V70H538V120H594H650V70H706H785" fill="none" stroke="#111111" stroke-width="2.4"/>
+  <text x="48" y="60" font-size="13" fill="#666666" text-anchor="middle">idle</text>
+  <text x="716" y="60" font-size="13" fill="#666666">idle or next</text>
+  <path d="M146 60H202" fill="none" stroke="#111111" stroke-width="1" marker-start="url(#a)" marker-end="url(#a)"/>
+  <path d="M146 54V66M202 54V66" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="174" y="54" font-size="13" fill="#111111" text-anchor="middle">104 µs</text>
+  <path d="M20 200H780" fill="none" stroke="#111111" stroke-width="1.8"/>
+  <text x="28" y="216.92" font-size="14" fill="#111111" font-weight="700">Setting</text>
+  <text x="178" y="216.92" font-size="14" fill="#111111" font-weight="700">Default</text>
+  <text x="318" y="216.92" font-size="14" fill="#111111" font-weight="700">Other values</text>
+  <path d="M20 227H780" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="28" y="243.92" font-size="14" fill="#111111">Baud rate</text>
+  <text x="178" y="243.92" font-size="14" fill="#111111">9600 baud</text>
+  <text x="318" y="243.92" font-size="14" fill="#111111">300 to 115200 baud</text>
+  <path d="M20 254H780" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="28" y="270.92" font-size="14" fill="#111111">Parity</text>
+  <text x="178" y="270.92" font-size="14" fill="#111111">none</text>
+  <text x="318" y="270.92" font-size="14" fill="#111111">even, odd, mark, space</text>
+  <path d="M20 281H780" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="28" y="297.92" font-size="14" fill="#111111">Data bits</text>
+  <text x="178" y="297.92" font-size="14" fill="#111111">8</text>
+  <text x="318" y="297.92" font-size="14" fill="#111111">7</text>
+  <path d="M20 308H780" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="28" y="324.92" font-size="14" fill="#111111">Stop bits</text>
+  <text x="178" y="324.92" font-size="14" fill="#111111">1</text>
+  <text x="318" y="324.92" font-size="14" fill="#111111">2</text>
+  <path d="M20 335H780" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="28" y="351.92" font-size="14" fill="#111111">Flow control</text>
+  <text x="178" y="351.92" font-size="14" fill="#111111">none</text>
+  <text x="318" y="351.92" font-size="14" fill="#111111">RS232 only: RTS/CTS or XON/XOFF</text>
+  <path d="M20 362H780" fill="none" stroke="#111111" stroke-width="1.8"/>
+  <text x="20" y="388" font-size="14" fill="#111111">Both devices must use the same settings, otherwise the receiver reads the wrong bits.</text>
 </svg>

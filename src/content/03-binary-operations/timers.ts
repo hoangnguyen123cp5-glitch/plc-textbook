@@ -24,7 +24,7 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/diagrams/timer-timing-diagram.jpg",
+      "src": "/images/diagrams/timer-timing-diagram.svg",
       "caption": "Figure 3.3: IEC Timing Diagram: TON (On-Delay), TOF (Off-Delay), and TP (Pulse Timer) Waveforms"
     }
   ],
@@ -40,7 +40,7 @@ export default {
       "answer": 1,
       "explain": "A standard TON timer requires an uninterrupted TRUE signal on IN for the entire Preset Time (PT); if IN drops to FALSE early, ET resets to zero immediately.",
       "figure": {
-        "src": "/images/diagrams/timer-timing-diagram.jpg",
+        "src": "/images/diagrams/timer-timing-diagram.svg",
         "caption": "IEC timer input (IN), elapsed time (ET), and output (Q) waveform chart"
       }
     }
@@ -116,7 +116,7 @@ export default {
       "kind": "diagram",
       "title": "Comparing TON, TOF, and TP Waveforms",
       "figure": {
-        "src": "/images/diagrams/timer-timing-diagram.jpg",
+        "src": "/images/diagrams/timer-timing-diagram.svg",
         "caption": "Timing waveforms comparing Input Signal (IN) and Output Signal (Q) for TON, TOF, and TP timers"
       },
       "explain": "Compare the three Output Signal (Q) traces against Input Signal (IN): TON delays the rising edge of Q by Preset Time (T) after IN turns ON, TOF delays the falling edge of Q by T after IN turns OFF, and TP fires a fixed-width pulse of length T on each rising edge of IN."

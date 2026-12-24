@@ -1,47 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
-  <defs>
-    <marker id="blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/></marker>
-    <marker id="green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/></marker>
-    <marker id="orange" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#c2410c"/></marker>
-    <marker id="amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#b45309"/></marker>
-  </defs>
-  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-  <path d="M 1.75 53 V 9 Q 1.75 1.75 9 1.75 H 791 Q 798.25 1.75 798.25 9 V 53 z" fill="#f8fafc"/>
-  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
-  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
-  <text x="30" y="28" font-size="16" fill="#0f172a" font-weight="700">The Internal Bus: Address, Data and Control Lines</text>
-  <text x="30" y="45" font-size="12.5" fill="#64748b">Three groups of lines let the CPU, the memory and the I/O work as one controller</text>
-  <text x="420" y="75" font-size="13" fill="#b45309" font-weight="600" text-anchor="middle">Internal supply, 5 V / 3.3 V</text>
-  <path d="M 119 104 V 84 H 686 V 101" fill="none" stroke="#b45309" stroke-width="2" marker-end="url(#amber)"/>
-  <line x1="310" y1="84" x2="310" y2="101" stroke="#b45309" stroke-width="2" marker-end="url(#amber)"/>
-  <line x1="504" y1="84" x2="504" y2="101" stroke="#b45309" stroke-width="2" marker-end="url(#amber)"/>
-  <rect x="38" y="104" width="162" height="66" rx="5" fill="#fffbeb" stroke="#b45309" stroke-width="1.5"/>
-  <text x="119.0" y="133" font-size="15" fill="#0f172a" font-weight="700" text-anchor="middle">Power supply</text>
-  <text x="119.0" y="154" font-size="13" fill="#475569" text-anchor="middle">24 V DC in</text>
-  <rect x="224" y="104" width="172" height="66" rx="5" fill="#eff6ff" stroke="#0072BD" stroke-width="1.5"/>
-  <text x="310.0" y="133" font-size="15" fill="#0f172a" font-weight="700" text-anchor="middle">CPU</text>
-  <text x="310.0" y="154" font-size="13" fill="#475569" text-anchor="middle">Runs the program</text>
-  <rect x="418" y="104" width="172" height="66" rx="5" fill="#eff6ff" stroke="#0072BD" stroke-width="1.5"/>
-  <text x="504.0" y="133" font-size="15" fill="#0f172a" font-weight="700" text-anchor="middle">Memory</text>
-  <text x="504.0" y="154" font-size="13" fill="#475569" text-anchor="middle">Program and data</text>
-  <rect x="612" y="104" width="154" height="66" rx="5" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="689.0" y="133" font-size="15" fill="#0f172a" font-weight="700" text-anchor="middle">Inputs / outputs</text>
-  <text x="689.0" y="154" font-size="13" fill="#475569" text-anchor="middle">%I and %Q</text>
-  <line x1="284" y1="170" x2="284" y2="219" stroke="#0072BD" stroke-width="2.2" marker-end="url(#blue)"/>
-  <line x1="310" y1="173" x2="310" y2="281" stroke="#16a34a" stroke-width="2.2" marker-end="url(#green)" marker-start="url(#green)"/>
-  <line x1="336" y1="170" x2="336" y2="343" stroke="#c2410c" stroke-width="2.2" marker-end="url(#orange)"/>
-  <line x1="478" y1="222" x2="478" y2="173" stroke="#0072BD" stroke-width="2.2" marker-end="url(#blue)"/>
-  <line x1="504" y1="173" x2="504" y2="281" stroke="#16a34a" stroke-width="2.2" marker-end="url(#green)" marker-start="url(#green)"/>
-  <line x1="530" y1="346" x2="530" y2="173" stroke="#c2410c" stroke-width="2.2" marker-end="url(#orange)"/>
-  <line x1="663" y1="222" x2="663" y2="173" stroke="#0072BD" stroke-width="2.2" marker-end="url(#blue)"/>
-  <line x1="689" y1="173" x2="689" y2="281" stroke="#16a34a" stroke-width="2.2" marker-end="url(#green)" marker-start="url(#green)"/>
-  <line x1="715" y1="346" x2="715" y2="173" stroke="#c2410c" stroke-width="2.2" marker-end="url(#orange)"/>
-  <rect x="38" y="222" width="728" height="42" rx="5" fill="#dbeafe" stroke="#0072BD" stroke-width="1.5"/>
-  <text x="402" y="248" font-size="15" fill="#1e40af" font-weight="700" text-anchor="middle">Address bus: selects which memory cell or module is accessed</text>
-  <rect x="38" y="284" width="728" height="42" rx="5" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="402" y="310" font-size="15" fill="#166534" font-weight="700" text-anchor="middle">Data bus: carries the values, in both directions</text>
-  <rect x="38" y="346" width="728" height="42" rx="5" fill="#ffedd5" stroke="#c2410c" stroke-width="1.5"/>
-  <text x="402" y="372" font-size="15" fill="#9a3412" font-weight="700" text-anchor="middle">Control bus: read/write and timing signals</text>
-  <text x="400" y="424" font-size="13" fill="#475569" text-anchor="middle">General PLC model. The user never handles these lines: each module only needs its own address.</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 392" width="800" height="392" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker><marker id="b" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#00578a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#b3261e"/></marker></defs>
+  <rect width="800" height="392" fill="#fff"/>
+  <rect x="130" y="24" width="140" height="76" fill="#fff" stroke="#111111" stroke-width="1.6"/>
+  <text x="200" y="67.4" font-size="15" fill="#111111" text-anchor="middle">CPU</text>
+  <path d="M155 100V157" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#a)"/>
+  <path d="M200 102V214" fill="none" stroke="#00578a" stroke-width="1.4" marker-start="url(#b)" marker-end="url(#b)"/>
+  <path d="M245 100V277" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#a)"/>
+  <rect x="295" y="24" width="140" height="76" fill="#fff" stroke="#111111" stroke-width="1.6"/>
+  <text x="365" y="57.9" font-size="15" fill="#111111" text-anchor="middle">Program</text>
+  <text x="365" y="76.9" font-size="15" fill="#111111" text-anchor="middle">memory</text>
+  <path d="M320 157V100" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#a)"/>
+  <path d="M365 102V214" fill="none" stroke="#00578a" stroke-width="1.4" marker-start="url(#b)" marker-end="url(#b)"/>
+  <path d="M410 277V100" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#a)"/>
+  <rect x="460" y="24" width="140" height="76" fill="#fff" stroke="#111111" stroke-width="1.6"/>
+  <text x="530" y="57.9" font-size="15" fill="#111111" text-anchor="middle">Data</text>
+  <text x="530" y="76.9" font-size="15" fill="#111111" text-anchor="middle">memory</text>
+  <path d="M485 157V100" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#a)"/>
+  <path d="M530 102V214" fill="none" stroke="#00578a" stroke-width="1.4" marker-start="url(#b)" marker-end="url(#b)"/>
+  <path d="M575 277V100" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#a)"/>
+  <rect x="625" y="24" width="140" height="76" fill="#fff" stroke="#111111" stroke-width="1.6"/>
+  <text x="695" y="57.9" font-size="15" fill="#111111" text-anchor="middle">Inputs and</text>
+  <text x="695" y="76.9" font-size="15" fill="#111111" text-anchor="middle">outputs</text>
+  <path d="M650 157V100" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#a)"/>
+  <path d="M695 102V214" fill="none" stroke="#00578a" stroke-width="1.4" marker-start="url(#b)" marker-end="url(#b)"/>
+  <path d="M740 277V100" fill="none" stroke="#111111" stroke-width="1.4" marker-end="url(#a)"/>
+  <path d="M120 160H775" fill="none" stroke="#111111" stroke-width="5"/>
+  <text x="108" y="165" font-size="15" fill="#111111" text-anchor="end" font-weight="700">Address bus</text>
+  <path d="M120 218H775" fill="none" stroke="#00578a" stroke-width="5"/>
+  <text x="108" y="223" font-size="15" fill="#00578a" text-anchor="end" font-weight="700">Data bus</text>
+  <path d="M120 280H775" fill="none" stroke="#111111" stroke-width="5"/>
+  <text x="108" y="285" font-size="15" fill="#111111" text-anchor="end" font-weight="700">Control bus</text>
+  <text x="20" y="330" font-size="14" fill="#111111" font-weight="700">Address bus</text>
+  <text x="120" y="330" font-size="14" fill="#111111">from the CPU only: which memory cell or module is meant</text>
+  <text x="20" y="352" font-size="14" fill="#00578a" font-weight="700">Data bus</text>
+  <text x="120" y="352" font-size="14" fill="#111111">both directions: the value that is read or written</text>
+  <text x="20" y="374" font-size="14" fill="#111111" font-weight="700">Control bus</text>
+  <text x="120" y="374" font-size="14" fill="#111111">from the CPU: read or write, and the timing</text>
 </svg>

@@ -760,12 +760,12 @@ export default function LessonPaginatedPresentation({
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(max(280px, calc(50% - 20px)), 1fr))', gap: '20px', alignItems: 'start', margin: '14px 0' }}>
             <div style={{ background: '#f8fafc', border: '1px solid #cbd5e1', borderRadius: '4px', padding: '16px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
               <div
-                onClick={() => setZoomImage('/images/diagrams/pid-block-diagram.jpg')}
+                onClick={() => setZoomImage('/images/diagrams/pid-block-diagram.svg')}
                 style={{ width: '100%', height: '280px', display: 'flex', alignItems: 'center', justifyContent: 'center', cursor: 'zoom-in', background: '#ffffff', borderRadius: '4px', border: '1px solid #cbd5e1', overflow: 'hidden' }}
                 title="Click to enlarge the block diagram to full screen"
               >
                 <img
-                  src={asset('/images/diagrams/pid-block-diagram.jpg')}
+                  src={asset('/images/diagrams/pid-block-diagram.svg')}
                   alt="PID block diagram to ISA-5.1"
                   style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }}
                 />

@@ -1,55 +1,64 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450" font-family="Segoe UI, Arial, sans-serif">
-  <defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#0072BD"/>
-    </marker>
-    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#334155"/>
-    </marker>
-    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
-    </marker>
-    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
-    </marker>
-  </defs>
-  <rect x="1" y="1" width="798" height="448" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
-  <rect x="1" y="1" width="798" height="52" rx="8" fill="#f8fafc"/>
-  <line x1="1" y1="53" x2="799" y2="53" stroke="#e2e8f0" stroke-width="1.5"/>
-  <rect x="18" y="15" width="4" height="24" rx="2" fill="#0072BD"/>
-  <text x="30" y="28" font-size="15" font-weight="700" fill="#0f172a">Channel-Level Fault Tracing: Digital Inputs, Outputs &amp; Analog Loops</text>
-  <text x="30" y="44" font-size="11.5" fill="#64748b">Dividing the circuit at the PLC terminal block isolates field wiring from module hardware</text>
-  
-  <rect x="32" y="82" width="234" height="334" rx="6" fill="#eff6ff" stroke="#93c5fd"/>
-  <text x="149" y="110" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">Digital Input (%I) Trace</text>
-  <text x="48" y="144" font-size="11.5" fill="#0f172a">1. Trigger sensor in field</text>
-  <text x="48" y="174" font-size="11.5" fill="#0f172a">2. Measure DC volts between</text>
-  <text x="48" y="192" font-family="Consolas, monospace" font-size="11.5" fill="#0072BD">   terminal %I0.x and 1M</text>
-  <text x="48" y="224" font-size="11.5" fill="#0f172a">3. 0 V at pin -> broken field</text>
-  <text x="48" y="242" font-size="11.5" fill="#475569">   wire, 1M missing, dead sensor</text>
-  <text x="48" y="274" font-size="11.5" fill="#0f172a">4. 24 V at pin but LED/tag = 0</text>
-  <text x="48" y="292" font-size="11.5" fill="#b91c1c">   -> damaged optocoupler channel</text>
-
-  <rect x="283" y="82" width="234" height="334" rx="6" fill="#f0fdf4" stroke="#86efac"/>
-  <text x="400" y="110" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">Digital Output (%Q) Check</text>
-  <text x="299" y="144" font-size="11.5" fill="#0f172a">1. Clear zone &amp; warn operator</text>
-  <text x="299" y="174" font-size="11.5" fill="#0f172a">2. Command or Force %Q0.x = 1</text>
-  <text x="299" y="204" font-size="11.5" fill="#0f172a">3. LED ON, 0 V at output pin</text>
-  <text x="299" y="222" font-size="11.5" fill="#475569">   -> missing 3L+/1L group fuse</text>
-  <text x="299" y="240" font-size="11.5" fill="#475569">   or burned relay contact</text>
-  <text x="299" y="274" font-size="11.5" fill="#0f172a">4. 24 V at pin, actuator dead</text>
-  <text x="299" y="292" font-size="11.5" fill="#15803d">   -> open solenoid coil / return M</text>
-
-  <rect x="534" y="82" width="234" height="334" rx="6" fill="#fffbeb" stroke="#fcd34d"/>
-  <text x="651" y="110" text-anchor="middle" font-size="13" font-weight="700" fill="#92400e">Analog (%IW) Meter Check</text>
-  <text x="550" y="144" font-size="11.5" fill="#0f172a">1. Compare Watch Table %IW64</text>
-  <text x="550" y="162" font-size="11.5" fill="#475569">   with calibrated loop meter</text>
-  <text x="550" y="194" font-size="11.5" fill="#0f172a">2. Current: meter IN SERIES</text>
-  <text x="550" y="212" font-family="Consolas, monospace" font-size="11" fill="#b45309">   0 mA = open loop (-32768)</text>
-  <text x="550" y="230" font-family="Consolas, monospace" font-size="11" fill="#15803d">   12 mA = 50% (13824 counts)</text>
-  <text x="550" y="264" font-size="11.5" fill="#0f172a">3. Voltage: meter IN PARALLEL</text>
-  <text x="550" y="296" font-size="11.5" fill="#0f172a">4. Inject 4–20 mA simulator to</text>
-  <text x="550" y="314" font-size="11.5" fill="#475569">   verify AI channel scaling</text>
-  
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 411" width="800" height="411" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker><marker id="b" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#00578a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#b3261e"/></marker></defs>
+  <rect width="800" height="411" fill="#fff"/>
+  <rect x="20" y="60" width="250" height="170" fill="#fff" stroke="#111111" stroke-width="1.6"/>
+  <text x="30" y="82" font-size="15" fill="#111111" font-weight="700">CPU</text>
+  <rect x="40" y="120" width="70" height="40" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="75" y="145.04" font-size="14" fill="#111111" text-anchor="middle">%Q0.0</text>
+  <path d="M110 140H159" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <circle cx="170" cy="140" r="11" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <path d="M162.3 132.3L177.7 147.7M177.7 132.3L162.3 147.7" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <text x="170" y="122" font-size="14" fill="#111111" text-anchor="middle">LED</text>
+  <path d="M190 140V140" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <circle cx="270" cy="140" r="4.5" fill="#fff" stroke="#111111" stroke-width="1.5"/>
+  <path d="M181 140H265" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <path d="M270 90H330" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <circle cx="270" cy="90" r="4.5" fill="#fff" stroke="#111111" stroke-width="1.5"/>
+  <path d="M274 90H440V60" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <rect x="330" y="82" width="46" height="16" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="353" y="74" font-size="14" fill="#111111" text-anchor="middle">fuse F1</text>
+  <text x="448" y="68" font-size="14" fill="#111111">+24 V</text>
+  <text x="262" y="95" font-size="14" fill="#111111" text-anchor="end">3L+</text>
+  <text x="262" y="128" font-size="14" fill="#111111" text-anchor="end">Q0.0</text>
+  <path d="M274 140H640V165M640 205V230H330" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <rect x="615" y="165" width="50" height="40" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="640" y="190.4" font-size="15" fill="#111111" text-anchor="middle">Y1</text>
+  <text x="675" y="190" font-size="14" fill="#111111">valve</text>
+  <text x="325" y="235" font-size="14" fill="#111111" text-anchor="end">0 V</text>
+  <text x="470" y="132" font-size="14" fill="#666666">cable</text>
+  <circle cx="300" cy="62" r="11" fill="#d6e4ee" stroke="#00578a" stroke-width="1.4"/>
+  <text x="300" y="67" font-size="14" fill="#00578a" text-anchor="middle" font-weight="700">A</text>
+  <circle cx="300" cy="166" r="11" fill="#d6e4ee" stroke="#00578a" stroke-width="1.4"/>
+  <text x="300" y="171" font-size="14" fill="#00578a" text-anchor="middle" font-weight="700">B</text>
+  <circle cx="600" cy="166" r="11" fill="#d6e4ee" stroke="#00578a" stroke-width="1.4"/>
+  <text x="600" y="171" font-size="14" fill="#00578a" text-anchor="middle" font-weight="700">C</text>
+  <path d="M300 73V89M300 155V141M600 155V141" fill="none" stroke="#00578a" stroke-width="1.2"/>
+  <path d="M20 262H780" fill="none" stroke="#111111" stroke-width="1.8"/>
+  <text x="28" y="278.92" font-size="14" fill="#111111" font-weight="700">After the fuse, A</text>
+  <text x="218" y="278.92" font-size="14" fill="#111111" font-weight="700">Terminal, B</text>
+  <text x="348" y="278.92" font-size="14" fill="#111111" font-weight="700">Device, C</text>
+  <text x="478" y="278.92" font-size="14" fill="#111111" font-weight="700">Fault</text>
+  <path d="M20 289H780" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="28" y="305.92" font-size="14" fill="#111111">0 V</text>
+  <text x="218" y="305.92" font-size="14" fill="#111111">0 V</text>
+  <text x="348" y="305.92" font-size="14" fill="#111111">0 V</text>
+  <text x="478" y="305.92" font-size="14" fill="#111111">fuse F1 or the supply of the group</text>
+  <path d="M20 316H780" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="28" y="332.92" font-size="14" fill="#111111">24 V</text>
+  <text x="218" y="332.92" font-size="14" fill="#111111">0 V</text>
+  <text x="348" y="332.92" font-size="14" fill="#111111">0 V</text>
+  <text x="478" y="332.92" font-size="14" fill="#111111">output module: replace it</text>
+  <path d="M20 343H780" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="28" y="359.92" font-size="14" fill="#111111">24 V</text>
+  <text x="218" y="359.92" font-size="14" fill="#111111">24 V</text>
+  <text x="348" y="359.92" font-size="14" fill="#111111">0 V</text>
+  <text x="478" y="359.92" font-size="14" fill="#111111">cable between B and C</text>
+  <path d="M20 370H780" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="28" y="386.92" font-size="14" fill="#111111">24 V</text>
+  <text x="218" y="386.92" font-size="14" fill="#111111">24 V</text>
+  <text x="348" y="386.92" font-size="14" fill="#111111">24 V</text>
+  <text x="478" y="386.92" font-size="14" fill="#111111">the valve itself, or its 0 V wire</text>
+  <path d="M20 397H780" fill="none" stroke="#111111" stroke-width="1.8"/>
+  <text x="20" y="34" font-size="14" fill="#111111">Output %Q0.0 is forced on. Measure from the module to the device, each time against 0 V.</text>
 </svg>

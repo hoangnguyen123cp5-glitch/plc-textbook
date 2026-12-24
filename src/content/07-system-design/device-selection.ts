@@ -105,7 +105,7 @@ export default {
       "explain": "Selection faults are expensive because they are found late, when the cabinet is already built. Asking for each device what would happen if it were the wrong one is a cheap review that catches most of them on paper. The same question is useful later in fault finding: many faults in service turn out to be marginal selections.",
       "figure": {
         "src": "/images/diagrams/output-relay-vs-transistor.svg",
-        "caption": "Preventing late cabinet rework by matching PNP/NPN polarity, transistor pulse outputs, and 24 VDC supply margins"
+        "caption": "Relay output and transistor output compared: load voltage, current and switching speed"
       }
     },
     {
