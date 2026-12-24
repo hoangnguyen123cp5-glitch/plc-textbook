@@ -162,6 +162,10 @@ export default function TiaPortalGuide() {
   const vh = zoomed ? vw / aspect : H;
   const vy = zoomed ? clamp(mark[1] + mark[3] / 2 - vh / 2, 0, H - vh) : 0;
 
+  // A phone held sideways is low, so the deck shrinks the simulation:
+  // equal halves and larger text keep the instructions readable.
+  const sideBySide = layout.touch && !layout.narrow;
+
   const go = (next: number) => {
     setIndex(next);
     setMisses(0);
@@ -203,7 +207,7 @@ export default function TiaPortalGuide() {
 
   return (
     <div ref={root} style={{ display: 'flex', flexWrap: 'wrap', gap: '14px', alignItems: 'flex-start', color: INK }}>
-      <div style={{ flex: '3 1 440px', minWidth: 0 }}>
+      <div style={{ flex: sideBySide ? '1 1 0' : '3 1 440px', minWidth: 0 }}>
         <svg
           viewBox={`${vx} ${vy} ${vw} ${vh}`}
           onClick={onPick}
@@ -226,7 +230,7 @@ export default function TiaPortalGuide() {
         </div>
       </div>
 
-      <section style={{ flex: '1 1 260px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '10px' }}>
+      <section style={{ zoom: sideBySide ? 1.5 : 1, flex: sideBySide ? '1 1 0' : '1 1 260px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: '10px' }}>
         <div style={{ display: 'flex', gap: '4px' }} aria-hidden="true">
           {STEPS.map((s, i) => (
             <span key={s.img} style={{ flex: 1, height: '5px', background: i < index ? GREEN : i === index ? BLUE : LINE }} />
