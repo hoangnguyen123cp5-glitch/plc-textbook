@@ -73,7 +73,7 @@ export default {
         "Tank1_max (%Q0.0) indicates a level above 990 litres",
         "Tank1_min (%Q0.1) indicates a level below 110 litres"
       ],
-      "explain": "The example brings together everything needed for an analog measurement: wiring to an input, a tag table, a conversion to engineering units and a comparison with limits. Note that the range does not start at zero. A level of 100 litres at 0 V means the offset must appear in the scaling, otherwise every reading is too low by 100 litres.",
+      "explain": "The example brings together everything needed for an analog measurement: wiring to an input, a tag table, a conversion to engineering units and a comparison with limits. Note that the range does not start at zero. A level of 100 litres at 0 V means the offset must appear in the scaling, otherwise the readings are too low, by 100 litres when the tank is at its lowest level.",
       "figure": {
         "src": "/images/slides/09-high-speed-counting/PLC___Slide__010.png",
         "caption": "Assignment list: %IW64 level of tank 1, %Q0.0 above 990 liters, %Q0.1 below 110 liters"
