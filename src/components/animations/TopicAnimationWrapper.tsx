@@ -18,11 +18,17 @@ const PLCBrandTranslator = dynamic(() => import('@/components/animations/PLCBran
 const PowerBudgetCalculator = dynamic(() => import('@/components/animations/PowerBudgetCalculator'), { ssr: false });
 const S7300STLSimulator = dynamic(() => import('@/components/animations/S7300STLSimulator'), { ssr: false });
 const MigrationDecisionMatrix = dynamic(() => import('@/components/animations/MigrationDecisionMatrix'), { ssr: false });
-
 const EncoderSimulator = dynamic(() => import('@/components/animations/EncoderSimulator'), { ssr: false });
 const CompareSimulator = dynamic(() => import('@/components/animations/CompareSimulator'), { ssr: false });
 const S5TimerSimulator = dynamic(() => import('@/components/animations/S5TimerSimulator'), { ssr: false });
 const SerialLinkSimulator = dynamic(() => import('@/components/animations/SerialLinkSimulator'), { ssr: false });
+const ShiftRotateSimulator = dynamic(() => import('@/components/animations/ShiftRotateSimulator'), { ssr: false });
+const ClockScheduleSimulator = dynamic(() => import('@/components/animations/ClockScheduleSimulator'), { ssr: false });
+const StringSimulator = dynamic(() => import('@/components/animations/StringSimulator'), { ssr: false });
+const InterruptSimulator = dynamic(() => import('@/components/animations/InterruptSimulator'), { ssr: false });
+const HighSpeedCounterSimulator = dynamic(() => import('@/components/animations/HighSpeedCounterSimulator'), { ssr: false });
+const MotionAxisSimulator = dynamic(() => import('@/components/animations/MotionAxisSimulator'), { ssr: false });
+const AnalogMotionSimulator = dynamic(() => import('@/components/animations/AnalogMotionSimulator'), { ssr: false });
 
 interface Props {
   lessonSlug: string;
@@ -69,6 +75,12 @@ export default function TopicAnimationWrapper({ lessonSlug, topicSlug, topicInde
     if (topicSlug === 'comparison') {
       return <CompareSimulator />;
     }
+    if (topicSlug === 'rotate-shift') {
+      return <ShiftRotateSimulator />;
+    }
+    if (topicSlug === 'real-time-clock') {
+      return <ClockScheduleSimulator />;
+    }
     return <DataTypeExplorer />;
   }
 
@@ -92,6 +104,12 @@ export default function TopicAnimationWrapper({ lessonSlug, topicSlug, topicInde
     if (topicSlug === 'time-instructions') {
       return <S5TimerSimulator />;
     }
+    if (topicSlug === 'string-instructions') {
+      return <StringSimulator />;
+    }
+    if (topicSlug === 'interrupt-instructions') {
+      return <InterruptSimulator />;
+    }
     return <FCFBVisualizer />;
   }
 
@@ -99,6 +117,15 @@ export default function TopicAnimationWrapper({ lessonSlug, topicSlug, topicInde
   if (lessonSlug === '09-high-speed-counting') {
     if (topicSlug === 'encoder-basics') {
       return <EncoderSimulator />;
+    }
+    if (topicSlug === 'high-speed-counter') {
+      return <HighSpeedCounterSimulator />;
+    }
+    if (topicSlug === 'motion-control') {
+      return <MotionAxisSimulator />;
+    }
+    if (topicSlug === 'analog-in-motion') {
+      return <AnalogMotionSimulator />;
     }
     return <PWMVisualizer />;
   }
