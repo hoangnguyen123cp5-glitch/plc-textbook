@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { lessons } from '@/lib/lessons';
 import { COURSE_MODULES } from '@/lib/progress';
+import IndustryLink from '@/components/industry/IndustryLink';
 import CurriculumModulesList from '@/components/content/CurriculumModulesList';
 
 export default function LessonsPage() {
@@ -38,6 +39,7 @@ export default function LessonsPage() {
 
       {/* Modules with Live Completion Progress */}
       <CurriculumModulesList lessons={lessons} />
+      <IndustryLink />
 
       {/* Bottom CTA */}
       <div style={{ marginTop: '48px', padding: '28px 32px', background: '#f8f9ff', border: '1px solid #e5e5e5', borderRadius: '12px', textAlign: 'center' }}>

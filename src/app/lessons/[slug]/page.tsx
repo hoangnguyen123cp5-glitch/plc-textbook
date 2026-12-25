@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { getLessonBySlug, lessons } from '@/lib/lessons';
+import IndustryLink from '@/components/industry/IndustryLink';
 import { getModuleForLessonId } from '@/lib/progress';
 import { lessonContent } from '@/data/lesson-content';
 import LessonMathBlock from '@/components/ui/LessonMathBlock';
@@ -299,6 +300,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
           </Link>
         ) : <div />}
 
+        {!nextLesson && <IndustryLink />}
         {nextLesson && (
           <Link
             href={`/lessons/${nextLesson.slug}`}

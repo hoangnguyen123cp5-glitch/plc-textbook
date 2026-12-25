@@ -4,6 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { asset } from '@/lib/asset';
+import { AdminDialog, onLogoClick } from './AdminLogoTap';
 
 /**
  * SiteNav — thanh điều hướng dùng chung cho TOÀN BỘ site.
@@ -101,6 +102,7 @@ export default function SiteNav({
 
         <Link
           href="/"
+          onClick={onLogoClick}
           style={{ display: 'flex', alignItems: 'center', textDecoration: 'none', flexShrink: 0 }}
         >
           <Image
@@ -164,6 +166,7 @@ export default function SiteNav({
           {cta.label}
         </Link>
       </div>
+      <AdminDialog />
     </nav>
   );
 }

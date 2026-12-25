@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import Link from 'next/link';
 import { markTopicComplete } from '@/lib/progress';
+import { LAST_LESSON_SLUG, recordQuickCheckPassed, useIndustryAccess } from '@/lib/industryAccess';
 import { useProgress } from '@/hooks/useProgress';
 import { useRouter } from 'next/navigation';
 import { asset } from '@/lib/asset';
@@ -377,6 +378,14 @@ export default function TopicSlideDeck({
       markTopicComplete(lessonSlug, currentTopicSlug, topics.length);
     }
   }, [deckMode, currentSlide, lastContentSlideIdx, topicSlides.length, lessonSlug, currentTopicSlug, topics.length]);
+
+  // Correct answers to every Quick Check of the last lesson open the chapter after the course.
+  const quiz = topicContent?.quiz;
+  const quizPassed = !!quiz?.length && quiz.every((q, i) => quizAnswers[i] === q.answer);
+  useEffect(() => {
+    if (quizPassed) recordQuickCheckPassed(lessonSlug, currentTopicSlug);
+  }, [quizPassed, lessonSlug, currentTopicSlug]);
+  const industry = useIndustryAccess();
 
   const activeSlide = topicSlides[currentSlide];
 
@@ -1419,7 +1428,7 @@ export default function TopicSlideDeck({
                       </Link>
                     ) : (
                       <Link
-                        href="/progress"
+                        href={industry.open ? '/industry' : '/progress'}
                         style={{
                           display: 'inline-flex',
                           alignItems: 'center',
@@ -1433,7 +1442,7 @@ export default function TopicSlideDeck({
                           textDecoration: 'none',
                         }}
                       >
-                        <span>Course progress</span>
+                        <span>{industry.open ? 'After the course: PLCs in industry' : 'Course progress'}</span>
                         <IconChevronRight size={14} strokeWidth={2.5} />
                       </Link>
                     )}
@@ -1456,6 +1465,12 @@ export default function TopicSlideDeck({
                     </Link>
                   </div>
                 </div>
+
+                {lessonSlug === LAST_LESSON_SLUG && !industry.open && (
+                  <p style={{ margin: 0, fontSize: '14px', color: '#334155' }}>
+                    One more chapter opens when every topic of this lesson is finished and its Quick Check is answered correctly: {industry.passedCount} of {industry.totalCount} done.
+                  </p>
+                )}
 
                 {/* Two-column Checklist: Topics in this Lesson + Module Roadmap */}
                 <div style={{ display: 'grid', gridTemplateColumns: narrow || !moduleInfo ? 'minmax(0, 1fr)' : 'minmax(0, 1.25fr) minmax(0, 1fr)', gap: '18px', ...(narrow ? { flexShrink: 0 } : { flex: 1, minHeight: 0 }) }}>

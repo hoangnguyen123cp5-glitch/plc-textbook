@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import SiteNav, { NAV_HEIGHT } from '@/components/layout/SiteNav';
 import { lessons } from '@/lib/lessons';
 import { COURSE_MODULES } from '@/lib/progress';
+import IndustryLink from '@/components/industry/IndustryLink';
 import { useProgress } from '@/hooks/useProgress';
 
 import ProgressMark from '@/components/content/ProgressMark';
@@ -279,6 +280,7 @@ export default function LessonsLayout({ children }: { children: React.ReactNode 
                 </div>
               );
             })}
+            <IndustryLink compact />
           </div>
         </aside>
 
@@ -304,7 +306,7 @@ export default function LessonsLayout({ children }: { children: React.ReactNode 
         >
           <div
             className={
-              pathname.split('/').filter(Boolean).length >= 3 || pathname.startsWith('/simulator')
+              pathname.split('/').filter(Boolean).length >= 3 || pathname.startsWith('/industry')
                 ? 'lesson-col-wide'
                 : 'lesson-col'
             }
