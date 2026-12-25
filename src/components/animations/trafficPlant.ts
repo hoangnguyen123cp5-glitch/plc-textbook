@@ -91,8 +91,6 @@ export const TRAFFIC_TAGS: Tag[] = [
   { name: 'Flash_End', address: 'M0.2', type: 'Bool' },
   { name: 'Step', address: 'MW10', type: 'Int' },
 ];
-/** Both inputs are maintained switches, not push buttons. */
-export const TRAFFIC_SWITCHES = ['I0.0', 'I0.1'];
 export const TRAFFIC_TIMES = { green: 10, yellow: 3, allRed: 1 };
 
 /** Steps: 0 flashing yellow, 1 A green, 2 A yellow, 3 all red, 4 B green, 5 B yellow, 6 all red. */

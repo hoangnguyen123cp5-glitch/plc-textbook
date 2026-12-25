@@ -49,8 +49,8 @@ import {
 } from './ladderCore';
 import LadderTasks from './LadderTasks';
 import { compileProject, type CompileMessage } from './ladderCompile';
-import TrafficPlantView from './TrafficPlantView';
-import { LAMPS, TRAFFIC_SWITCHES, TRAFFIC_TAGS, TRAFFIC_TIMES, initTraffic, stepTraffic, trafficProgram, type TrafficState } from './trafficPlant';
+import { MACHINES, type Machine } from './machines';
+import type { MachineBase } from './machineModels';
 
 /* Ladder editor and simulator styled after the TIA Portal project view.
    Model: Project -> Tags + Blocks (M1: Main [OB1]).
@@ -68,11 +68,18 @@ const WIRE_Y = 44;
 const UI = '"Segoe UI", Tahoma, Arial, sans-serif';
 
 type ActiveView = 'block' | 'tags';
-type PlantId = 'none' | 'traffic';
 /* The PLC and the machine it controls advance together, scan by scan. */
-type World = Sim & { plant?: TrafficState };
+type World = Sim & { plant?: MachineBase };
 const SCAN_MS = 100;
-const IDLE_TRAFFIC = initTraffic();
+
+/* One scan of the station: read the sensors, run the program, move the machine. */
+function stationScan(w: World, nets: Network[], m: Machine | null): World {
+  if (!m) return scan(w, nets, SCAN_MS);
+  const before = w.plant ?? m.init();
+  const { bits, words } = m.read(before);
+  const plc = scan({ ...w, vals: { ...w.vals, ...bits }, words: { ...w.words, ...words } }, nets, SCAN_MS);
+  return { ...plc, plant: m.step(before, plc.vals, SCAN_MS) };
+}
 /* After a pause (hidden tab, slow machine) catch up at most this many scans. */
 const MAX_CATCH_UP = 20;
 
@@ -190,6 +197,7 @@ export default function TIALadderEditor({ withPlant = false }: { withPlant?: boo
   const [sim, setSim] = useState<World>({ vals: {}, st: {} });
   const vals = sim.vals;
   const st = sim.st;
+  const plant = sim.plant;
   const setVals = (fn: (v: Vals) => Vals) => setSim(s0 => ({ ...s0, vals: fn(s0.vals) }));
   const words: Words = sim.words || {};
   const setWord = (tag: string, val: number) =>
@@ -198,7 +206,7 @@ export default function TIALadderEditor({ withPlant = false }: { withPlant?: boo
   const [running, setRunning] = useState(false);
   const [sel, setSel] = useState<Sel | null>(null);
   const [locked, setLocked] = useState(false);
-  const [plantId, setPlantId] = useState<PlantId>('none');
+  const [plantId, setPlantId] = useState('none');
   const [backup, setBackup] = useState<Project | null>(null);
   const [showCompile, setShowCompile] = useState(false);
 
@@ -257,12 +265,13 @@ export default function TIALadderEditor({ withPlant = false }: { withPlant?: boo
       }
     }
 
+    const memInts = intList.filter(t => t.address.startsWith('MW'));
     const defs: InstructionDefaults = {
       bitIn: inList[2]?.address ?? inList[0]?.address ?? boolList[0]?.address ?? 'I0.2',
       bitReset: inList[3]?.address ?? inList[0]?.address ?? boolList[0]?.address ?? 'I0.3',
       coil: outList[2]?.address ?? outList[0]?.address ?? writableList[0]?.address ?? 'Q0.2',
-      word: intList[0]?.address ?? 'MW10',
-      word2: intList[1]?.address ?? intList[0]?.address ?? 'MW12',
+      word: memInts[0]?.address ?? 'MW10',
+      word2: memInts[1]?.address ?? memInts[0]?.address ?? 'MW12',
     };
 
     return {
@@ -344,7 +353,8 @@ export default function TIALadderEditor({ withPlant = false }: { withPlant?: boo
   }, [compiled, ob1Nets]);
 
   /* Scans follow real time, so a slow machine that drops ticks still gets correct timers. */
-  const plantOn = withPlant && plantId === 'traffic' && !locked;
+  const machine = withPlant && !locked ? MACHINES.find(m => m.id === plantId) ?? null : null;
+  const plantOn = machine !== null;
   useEffect(() => {
     if (!running) return;
     let last = performance.now();
@@ -360,15 +370,12 @@ export default function TIALadderEditor({ withPlant = false }: { withPlant?: boo
       const count = Math.min(due, MAX_CATCH_UP);
       setSim(s0 => {
         let w = s0;
-        for (let i = 0; i < count; i++) {
-          const plc = scan(w, nets1, SCAN_MS);
-          w = plantOn ? { ...plc, plant: stepTraffic(w.plant ?? initTraffic(), plc.vals, SCAN_MS) } : plc;
-        }
+        for (let i = 0; i < count; i++) w = stationScan(w, nets1, machine);
         return w;
       });
     }, SCAN_MS);
     return () => clearInterval(t);
-  }, [running, plantOn]);
+  }, [running, machine]);
 
   const applyLoadedProject = (proj: Project, msg = '') => {
     setRunning(false);
@@ -582,15 +589,24 @@ export default function TIALadderEditor({ withPlant = false }: { withPlant?: boo
   };
 
   /* Put the tags of the virtual machine in the tag table, with an empty or a finished program. */
-  const setUpPlant = (nets1: Network[], msg: string) => {
+  const setUpPlant = (m: Machine, nets1: Network[], msg: string) => {
     setBackup(b => b ?? project);
     applyLoadedProject({
-      name: 'Traffic_Light',
-      tags: TRAFFIC_TAGS.map(t => ({ ...t })),
+      name: m.project,
+      tags: m.tags.map(t => ({ ...t })),
       blocks: project.blocks.map(b => (b.id === ob1.id ? { ...b, networks: nets1 } : b)),
     }, msg);
     setActiveView('block');
   };
+  /* A new machine starts from rest: the old one's state must never reach it. */
+  const pickMachine = (id: string) => {
+    setRunning(false);
+    setSim({ vals: {}, st: {} });
+    setPlantId(id);
+  };
+  const actOnMachine = (m: Machine, act: (s: MachineBase) => MachineBase) =>
+    setSim(s0 => ({ ...s0, plant: act(s0.plant ?? m.init()) }));
+
   const restoreBackup = () => {
     if (!backup) return;
     applyLoadedProject(backup, 'Your own program is back.');
@@ -601,8 +617,9 @@ export default function TIALadderEditor({ withPlant = false }: { withPlant?: boo
     if (!running) {
       setShowCompile(true);
       if (compiled.errors > 0) return;
-      /* A fresh start of the machine: vehicles back at their places, fault list empty. */
-      setSim(s0 => ({ ...s0, plant: undefined }));
+      /* A fresh start of the machine; buttons wired normally closed give 1 at rest. */
+      const rest = Object.fromEntries((machine?.closed ?? []).map(a => [a, true]));
+      setSim(s0 => ({ ...s0, vals: { ...s0.vals, ...rest }, plant: undefined }));
     }
     if (running) {
       setSim(s0 => {
@@ -680,7 +697,7 @@ export default function TIALadderEditor({ withPlant = false }: { withPlant?: boo
     setProject(prev => {
       const address = nextFreeAddress(prev.tags, area);
       const name = nextTagName(prev.tags, area);
-      const type: TagType = area === 'MW' ? 'Int' : 'Bool';
+      const type: TagType = area === 'MW' || area === 'IW' ? 'Int' : 'Bool';
       return { ...prev, tags: [...prev.tags, { name, address, type }] };
     });
   };
@@ -728,10 +745,10 @@ export default function TIALadderEditor({ withPlant = false }: { withPlant?: boo
     if (!curr || curr.type === nextType) return;
     const p = parseAddr(curr.address);
     if (nextType === 'Int') {
-      const nextAddr = p?.area === 'MW' ? normAddr(curr.address) : nextFreeAddress(project.tags, 'MW');
+      const nextAddr = p?.type === 'Int' ? normAddr(curr.address) : nextFreeAddress(project.tags, 'MW');
       updateTagAddrAndType(idx, nextAddr, 'Int');
     } else {
-      const nextAddr = p && p.area !== 'MW' ? normAddr(curr.address) : nextFreeAddress(project.tags, 'M');
+      const nextAddr = p && p.type === 'Bool' ? normAddr(curr.address) : nextFreeAddress(project.tags, 'M');
       updateTagAddrAndType(idx, nextAddr, 'Bool');
     }
   };
@@ -740,8 +757,8 @@ export default function TIALadderEditor({ withPlant = false }: { withPlant?: boo
     const curr = project.tags[idx];
     if (!curr) return;
     const p = parseAddr(curr.address);
-    if (nextArea === 'MW') {
-      const nextAddr = p?.area === 'MW' ? normAddr(curr.address) : nextFreeAddress(project.tags, 'MW');
+    if (nextArea === 'MW' || nextArea === 'IW') {
+      const nextAddr = p?.area === nextArea ? normAddr(curr.address) : nextFreeAddress(project.tags, nextArea);
       updateTagAddrAndType(idx, nextAddr, 'Int');
     } else {
       const nextAddr = p && p.type === 'Bool'
@@ -1193,7 +1210,7 @@ export default function TIALadderEditor({ withPlant = false }: { withPlant?: boo
                       <label>
                         OUT&nbsp;
                         <select value={normAddr(selContact.out || instDefaults.word || 'MW10')} onChange={e => setSelField('out', e.target.value)}>
-                          {withFallbackTag(uniqueIntTags, selContact.out || instDefaults.word || 'MW10', 'Int').map(t => (
+                          {withFallbackTag(uniqueIntTags.filter(t => t.address.startsWith('MW')), selContact.out || instDefaults.word || 'MW10', 'Int').map(t => (
                             <option key={t.address} value={t.address}>{fmtAddr(t.address)} &quot;{t.name}&quot;</option>
                           ))}
                         </select>
@@ -1497,6 +1514,7 @@ export default function TIALadderEditor({ withPlant = false }: { withPlant?: boo
                 <button type="button" style={uiBtn} onClick={() => addNewTag('Q')}>+ Output (%Q)</button>
                 <button type="button" style={uiBtn} onClick={() => addNewTag('M')}>+ Memory (%M)</button>
                 <button type="button" style={uiBtn} onClick={() => addNewTag('MW')}>+ Word (%MW)</button>
+                <button type="button" style={uiBtn} onClick={() => addNewTag('IW')}>+ Analog input (%IW)</button>
                 {!locked && (
                   <button type="button" style={uiBtn} onClick={resetTagsToDefault} title="Restore default S7-1200 tag list">
                     Reset defaults
@@ -1602,6 +1620,7 @@ export default function TIALadderEditor({ withPlant = false }: { withPlant?: boo
                                   <option value="Q">%Q</option>
                                   <option value="M">%M</option>
                                   <option value="MW">%MW</option>
+                                  <option value="IW">%IW</option>
                                 </select>
                                 {parsed.type === 'Bool' ? (
                                   <>
@@ -1654,7 +1673,7 @@ export default function TIALadderEditor({ withPlant = false }: { withPlant?: boo
                                     value={parsed.byte}
                                     onChange={e => {
                                       const b = Math.max(0, Math.min(999, Math.trunc(Number(e.target.value) || 0)));
-                                      updateTagAddrAndType(idx, `MW${b}`, t.type);
+                                      updateTagAddrAndType(idx, `${parsed.area}${b}`, t.type);
                                     }}
                                     style={{
                                       width: 68,
@@ -1751,7 +1770,7 @@ export default function TIALadderEditor({ withPlant = false }: { withPlant?: boo
                     {project.tags.length === 0 && (
                       <tr>
                         <td colSpan={6} style={{ padding: '18px 12px', color: '#5b6875', textAlign: 'center' }}>
-                          No PLC tags defined. Use the buttons above to add %I, %Q, %M or %MW tags.
+                          No PLC tags defined. Use the buttons above to add %I, %Q, %M, %MW or %IW tags.
                         </td>
                       </tr>
                     )}
@@ -1792,43 +1811,53 @@ export default function TIALadderEditor({ withPlant = false }: { withPlant?: boo
         <section aria-label="Virtual machine" style={{ borderTop: '1px solid #8b99a8', background: '#fff', padding: '8px 10px' }}>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
             <label><strong>Virtual machine</strong>&nbsp;
-              <select value={plantId} onChange={e => setPlantId(e.target.value as PlantId)} style={{ ...uiBtn }}>
+              <select value={plantId} onChange={e => pickMachine(e.target.value)} style={{ ...uiBtn }}>
                 <option value="none">None (buttons and lamps only)</option>
-                <option value="traffic">Traffic lights at a crossroads</option>
+                {MACHINES.map(m => <option key={m.id} value={m.id}>{m.label}</option>)}
               </select>
             </label>
-            {plantOn && <button type="button" style={uiBtn} onClick={() => setUpPlant([{ id: 1, title: '', blocks: [], coils: [] }], 'Tags are ready. Write your own program.')}>Start my own program</button>}
-            {plantOn && <button type="button" style={uiBtn} onClick={() => setUpPlant(trafficProgram(), 'Loaded the sample traffic-light program.')}>Load sample program</button>}
+            {machine && <button type="button" style={uiBtn} onClick={() => setUpPlant(machine, [{ id: 1, title: '', blocks: [], coils: [] }], 'Tags are ready. Write your own program.')}>Start my own program</button>}
+            {machine && <button type="button" style={uiBtn} onClick={() => setUpPlant(machine, machine.program(), 'Loaded the sample program.')}>Load sample program</button>}
             {backup && <button type="button" style={uiBtn} onClick={restoreBackup}>Back to my previous program</button>}
           </div>
-          {plantOn && (
+          {machine && (
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px 18px', marginTop: 8, alignItems: 'flex-start' }}>
-              <div style={{ flex: '1 1 260px', maxWidth: 360 }}>
-                <TrafficPlantView state={sim.plant ?? IDLE_TRAFFIC} vals={vals} />
+              <div style={{ flex: '1 1 280px', maxWidth: 440 }}>
+                {machine.view(plant ?? machine.init(), vals)}
+                {machine.actions.length > 0 && (
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 6 }}>
+                    {machine.actions.map(a => {
+                      const active = !!plant && !!a.on?.(plant);
+                      return (
+                        <button key={a.label} type="button" disabled={!running} aria-pressed={a.on ? active : undefined} onClick={() => actOnMachine(machine, a.act)}
+                          style={{ ...uiBtn, padding: '6px 10px', opacity: running ? 1 : 0.5, background: active ? '#fbe3e0' : '#fdfdfd', borderColor: active ? '#c0392b' : '#b8c2cc' }}>
+                          {a.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
-              <div style={{ flex: '1 1 260px', lineHeight: 1.55, userSelect: 'text' }}>
-                <p style={{ margin: '0 0 6px' }}>
-                  <strong>Task.</strong> With Auto_On, road A gets green for {TRAFFIC_TIMES.green} s and yellow for {TRAFFIC_TIMES.yellow} s, then both roads are red for {TRAFFIC_TIMES.allRed} s; road B follows in the same way, and the cycle repeats. With Auto_On off or Night_Mode on, finish the current road, wait for all red, then flash yellow on both roads.
-                </p>
-                <table style={{ borderCollapse: 'collapse', fontSize: 12 }}>
-                  <thead><tr><th style={th}>Lamp</th><th style={th}>Road A</th><th style={th}>Road B</th></tr></thead>
-                  <tbody>
-                    {(['red', 'yellow', 'green'] as const).map(c => (
-                      <tr key={c}>
-                        <td style={td}>{c[0].toUpperCase() + c.slice(1)}</td>
-                        {(['A', 'B'] as const).map(rd => (
-                          <td key={rd} style={{ ...td, fontFamily: 'Consolas, monospace', fontWeight: vals[LAMPS[rd][c]] ? 700 : 400, color: vals[LAMPS[rd][c]] ? GREEN : INK }}>{fmtAddr(LAMPS[rd][c])} = {vals[LAMPS[rd][c]] ? 1 : 0}</td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-                <p style={{ margin: '8px 0 0' }}>Time {((sim.plant?.t ?? 0) / 1000).toFixed(0)} s. Vehicles through the junction: {sim.plant?.passed ?? 0}.</p>
-                {sim.plant && (sim.plant.faults.length > 0 ? (
+              <div style={{ flex: '1 1 280px', minWidth: 0, maxWidth: 640, lineHeight: 1.55, userSelect: 'text' }}>
+                <p style={{ margin: '0 0 6px' }}><strong>Task.</strong> {machine.task}</p>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(165px, 1fr))', gap: '0 12px', borderTop: '1px solid #b8c2cc' }}>
+                  {machine.tags.filter(t => !t.address.startsWith('M')).map(t => {
+                    const value = t.type === 'Int' ? words[t.address] ?? 0 : vals[t.address] ? 1 : 0;
+                    return (
+                      <div key={t.address} style={{ display: 'flex', gap: 6, padding: '2px 0', borderBottom: '1px solid #e6eaee', color: value && t.type === 'Bool' ? GREEN : INK }}>
+                        <span style={{ fontFamily: 'Consolas, monospace', width: 48, flexShrink: 0 }}>{fmtAddr(t.address)}</span>
+                        <span style={{ flex: 1, minWidth: 0 }}>{t.name}</span>
+                        <strong style={{ fontVariantNumeric: 'tabular-nums' }}>{value}</strong>
+                      </div>
+                    );
+                  })}
+                </div>
+                {plant && <p style={{ margin: '8px 0 0' }}>Time {(plant.t / 1000).toFixed(0)} s. {machine.status(plant)}</p>}
+                {plant && (plant.faults.length > 0 ? (
                   <ul role="alert" style={{ margin: '6px 0 0', paddingLeft: 18, color: '#a4262c' }}>
-                    {sim.plant.faults.map(f => <li key={f.key}>{f.text} (at {(f.at / 1000).toFixed(1)} s)</li>)}
+                    {plant.faults.map(f => <li key={f.key}>{f.text} (at {(f.at / 1000).toFixed(1)} s)</li>)}
                   </ul>
-                ) : <p style={{ margin: '4px 0 0', color: '#17692a' }}>No unsafe light change so far.</p>)}
+                ) : <p style={{ margin: '4px 0 0', color: '#17692a' }}>No unsafe operation so far.</p>)}
               </div>
             </div>
           )}
@@ -1842,19 +1871,29 @@ export default function TIALadderEditor({ withPlant = false }: { withPlant?: boo
           <span style={{ color: '#5b6875' }}>Inputs</span>
           {inputTags.length > 0 ? (
             inputTags.map(t => {
-              const mom = MOMENTARY.includes(t.address) && !(plantOn && TRAFFIC_SWITCHES.includes(t.address));
+              if (machine?.sensors.includes(t.address)) {
+                return (
+                  <span key={t.address} title="Sensor: set by the virtual machine" style={{ padding: '3px 9px', border: `1px dashed ${vals[t.address] ? GREEN : '#8b99a8'}`, borderRadius: 2, background: vals[t.address] ? '#d9f5dc' : 'transparent' }}>
+                    <div style={{ fontSize: 10.5, color: '#0a4fb3' }}>{fmtAddr(t.address)} (sensor)</div>
+                    <div style={{ fontWeight: 600 }}>{t.name || t.address}</div>
+                  </span>
+                );
+              }
+              const closed = !!machine?.closed.includes(t.address);
+              const mom = machine ? closed || machine.push.includes(t.address) : MOMENTARY.includes(t.address);
+              const press = (down: boolean) => { if (!closed || running) setInput(t.address, down !== closed); };
               const handlers = mom
-                ? { onPointerDown: () => setInput(t.address, true), onPointerUp: () => setInput(t.address, false), onPointerLeave: () => setInput(t.address, false) }
+                ? { onPointerDown: () => press(true), onPointerUp: () => press(false), onPointerLeave: () => press(false) }
                 : { onClick: () => setInput(t.address, !vals[t.address]) };
               return (
                 <button
                   key={t.address}
                   type="button"
                   {...handlers}
-                  title={mom ? 'Push button: on while pressed' : 'Switch: click to toggle'}
+                  title={closed ? 'Push button, normally closed: 1 at rest, 0 while pressed' : mom ? 'Push button: on while pressed' : 'Switch: click to toggle'}
                   style={{ ...uiBtn, minWidth: 86, background: vals[t.address] ? '#d9f5dc' : '#fdfdfd', borderColor: vals[t.address] ? GREEN : '#b8c2cc', touchAction: 'none' }}
                 >
-                  <div style={{ fontSize: 10.5, color: '#0a4fb3' }}>{fmtAddr(t.address)} {mom ? '(push)' : '(switch)'}</div>
+                  <div style={{ fontSize: 10.5, color: '#0a4fb3' }}>{fmtAddr(t.address)} {closed ? '(push, NC)' : mom ? '(push)' : '(switch)'}</div>
                   <div style={{ fontWeight: 600 }}>{t.name || t.address}</div>
                 </button>
               );

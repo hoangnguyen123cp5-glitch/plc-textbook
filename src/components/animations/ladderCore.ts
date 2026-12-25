@@ -15,11 +15,11 @@ export interface Sim { vals: Vals; st: St; words?: Words }
 
 /* ── TIA Portal project model (M1: OB1 + editable PLC tags; Block extensible to FC/FB/DB) ── */
 export type TagType = 'Bool' | 'Int';
-export type TagArea = 'I' | 'Q' | 'M' | 'MW';
+export type TagArea = 'I' | 'Q' | 'M' | 'MW' | 'IW';
 
 export interface Tag {
   name: string;
-  address: string; // canonical operand without '%', e.g. 'I0.0', 'Q0.0', 'M0.0', 'MW10' (%I, %Q, %M, %MW)
+  address: string; // canonical operand without '%', e.g. 'I0.0', 'Q0.0', 'M0.0', 'MW10' (%I, %Q, %M, %MW, %IW)
   type: TagType;
 }
 
@@ -77,11 +77,11 @@ export function parseAddr(raw?: string): ParsedAddr | null {
       return { type: 'Bool', area: bitMatch[1] as 'I' | 'Q' | 'M', byte, bit };
     }
   }
-  const wordMatch = /^MW(\d+)$/.exec(a);
+  const wordMatch = /^(MW|IW)(\d+)$/.exec(a);
   if (wordMatch) {
-    const byte = Number(wordMatch[1]);
+    const byte = Number(wordMatch[2]);
     if (Number.isInteger(byte) && byte >= 0 && byte <= 9999) {
-      return { type: 'Int', area: 'MW', byte };
+      return { type: 'Int', area: wordMatch[1] as 'MW' | 'IW', byte };
     }
   }
   return null;
@@ -123,7 +123,7 @@ export function validateTags(tags: Tag[]): TagValidation {
     }
 
     if (!ak || !parsed) {
-      addressError = 'Invalid address (use %I, %Q, %M or %MW)';
+      addressError = 'Invalid address (use %I, %Q, %M, %MW or %IW)';
       errors.push(`Row ${i + 1}: Invalid address "${t.address || '(empty)'}".`);
     } else if (parsed.type !== t.type) {
       addressError = `${fmtAddr(ak)} requires type ${parsed.type}`;
@@ -146,6 +146,11 @@ export function validateTags(tags: Tag[]): TagValidation {
 
 export function nextFreeAddress(tags: Tag[], area: TagArea): string {
   const used = new Set(tags.map(t => normAddr(t.address)));
+  if (area === 'IW') {
+    /* Analog inputs start at %IW64 on a CPU 1214C. */
+    for (let b = 64; b <= 998; b += 2) if (!used.has(`IW${b}`)) return `IW${b}`;
+    return 'IW64';
+  }
   if (area === 'MW') {
     for (let b = 10; b <= 998; b += 2) {
       const cand = `MW${b}`;
@@ -168,7 +173,7 @@ export function nextFreeAddress(tags: Tag[], area: TagArea): string {
 
 export function nextTagName(tags: Tag[], area: TagArea): string {
   const used = new Set(tags.map(t => t.name.trim().toLowerCase()));
-  const prefix = area === 'I' ? 'Input' : area === 'Q' ? 'Output' : area === 'MW' ? 'Word' : 'Aux';
+  const prefix = area === 'I' ? 'Input' : area === 'Q' ? 'Output' : area === 'MW' ? 'Word' : area === 'IW' ? 'Analog' : 'Aux';
   for (let n = 1; n <= 999; n++) {
     const cand = `${prefix}_${n}`;
     if (!used.has(cand.toLowerCase())) return cand;
@@ -185,11 +190,11 @@ export const MATH_SIGN: Record<string, string> = { ADD: '+', SUB: '−', MUL: '�
 export const CMP_OPS = ['==', '<>', '>', '>=', '<', '<='];
 export const WORDS = ['MW10', 'MW12', 'MW14', 'MW16'];
 export const isNum = (k: ContactKind) => k === 'CMP' || k === 'MOVE' || MATH.includes(k);
-export const isWord = (x?: string) => /^MW\d+$/.test(normAddr(x));
+export const isWord = (x?: string) => /^[MI]W\d+$/.test(normAddr(x));
 export const int16 = (x: number) => { const t = Math.trunc(Number.isFinite(x) ? x : 0); return ((((t + 32768) % 65536) + 65536) % 65536) - 32768; };
 export const numVal = (x: string | undefined, w: Words) => {
   const a = normAddr(x);
-  return /^MW\d+$/.test(a) ? (w[a] ?? 0) : int16(parseInt(x ?? '0', 10) || 0);
+  return isWord(a) ? (w[a] ?? 0) : int16(parseInt(x ?? '0', 10) || 0);
 };
 export const compare = (op: string | undefined, a: number, b: number) =>
   op === '<>' ? a !== b : op === '>' ? a > b : op === '>=' ? a >= b : op === '<' ? a < b : op === '<=' ? a <= b : a === b;

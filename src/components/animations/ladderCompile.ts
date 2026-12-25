@@ -19,7 +19,7 @@ export interface CompileResult { messages: CompileMessage[]; errors: number; war
 const CONTACTS = ['NO', 'NC', 'P', 'N'];
 const KINDS: string[] = [...CONTACTS, ...BOXES, ...MATH, 'CMP', 'MOVE'];
 
-/** On-board digital I/O of a CPU 1214C: %I0.0–%I1.5 and %Q0.0–%Q1.1. */
+/** On-board digital I/O of a CPU 1214C: %I0.0–%I1.5 and %Q0.0–%Q1.1 (analog: %IW64 and %IW66). */
 const onBoard = (area: string, byte: number, bit: number) =>
   area === 'I' ? byte === 0 || (byte === 1 && bit <= 5) : byte === 0 || (byte === 1 && bit <= 1);
 
@@ -61,7 +61,7 @@ export function compileProject(project: Project): CompileResult {
           unnamed.add(a);
           add('warning', `${fmtAddr(a)} has no name in the PLC tag table.`, sel);
         }
-        if ((p.area === 'I' || p.area === 'Q') && !onBoard(p.area, p.byte, p.bit ?? 0) && !offBoard.has(a)) {
+        if (!offBoard.has(a) && (p.area === 'IW' ? p.byte !== 64 && p.byte !== 66 : (p.area === 'I' || p.area === 'Q') && !onBoard(p.area, p.byte, p.bit ?? 0))) {
           offBoard.add(a);
           add('warning', `${fmtAddr(a)} is not on the CPU 1214C itself; a real station would need a signal module.`, sel);
         }
@@ -86,7 +86,10 @@ export function compileProject(project: Project): CompileResult {
             if (isNum(c.kind)) {
               value(c.a, c.kind === 'MOVE' ? 'MOVE, IN' : `${c.kind}, IN1`, sel);
               if (c.kind !== 'MOVE') value(c.b, `${c.kind}, IN2`, sel);
-              if (c.kind !== 'CMP') operand(c.out, 'Int', `${c.kind}, OUT`, sel);
+              if (c.kind !== 'CMP') {
+                operand(c.out, 'Int', `${c.kind}, OUT`, sel);
+                if (parseAddr(c.out)?.area === 'IW') add('error', `${c.kind}, OUT: ${fmtAddr(c.out)} is an analog input and cannot be written here.`, sel);
+              }
               if (c.kind === 'DIV' && !isWord(c.b) && Number(c.b) === 0) add('error', 'DIV: division by the constant 0.', sel);
             } else if (CONTACTS.includes(c.kind)) operand(c.tag, 'Bool', 'Contact', sel);
             else {
@@ -123,7 +126,7 @@ export function compileProject(project: Project): CompileResult {
 
   /* On a real CPU %MW10 is the same memory as %M10.0–%M11.7; here words and bits are stored apart. */
   const wordBytes = new Map<number, string>();
-  for (const w of [...usedWords].sort((x, y) => parseAddr(x)!.byte - parseAddr(y)!.byte)) {
+  for (const w of [...usedWords].filter(x => x.startsWith('MW')).sort((x, y) => parseAddr(x)!.byte - parseAddr(y)!.byte)) {
     const b = parseAddr(w)!.byte;
     const other = wordBytes.get(b);
     if (other) messages.push({ severity: 'warning', path: 'PLC tags', text: `%${other} and %${w} overlap. On a real CPU they would change each other; use even addresses.` });
