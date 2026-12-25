@@ -73,8 +73,8 @@ export default {
       ],
       "explain": "Each key press on the console corresponds to one element of the ladder diagram, read from left to right and from top to bottom. The mnemonics are close to the instruction list of IEC 61131-3 and are nearly the same on Omron and Mitsubishi. Being able to read them is still useful today, since many manuals document examples in this form.",
       "figure": {
-        "src": "/images/slides/06-other-plc-brands/06-oth_carved_024.jpg",
-        "caption": "Mitsubishi FX-10P-E hand-held programmer"
+        "src": "/images/diagrams/handheld-programmer-fx10p.svg",
+        "caption": "Hand-held programmer in the style of the Mitsubishi FX-10P-E, with the keys for LD X1, OR X2, OUT Y0"
       }
     },
     {

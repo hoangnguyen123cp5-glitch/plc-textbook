@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 452" width="800" height="452" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker><marker id="b" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#00578a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#b3261e"/></marker></defs>
+  <rect width="800" height="452" fill="#fff"/>
+  <defs><linearGradient id="s1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b9caa"/><stop offset="1" stop-color="#657685"/></linearGradient><linearGradient id="s2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a3b3c0"/><stop offset=".45" stop-color="#7b8c9a"/><stop offset="1" stop-color="#4f5e6b"/></linearGradient><linearGradient id="gb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfcfd"/><stop offset="1" stop-color="#cfd5da"/></linearGradient><linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d666f"/><stop offset="1" stop-color="#343b42"/></linearGradient><linearGradient id="gm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4e8eb"/><stop offset="1" stop-color="#9aa4ad"/></linearGradient><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c6f93"/><stop offset="1" stop-color="#123f58"/></linearGradient><linearGradient id="gt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f93a8"/><stop offset="1" stop-color="#3f6076"/></linearGradient><linearGradient id="gy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4d06a"/><stop offset="1" stop-color="#d79a1c"/></linearGradient><linearGradient id="gh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8b959d"/><stop offset=".3" stop-color="#f4f6f7"/><stop offset="1" stop-color="#7d878f"/></linearGradient><linearGradient id="gv" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8b959d"/><stop offset=".35" stop-color="#f4f6f7"/><stop offset="1" stop-color="#7d878f"/></linearGradient><radialGradient id="gr" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#fafbfc"/><stop offset=".55" stop-color="#b9c1c8"/><stop offset="1" stop-color="#76818a"/></radialGradient></defs>
+  <ellipse cx="190" cy="437" rx="130" ry="3.5" fill="#000" opacity=".13"/>
+  <rect x="50" y="14" width="280" height="420" rx="14" fill="#e9e6da" stroke="#6b675a" stroke-width="1.6"/>
+  <rect x="68" y="46" width="244" height="96" rx="5" fill="#69756a" stroke="#444" stroke-width="1.2"/>
+  <rect x="84" y="62" width="212" height="52" rx="2" fill="#b9c9a4" stroke="#2b332b" stroke-width="1.2"/>
+  <text font-family="monospace" xml:space="preserve" x="92" y="83" font-size="15" fill="#1c2a18" text-anchor="start" font-weight="400">W   0  LD   X001</text>
+  <text font-family="monospace" xml:space="preserve" x="92" y="104" font-size="15" fill="#1c2a18" text-anchor="start" font-weight="400">&#9654;  1  OR   X002</text>
+  <text x="84" y="134" font-size="12" fill="#eef0e6" text-anchor="start" font-weight="700">FX-10P-E</text>
+  <rect x="70" y="156" width="43" height="31" rx="3" fill="#fbfaf4" stroke="#55564e" stroke-width="1"/>
+  <text x="91.5" y="169" font-size="11" fill="#222" text-anchor="middle" font-weight="700">RD</text>
+  <text x="91.5" y="182" font-size="11" fill="#222" text-anchor="middle" font-weight="400">WR</text>
+  <rect x="119" y="156" width="43" height="31" rx="3" fill="#fbfaf4" stroke="#55564e" stroke-width="1"/>
+  <text x="140.5" y="169" font-size="11" fill="#222" text-anchor="middle" font-weight="700">INS</text>
+  <text x="140.5" y="182" font-size="11" fill="#222" text-anchor="middle" font-weight="400">DEL</text>
+  <rect x="168" y="156" width="43" height="31" rx="3" fill="#fbfaf4" stroke="#55564e" stroke-width="1"/>
+  <text x="189.5" y="169" font-size="11" fill="#222" text-anchor="middle" font-weight="700">MNT</text>
+  <text x="189.5" y="182" font-size="11" fill="#222" text-anchor="middle" font-weight="400">TEST</text>
+  <rect x="217" y="156" width="43" height="31" rx="3" fill="#fbfaf4" stroke="#55564e" stroke-width="1"/>
+  <text x="238.5" y="177" font-size="11.5" fill="#222" text-anchor="middle" font-weight="700">OTHER</text>
+  <rect x="266" y="156" width="43" height="31" rx="3" fill="#c8372d" stroke="#55564e" stroke-width="1"/>
+  <text x="287.5" y="177" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="700">CLEAR</text>
+  <rect x="70" y="194" width="43" height="31" rx="3" fill="#fbfaf4" stroke="#00578a" stroke-width="2.6"/>
+  <text x="91.5" y="207" font-size="11" fill="#222" text-anchor="middle" font-weight="700">LD</text>
+  <text x="91.5" y="220" font-size="11" fill="#222" text-anchor="middle" font-weight="400">X</text>
+  <rect x="119" y="194" width="43" height="31" rx="3" fill="#fbfaf4" stroke="#55564e" stroke-width="1"/>
+  <text x="140.5" y="207" font-size="11" fill="#222" text-anchor="middle" font-weight="700">AND</text>
+  <text x="140.5" y="220" font-size="11" fill="#222" text-anchor="middle" font-weight="400">M</text>
+  <rect x="168" y="194" width="43" height="31" rx="3" fill="#fbfaf4" stroke="#00578a" stroke-width="2.6"/>
+  <text x="189.5" y="207" font-size="11" fill="#222" text-anchor="middle" font-weight="700">OR</text>
+  <text x="189.5" y="220" font-size="11" fill="#222" text-anchor="middle" font-weight="400">Z/V</text>
+  <rect x="217" y="194" width="43" height="31" rx="3" fill="#fbfaf4" stroke="#55564e" stroke-width="1"/>
+  <text x="238.5" y="207" font-size="11" fill="#222" text-anchor="middle" font-weight="700">FNC</text>
+  <text x="238.5" y="220" font-size="11" fill="#222" text-anchor="middle" font-weight="400">K/H</text>
+  <rect x="266" y="194" width="43" height="31" rx="3" fill="#8d9088" stroke="#55564e" stroke-width="1"/>
+  <text x="287.5" y="215" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="700">HELP</text>
+  <rect x="70" y="232" width="43" height="31" rx="3" fill="#fbfaf4" stroke="#55564e" stroke-width="1"/>
+  <text x="91.5" y="245" font-size="11" fill="#222" text-anchor="middle" font-weight="700">LDI</text>
+  <text x="91.5" y="258" font-size="11" fill="#222" text-anchor="middle" font-weight="400">Y</text>
+  <rect x="119" y="232" width="43" height="31" rx="3" fill="#fbfaf4" stroke="#55564e" stroke-width="1"/>
+  <text x="140.5" y="245" font-size="11" fill="#222" text-anchor="middle" font-weight="700">ANI</text>
+  <text x="140.5" y="258" font-size="11" fill="#222" text-anchor="middle" font-weight="400">S</text>
+  <rect x="168" y="232" width="43" height="31" rx="3" fill="#fbfaf4" stroke="#55564e" stroke-width="1"/>
+  <text x="189.5" y="245" font-size="11" fill="#222" text-anchor="middle" font-weight="700">ORI</text>
+  <text x="189.5" y="258" font-size="11" fill="#222" text-anchor="middle" font-weight="400">T</text>
+  <rect x="217" y="232" width="43" height="31" rx="3" fill="#fbfaf4" stroke="#55564e" stroke-width="1"/>
+  <text x="238.5" y="245" font-size="11" fill="#222" text-anchor="middle" font-weight="700">-</text>
+  <text x="238.5" y="258" font-size="11" fill="#222" text-anchor="middle" font-weight="400">P/I</text>
+  <rect x="266" y="232" width="43" height="31" rx="3" fill="#8d9088" stroke="#55564e" stroke-width="1"/>
+  <text x="287.5" y="253" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="700">SP</text>
+  <rect x="70" y="270" width="43" height="31" rx="3" fill="#fbfaf4" stroke="#00578a" stroke-width="2.6"/>
+  <text x="91.5" y="283" font-size="11" fill="#222" text-anchor="middle" font-weight="700">OUT</text>
+  <text x="91.5" y="296" font-size="11" fill="#222" text-anchor="middle" font-weight="400">C</text>
+  <rect x="119" y="270" width="43" height="31" rx="3" fill="#fbfaf4" stroke="#55564e" stroke-width="1"/>
+  <text x="140.5" y="283" font-size="11" fill="#222" text-anchor="middle" font-weight="700">ANB</text>
+  <text x="140.5" y="296" font-size="11" fill="#222" text-anchor="middle" font-weight="400">D</text>
+  <rect x="168" y="270" width="43" height="31" rx="3" fill="#fbfaf4" stroke="#55564e" stroke-width="1"/>
+  <text x="189.5" y="283" font-size="11" fill="#222" text-anchor="middle" font-weight="700">ORB</text>
+  <text x="189.5" y="296" font-size="11" fill="#222" text-anchor="middle" font-weight="400">E</text>
+  <rect x="217" y="270" width="43" height="31" rx="3" fill="#fbfaf4" stroke="#55564e" stroke-width="1"/>
+  <text x="238.5" y="283" font-size="11" fill="#222" text-anchor="middle" font-weight="700">END</text>
+  <text x="238.5" y="296" font-size="11" fill="#222" text-anchor="middle" font-weight="400">F</text>
+  <rect x="266" y="270" width="43" height="31" rx="3" fill="#8d9088" stroke="#55564e" stroke-width="1"/>
+  <text x="287.5" y="291" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="700">STEP</text>
+  <rect x="70" y="308" width="43" height="31" rx="3" fill="#fbfaf4" stroke="#55564e" stroke-width="1"/>
+  <text x="91.5" y="321" font-size="11" fill="#222" text-anchor="middle" font-weight="700">SET</text>
+  <text x="91.5" y="334" font-size="11" fill="#222" text-anchor="middle" font-weight="400">8</text>
+  <rect x="119" y="308" width="43" height="31" rx="3" fill="#fbfaf4" stroke="#55564e" stroke-width="1"/>
+  <text x="140.5" y="321" font-size="11" fill="#222" text-anchor="middle" font-weight="700">PLS</text>
+  <text x="140.5" y="334" font-size="11" fill="#222" text-anchor="middle" font-weight="400">9</text>
+  <rect x="168" y="308" width="43" height="31" rx="3" fill="#fbfaf4" stroke="#55564e" stroke-width="1"/>
+  <text x="189.5" y="321" font-size="11" fill="#222" text-anchor="middle" font-weight="700">MC</text>
+  <text x="189.5" y="334" font-size="11" fill="#222" text-anchor="middle" font-weight="400">A</text>
+  <rect x="217" y="308" width="43" height="31" rx="3" fill="#fbfaf4" stroke="#55564e" stroke-width="1"/>
+  <text x="238.5" y="321" font-size="11" fill="#222" text-anchor="middle" font-weight="700">STL</text>
+  <text x="238.5" y="334" font-size="11" fill="#222" text-anchor="middle" font-weight="400">B</text>
+  <rect x="266" y="308" width="43" height="31" rx="3" fill="#8d9088" stroke="#55564e" stroke-width="1"/>
+  <text x="287.5" y="329" font-size="16" fill="#fff" text-anchor="middle" font-weight="700">↑</text>
+  <rect x="70" y="346" width="43" height="31" rx="3" fill="#fbfaf4" stroke="#55564e" stroke-width="1"/>
+  <text x="91.5" y="359" font-size="11" fill="#222" text-anchor="middle" font-weight="700">RST</text>
+  <text x="91.5" y="372" font-size="11" fill="#222" text-anchor="middle" font-weight="400">4</text>
+  <rect x="119" y="346" width="43" height="31" rx="3" fill="#fbfaf4" stroke="#55564e" stroke-width="1"/>
+  <text x="140.5" y="359" font-size="11" fill="#222" text-anchor="middle" font-weight="700">PLF</text>
+  <text x="140.5" y="372" font-size="11" fill="#222" text-anchor="middle" font-weight="400">5</text>
+  <rect x="168" y="346" width="43" height="31" rx="3" fill="#fbfaf4" stroke="#55564e" stroke-width="1"/>
+  <text x="189.5" y="359" font-size="11" fill="#222" text-anchor="middle" font-weight="700">MCR</text>
+  <text x="189.5" y="372" font-size="11" fill="#222" text-anchor="middle" font-weight="400">6</text>
+  <rect x="217" y="346" width="43" height="31" rx="3" fill="#fbfaf4" stroke="#55564e" stroke-width="1"/>
+  <text x="238.5" y="359" font-size="11" fill="#222" text-anchor="middle" font-weight="700">RET</text>
+  <text x="238.5" y="372" font-size="11" fill="#222" text-anchor="middle" font-weight="400">7</text>
+  <rect x="266" y="346" width="43" height="31" rx="3" fill="#8d9088" stroke="#55564e" stroke-width="1"/>
+  <text x="287.5" y="367" font-size="16" fill="#fff" text-anchor="middle" font-weight="700">↓</text>
+  <rect x="70" y="384" width="43" height="31" rx="3" fill="#fbfaf4" stroke="#55564e" stroke-width="1"/>
+  <text x="91.5" y="397" font-size="11" fill="#222" text-anchor="middle" font-weight="700">NOP</text>
+  <text x="91.5" y="410" font-size="11" fill="#222" text-anchor="middle" font-weight="400">0</text>
+  <rect x="119" y="384" width="43" height="31" rx="3" fill="#fbfaf4" stroke="#55564e" stroke-width="1"/>
+  <text x="140.5" y="397" font-size="11" fill="#222" text-anchor="middle" font-weight="700">MPS</text>
+  <text x="140.5" y="410" font-size="11" fill="#222" text-anchor="middle" font-weight="400">1</text>
+  <rect x="168" y="384" width="43" height="31" rx="3" fill="#fbfaf4" stroke="#55564e" stroke-width="1"/>
+  <text x="189.5" y="397" font-size="11" fill="#222" text-anchor="middle" font-weight="700">MRD</text>
+  <text x="189.5" y="410" font-size="11" fill="#222" text-anchor="middle" font-weight="400">2</text>
+  <rect x="217" y="384" width="43" height="31" rx="3" fill="#fbfaf4" stroke="#55564e" stroke-width="1"/>
+  <text x="238.5" y="397" font-size="11" fill="#222" text-anchor="middle" font-weight="700">MPP</text>
+  <text x="238.5" y="410" font-size="11" fill="#222" text-anchor="middle" font-weight="400">3</text>
+  <rect x="266" y="384" width="43" height="31" rx="3" fill="#2f8f4e" stroke="#00578a" stroke-width="2.6"/>
+  <text x="287.5" y="405" font-size="11.5" fill="#fff" text-anchor="middle" font-weight="700">GO</text>
+  <text x="380" y="46" font-size="15" fill="#111111" font-weight="700">The rung on paper</text>
+  <path d="M390 64V170" fill="none" stroke="#111111" stroke-width="2.4"/>
+  <path d="M390 96H700" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <rect x="443" y="93" width="14" height="6" fill="#fff"/>
+  <path d="M443 85V107M457 85V107" fill="none" stroke="#111111" stroke-width="1.6"/>
+  <text x="450" y="78" font-size="14" fill="#111111" text-anchor="middle">X1</text>
+  <path d="M420 96V146H480V96" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <rect x="443" y="143" width="14" height="6" fill="#fff"/>
+  <path d="M443 135V157M457 135V157" fill="none" stroke="#111111" stroke-width="1.6"/>
+  <text x="450" y="128" font-size="14" fill="#111111" text-anchor="middle">X2</text>
+  <rect x="701" y="93" width="22" height="6" fill="#fff"/>
+  <path d="M706 85Q694 96 706 107M718 85Q730 96 718 107" fill="none" stroke="#111111" stroke-width="1.6"/>
+  <text x="712" y="78" font-size="14" fill="#111111" text-anchor="middle">Y0</text>
+  <path d="M724 96H760" fill="none" stroke="#111111" stroke-width="1.4"/>
+  <path d="M760 64V170" fill="none" stroke="#111111" stroke-width="2.4"/>
+  <path d="M380 196H760" fill="none" stroke="#111111" stroke-width="1.8"/>
+  <text x="388" y="216.48" font-size="16" fill="#111111" font-weight="700">Line</text>
+  <text x="538" y="216.48" font-size="16" fill="#111111" font-weight="700">Keys</text>
+  <path d="M380 227H760" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="388" y="247.48" font-size="16" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">LD X1</text>
+  <text x="538" y="247.48" font-size="16" fill="#111111">LD, X, 1, GO</text>
+  <path d="M380 258H760" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="388" y="278.48" font-size="16" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">OR X2</text>
+  <text x="538" y="278.48" font-size="16" fill="#111111">OR, X, 2, GO</text>
+  <path d="M380 289H760" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="388" y="309.48" font-size="16" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">OUT Y0</text>
+  <text x="538" y="309.48" font-size="16" fill="#111111">OUT, Y, 0, GO</text>
+  <path d="M380 320H760" fill="none" stroke="#111111" stroke-width="1.8"/>
+  <text x="380" y="350" font-size="15" fill="#111111">The display shows two lines of the program.</text>
+  <text x="380" y="372" font-size="15" fill="#111111">Each line has a step number.</text>
+</svg>

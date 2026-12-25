@@ -23,8 +23,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/03-binary-operations/03-bin_carved_045.png",
-      "caption": "Figure 3.5: Multi-Step Sequential Machine Control with Latch Flags & Safety Interlocks"
+      "src": "/images/diagrams/conveyor-length-cutting.svg",
+      "caption": "Figure 3.5: Cut-to-Length Line: Encoder Counting, Feed Motor and Shear"
     }
   ],
   "quiz": [
@@ -58,8 +58,8 @@ export default {
       ],
       "explain": "Analyzing a conveyor station begins with decomposing its process sequence into sensor reads, counter updates, and latched outputs. Simulating the bottle counter and 2-second sealing timer in TIA Portal lets you verify that the conveyor motor restarts cleanly only after the cap sealer cylinder retracts.",
       "figure": {
-        "src": "/images/slides/03-binary-operations/03-bin_carved_036.png",
-        "caption": "Bottle conveyor with entry/exit sensors, cap sealer actuator, and Siemens HMI counter display"
+        "src": "/images/diagrams/bottle-capping-conveyor.svg",
+        "caption": "Bottle conveyor with an entry sensor, a cap sealer cylinder, an exit sensor and the counts on an HMI panel"
       }
     },
     {
@@ -73,8 +73,8 @@ export default {
       ],
       "explain": "In a cut-to-length line, binary latching and counting work together to convert discrete roller pulses into a repeatable sheet length. Before downloading to the PLC, always simulate the counter reset timing in TIA Portal so the feed roller never advances while the shear blade is still engaged.",
       "figure": {
-        "src": "/images/slides/03-binary-operations/03-bin_carved_045.png",
-        "caption": "Sheet-metal conveyor using a roller encoder and cutting mechanism connected to a Siemens PLC"
+        "src": "/images/diagrams/conveyor-length-cutting.svg",
+        "caption": "Cut-to-length line: an encoder on a measuring wheel counts the strip length, the PLC drives the feed motor and the shear"
       }
     },
     {
@@ -96,8 +96,8 @@ export default {
       "kind": "diagram",
       "title": "Steel Rolling Mill Control Architecture",
       "figure": {
-        "src": "/images/slides/03-binary-operations/03-bin_carved_046.png",
-        "caption": "Steel rolling mill control architecture with furnace TT/PT sensors, four VFDs, and rolling stands"
+        "src": "/images/diagrams/steel-rolling-mill-control.svg",
+        "caption": "Rolling mill: furnace with temperature and pressure transmitters, two stands and a coiler, one drive for each motor"
       },
       "explain": "Trace the slab path from left to right: the PLC reads Furnace sensors TT and PT, enables the infeed VFD after the heating timer expires, coordinates the two 4-high rolling-stand VFDs as the red-hot strip thins, and synchronizes the downstream coiler VFD."
     },

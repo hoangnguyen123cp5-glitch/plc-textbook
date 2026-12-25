@@ -24,8 +24,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/09-high-speed-counting/PLC___Slide__018.png",
-      "caption": "DC servo motor principle: gear assembly, motor, position sensing device and control circuit"
+      "src": "/images/diagrams/servo-axis-pulse-train.svg",
+      "caption": "The PLC sends pulses and direction, the servo drive moves the motor and reads its encoder"
     }
   ],
   "quiz": [
@@ -60,8 +60,8 @@ export default {
       ],
       "explain": "With a pulse train output the PLC does not regulate the motor itself; it tells the drive how far and how fast to move, one pulse at a time, and the drive does the rest. This open-loop arrangement is simple and inexpensive. It works well as long as the motor can follow the pulses, which is the reason for limiting speed and acceleration.",
       "figure": {
-        "src": "/images/slides/09-high-speed-counting/PLC___Slide__018.png",
-        "caption": "DC servo motor principle: gear assembly, motor, position sensing device and control circuit"
+        "src": "/images/diagrams/servo-axis-pulse-train.svg",
+        "caption": "The PLC sends pulses and direction, the servo drive moves the motor and reads its encoder"
       }
     },
     {
@@ -71,12 +71,12 @@ export default {
         "Open the Device configuration of the CPU and its properties",
         "Under Pulse generators (PTO/PWM), select PTO1/PWM1",
         "Tick Enable this pulse generator",
-        "Under Pulse generator used as, select PTO"
+        "Under Signal type, select PTO"
       ],
       "explain": "The same hardware generates either a PWM signal or a pulse train, and the choice is made here. Used as PTO, the generator occupies two outputs, one for the pulses and one for the direction. They must be fast transistor outputs, so a CPU with relay outputs needs a signal board for motion control.",
       "figure": {
-        "src": "/images/slides/09-high-speed-counting/PLC___Slide__022.png",
-        "caption": "CPU properties: Enable this pulse generator ticked and Pulse generator used as set to PTO"
+        "src": "/images/slides/tia-v18/v18-pulse-generator-enable.webp",
+        "caption": "CPU properties, PTO1/PWM1: Enable this pulse generator is ticked and the generator is named Pulse_1"
       }
     },
     {
@@ -91,8 +91,8 @@ export default {
       ],
       "explain": "The axis object is where the mechanical reality of the machine is described to the controller: which pulse output drives it, in which unit positions are given and how fast it may move and accelerate. All motion instructions refer to this object. A value that is wrong here, such as a velocity the motor cannot reach, affects every movement of the axis.",
       "figure": {
-        "src": "/images/slides/09-high-speed-counting/PLC___Slide__020.png",
-        "caption": "Axis basic parameters: PTO Pulse_1 selected for axis control, user unit set to pulses"
+        "src": "/images/slides/tia-v18/v18-axis-drive.webp",
+        "caption": "Axis_1, Drive page: Pulse_1 selected, signal type PTO with pulse output %Q0.0 and direction output %Q0.1"
       }
     },
     {
@@ -107,16 +107,16 @@ export default {
       ],
       "explain": "The instructions follow the PLCopen standard, so the names and their behaviour are the same on controllers of other brands. A program normally calls MC_Power in every scan and triggers the movement instructions with a rising edge at their Execute input. Each instruction reports through Done, Busy and Error what happened to its command.",
       "figure": {
-        "src": "/images/slides/09-high-speed-counting/PLC___Slide__013.png",
-        "caption": "MC_Power block with the axis Axis_1, Enable set to TRUE and the outputs Status and Error"
+        "src": "/images/slides/tia-v18/v18-mc-power.webp",
+        "caption": "MC_Power for the axis Axis_1, switched on and off at the Enable input"
       }
     },
     {
       "kind": "diagram",
       "title": "Dynamics of the Axis: Velocity and Ramps",
       "figure": {
-        "src": "/images/slides/09-high-speed-counting/PLC___Slide__019.png",
-        "caption": "Axis dynamics page: trapezoidal velocity profile with maximum velocity and ramp times"
+        "src": "/images/slides/tia-v18/v18-axis-dynamics.webp",
+        "caption": "Axis dynamics page: velocity profile with maximum velocity, ramp-up and ramp-down time"
       },
       "explain": "The axis accelerates to the commanded velocity, travels at constant speed and decelerates to a stop. The maximum velocity limits the pulse frequency; the ramp times limit how quickly it may change. Ramps that are too short make a stepper motor lose steps."
     },

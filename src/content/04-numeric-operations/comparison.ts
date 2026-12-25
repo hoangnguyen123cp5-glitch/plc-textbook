@@ -23,8 +23,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/04-numeric-operations/04-num_carved_027.png",
-      "caption": "The six comparators of the S7-1200: ==, <>, >=, <=, > and <"
+      "src": "/images/diagrams/compare-six-relations.svg",
+      "caption": "The six compare relations, with the result for 36 and 80 and for 80 and 80"
     }
   ],
   "quiz": [
@@ -58,8 +58,8 @@ export default {
       ],
       "explain": "A compare instruction turns a number into a yes-or-no decision. It sits in the rung like a contact: when the relation between IN1 and IN2 is true, signal flow continues to the right. This is how a numeric value such as a count, a level or a time starts or stops something in the binary logic of Lesson 3.",
       "figure": {
-        "src": "/images/slides/04-numeric-operations/04-num_carved_027.png",
-        "caption": "The six comparators of the S7-1200: ==, <>, >=, <=, > and <"
+        "src": "/images/diagrams/compare-six-relations.svg",
+        "caption": "The six compare relations, with the result for 36 and 80 and for 80 and 80"
       }
     },
     {

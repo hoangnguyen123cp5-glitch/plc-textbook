@@ -24,8 +24,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/11-communication/PLC___Slide__007.png",
-      "caption": "PROFINET devices connected in a star through a standard Ethernet switch"
+      "src": "/images/diagrams/profinet-star-switch.svg",
+      "caption": "PROFINET devices connected in a star through an Ethernet switch"
     }
   ],
   "quiz": [
@@ -60,8 +60,8 @@ export default {
       ],
       "explain": "PROFINET brings the technology of office networks to the machine and adds what a machine needs: guaranteed timing. One cable carries the cyclic I/O data, the engineering access and the diagnostic information. For the S7-1200 it is the native network: the port on the CPU serves programming, HMI panels, distributed I/O and other controllers alike.",
       "figure": {
-        "src": "/images/slides/11-communication/PLC___Slide__007.png",
-        "caption": "PROFINET devices connected in a star through a standard Ethernet switch"
+        "src": "/images/diagrams/profinet-star-switch.svg",
+        "caption": "PROFINET devices connected in a star through an Ethernet switch"
       }
     },
     {
@@ -92,8 +92,8 @@ export default {
       ],
       "explain": "PROFIBUS DP made distributed I/O practical and is installed in very large numbers, so it will be met in existing plants for many years. Speed and distance are traded against each other: the higher the transmission rate, the shorter the permitted segment. PA devices are not connected to the controller directly; a coupler links them to the faster DP network.",
       "figure": {
-        "src": "/images/slides/11-communication/PLC___Slide__018.png",
-        "caption": "PROFIBUS line with S7-400 and S7-300 controllers, an ET 200S station and a DP/PA coupler"
+        "src": "/images/diagrams/profibus-line-terminators.svg",
+        "caption": "PROFIBUS line with S7-400, S7-300, ET 200S and a DP/PA coupler; the terminators are on at both ends"
       }
     },
     {

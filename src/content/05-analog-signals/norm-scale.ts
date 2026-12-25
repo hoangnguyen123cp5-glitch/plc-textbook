@@ -23,8 +23,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/05-analog-signals/05-ana_carved_035.png",
-      "caption": "Pressure transmitter with zero and span adjustments for its 4-20 mA signal"
+      "src": "/images/diagrams/transmitter-zero-span.svg",
+      "caption": "Pressure transmitter with zero and span: they set the start and the end of the 4 to 20 mA line"
     }
   ],
   "quiz": [
@@ -103,8 +103,8 @@ export default {
       ],
       "explain": "MIN and MAX of SCALE_X are taken from the sensor: they are the physical values at which the transmitter delivers the start and the end of its signal, often called zero and span. If a sensor is replaced by one with a different range, only these two numbers change, and the rest of the program is untouched.",
       "figure": {
-        "src": "/images/slides/05-analog-signals/05-ana_carved_035.png",
-        "caption": "Pressure transmitter with zero and span adjustments for its 4-20 mA signal"
+        "src": "/images/diagrams/transmitter-zero-span.svg",
+        "caption": "Pressure transmitter with zero and span: they set the start and the end of the 4 to 20 mA line"
       }
     },
     {

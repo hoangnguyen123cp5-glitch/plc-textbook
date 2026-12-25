@@ -24,7 +24,7 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/08-advanced-instructions/PLC___Slide__009.png",
+      "src": "/images/diagrams/s5-timer-s-pext-box.svg",
       "caption": "Extended pulse timer S_PEXT as a LAD box and as an FBD box, with S, TV, R, Q, BI and BCD"
     }
   ],
@@ -106,7 +106,7 @@ export default {
       ],
       "explain": "The three types answer different questions. SP limits how long an output may be on. SE turns a short trigger into a pulse of a defined length. SF keeps something running after its command has gone, such as a fan that runs on after the motor has stopped. Drawing the timing diagram is the reliable way to choose between them.",
       "figure": {
-        "src": "/images/slides/08-advanced-instructions/PLC___Slide__009.png",
+        "src": "/images/diagrams/s5-timer-s-pext-box.svg",
         "caption": "Extended pulse timer S_PEXT as a LAD box and as an FBD box, with S, TV, R, Q, BI and BCD"
       }
     },
@@ -129,8 +129,8 @@ export default {
       "kind": "diagram",
       "title": "Example: An On-Delay Timer Started by a Coil",
       "figure": {
-        "src": "/images/slides/08-advanced-instructions/PLC___Slide__019.png",
-        "caption": "Three LAD networks: I0.0 starts SD timer T4 with S5T#5S, T4 switches Q8.0, I0.1 resets T4"
+        "src": "/images/diagrams/s5-timer-sd-coil-example.svg",
+        "caption": "I0.0 starts SD timer T4 with S5T#5S, T4 switches Q8.0, I0.1 resets T4, with the timing diagram"
       },
       "explain": "Network 1 starts timer T4 when I0.0 becomes 1. Five seconds later the contact T4 in network 2 closes and Q8.0 is switched on. A 1 at I0.1 in network 3 resets the timer. Started in this way, the timer has no BI and BCD outputs, so its current value cannot be read."
     },

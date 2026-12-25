@@ -137,8 +137,8 @@ export default {
       ],
       "explain": "For laboratory and industrial workstations, install matching versions of STEP 7 Professional, WinCC, and S7-PLCSIM as a Windows Administrator, with license keys managed by the Automation License Manager (ALM). Once S7-PLCSIM is installed, students can download and debug their S7-1200 programs on a virtual PLC before connecting to a physical bench.",
       "figure": {
-        "src": "/images/slides/02-s7-1200-tia-portal/PLC___Slide__065.png",
-        "caption": "TIA Portal 'Installed software' screen listing Totally Integrated Automation Portal, STEP 7 Professional, and WinCC Professional V15.1"
+        "src": "/images/slides/tia-v18/v18-installed-software.webp",
+        "caption": "Installed software in the Portal view: TIA Portal, STEP 7 Professional and WinCC Professional V18"
       }
     },
     {

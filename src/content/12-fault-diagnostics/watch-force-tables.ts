@@ -23,7 +23,7 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/12-fault-diagnostics/PLC___Slide__003.png",
+      "src": "/images/diagrams/watch-vs-force-table-workflow.svg",
       "caption": "Figure 12.3: Watch Tables vs Force Tables: Non-Invasive Monitoring vs Hardware Signal Override"
     }
   ],

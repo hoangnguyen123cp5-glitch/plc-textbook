@@ -24,8 +24,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/09-high-speed-counting/PL___Slide_4_015.jpeg",
-      "caption": "HSC properties, Hardware inputs page with the clock, direction and reset inputs"
+      "src": "/images/slides/tia-v18/v18-hsc-hardware-inputs.webp",
+      "caption": "HSC1 properties, Hardware inputs page: clock generator A on %I0.0 and B on %I0.1"
     }
   ],
   "quiz": [
@@ -76,8 +76,8 @@ export default {
       ],
       "explain": "A high-speed counter is a function of the CPU hardware, so it is switched on in the device configuration and not in the program. The configuration decides which inputs carry the pulses and how they are interpreted. These inputs are then reserved for the counter, and the settings take effect only after the hardware configuration has been downloaded.",
       "figure": {
-        "src": "/images/slides/09-high-speed-counting/PL___Slide_4_015.jpeg",
-        "caption": "HSC properties, Hardware inputs page with the clock, direction and reset inputs"
+        "src": "/images/slides/tia-v18/v18-hsc-hardware-inputs.webp",
+        "caption": "HSC1 properties, Hardware inputs page: clock generator A on %I0.0 and B on %I0.1"
       }
     },
     {
@@ -91,8 +91,8 @@ export default {
       ],
       "explain": "No instruction is needed merely to count: the hardware counts, and the program reads the value like an input. This keeps the cyclic program simple. The value read is the count at the moment of the access, so with fast pulses it has already moved on by the time the next network uses it; for an exact reaction use the reference value and an interrupt.",
       "figure": {
-        "src": "/images/slides/09-high-speed-counting/PL___Slide_4_016.jpeg",
-        "caption": "HSC properties, I/O addresses page: input start address 1000, end address 1003"
+        "src": "/images/slides/tia-v18/v18-hsc-io-addresses.webp",
+        "caption": "HSC1 properties, I/O addresses page: input start address 1000, end address 1003"
       }
     },
     {
@@ -107,8 +107,8 @@ export default {
       ],
       "explain": "CTRL_HSC is needed only when the program must change something on a running counter, typically to set it to zero at a reference mark or to load the next target count. Each new value is accepted with a pulse at its request input, so the request bits should be set for one scan only, not permanently.",
       "figure": {
-        "src": "/images/slides/09-high-speed-counting/PL___Slide_4_011.jpeg",
-        "caption": "CTRL_HSC instruction box with the request inputs DIR, CV, RV, PERIOD and their NEW values"
+        "src": "/images/slides/tia-v18/v18-ctrl-hsc-block.webp",
+        "caption": "CTRL_HSC in LAD with the request inputs DIR, CV, RV, PERIOD and their NEW values"
       }
     },
     {
@@ -122,8 +122,8 @@ export default {
       ],
       "explain": "This is the combination that makes cutting to length or stopping at a position accurate: the counter detects the target in hardware, and the interrupt reacts within a fraction of a millisecond. A comparison in the cyclic program would react up to one scan time late, and at high speed that delay becomes a visible position error.",
       "figure": {
-        "src": "/images/slides/09-high-speed-counting/PL___Slide_4_017.jpeg",
-        "caption": "Configuring an S7-1200 HSC CV = RV reference-value event in TIA Portal to trigger Hardware Interrupt OB40"
+        "src": "/images/slides/tia-v18/v18-hsc-event-configuration.webp",
+        "caption": "HSC1 properties, Event configuration page: the interrupt for counter value equals reference value"
       }
     },
     {

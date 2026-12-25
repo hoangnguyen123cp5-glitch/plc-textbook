@@ -24,8 +24,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/07-system-design/PLC__Slide_7_019.png",
-      "caption": "Inductive proximity switch detecting parts on a conveyor and reporting to a PLC"
+      "src": "/images/diagrams/proximity-switch-io-list.svg",
+      "caption": "Proximity switch on a conveyor and the two lines it adds to the I/O list"
     }
   ],
   "quiz": [
@@ -74,8 +74,8 @@ export default {
       ],
       "explain": "The I/O list is the central document of a PLC project: the CPU, the modules, the terminals and the tag table are all derived from it. Spare channels are not waste. Almost every machine receives an additional sensor or lamp during commissioning, and a spare channel then costs minutes where an additional module costs days.",
       "figure": {
-        "src": "/images/slides/07-system-design/PLC__Slide_7_019.png",
-        "caption": "Inductive proximity switch detecting parts on a conveyor and reporting to a PLC"
+        "src": "/images/diagrams/proximity-switch-io-list.svg",
+        "caption": "Proximity switch on a conveyor and the two lines it adds to the I/O list"
       }
     },
     {

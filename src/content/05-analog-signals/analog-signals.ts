@@ -24,8 +24,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/05-analog-signals/05-ana_carved_034.png",
-      "caption": "Devices with analog output: thermocouple, pressure sensor, humidity sensor, analog proximity sensor"
+      "src": "/images/diagrams/analog-output-devices.svg",
+      "caption": "Four devices with an analog output: thermocouple, pressure, humidity and analog proximity sensor"
     }
   ],
   "quiz": [
@@ -60,8 +60,8 @@ export default {
       ],
       "explain": "A limit switch can say that a tank is full; only an analog sensor can say that it is 63 percent full. Whenever a process must be held at a value, and not merely switched on and off, analog signals are involved. The programming changes accordingly: the program no longer asks whether a signal is present, but how large it is.",
       "figure": {
-        "src": "/images/slides/05-analog-signals/05-ana_carved_034.png",
-        "caption": "Devices with analog output: thermocouple, pressure sensor, humidity sensor, analog proximity sensor"
+        "src": "/images/diagrams/analog-output-devices.svg",
+        "caption": "Four devices with an analog output: thermocouple, pressure, humidity and analog proximity sensor"
       }
     },
     {
@@ -113,8 +113,8 @@ export default {
       "kind": "diagram",
       "title": "Point Level or Continuous Level: Digital or Analog?",
       "figure": {
-        "src": "/images/slides/05-analog-signals/05-ana_carved_033.png",
-        "caption": "Level sensors grouped into point level measurement and continuous level measurement"
+        "src": "/images/diagrams/level-sensors-point-continuous.svg",
+        "caption": "Point level sensors give a digital signal, continuous level sensors give an analog signal"
       },
       "explain": "A point-level sensor only reports whether the liquid has reached its position, so it delivers a digital signal. A continuous sensor reports how high the level is, so it delivers an analog signal. The same question can be asked of every device in a plant."
     },

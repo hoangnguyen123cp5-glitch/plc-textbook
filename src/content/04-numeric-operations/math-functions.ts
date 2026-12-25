@@ -128,8 +128,8 @@ export default {
       ],
       "explain": "In most small machines the numbers that enter a calculation come from counters: pieces produced, pieces rejected, cycles completed. The current value CV is an ordinary integer and can be compared, added or scaled with the instructions of this lesson. The counter outputs Q, QU and QD are the binary results that go back into the logic.",
       "figure": {
-        "src": "/images/slides/04-numeric-operations/04-num_carved_019.jpg",
-        "caption": "CTUD counter box with inputs CU, CD, R and LD and outputs QU, QD and CV"
+        "src": "/images/diagrams/ctud-pins.svg",
+        "caption": "CTUD counter box with inputs CU, CD, R, LD and PV and outputs QU, QD and CV"
       }
     },
     {

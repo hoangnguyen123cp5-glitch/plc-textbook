@@ -24,8 +24,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/07-system-design/PLC__Slide_7_016.png",
-      "caption": "Pressure transmitter sending a 4-20 mA signal to an analog input of a PLC"
+      "src": "/images/diagrams/transmitter-to-analog-module.svg",
+      "caption": "A 4 to 20 mA pressure transmitter connected to an SM 1231 analog input module"
     }
   ],
   "quiz": [
@@ -63,8 +63,8 @@ export default {
       ],
       "explain": "The analog inputs built into the CPU measure voltage only, and there are just two of them. A process with several transmitters, or with any 4-20 mA signal, therefore needs an analog module. Thermocouples and resistance thermometers have modules of their own, which measure these sensors directly and make a separate transmitter unnecessary.",
       "figure": {
-        "src": "/images/slides/07-system-design/PLC__Slide_7_016.png",
-        "caption": "Pressure transmitter sending a 4-20 mA signal to an analog input of a PLC"
+        "src": "/images/diagrams/transmitter-to-analog-module.svg",
+        "caption": "A 4 to 20 mA pressure transmitter connected to an SM 1231 analog input module"
       }
     },
     {
@@ -78,8 +78,8 @@ export default {
       ],
       "explain": "The project must know the module before the program can use its channels. Select the entry whose order number matches the label of the real module exactly; a similar module with a different number is treated by the CPU as a wrong module. When the module is placed, TIA Portal assigns one input or output word to each channel.",
       "figure": {
-        "src": "/images/slides/07-system-design/PLC__Slide_7_009.png",
-        "caption": "TIA Portal project tree with the entry Device configuration highlighted"
+        "src": "/images/slides/tia-v18/v18-add-analog-module.webp",
+        "caption": "Device configuration of an S7-1200: an analog module is dragged from the Hardware catalog to the slot next to the CPU"
       }
     },
     {
@@ -94,8 +94,8 @@ export default {
       ],
       "explain": "An analog channel is general-purpose hardware until it is configured. Type and range must match the connected device, otherwise the raw value is wrong by a constant factor and every scaled value with it. Smoothing trades speed for calm: a strongly filtered level signal is pleasant to read but reacts late to a sudden change.",
       "figure": {
-        "src": "/images/slides/07-system-design/PLC__Slide_7_001.png",
-        "caption": "Context menu of a module in TIA Portal with the entry Properties at the bottom"
+        "src": "/images/slides/tia-v18/v18-analog-channel-type.webp",
+        "caption": "Properties of an S7-1200 analog module: the measurement type of channel 0, voltage or current"
       }
     },
     {
@@ -117,10 +117,10 @@ export default {
       "kind": "diagram",
       "title": "Hardware Catalog: The Analog Input Folder",
       "figure": {
-        "src": "/images/slides/07-system-design/PLC__Slide_7_008.png",
-        "caption": "Hardware catalog with the AI folder expanded, listing analog input modules by order number"
+        "src": "/images/slides/tia-v18/v18-hardware-catalog-analog.webp",
+        "caption": "S7-1200 Hardware catalog with the AI/AQ folder open and two modules listed by order number"
       },
-      "explain": "Modules are grouped by function: DI, DQ, AI, AQ. Under AI each entry names the number of channels and the signal types, followed by the order number. The catalog shown belongs to a modular controller; for an S7-1200 the folder contains the SM 1231 modules."
+      "explain": "Modules are grouped by function: DI, DQ, AI, AQ. Under AI each entry names the number of channels and the signal types, followed by the order number. The catalog shown is the one of the S7-1200: the AI/AQ folder holds the SM 1234, which has four inputs and two outputs. The AI folder contains the SM 1231 modules."
     },
     {
       "kind": "quiz",

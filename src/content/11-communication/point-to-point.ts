@@ -24,8 +24,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/11-communication/PLC___Slide__005.jpg",
-      "caption": "Nine-pin serial connector with the RS232 signals DCD, RxD, TxD, DTR, GND, DSR, RTS, CTS and RI"
+      "src": "/images/diagrams/db9-rs232-rs485-pins.svg",
+      "caption": "Nine-pin serial connector: the RS232 signals and the two RS485 data pins"
     }
   ],
   "quiz": [
@@ -60,8 +60,8 @@ export default {
       ],
       "explain": "Many devices in a plant are not controllers and do not speak an automation network: barcode readers, scales, printers, older instruments. They send and expect plain characters over a serial line. Point-to-point communication gives the PLC a serial port and leaves the meaning of the characters entirely to the program.",
       "figure": {
-        "src": "/images/slides/11-communication/PLC___Slide__005.jpg",
-        "caption": "Nine-pin serial connector with the RS232 signals DCD, RxD, TxD, DTR, GND, DSR, RTS, CTS and RI"
+        "src": "/images/diagrams/db9-rs232-rs485-pins.svg",
+        "caption": "Nine-pin serial connector: the RS232 signals and the two RS485 data pins"
       }
     },
     {

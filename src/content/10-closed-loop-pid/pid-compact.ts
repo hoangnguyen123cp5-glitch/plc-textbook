@@ -75,8 +75,8 @@ export default {
       ],
       "explain": "The scan time of OB1 varies with the program path and the communication load. A controller called there would integrate and differentiate over unequal time steps, and its behaviour would change with the scan time. A cyclic interrupt OB is called at fixed intervals, whatever the cyclic program is doing, which gives the algorithm the constant sampling time it assumes.",
       "figure": {
-        "src": "/images/slides/10-closed-loop-pid/PLC___Slide__018.png",
-        "caption": "Add new block dialog: an organization block of the type Cyclic interrupt with its cycle time"
+        "src": "/images/slides/tia-v18/v18-add-cyclic-interrupt.webp",
+        "caption": "Add new block dialog: Cyclic interrupt with a cyclic time of 100 ms"
       }
     },
     {

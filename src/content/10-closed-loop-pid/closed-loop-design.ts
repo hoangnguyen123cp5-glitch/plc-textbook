@@ -95,8 +95,8 @@ export default {
       ],
       "explain": "The two forms describe the same controller. The form with Kp, Ti and Td is the one found in PID_Compact, so it is worth getting used to it: a shorter integral time means a stronger integral action, which is the opposite of what the name suggests to many beginners. A derivative time of zero switches the D term off.",
       "figure": {
-        "src": "/images/slides/10-closed-loop-pid/PLC___Slide__007.png",
-        "caption": "Temperature loop: PLC, power regulator, heated pipe and thermocouple feedback, with the PID terms"
+        "src": "/images/diagrams/temperature-loop-pid-terms.svg",
+        "caption": "Temperature loop: thermocouple, PLC with the PID terms, power regulator and heated pipe"
       }
     },
     {

@@ -23,7 +23,7 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/15-system-integration/PLC___Slide__018.png",
+      "src": "/images/slides/tia-v18/v18-add-function.webp",
       "caption": "Add new block dialog with the block type Function selected"
     }
   ],
@@ -59,7 +59,7 @@ export default {
       ],
       "explain": "An integrated system contains many more functions than a single exercise: several drives, several loops, communication, alarms. Written into OB1 as one list, such a program cannot be maintained. Giving each machine function its own block keeps every part small, lets it be tested separately and allows it to be reused.",
       "figure": {
-        "src": "/images/slides/15-system-integration/PLC___Slide__018.png",
+        "src": "/images/slides/tia-v18/v18-add-function.webp",
         "caption": "Add new block dialog with the block type Function selected"
       }
     },

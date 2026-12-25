@@ -115,8 +115,8 @@ export default {
       ],
       "explain": "A program written as one long list becomes unmanageable after a few dozen networks. Dividing it into blocks, one per machine function, makes each part small enough to test on its own and allows a tested block to be reused. Interrupt routines are the exception to the scan: they run at once when their event arrives, for tasks that cannot wait.",
       "figure": {
-        "src": "/images/slides/15-system-integration/PLC___Slide__009.png",
-        "caption": "TIA Portal Add New Block dialog showing Organization Blocks (OB), Function Blocks (FB), Functions (FC), and Data Blocks (DB)"
+        "src": "/images/slides/tia-v18/v18-add-data-block.webp",
+        "caption": "Add new block dialog with organization block, function block, function and data block"
       }
     },
     {

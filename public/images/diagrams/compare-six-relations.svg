@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 255" width="800" height="255" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker><marker id="b" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#00578a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#b3261e"/></marker></defs>
+  <rect width="800" height="255" fill="#fff"/>
+  <path d="M40 40V250" fill="none" stroke="#1d2328" stroke-width="2.4"/>
+  <path d="M40 118H112M174 118H240" fill="none" stroke="#1d2328" stroke-width="2"/>
+  <path d="M112 96V140M174 96V140" fill="none" stroke="#1d2328" stroke-width="2.4"/>
+  <text x="143" y="114" font-size="20" fill="#111111" text-anchor="middle" font-weight="700">&gt;=</text>
+  <text x="143" y="136" font-size="15" fill="#111111" text-anchor="middle">Int</text>
+  <text x="143" y="80" font-size="16" fill="#111111" text-anchor="middle">"Count"</text>
+  <text x="143" y="166" font-size="16" fill="#111111" text-anchor="middle">"Target"</text>
+  <text x="196" y="80" font-size="14" fill="#666666">IN1</text>
+  <text x="196" y="166" font-size="14" fill="#666666">IN2</text>
+  <rect x="241" y="115" width="22" height="6" fill="#fff"/>
+  <path d="M246 107Q234 118 246 129M258 107Q270 118 258 129" fill="none" stroke="#111111" stroke-width="1.6"/>
+  <text x="252" y="100" font-size="14" fill="#111111" text-anchor="middle">"Full"</text>
+  <path d="M264 118H300" fill="none" stroke="#1d2328" stroke-width="2"/>
+  <text x="40" y="228" font-size="14" fill="#666666"></text>
+  <text x="170" y="214" font-size="14" fill="#111111" text-anchor="middle">A compare contact closes when</text>
+  <text x="170" y="233" font-size="14" fill="#111111" text-anchor="middle">the relation is true.</text>
+  <path d="M330 20H760" fill="none" stroke="#111111" stroke-width="1.8"/>
+  <text x="365" y="40.48" font-size="16" fill="#111111" text-anchor="middle" font-weight="700">Sign</text>
+  <text x="408" y="40.48" font-size="16" fill="#111111" font-weight="700">True when IN1 is</text>
+  <text x="632.5" y="40.48" font-size="16" fill="#111111" text-anchor="middle" font-weight="700">36 ? 80</text>
+  <text x="717.5" y="40.48" font-size="16" fill="#111111" text-anchor="middle" font-weight="700">80 ? 80</text>
+  <path d="M330 51H760" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="365" y="71.48" font-size="16" fill="#111111" text-anchor="middle" font-weight="700">==</text>
+  <text x="408" y="71.48" font-size="16" fill="#111111">equal to IN2</text>
+  <text x="632.5" y="71.48" font-size="16" fill="#111111" text-anchor="middle">0</text>
+  <text x="717.5" y="71.48" font-size="16" fill="#00578a" text-anchor="middle" font-weight="700">1</text>
+  <path d="M330 82H760" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="365" y="102.48" font-size="16" fill="#111111" text-anchor="middle" font-weight="700">&lt;&gt;</text>
+  <text x="408" y="102.48" font-size="16" fill="#111111">not equal to IN2</text>
+  <text x="632.5" y="102.48" font-size="16" fill="#00578a" text-anchor="middle" font-weight="700">1</text>
+  <text x="717.5" y="102.48" font-size="16" fill="#111111" text-anchor="middle">0</text>
+  <path d="M330 113H760" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="365" y="133.48" font-size="16" fill="#111111" text-anchor="middle" font-weight="700">&gt;=</text>
+  <text x="408" y="133.48" font-size="16" fill="#111111">greater or equal</text>
+  <text x="632.5" y="133.48" font-size="16" fill="#111111" text-anchor="middle">0</text>
+  <text x="717.5" y="133.48" font-size="16" fill="#00578a" text-anchor="middle" font-weight="700">1</text>
+  <path d="M330 144H760" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="365" y="164.48" font-size="16" fill="#111111" text-anchor="middle" font-weight="700">&lt;=</text>
+  <text x="408" y="164.48" font-size="16" fill="#111111">less or equal</text>
+  <text x="632.5" y="164.48" font-size="16" fill="#00578a" text-anchor="middle" font-weight="700">1</text>
+  <text x="717.5" y="164.48" font-size="16" fill="#00578a" text-anchor="middle" font-weight="700">1</text>
+  <path d="M330 175H760" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="365" y="195.48" font-size="16" fill="#111111" text-anchor="middle" font-weight="700">&gt;</text>
+  <text x="408" y="195.48" font-size="16" fill="#111111">greater than IN2</text>
+  <text x="632.5" y="195.48" font-size="16" fill="#111111" text-anchor="middle">0</text>
+  <text x="717.5" y="195.48" font-size="16" fill="#111111" text-anchor="middle">0</text>
+  <path d="M330 206H760" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="365" y="226.48" font-size="16" fill="#111111" text-anchor="middle" font-weight="700">&lt;</text>
+  <text x="408" y="226.48" font-size="16" fill="#111111">less than IN2</text>
+  <text x="632.5" y="226.48" font-size="16" fill="#00578a" text-anchor="middle" font-weight="700">1</text>
+  <text x="717.5" y="226.48" font-size="16" fill="#111111" text-anchor="middle">0</text>
+  <path d="M330 237H760" fill="none" stroke="#111111" stroke-width="1.8"/>
+</svg>

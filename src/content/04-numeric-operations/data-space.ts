@@ -24,8 +24,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/04-numeric-operations/04-num_carved_002.jpg",
-      "caption": "PLC tags editor in TIA Portal with the toolbar button for retentive memory circled in red"
+      "src": "/images/slides/tia-v18/v18-retain.webp",
+      "caption": "Retain memory dialog of the PLC tag table: number of memory bytes kept from MB0 on"
     }
   ],
   "quiz": [
@@ -78,8 +78,8 @@ export default {
       ],
       "explain": "Most memory starts again from its initial value after a power cycle. That is correct for intermediate results, but wrong for a production counter or a recipe value that the operator entered. Marking such a tag as retentive keeps it across the outage. Because the retentive area is limited, decide tag by tag instead of switching retain on for a whole range.",
       "figure": {
-        "src": "/images/slides/04-numeric-operations/04-num_carved_002.jpg",
-        "caption": "PLC tags editor in TIA Portal with the toolbar button for retentive memory circled in red"
+        "src": "/images/slides/tia-v18/v18-retain.webp",
+        "caption": "Retain memory dialog of the PLC tag table: number of memory bytes kept from MB0 on"
       }
     },
     {

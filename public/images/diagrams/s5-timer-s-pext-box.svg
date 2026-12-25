@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 374" width="800" height="374" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker><marker id="b" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#00578a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#b3261e"/></marker></defs>
+  <rect width="800" height="374" fill="#fff"/>
+  <rect x="120" y="76" width="170" height="136" rx="0" fill="#eef1f7" stroke="#8c97a8" stroke-width="1.4"/>
+  <rect x="120" y="76" width="170" height="34" rx="0" fill="#ccd5e4" stroke="#8c97a8" stroke-width="1.4"/>
+  <text x="205" y="100" font-size="18" fill="#111111" text-anchor="middle" font-weight="700">S_PEXT</text>
+  <text x="205" y="66" font-size="16" fill="#111111" text-anchor="middle">T no.</text>
+  <text x="129" y="137" font-size="17" fill="#111111">S</text>
+  <path d="M120 131.0h-28" fill="none" stroke="#111111" stroke-width="2.6"/>
+  <text x="129" y="167" font-size="17" fill="#111111">TV</text>
+  <path d="M120 161.0h-28" fill="none" stroke="#e39a1f" stroke-width="2.6"/>
+  <text x="129" y="197" font-size="17" fill="#111111">R</text>
+  <path d="M120 191.0h-28" fill="none" stroke="#111111" stroke-width="2.6"/>
+  <text x="281" y="137" font-size="17" fill="#111111" text-anchor="end">Q</text>
+  <path d="M290 131.0h28" fill="none" stroke="#111111" stroke-width="2.6"/>
+  <text x="281" y="167" font-size="17" fill="#111111" text-anchor="end">BI</text>
+  <path d="M290 161.0h28" fill="none" stroke="#e39a1f" stroke-width="2.6"/>
+  <text x="281" y="197" font-size="17" fill="#111111" text-anchor="end">BCD</text>
+  <path d="M290 191.0h28" fill="none" stroke="#e39a1f" stroke-width="2.6"/>
+  <text x="205" y="28" font-size="18" fill="#111111" text-anchor="middle" font-weight="700">LAD</text>
+  <rect x="520" y="76" width="170" height="136" rx="0" fill="#eef1f7" stroke="#8c97a8" stroke-width="1.4"/>
+  <rect x="520" y="76" width="170" height="34" rx="0" fill="#ccd5e4" stroke="#8c97a8" stroke-width="1.4"/>
+  <text x="605" y="100" font-size="18" fill="#111111" text-anchor="middle" font-weight="700">S_PEXT</text>
+  <text x="605" y="66" font-size="16" fill="#111111" text-anchor="middle">T no.</text>
+  <text x="529" y="137" font-size="17" fill="#111111">S</text>
+  <path d="M520 131.0h-28" fill="none" stroke="#111111" stroke-width="2.6"/>
+  <text x="529" y="167" font-size="17" fill="#111111">TV</text>
+  <path d="M520 161.0h-28" fill="none" stroke="#e39a1f" stroke-width="2.6"/>
+  <text x="529" y="197" font-size="17" fill="#111111">R</text>
+  <path d="M520 191.0h-28" fill="none" stroke="#111111" stroke-width="2.6"/>
+  <text x="681" y="137" font-size="17" fill="#111111" text-anchor="end">BI</text>
+  <path d="M690 131.0h28" fill="none" stroke="#e39a1f" stroke-width="2.6"/>
+  <text x="681" y="167" font-size="17" fill="#111111" text-anchor="end">BCD</text>
+  <path d="M690 161.0h28" fill="none" stroke="#e39a1f" stroke-width="2.6"/>
+  <text x="681" y="197" font-size="17" fill="#111111" text-anchor="end">Q</text>
+  <path d="M690 191.0h28" fill="none" stroke="#111111" stroke-width="2.6"/>
+  <text x="605" y="28" font-size="18" fill="#111111" text-anchor="middle" font-weight="700">FBD</text>
+  <path d="M60 234H740" fill="none" stroke="#111111" stroke-width="1.8"/>
+  <text x="68" y="253.7" font-size="15" fill="#111111" font-weight="700">Input</text>
+  <text x="408" y="253.7" font-size="15" fill="#111111" font-weight="700">Output</text>
+  <path d="M60 265H740" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="68" y="284.7" font-size="15" fill="#111111" font-weight="700">S</text>
+  <text x="158" y="284.7" font-size="15" fill="#111111">start, 0-to-1 edge</text>
+  <text x="408" y="284.7" font-size="15" fill="#111111" font-weight="700">Q</text>
+  <text x="498" y="284.7" font-size="15" fill="#111111">timer bit</text>
+  <path d="M60 296H740" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="68" y="315.7" font-size="15" fill="#111111" font-weight="700">TV</text>
+  <text x="158" y="315.7" font-size="15" fill="#111111">time, for example S5T#5S</text>
+  <text x="408" y="315.7" font-size="15" fill="#111111" font-weight="700">BI</text>
+  <text x="498" y="315.7" font-size="15" fill="#111111">time left, binary</text>
+  <path d="M60 327H740" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="68" y="346.7" font-size="15" fill="#111111" font-weight="700">R</text>
+  <text x="158" y="346.7" font-size="15" fill="#111111">reset</text>
+  <text x="408" y="346.7" font-size="15" fill="#111111" font-weight="700">BCD</text>
+  <text x="498" y="346.7" font-size="15" fill="#111111">time left, BCD</text>
+  <path d="M60 358H740" fill="none" stroke="#111111" stroke-width="1.8"/>
+</svg>

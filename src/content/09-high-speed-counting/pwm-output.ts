@@ -75,8 +75,8 @@ export default {
       ],
       "explain": "A heater reacts within seconds or minutes, so a period of 100 ms or even 1 s is fast enough for it and is gentle on the switching element. Mechanical relays are unsuitable for PWM because they wear out with every operation, which is why the output type of the CPU has to be considered when the controller is selected.",
       "figure": {
-        "src": "/images/slides/09-high-speed-counting/PL___Slide_4_010.png",
-        "caption": "PLC with an RTD on a 4-20 mA transmitter driving a heater by PWM through a solid-state relay"
+        "src": "/images/diagrams/heater-pwm-ssr.svg",
+        "caption": "Heater control: RTD transmitter to an analog input, PWM output through a solid-state relay"
       }
     },
     {
@@ -91,8 +91,8 @@ export default {
       ],
       "explain": "As with the high-speed counter, the pulse generator is hardware that is enabled in the device configuration. The cycle time is fixed there, while the pulse width can be changed by the program at any time. Choosing hundredths as the format makes the value in the program a percentage, which is the easiest form to work with.",
       "figure": {
-        "src": "/images/slides/09-high-speed-counting/PL___Slide_4_024.jpeg",
-        "caption": "Pulse options of a pulse generator used as PWM: time base, pulse duration format, cycle time"
+        "src": "/images/slides/tia-v18/v18-pwm-pulse-options.webp",
+        "caption": "Pulse options of a PWM generator: time base ms, hundredths, cycle time 100 ms, pulse duration 50"
       }
     },
     {
