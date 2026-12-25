@@ -73,7 +73,7 @@ export default {
       ],
       "explain": "The data type is selected on the instruction itself, below the comparator symbol. Both operands are then interpreted as that type, so the selection must match what is really stored at the two addresses. Comparing a counter value with a constant is the most frequent case in practice: the constant is typed directly at IN2.",
       "figure": {
-        "src": "/images/slides/04-numeric-operations/04-num_carved_003.jpg",
+        "src": "/images/diagrams/lad-compare-dint.svg",
         "caption": "LAD network with a DInt compare contact between two %MD operands driving output %Q0.0"
       }
     },
@@ -87,7 +87,7 @@ export default {
       ],
       "explain": "Many decisions need two limits instead of one: a temperature that must stay between a lower and an upper value, or a position that counts as reached inside a tolerance band. IN_RANGE checks both limits in one box, which is shorter and easier to read than two compare contacts connected in series.",
       "figure": {
-        "src": "/images/slides/04-numeric-operations/04-num_carved_004.jpg",
+        "src": "/images/diagrams/lad-in-range.svg",
         "caption": "IN_RANGE box of type DInt with inputs MIN, VAL and MAX driving output %Q0.0"
       }
     },
@@ -101,7 +101,7 @@ export default {
       ],
       "explain": "OUT_RANGE is the natural instruction for an alarm. Normal operation is a band, and everything outside that band, too low or too high, has to be reported. Using OUT_RANGE for the alarm and IN_RANGE for the release condition with the same MIN and MAX values guarantees that the two signals never contradict each other.",
       "figure": {
-        "src": "/images/slides/04-numeric-operations/04-num_carved_005.jpg",
+        "src": "/images/diagrams/lad-out-range.svg",
         "caption": "OUT_RANGE box of type DInt with inputs MIN, VAL and MAX driving output %Q0.0"
       }
     },

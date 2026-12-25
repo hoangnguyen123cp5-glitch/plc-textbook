@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" width="800" height="330" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker><marker id="b" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#00578a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#b3261e"/></marker></defs>
+  <rect width="800" height="330" fill="#fff"/>
+  <text x="110" y="30" font-size="17" fill="#111111" text-anchor="middle" font-weight="700">LAD: Set</text>
+  <path d="M28 110H192" fill="none" stroke="#111111" stroke-width="2.4"/>
+  <rect x="96" y="107" width="28" height="6" fill="#fff"/>
+  <path d="M100 95Q88 110 100 125M120 95Q132 110 120 125" fill="none" stroke="#111111" stroke-width="2.6"/>
+  <text x="110" y="116" font-size="17" fill="#111111" text-anchor="middle" font-weight="700">S</text>
+  <text x="110" y="86" font-size="17" fill="#111111" text-anchor="middle">"OUT"</text>
+  <text x="305" y="30" font-size="17" fill="#111111" text-anchor="middle" font-weight="700">LAD: Reset</text>
+  <path d="M223 110H387" fill="none" stroke="#111111" stroke-width="2.4"/>
+  <rect x="291" y="107" width="28" height="6" fill="#fff"/>
+  <path d="M295 95Q283 110 295 125M315 95Q327 110 315 125" fill="none" stroke="#111111" stroke-width="2.6"/>
+  <text x="305" y="116" font-size="17" fill="#111111" text-anchor="middle" font-weight="700">R</text>
+  <text x="305" y="86" font-size="17" fill="#111111" text-anchor="middle">"OUT"</text>
+  <text x="502" y="30" font-size="17" fill="#111111" text-anchor="middle" font-weight="700">FBD: Set</text>
+  <text x="510" y="74" font-size="17" fill="#111111" text-anchor="middle">"OUT"</text>
+  <rect x="462" y="84" width="96" height="60" rx="0" fill="#eef1f7" stroke="#8c97a8" stroke-width="1.6"/>
+  <rect x="462" y="84" width="96" height="28" rx="0" fill="#ccd5e4" stroke="#8c97a8" stroke-width="1.6"/>
+  <text x="510" y="104" font-size="16" fill="#111111" text-anchor="middle" font-weight="700">S</text>
+  <path d="M440 128H462" fill="none" stroke="#111111" stroke-width="2.4"/>
+  <text x="432" y="118" font-size="16" fill="#111111" text-anchor="middle">"IN"</text>
+  <path d="M558 128H582" fill="none" stroke="#111111" stroke-width="2.4"/>
+  <text x="697" y="30" font-size="17" fill="#111111" text-anchor="middle" font-weight="700">FBD: Reset</text>
+  <text x="705" y="74" font-size="17" fill="#111111" text-anchor="middle">"OUT"</text>
+  <rect x="657" y="84" width="96" height="60" rx="0" fill="#eef1f7" stroke="#8c97a8" stroke-width="1.6"/>
+  <rect x="657" y="84" width="96" height="28" rx="0" fill="#ccd5e4" stroke="#8c97a8" stroke-width="1.6"/>
+  <text x="705" y="104" font-size="16" fill="#111111" text-anchor="middle" font-weight="700">R</text>
+  <path d="M635 128H657" fill="none" stroke="#111111" stroke-width="2.4"/>
+  <text x="627" y="118" font-size="16" fill="#111111" text-anchor="middle">"IN"</text>
+  <path d="M753 128H777" fill="none" stroke="#111111" stroke-width="2.4"/>
+  <path d="M120 218H150V190H200V218H740" fill="none" stroke="#111111" stroke-width="2.2"/>
+  <text x="108" y="212" font-size="15" fill="#111111" text-anchor="end" font-weight="700">S pulse</text>
+  <path d="M120 266H480V238H530V266H740" fill="none" stroke="#111111" stroke-width="2.2"/>
+  <text x="108" y="260" font-size="15" fill="#111111" text-anchor="end" font-weight="700">R pulse</text>
+  <path d="M120 314H150V286H480V314H740" fill="none" stroke="#00578a" stroke-width="2.2"/>
+  <text x="108" y="308" font-size="15" fill="#111111" text-anchor="end" font-weight="700">OUT</text>
+  <path d="M150 190V320" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M480 240V320" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <text x="315" y="280" font-size="15" fill="#00578a" text-anchor="middle">stays 1 without a signal</text>
+</svg>

@@ -24,7 +24,7 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/04-numeric-operations/04-num_carved_012.jpg",
+      "src": "/images/diagrams/lad-add-online.svg",
       "caption": "ADD box adding 12 in %MD1 and 14 in %MD5 and storing 26 in %MD9"
     }
   ],
@@ -59,7 +59,7 @@ export default {
       ],
       "explain": "All four basic math boxes share the same layout, so ADD is the pattern for the rest. The box calculates only while EN carries signal flow and writes its result to OUT in that same scan. With the data type set on the box, the CPU interprets all operands as that type; operands and result should therefore be declared with the same type.",
       "figure": {
-        "src": "/images/slides/04-numeric-operations/04-num_carved_012.jpg",
+        "src": "/images/diagrams/lad-add-online.svg",
         "caption": "ADD box adding 12 in %MD1 and 14 in %MD5 and storing 26 in %MD9"
       }
     },
@@ -74,7 +74,7 @@ export default {
       ],
       "explain": "Subtraction is the first operation where the choice between signed and unsigned types becomes visible. With an unsigned type, a small number minus a larger one does not produce a negative value on the monitor. Whenever a difference can fall below zero, for example a deviation between setpoint and actual value, use Int, DInt or Real.",
       "figure": {
-        "src": "/images/slides/04-numeric-operations/04-num_carved_013.jpg",
+        "src": "/images/diagrams/lad-sub-online.svg",
         "caption": "SUB box subtracting 2 in %MD24 from 18 in %MD20 and storing 16 in %MD28"
       }
     },
@@ -89,7 +89,7 @@ export default {
       ],
       "explain": "Multiplication makes values grow quickly, so check that the result still fits the data type of OUT. Division needs attention at the other end: with integer types the fractional part of the quotient is lost, and the divisor must never be zero. Program a compare in front of a DIV whenever the divisor comes from a sensor or from an operator input.",
       "figure": {
-        "src": "/images/slides/04-numeric-operations/04-num_carved_015.jpg",
+        "src": "/images/diagrams/lad-div-online.svg",
         "caption": "DIV box dividing 28 in %MD40 by 4 in %MD44 and storing 7 in %MD48"
       }
     },
@@ -97,7 +97,7 @@ export default {
       "kind": "diagram",
       "title": "Reading a Math Box: MUL as an Example",
       "figure": {
-        "src": "/images/slides/04-numeric-operations/04-num_carved_014.jpg",
+        "src": "/images/diagrams/lad-mul-online.svg",
         "caption": "MUL box multiplying 16 in %MD30 by 50 in %MD34 and storing 800 in %MD38"
       },
       "explain": "Read the box from left to right: EN at the top left, the two operands with their online values at IN1 and IN2, and the result at OUT on the right. The type shown under the name applies to every operand of the box."

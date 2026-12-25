@@ -79,8 +79,8 @@ export default {
       ],
       "explain": "A start-stop circuit drawn for one brand can be redrawn for another by replacing the addresses one by one. Keeping a small translation table of inputs, outputs and internal bits is the practical way to port a program. The parts that do not translate one to one are timers, counters and data handling.",
       "figure": {
-        "src": "/images/slides/06-other-plc-brands/06-oth_carved_044.png",
-        "caption": "Ladder rungs with a push button at I0.0, memory bits M0.0 and M0.1 and output Q0.0"
+        "src": "/images/diagrams/start-stop-three-brands.svg",
+        "caption": "The same start-stop rung with Siemens, Mitsubishi and Omron addresses"
       }
     },
     {

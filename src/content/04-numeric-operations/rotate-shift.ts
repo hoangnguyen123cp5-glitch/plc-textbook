@@ -24,7 +24,7 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/04-numeric-operations/04-num_carved_006.jpg",
+      "src": "/images/diagrams/lad-execution-order.svg",
       "caption": "LAD network with two parallel contacts and a coil numbered 1 to 3 in order of execution"
     }
   ],
@@ -73,7 +73,7 @@ export default {
       ],
       "explain": "The order matters whenever two instructions use the same memory location. If a MOVE writes a value and a compare reads it, the result depends on which of them is reached first. Reading a network in the same order as the CPU does, left to right along each branch, is the quickest way to predict what the program will do.",
       "figure": {
-        "src": "/images/slides/04-numeric-operations/04-num_carved_006.jpg",
+        "src": "/images/diagrams/lad-execution-order.svg",
         "caption": "LAD network with two parallel contacts and a coil numbered 1 to 3 in order of execution"
       }
     },
@@ -81,7 +81,7 @@ export default {
       "kind": "diagram",
       "title": "Execution Order in a Network with Two Output Branches",
       "figure": {
-        "src": "/images/slides/04-numeric-operations/04-num_carved_007.jpg",
+        "src": "/images/diagrams/lad-execution-order-branches.svg",
         "caption": "LAD network with two output branches, elements numbered 1 to 5 in order of execution"
       },
       "explain": "Follow the red numbers. The upper branch is completed first, including its output, before the CPU processes the lower branch. An output on the lower branch therefore sees the result that the upper branch has just written."
@@ -97,7 +97,7 @@ export default {
       ],
       "explain": "MOVE is the most frequently used data instruction: it loads a setpoint, saves a measured value or initialises a counter preset. It copies only while EN carries signal flow, so an unconditional MOVE overwrites the destination in every scan. Put a condition in front of it when the value should be transferred only once.",
       "figure": {
-        "src": "/images/slides/04-numeric-operations/04-num_carved_008.jpg",
+        "src": "/images/diagrams/lad-move-dword.svg",
         "caption": "MOVE box copying 16#0000_0123 from %MD10 to %MD20"
       }
     },
@@ -112,7 +112,7 @@ export default {
       ],
       "explain": "The CPU does not warn you when the destination is too small; it simply drops the upper part of the value. A program that worked with small test numbers then fails as soon as the real value exceeds 65535. Checking that source and destination have the same size is a habit worth forming with the first MOVE you program.",
       "figure": {
-        "src": "/images/slides/04-numeric-operations/04-num_carved_009.jpg",
+        "src": "/images/diagrams/lad-move-type-mismatch.svg",
         "caption": "MOVE from %MD10 holding 16#0012_3456 to %MW20, which receives only 16#3456"
       }
     },
@@ -127,7 +127,7 @@ export default {
       ],
       "explain": "Calculations often mix types: an analog value arrives as an integer, the formula needs a real number, and the HMI wants an integer again. Conversion instructions make each of these steps explicit. Decide deliberately between ROUND and TRUNC, because for a value such as 23.9 the two instructions deliver different results.",
       "figure": {
-        "src": "/images/slides/04-numeric-operations/04-num_carved_011.jpg",
+        "src": "/images/diagrams/lad-round-online.svg",
         "caption": "ROUND box of type Real to DInt: 23.23 in %MD10 becomes 23 in %MD20"
       }
     },

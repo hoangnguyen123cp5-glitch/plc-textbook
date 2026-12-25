@@ -24,7 +24,7 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/05-analog-signals/05-ana_carved_018.png",
+      "src": "/images/diagrams/sensor-two-outputs-circuit.svg",
       "caption": "Sensor circuit with brown +V, white switching output, black linear output and blue 0 V wires"
     }
   ],
@@ -59,7 +59,7 @@ export default {
       ],
       "explain": "Almost every analog connection in a cabinet is one of these three cases. Before wiring, read two data sheets: that of the sensor or actuator, for the kind of signal and the supply it needs, and that of the module, for the terminals of the channel. A sensor may offer more than one output, and only the linear output belongs on an analog input.",
       "figure": {
-        "src": "/images/slides/05-analog-signals/05-ana_carved_018.png",
+        "src": "/images/diagrams/sensor-two-outputs-circuit.svg",
         "caption": "Sensor circuit with brown +V, white switching output, black linear output and blue 0 V wires"
       }
     },
@@ -89,8 +89,8 @@ export default {
       ],
       "explain": "An analog output behaves like a small adjustable source, and its accuracy is only as good as the connection. With a short cable the simple two-wire connection is sufficient. Where a module offers sense lines, they report the voltage that actually arrives at the load, and the module raises its output until the load receives exactly the commanded value.",
       "figure": {
-        "src": "/images/slides/05-analog-signals/05-ana_carved_023.png",
-        "caption": "Wiring diagram of an analog voltage output: output QV, sense lines S+ and S-, reference and load RL"
+        "src": "/images/diagrams/analog-output-sense-lines.svg",
+        "caption": "Analog voltage output with sense lines S+ and S- that measure the voltage at the load"
       }
     },
     {

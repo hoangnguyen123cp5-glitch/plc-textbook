@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 474" width="800" height="474" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker><marker id="b" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#00578a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#b3261e"/></marker></defs>
+  <rect width="800" height="474" fill="#fff"/>
+  <path d="M110 46H150V20H170V46H210V20H230V46H270V20H290V46H330V20H350V46H390V20H410V46H630V20H650V46H770" fill="none" stroke="#111111" stroke-width="2.2"/>
+  <text x="98" y="40" font-size="15" fill="#111111" text-anchor="end" font-weight="700">CU</text>
+  <path d="M110 90H450V64H470V90H510V64H530V90H770" fill="none" stroke="#111111" stroke-width="2.2"/>
+  <text x="98" y="84" font-size="15" fill="#111111" text-anchor="end" font-weight="700">CD</text>
+  <path d="M110 134H690V108H712V134H770" fill="none" stroke="#111111" stroke-width="2.2"/>
+  <text x="98" y="128" font-size="15" fill="#111111" text-anchor="end" font-weight="700">R</text>
+  <path d="M110 178H570V152H592V178H770" fill="none" stroke="#111111" stroke-width="2.2"/>
+  <text x="98" y="172" font-size="15" fill="#111111" text-anchor="end" font-weight="700">LD (LOAD)</text>
+  <path d="M110 320H150V300H210V280H270V260H330V240H390V220H450V240H510V260H570V240H630V220H690V320H770" fill="none" stroke="#00578a" stroke-width="2.6"/>
+  <text x="98" y="316" font-size="16" fill="#111111" text-anchor="end" font-weight="700">CV</text>
+  <text x="130" y="314" font-size="16" fill="#111111" text-anchor="middle">0</text>
+  <text x="180" y="294" font-size="16" fill="#111111" text-anchor="middle">1</text>
+  <text x="240" y="274" font-size="16" fill="#111111" text-anchor="middle">2</text>
+  <text x="300" y="254" font-size="16" fill="#111111" text-anchor="middle">3</text>
+  <text x="360" y="234" font-size="16" fill="#111111" text-anchor="middle">4</text>
+  <text x="420" y="214" font-size="16" fill="#111111" text-anchor="middle">5</text>
+  <text x="480" y="234" font-size="16" fill="#111111" text-anchor="middle">4</text>
+  <text x="540" y="254" font-size="16" fill="#111111" text-anchor="middle">3</text>
+  <text x="600" y="234" font-size="16" fill="#111111" text-anchor="middle">4</text>
+  <text x="660" y="214" font-size="16" fill="#111111" text-anchor="middle">5</text>
+  <text x="730" y="314" font-size="16" fill="#111111" text-anchor="middle">0</text>
+  <path d="M110 370H330V344H510V370H570V344H690V370H770" fill="none" stroke="#111111" stroke-width="2.2"/>
+  <text x="98" y="364" font-size="15" fill="#111111" text-anchor="end" font-weight="700">QU</text>
+  <path d="M110 388H150V414H690V388H770" fill="none" stroke="#111111" stroke-width="2.2"/>
+  <text x="98" y="408" font-size="15" fill="#111111" text-anchor="end" font-weight="700">QD</text>
+  <path d="M150 20V414" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M330 20V414" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M510 20V414" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M570 20V414" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M690 20V414" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M110 430H770" fill="none" stroke="#111111" stroke-width="1.1" marker-end="url(#a)"/>
+  <text x="775" y="435" font-size="15" fill="#111111" font-style="italic">t</text>
+  <text x="110" y="460" font-size="16" fill="#111111">PV = 4. QU is 1 when CV &gt;= PV, QD is 1 when CV &lt;= 0.</text>
+</svg>

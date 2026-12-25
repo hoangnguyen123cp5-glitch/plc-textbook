@@ -24,8 +24,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/06-other-plc-brands/06-oth_carved_041.png",
-      "caption": "LAD example: network 1 with contacts and a coil, network 2 with move and swap boxes"
+      "src": "/images/diagrams/lad-s7-200-example.svg",
+      "caption": "LAD example with S7-200 addresses: contacts and a coil, then a byte move and a byte swap"
     }
   ],
   "quiz": [
@@ -60,8 +60,8 @@ export default {
       ],
       "explain": "The instruction set of any PLC can be sorted into these few groups. When facing an unfamiliar controller, do not try to learn every instruction; find the counterpart of each instruction you already use. The manufacturers differ in names and in the order of operands far more than in what the instructions actually do.",
       "figure": {
-        "src": "/images/slides/06-other-plc-brands/06-oth_carved_041.png",
-        "caption": "LAD example: network 1 with contacts and a coil, network 2 with move and swap boxes"
+        "src": "/images/diagrams/lad-s7-200-example.svg",
+        "caption": "LAD example with S7-200 addresses: contacts and a coil, then a byte move and a byte swap"
       }
     },
     {

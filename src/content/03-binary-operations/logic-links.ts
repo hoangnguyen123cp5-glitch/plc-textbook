@@ -89,8 +89,8 @@ export default {
       ],
       "explain": "Function Block Diagram (FBD) expresses the exact same Boolean logic as LAD using IEC 61131-3 gate symbols instead of relay contacts. In TIA Portal, you can switch a block between LAD and FBD views seamlessly when inspecting combinational interlocks. An XOR block is particularly handy for two-point alternation or discrepancy checks where two sensors must never share the same state.",
       "figure": {
-        "src": "/images/slides/03-binary-operations/03-bin_carved_003.jpg",
-        "caption": "FBD logic blocks in TIA Portal: AND (&), OR (>=1), and XOR (x) with Boolean inputs IN1 and IN2"
+        "src": "/images/diagrams/fbd-and-or-xor.svg",
+        "caption": "FBD boxes for AND, OR and XOR with their truth tables"
       }
     },
     {

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 364" width="800" height="364" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker><marker id="b" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#00578a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#b3261e"/></marker></defs>
+  <rect width="800" height="364" fill="#fff"/>
+  <path d="M110 52H210V24H232V52H280V24H302V52H350V24H372V52H470V24H492V52H630V24H652V52H690V24H712V52H770" fill="none" stroke="#111111" stroke-width="2.2"/>
+  <text x="98" y="46" font-size="15" fill="#111111" text-anchor="end" font-weight="700">CD</text>
+  <path d="M110 104H150V76H184V104H560V76H655V104H770" fill="none" stroke="#111111" stroke-width="2.2"/>
+  <text x="98" y="98" font-size="15" fill="#111111" text-anchor="end" font-weight="700">LD (LOAD)</text>
+  <path d="M110 226H150V154H210V178H280V202H350V226H560V154H690V178H770" fill="none" stroke="#00578a" stroke-width="2.6"/>
+  <text x="98" y="222" font-size="16" fill="#111111" text-anchor="end" font-weight="700">CV</text>
+  <text x="130" y="220" font-size="16" fill="#111111" text-anchor="middle">0</text>
+  <text x="180" y="148" font-size="16" fill="#111111" text-anchor="middle">3</text>
+  <text x="245" y="172" font-size="16" fill="#111111" text-anchor="middle">2</text>
+  <text x="315" y="196" font-size="16" fill="#111111" text-anchor="middle">1</text>
+  <text x="455" y="220" font-size="16" fill="#111111" text-anchor="middle">0</text>
+  <text x="625" y="148" font-size="16" fill="#111111" text-anchor="middle">3</text>
+  <text x="730" y="172" font-size="16" fill="#111111" text-anchor="middle">2</text>
+  <path d="M110 250H150V278H350V250H560V278H770" fill="none" stroke="#111111" stroke-width="2.2"/>
+  <text x="98" y="272" font-size="15" fill="#111111" text-anchor="end" font-weight="700">Q</text>
+  <path d="M150 24V278" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M210 24V278" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M280 24V278" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M350 24V278" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M560 24V278" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M690 24V278" fill="none" stroke="#999" stroke-width="0.8" stroke-dasharray="3 4"/>
+  <path d="M110 296H770" fill="none" stroke="#111111" stroke-width="1.1" marker-end="url(#a)"/>
+  <text x="775" y="301" font-size="15" fill="#111111" font-style="italic">t</text>
+  <text x="110" y="328" font-size="16" fill="#111111">PV = 3. LD loads PV, each edge at CD counts down, Q is 1 when CV &lt;= 0.</text>
+  <text x="110" y="350" font-size="16" fill="#666666">While LD is 1, an edge at CD does not count.</text>
+</svg>

@@ -24,8 +24,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/13-s7-300/PLC___Slide__010.png",
-      "caption": "Time base coding of a timer: 00 = 10 ms, 01 = 100 ms, 10 = 1 s, 11 = 10 s"
+      "src": "/images/diagrams/s5time-time-base.svg",
+      "caption": "Time base of an S7-300 timer: bits 13 and 12 select 10 ms, 100 ms, 1 s or 10 s"
     }
   ],
   "quiz": [
@@ -127,8 +127,8 @@ export default {
       ],
       "explain": "Timers and counters on the S7-300 are numbered resources of the CPU, not blocks with their own data as on the S7-1200. Their number is limited, and the same timer number must not be used in two places. This is checked when programs are converted to a newer controller, where each timer and counter receives its own instance data.",
       "figure": {
-        "src": "/images/slides/13-s7-300/PLC___Slide__010.png",
-        "caption": "Time base coding of a timer: 00 = 10 ms, 01 = 100 ms, 10 = 1 s, 11 = 10 s"
+        "src": "/images/diagrams/s5time-time-base.svg",
+        "caption": "Time base of an S7-300 timer: bits 13 and 12 select 10 ms, 100 ms, 1 s or 10 s"
       }
     },
     {

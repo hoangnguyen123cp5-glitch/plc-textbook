@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 272" width="800" height="272" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker><marker id="b" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#00578a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#b3261e"/></marker></defs>
+  <rect width="800" height="272" fill="#fff"/>
+  <path d="M24 20V262" fill="none" stroke="#1f9d3d" stroke-width="3"/>
+  <path d="M24 92H300" fill="none" stroke="#1f9d3d" stroke-width="2.4"/>
+  <rect x="300" y="20" width="230" height="232" rx="0" fill="#eef1f7" stroke="#1f9d3d" stroke-width="2"/>
+  <rect x="300" y="20" width="230" height="52" rx="0" fill="#ccd5e4" stroke="#1f9d3d" stroke-width="2"/>
+  <text x="415" y="42" font-size="18" fill="#111111" text-anchor="middle" font-weight="700">ADD</text>
+  <text x="415" y="63" font-size="17" fill="#111111" text-anchor="middle">Auto (UDInt)</text>
+  <text x="309" y="98" font-size="18" fill="#111111">EN</text>
+  <text x="521" y="98" font-size="18" fill="#111111" text-anchor="end">ENO</text>
+  <text x="309" y="168" font-size="18" fill="#111111">IN1</text>
+  <path d="M300 162h-26" fill="none" stroke="#e39a1f" stroke-width="2.6"/>
+  <rect x="240.293" y="110" width="28.9072" height="21" rx="2" fill="#dde1e6" stroke="none" stroke-width="0"/>
+  <text x="264.2" y="126" font-size="17" fill="#111111" text-anchor="end">12</text>
+  <text x="266.2" y="147" font-size="17" fill="#0b7f86" text-anchor="end">%MD1</text>
+  <text x="266.2" y="168" font-size="17" fill="#111111" text-anchor="end">"Tag_8"</text>
+  <text x="309" y="238" font-size="18" fill="#111111">IN2</text>
+  <path d="M300 232h-26" fill="none" stroke="#e39a1f" stroke-width="2.6"/>
+  <rect x="240.293" y="180" width="28.9072" height="21" rx="2" fill="#dde1e6" stroke="none" stroke-width="0"/>
+  <text x="264.2" y="196" font-size="17" fill="#111111" text-anchor="end">14</text>
+  <text x="266.2" y="217" font-size="17" fill="#0b7f86" text-anchor="end">%MD5</text>
+  <text x="266.2" y="238" font-size="17" fill="#111111" text-anchor="end">"Tag_12"</text>
+  <text x="521" y="168" font-size="18" fill="#111111" text-anchor="end">OUT</text>
+  <path d="M530 162h26" fill="none" stroke="#e39a1f" stroke-width="2.6"/>
+  <rect x="560.8" y="110" width="28.9072" height="21" rx="2" fill="#dde1e6" stroke="none" stroke-width="0"/>
+  <text x="565.8" y="126" font-size="17" fill="#111111">26</text>
+  <text x="563.8" y="147" font-size="17" fill="#0b7f86">%MD9</text>
+  <text x="563.8" y="168" font-size="17" fill="#111111">"Tag_13"</text>
+  <path d="M530 92H770" fill="none" stroke="#1f9d3d" stroke-width="2.4"/>
+  <path d="M770 85V99" fill="none" stroke="#1f9d3d" stroke-width="2.4"/>
+</svg>

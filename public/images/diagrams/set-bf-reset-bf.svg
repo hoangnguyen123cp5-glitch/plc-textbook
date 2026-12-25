@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 304" width="800" height="304" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker><marker id="b" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#00578a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#b3261e"/></marker></defs>
+  <rect width="800" height="304" fill="#fff"/>
+  <text x="110" y="30" font-size="17" fill="#111111" text-anchor="middle" font-weight="700">LAD: SET_BF</text>
+  <path d="M28 110H192" fill="none" stroke="#111111" stroke-width="2.4"/>
+  <rect x="70" y="107" width="80" height="6" fill="#fff"/>
+  <path d="M74 95Q62 110 74 125M146 95Q158 110 146 125" fill="none" stroke="#111111" stroke-width="2.6"/>
+  <text x="110" y="116" font-size="17" fill="#111111" text-anchor="middle" font-weight="700">SET_BF</text>
+  <text x="110" y="86" font-size="17" fill="#111111" text-anchor="middle">"OUT"</text>
+  <text x="110" y="154" font-size="17" fill="#111111" text-anchor="middle">"n"</text>
+  <text x="305" y="30" font-size="17" fill="#111111" text-anchor="middle" font-weight="700">LAD: RESET_BF</text>
+  <path d="M223 110H387" fill="none" stroke="#111111" stroke-width="2.4"/>
+  <rect x="255" y="107" width="100" height="6" fill="#fff"/>
+  <path d="M259 95Q247 110 259 125M351 95Q363 110 351 125" fill="none" stroke="#111111" stroke-width="2.6"/>
+  <text x="305" y="116" font-size="17" fill="#111111" text-anchor="middle" font-weight="700">RESET_BF</text>
+  <text x="305" y="86" font-size="17" fill="#111111" text-anchor="middle">"OUT"</text>
+  <text x="305" y="154" font-size="17" fill="#111111" text-anchor="middle">"n"</text>
+  <text x="502" y="30" font-size="17" fill="#111111" text-anchor="middle" font-weight="700">FBD: SET_BF</text>
+  <text x="510" y="74" font-size="17" fill="#111111" text-anchor="middle">"OUT"</text>
+  <rect x="462" y="84" width="104" height="84" rx="0" fill="#eef1f7" stroke="#8c97a8" stroke-width="1.6"/>
+  <rect x="462" y="84" width="104" height="28" rx="0" fill="#ccd5e4" stroke="#8c97a8" stroke-width="1.6"/>
+  <text x="514" y="104" font-size="16" fill="#111111" text-anchor="middle" font-weight="700">SET_BF</text>
+  <path d="M440 128H462" fill="none" stroke="#111111" stroke-width="2.4"/>
+  <text x="468" y="134" font-size="16" fill="#111111">EN</text>
+  <text x="468" y="158" font-size="16" fill="#111111">N</text>
+  <path d="M440 152H462" fill="none" stroke="#e39a1f" stroke-width="2.6"/>
+  <text x="436" y="158" font-size="16" fill="#111111" text-anchor="end">"n"</text>
+  <text x="697" y="30" font-size="17" fill="#111111" text-anchor="middle" font-weight="700">FBD: RESET_BF</text>
+  <text x="705" y="74" font-size="17" fill="#111111" text-anchor="middle">"OUT"</text>
+  <rect x="657" y="84" width="104" height="84" rx="0" fill="#eef1f7" stroke="#8c97a8" stroke-width="1.6"/>
+  <rect x="657" y="84" width="104" height="28" rx="0" fill="#ccd5e4" stroke="#8c97a8" stroke-width="1.6"/>
+  <text x="709" y="104" font-size="16" fill="#111111" text-anchor="middle" font-weight="700">RESET_BF</text>
+  <path d="M635 128H657" fill="none" stroke="#111111" stroke-width="2.4"/>
+  <text x="663" y="134" font-size="16" fill="#111111">EN</text>
+  <text x="663" y="158" font-size="16" fill="#111111">N</text>
+  <path d="M635 152H657" fill="none" stroke="#e39a1f" stroke-width="2.6"/>
+  <text x="631" y="158" font-size="16" fill="#111111" text-anchor="end">"n"</text>
+  <rect x="180" y="222" width="60" height="38" rx="0" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="210" y="248" font-size="18" fill="#111111" text-anchor="middle">0</text>
+  <text x="210" y="214" font-size="14" fill="#666666" text-anchor="middle">M10.0</text>
+  <rect x="240" y="222" width="60" height="38" rx="0" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="270" y="248" font-size="18" fill="#111111" text-anchor="middle">0</text>
+  <text x="270" y="214" font-size="14" fill="#666666" text-anchor="middle">M10.1</text>
+  <rect x="300" y="222" width="60" height="38" rx="0" fill="#d6e4ee" stroke="#111111" stroke-width="1.4"/>
+  <text x="330" y="248" font-size="18" fill="#00578a" text-anchor="middle" font-weight="700">1</text>
+  <text x="330" y="214" font-size="14" fill="#666666" text-anchor="middle">M10.2</text>
+  <rect x="360" y="222" width="60" height="38" rx="0" fill="#d6e4ee" stroke="#111111" stroke-width="1.4"/>
+  <text x="390" y="248" font-size="18" fill="#00578a" text-anchor="middle" font-weight="700">1</text>
+  <text x="390" y="214" font-size="14" fill="#666666" text-anchor="middle">M10.3</text>
+  <rect x="420" y="222" width="60" height="38" rx="0" fill="#d6e4ee" stroke="#111111" stroke-width="1.4"/>
+  <text x="450" y="248" font-size="18" fill="#00578a" text-anchor="middle" font-weight="700">1</text>
+  <text x="450" y="214" font-size="14" fill="#666666" text-anchor="middle">M10.4</text>
+  <rect x="480" y="222" width="60" height="38" rx="0" fill="#d6e4ee" stroke="#111111" stroke-width="1.4"/>
+  <text x="510" y="248" font-size="18" fill="#00578a" text-anchor="middle" font-weight="700">1</text>
+  <text x="510" y="214" font-size="14" fill="#666666" text-anchor="middle">M10.5</text>
+  <rect x="540" y="222" width="60" height="38" rx="0" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="570" y="248" font-size="18" fill="#111111" text-anchor="middle">0</text>
+  <text x="570" y="214" font-size="14" fill="#666666" text-anchor="middle">M10.6</text>
+  <rect x="600" y="222" width="60" height="38" rx="0" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="630" y="248" font-size="18" fill="#111111" text-anchor="middle">0</text>
+  <text x="630" y="214" font-size="14" fill="#666666" text-anchor="middle">M10.7</text>
+  <text x="400" y="288" font-size="16" fill="#111111" text-anchor="middle">Example: SET_BF with OUT = %M10.2 and n = 4 sets %M10.2 to %M10.5</text>
+</svg>

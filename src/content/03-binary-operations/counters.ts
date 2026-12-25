@@ -74,8 +74,8 @@ export default {
       ],
       "explain": "A Count Down (CTD) block is ideal for batch dispensing or remaining-stock displays where an operator loads a target batch size (such as PV = 24 bottles) at the start of a cycle. Each completed item pulses CD to decrement CV by 1 until CV reaches 0, energizing Q to stop the feeder.",
       "figure": {
-        "src": "/images/slides/03-binary-operations/03-bin_carved_039.png",
-        "caption": "CTD timing diagram showing LOAD presetting CV to 3, CD decrementing CV to 0, and output Q turning ON"
+        "src": "/images/diagrams/ctd-waveform.svg",
+        "caption": "CTD timing diagram with PV = 3: count-down input CD, load input, current value CV and output Q"
       }
     },
     {
@@ -97,8 +97,8 @@ export default {
       "kind": "diagram",
       "title": "Analyzing the CTUD Timing Waveform",
       "figure": {
-        "src": "/images/slides/03-binary-operations/03-bin_carved_012.jpg",
-        "caption": "CTUD timing waveform tracking CU, CD, R, LOAD pulses, current value CV (0 to 5), and outputs QU, QD"
+        "src": "/images/diagrams/ctud-waveform.svg",
+        "caption": "CTUD timing diagram with PV = 4: CU, CD, R and load input, current value CV and outputs QU and QD"
       },
       "explain": "Trace CV across the waveform with preset PV = 4: five CU pulses step CV from 0 up to 5, turning QU = 1 once CV reaches 4. Two CD pulses step CV down to 3 (dropping QU = 0), a LOAD pulse reloads CV to 4, and a final R pulse clears CV to 0 and asserts QD = 1."
     },

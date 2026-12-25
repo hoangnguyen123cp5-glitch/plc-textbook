@@ -82,8 +82,8 @@ export default {
       ],
       "explain": "System time and local time are not the same value: local time is the system time adjusted by the time zone set in the CPU properties. For schedules that people will check against a wall clock, read the local time. Write the clock only on a deliberate command, for example from an HMI button, and never unconditionally in every scan.",
       "figure": {
-        "src": "/images/slides/15-system-integration/PLC___Slide__005.png",
-        "caption": "Configuring the S7-1200 Real-Time Clock in OB1 using the WR_SYS_T (DTL) extended instruction"
+        "src": "/images/diagrams/lad-wr-sys-t.svg",
+        "caption": "WR_SYS_T with the DTL value at IN and the status at RET_VAL"
       }
     },
     {
@@ -96,8 +96,8 @@ export default {
       ],
       "explain": "Lighting, ventilation, pumps and heating often follow the clock rather than a process signal. Reading the local time once per scan and comparing its elements with the switching times is enough to build such a timer program. The clock keeps running during a short power interruption, so the schedule is still correct when the CPU returns to RUN.",
       "figure": {
-        "src": "/images/slides/15-system-integration/PLC___Slide__003.png",
-        "caption": "Daily equipment schedule network comparing Current_Time.HOUR and Current_Time.MINUTE in LAD"
+        "src": "/images/diagrams/lad-schedule-off.svg",
+        "caption": "Daily schedule: HOUR and MINUTE are compared with 5 and 10, then the output is reset"
       }
     },
     {

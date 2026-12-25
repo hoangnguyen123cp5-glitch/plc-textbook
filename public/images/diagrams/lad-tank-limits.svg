@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 372" width="800" height="372" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker><marker id="b" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#00578a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#b3261e"/></marker></defs>
+  <rect width="800" height="372" fill="#fff"/>
+  <text x="24" y="36" font-size="16" fill="#111111" font-weight="700">Network 2</text>
+  <path d="M24 50V174" fill="none" stroke="#111111" stroke-width="3"/>
+  <path d="M24 110H740" fill="none" stroke="#111111" stroke-width="2.4"/>
+  <rect x="164" y="107" width="52" height="6" fill="#fff"/>
+  <path d="M164 86V134M216 86V134" fill="none" stroke="#111111" stroke-width="2.6"/>
+  <text x="190" y="107" font-size="19" fill="#111111" text-anchor="middle" font-weight="700">&gt;=</text>
+  <text x="190" y="127" font-size="16" fill="#111111" text-anchor="middle">Real</text>
+  <text x="190" y="76" font-size="17" fill="#111111" text-anchor="middle">#tank_level_norm</text>
+  <text x="190" y="156" font-size="17" fill="#2f62c4" text-anchor="middle">990.0</text>
+  <rect x="606" y="107" width="28" height="6" fill="#fff"/>
+  <path d="M610 95Q598 110 610 125M630 95Q642 110 630 125" fill="none" stroke="#111111" stroke-width="2.6"/>
+  <text x="620" y="86" font-size="17" fill="#111111" text-anchor="middle">#tank_max</text>
+  <path d="M740 103V117" fill="none" stroke="#111111" stroke-width="2.4"/>
+  <text x="24" y="216" font-size="16" fill="#111111" font-weight="700">Network 3</text>
+  <path d="M24 230V354" fill="none" stroke="#111111" stroke-width="3"/>
+  <path d="M24 290H740" fill="none" stroke="#111111" stroke-width="2.4"/>
+  <rect x="164" y="287" width="52" height="6" fill="#fff"/>
+  <path d="M164 266V314M216 266V314" fill="none" stroke="#111111" stroke-width="2.6"/>
+  <text x="190" y="287" font-size="19" fill="#111111" text-anchor="middle" font-weight="700">&lt;=</text>
+  <text x="190" y="307" font-size="16" fill="#111111" text-anchor="middle">Real</text>
+  <text x="190" y="256" font-size="17" fill="#111111" text-anchor="middle">#tank_level_norm</text>
+  <text x="190" y="336" font-size="17" fill="#2f62c4" text-anchor="middle">110.0</text>
+  <rect x="606" y="287" width="28" height="6" fill="#fff"/>
+  <path d="M610 275Q598 290 610 305M630 275Q642 290 630 305" fill="none" stroke="#111111" stroke-width="2.6"/>
+  <text x="620" y="266" font-size="17" fill="#111111" text-anchor="middle">#tank_min</text>
+  <path d="M740 283V297" fill="none" stroke="#111111" stroke-width="2.4"/>
+</svg>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 188" width="800" height="188" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker><marker id="b" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#00578a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#b3261e"/></marker></defs>
+  <rect width="800" height="188" fill="#fff"/>
+  <path d="M40 20H760" fill="none" stroke="#111111" stroke-width="1.8"/>
+  <text x="48" y="44.26" font-size="17" fill="#111111" font-weight="700">Address</text>
+  <text x="168" y="44.26" font-size="17" fill="#111111" font-weight="700">Symbol</text>
+  <text x="358" y="44.26" font-size="17" fill="#111111" font-weight="700">Data type</text>
+  <text x="478" y="44.26" font-size="17" fill="#111111" font-weight="700">Comment</text>
+  <path d="M40 57H760" fill="none" stroke="#111111" stroke-width="1"/>
+  <text x="48" y="81.26" font-size="17" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">%IW64</text>
+  <text x="168" y="81.26" font-size="17" fill="#111111">AI_level_tank1</text>
+  <text x="358" y="81.26" font-size="17" fill="#111111">Int</text>
+  <text x="478" y="81.26" font-size="17" fill="#111111">level of tank 1, 0 to 10 V</text>
+  <path d="M40 94H760" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="48" y="118.26" font-size="17" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">%Q0.0</text>
+  <text x="168" y="118.26" font-size="17" fill="#111111">Tank1_max</text>
+  <text x="358" y="118.26" font-size="17" fill="#111111">Bool</text>
+  <text x="478" y="118.26" font-size="17" fill="#111111">level above 990 litres</text>
+  <path d="M40 131H760" fill="none" stroke="#aaa" stroke-width="0.7"/>
+  <text x="48" y="155.26" font-size="17" fill="#111111" font-family="Consolas, 'Liberation Mono', monospace">%Q0.1</text>
+  <text x="168" y="155.26" font-size="17" fill="#111111">Tank1_min</text>
+  <text x="358" y="155.26" font-size="17" fill="#111111">Bool</text>
+  <text x="478" y="155.26" font-size="17" fill="#111111">level below 110 litres</text>
+  <path d="M40 168H760" fill="none" stroke="#111111" stroke-width="1.8"/>
+</svg>

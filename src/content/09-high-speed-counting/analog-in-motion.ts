@@ -24,8 +24,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/09-high-speed-counting/PLC___Slide__008.png",
-      "caption": "NORM_X and SCALE_X converting a setpoint into an integer from 0 to 27648 for the output word %QW80"
+      "src": "/images/diagrams/lad-bipolar-speed-setpoint.svg",
+      "caption": "NORM_X and SCALE_X turn a speed from -1500 to 1500 rpm into the raw value -27648 to 27648 at %QW80"
     }
   ],
   "quiz": [
@@ -59,8 +59,8 @@ export default {
       ],
       "explain": "A pulse train suits steppers and small servos; larger drives are commonly commanded by an analog setpoint. The program computes the speed in engineering units and converts it with NORM_X and SCALE_X into the raw value of the output. Forgetting the negative half of a bipolar range is a typical error: the drive then runs in one direction only.",
       "figure": {
-        "src": "/images/slides/09-high-speed-counting/PLC___Slide__008.png",
-        "caption": "NORM_X and SCALE_X converting a setpoint into an integer from 0 to 27648 for the output word %QW80"
+        "src": "/images/diagrams/lad-bipolar-speed-setpoint.svg",
+        "caption": "NORM_X and SCALE_X turn a speed from -1500 to 1500 rpm into the raw value -27648 to 27648 at %QW80"
       }
     },
     {
@@ -75,7 +75,7 @@ export default {
       ],
       "explain": "The example brings together everything needed for an analog measurement: wiring to an input, a tag table, a conversion to engineering units and a comparison with limits. Note that the range does not start at zero. A level of 100 litres at 0 V means the offset must appear in the scaling, otherwise the readings are too low, by 100 litres when the tank is at its lowest level.",
       "figure": {
-        "src": "/images/slides/09-high-speed-counting/PLC___Slide__010.png",
+        "src": "/images/diagrams/tank-level-tag-table.svg",
         "caption": "Assignment list: %IW64 level of tank 1, %Q0.0 above 990 liters, %Q0.1 below 110 liters"
       }
     },
@@ -90,7 +90,7 @@ export default {
       ],
       "explain": "Putting the conversion into a function with its own local tags makes it reusable: a second tank needs only a second call with other addresses. The limits of SCALE_X are the physical values at the two ends of the sensor range, 100 and 1000 litres. If the sensor is exchanged for one with another range, only these two numbers change.",
       "figure": {
-        "src": "/images/slides/09-high-speed-counting/PLC___Slide__044.png",
+        "src": "/images/diagrams/lad-tank-norm-scale.svg",
         "caption": "Network 1: NORM_X from 0 to 27648, followed by SCALE_X to the range 100.0 to 1000.0"
       }
     },
@@ -106,7 +106,7 @@ export default {
       ],
       "explain": "The comparisons work on the scaled value, so the limits appear in the program in litres, exactly as in the specification. A block that is written but not called is a common beginner's error: it compiles without complaint and simply does nothing. Checking the call structure is therefore the first step when a function appears to have no effect.",
       "figure": {
-        "src": "/images/slides/09-high-speed-counting/PLC___Slide__042.png",
+        "src": "/images/diagrams/lad-tank-limits.svg",
         "caption": "Networks 2 and 3: the level is compared with 990.0 and 110.0 to set tank_max and tank_min"
       }
     },

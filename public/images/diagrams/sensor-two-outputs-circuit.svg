@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 350" width="800" height="350" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker><marker id="b" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#00578a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#b3261e"/></marker></defs>
+  <rect width="800" height="350" fill="#fff"/>
+  <rect x="40" y="30" width="430" height="300" rx="0" fill="#fff" stroke="#111111" stroke-width="1.8" stroke-dasharray="10 5"/>
+  <text x="54" y="54" font-size="15" fill="#666666">inside the sensor</text>
+  <rect x="110" y="110" width="110" height="150" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="165" y="180.12" font-size="17" fill="#111111" text-anchor="middle">Main</text>
+  <text x="165" y="202.12" font-size="17" fill="#111111" text-anchor="middle">circuit</text>
+  <path d="M165 80H650" fill="none" stroke="#111111" stroke-width="2.4"/>
+  <path d="M165 80V110M165 260V300H650" fill="none" stroke="#111111" stroke-width="2.4"/>
+  <path d="M220 150H280" fill="none" stroke="#111111" stroke-width="2.4"/>
+  <path d="M280 128V172" fill="none" stroke="#111111" stroke-width="4"/>
+  <path d="M280 142L310 122V120H470" fill="none" stroke="#111111" stroke-width="2.4"/>
+  <path d="M280 158L310 180V300" fill="none" stroke="#111111" stroke-width="2.4"/>
+  <path d="M280 158L303 175" fill="none" stroke="#111111" stroke-width="2.4" marker-end="url(#a)"/>
+  <path d="M220 230H470" fill="none" stroke="#111111" stroke-width="2.4"/>
+  <path d="M370 120V300M430 230V300" fill="none" stroke="#111111" stroke-width="2.4"/>
+  <path d="M359 219L381 219L370 201z" fill="#111111" stroke="#111111" stroke-width="1.4"/>
+  <path d="M355 205L359 201H381L385 197" fill="none" stroke="#111111" stroke-width="2"/>
+  <path d="M419 275L441 275L430 257z" fill="#111111" stroke="#111111" stroke-width="1.4"/>
+  <path d="M415 261L419 257H441L445 253" fill="none" stroke="#111111" stroke-width="2"/>
+  <circle cx="370" cy="120" r="3" fill="#111111" stroke="#111111" stroke-width="1.4"/>
+  <circle cx="430" cy="230" r="3" fill="#111111" stroke="#111111" stroke-width="1.4"/>
+  <circle cx="310" cy="300" r="3" fill="#111111" stroke="#111111" stroke-width="1.4"/>
+  <circle cx="370" cy="300" r="3" fill="#111111" stroke="#111111" stroke-width="1.4"/>
+  <circle cx="430" cy="300" r="3" fill="#111111" stroke="#111111" stroke-width="1.4"/>
+  <circle cx="470" cy="80" r="7" fill="#fff" stroke="#111111" stroke-width="2"/>
+  <path d="M477 80H650" fill="none" stroke="#7a4a22" stroke-width="4"/>
+  <circle cx="470" cy="120" r="7" fill="#fff" stroke="#111111" stroke-width="2"/>
+  <path d="M477 120H560" fill="none" stroke="#8b959d" stroke-width="4"/>
+  <circle cx="470" cy="230" r="7" fill="#fff" stroke="#111111" stroke-width="2"/>
+  <path d="M477 230H560" fill="none" stroke="#111" stroke-width="4"/>
+  <circle cx="470" cy="300" r="7" fill="#fff" stroke="#111111" stroke-width="2"/>
+  <path d="M477 300H650" fill="none" stroke="#1f6fb0" stroke-width="4"/>
+  <text x="484" y="72" font-size="15" fill="#111111">brown</text>
+  <text x="484" y="142" font-size="15" fill="#111111">white</text>
+  <text x="484" y="222" font-size="15" fill="#111111">black</text>
+  <text x="484" y="322" font-size="15" fill="#111111">blue</text>
+  <path d="M560 80V120" fill="none" stroke="#111111" stroke-width="2.4"/>
+  <rect x="549" y="88" width="22" height="24" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="580" y="106" font-size="15" fill="#111111">load, on/off output</text>
+  <path d="M560 230V300" fill="none" stroke="#111111" stroke-width="2.4"/>
+  <rect x="549" y="250" width="22" height="30" fill="#fff" stroke="#111111" stroke-width="1.4"/>
+  <text x="580" y="270" font-size="15" fill="#00578a">analog input, linear output</text>
+  <circle cx="654" cy="80" r="4.5" fill="#fff" stroke="#111111" stroke-width="1.5"/>
+  <circle cx="654" cy="300" r="4.5" fill="#fff" stroke="#111111" stroke-width="1.5"/>
+  <text x="668" y="86" font-size="17" fill="#111111" font-weight="700">+V</text>
+  <text x="668" y="306" font-size="17" fill="#111111" font-weight="700">0 V</text>
+</svg>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 318" width="800" height="318" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif">
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#111111"/></marker><marker id="b" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#00578a"/></marker><marker id="r" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 2 L10 5 L0 8 z" fill="#b3261e"/></marker></defs>
+  <rect width="800" height="318" fill="#fff"/>
+  <path d="M24 20V308" fill="none" stroke="#111111" stroke-width="3"/>
+  <path d="M24 92H180" fill="none" stroke="#111111" stroke-width="2.4"/>
+  <rect x="180" y="20" width="140" height="278" rx="0" fill="#eef1f7" stroke="#8c97a8" stroke-width="1.4"/>
+  <rect x="180" y="20" width="140" height="52" rx="0" fill="#ccd5e4" stroke="#8c97a8" stroke-width="1.4"/>
+  <text x="250" y="42" font-size="17" fill="#111111" text-anchor="middle" font-weight="700">NORM_X</text>
+  <text x="250" y="63" font-size="16" fill="#111111" text-anchor="middle">Int to Real</text>
+  <text x="189" y="98" font-size="17" fill="#111111">EN</text>
+  <text x="311" y="98" font-size="17" fill="#111111" text-anchor="end">ENO</text>
+  <text x="189" y="160" font-size="17" fill="#111111">MIN</text>
+  <path d="M180 154h-26" fill="none" stroke="#e39a1f" stroke-width="2.6"/>
+  <text x="146.2" y="160" font-size="17" fill="#2f62c4" text-anchor="end">0</text>
+  <text x="189" y="222" font-size="17" fill="#111111">VALUE</text>
+  <path d="M180 216h-26" fill="none" stroke="#e39a1f" stroke-width="2.6"/>
+  <text x="146.2" y="222" font-size="17" fill="#111111" text-anchor="end">#tank_level_AI</text>
+  <text x="189" y="284" font-size="17" fill="#111111">MAX</text>
+  <path d="M180 278h-26" fill="none" stroke="#e39a1f" stroke-width="2.6"/>
+  <text x="146.2" y="284" font-size="17" fill="#2f62c4" text-anchor="end">27648</text>
+  <text x="311" y="160" font-size="17" fill="#111111" text-anchor="end">OUT</text>
+  <path d="M320 154h26" fill="none" stroke="#e39a1f" stroke-width="2.6"/>
+  <text x="353.8" y="139" font-size="17" fill="#111111">#tank_</text>
+  <text x="353.8" y="160" font-size="17" fill="#111111">level_real</text>
+  <path d="M320 92H520" fill="none" stroke="#111111" stroke-width="2.4"/>
+  <rect x="520" y="20" width="140" height="278" rx="0" fill="#eef1f7" stroke="#8c97a8" stroke-width="1.4"/>
+  <rect x="520" y="20" width="140" height="52" rx="0" fill="#ccd5e4" stroke="#8c97a8" stroke-width="1.4"/>
+  <text x="590" y="42" font-size="17" fill="#111111" text-anchor="middle" font-weight="700">SCALE_X</text>
+  <text x="590" y="63" font-size="16" fill="#111111" text-anchor="middle">Real to Real</text>
+  <text x="529" y="98" font-size="17" fill="#111111">EN</text>
+  <text x="651" y="98" font-size="17" fill="#111111" text-anchor="end">ENO</text>
+  <text x="529" y="160" font-size="17" fill="#111111">MIN</text>
+  <path d="M520 154h-26" fill="none" stroke="#e39a1f" stroke-width="2.6"/>
+  <text x="486.2" y="160" font-size="17" fill="#2f62c4" text-anchor="end">100.0</text>
+  <text x="529" y="222" font-size="17" fill="#111111">VALUE</text>
+  <path d="M520 216h-26" fill="none" stroke="#e39a1f" stroke-width="2.6"/>
+  <text x="486.2" y="201" font-size="17" fill="#111111" text-anchor="end">#tank_</text>
+  <text x="486.2" y="222" font-size="17" fill="#111111" text-anchor="end">level_real</text>
+  <text x="529" y="284" font-size="17" fill="#111111">MAX</text>
+  <path d="M520 278h-26" fill="none" stroke="#e39a1f" stroke-width="2.6"/>
+  <text x="486.2" y="284" font-size="17" fill="#2f62c4" text-anchor="end">1000.0</text>
+  <text x="651" y="160" font-size="17" fill="#111111" text-anchor="end">OUT</text>
+  <path d="M660 154h26" fill="none" stroke="#e39a1f" stroke-width="2.6"/>
+  <text x="693.8" y="139" font-size="17" fill="#111111">#tank_</text>
+  <text x="693.8" y="160" font-size="17" fill="#111111">level_norm</text>
+  <path d="M660 92H780" fill="none" stroke="#111111" stroke-width="2.4"/>
+  <path d="M780 85V99" fill="none" stroke="#111111" stroke-width="2.4"/>
+</svg>

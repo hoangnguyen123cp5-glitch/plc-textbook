@@ -24,8 +24,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/03-binary-operations/03-bin_carved_007.jpg",
-      "caption": "LAD Set -(S)- and Reset -(R)- coils alongside FBD Set (S) and Reset (R) boxes with IN and OUT"
+      "src": "/images/diagrams/set-reset-coils-and-boxes.svg",
+      "caption": "Set and Reset in LAD and FBD, with the timing of the bit OUT"
     }
   ],
   "quiz": [
@@ -63,8 +63,8 @@ export default {
       ],
       "explain": "Unlike a standard output coil that drops to 0 as soon as rung continuity stops, Set and Reset coils only modify the target bit when their rung evaluates to TRUE. This conditional behavior allows a momentary start pulse to lock a machine state bit ON across scans until a separate stop condition energizes the matching Reset coil.",
       "figure": {
-        "src": "/images/slides/03-binary-operations/03-bin_carved_007.jpg",
-        "caption": "LAD Set -(S)- and Reset -(R)- coils alongside FBD Set (S) and Reset (R) boxes with IN and OUT"
+        "src": "/images/diagrams/set-reset-coils-and-boxes.svg",
+        "caption": "Set and Reset in LAD and FBD, with the timing of the bit OUT"
       }
     },
     {
@@ -78,8 +78,8 @@ export default {
       ],
       "explain": "In multi-step sequence control or alarm annunciation, engineers often need to clear or initialize an entire group of step flags at once. Instead of placing dozens of individual Reset coils in parallel, a single RESET_BF instruction clears a contiguous block of n Boolean bits in one scan whenever the master reset condition is triggered.",
       "figure": {
-        "src": "/images/slides/03-binary-operations/03-bin_carved_008.jpg",
-        "caption": "LAD and FBD representations of SET_BF and RESET_BF instructions with bit count n and target OUT"
+        "src": "/images/diagrams/set-bf-reset-bf.svg",
+        "caption": "SET_BF and RESET_BF in LAD and FBD, with an example that sets four bits"
       }
     },
     {

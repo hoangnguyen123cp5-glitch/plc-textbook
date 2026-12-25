@@ -22,8 +22,8 @@ export default {
   ],
   "figures": [
     {
-      "src": "/images/slides/01-programmable-control/PLC_Slide_1__024.jpeg",
-      "caption": "Ladder diagram rungs with contacts and coils, labelled LAD, IEC 61131-3"
+      "src": "/images/diagrams/lad-rungs-two-rails.svg",
+      "caption": "Ladder diagram: contacts and coils on rungs between two power rails"
     }
   ],
   "caseStudy": {
@@ -85,8 +85,8 @@ export default {
       ],
       "explain": "LAD was designed so that the people who maintained relay panels could maintain the PLC that replaced them. A rung is read like a circuit: if there is a closed path from the left rail to the coil, the coil is energised. This directness makes LAD the usual first language, and it remains the standard for discrete logic in many plants.",
       "figure": {
-        "src": "/images/slides/01-programmable-control/PLC_Slide_1__024.jpeg",
-        "caption": "Ladder diagram rungs with contacts and coils, labelled LAD, IEC 61131-3"
+        "src": "/images/diagrams/lad-rungs-two-rails.svg",
+        "caption": "Ladder diagram: contacts and coils on rungs between two power rails"
       }
     },
     {
@@ -100,8 +100,8 @@ export default {
       ],
       "explain": "Because the three notations describe the same logic, a program can often be switched from one view to another. FBD is convenient when many signals are combined, since a box takes several inputs at once. STL is compact but hard to read for anyone who did not write it, and it is not available on the S7-1200; it is met on the S7-300, S7-400 and S7-1500.",
       "figure": {
-        "src": "/images/slides/01-programmable-control/PLC_Slide_1__023.jpeg",
-        "caption": "Function block diagram with linked logic boxes, labelled FBD, IEC 61131-3"
+        "src": "/images/diagrams/fbd-start-stop-boxes.svg",
+        "caption": "Function block diagram: the start-stop logic built from an OR box, an AND box and an assignment"
       }
     },
     {
@@ -123,8 +123,8 @@ export default {
       "kind": "diagram",
       "title": "A Sequence Drawn as a Sequential Function Chart",
       "figure": {
-        "src": "/images/slides/01-programmable-control/PLC_Slide_1__021.png",
-        "caption": "Sequential function chart: steps step1 and Step32 with actions, linked by transitions t4, t41, t42"
+        "src": "/images/diagrams/sfc-three-steps.svg",
+        "caption": "Sequential function chart: three steps with actions, linked by transitions"
       },
       "explain": "Each box is a step and each short bar is a transition condition. Only the active step executes its action; when the condition below it becomes true, the next step takes over. This is the natural notation for machines that work through a fixed sequence."
     },

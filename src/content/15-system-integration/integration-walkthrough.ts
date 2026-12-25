@@ -75,7 +75,7 @@ export default {
       ],
       "explain": "Because the function uses no fixed address, it is a template and not a single-purpose program. The addresses are supplied at each call, so ten motors need one function and ten calls. Local tags also save global memory: intermediate results live in the temporary tags of the function and occupy no memory bits.",
       "figure": {
-        "src": "/images/slides/15-system-integration/PLC___Slide__014.png",
+        "src": "/images/diagrams/lad-call-fc1.svg",
         "caption": "OB1 network: %I0.0 enables the call of FC1 with the parameters on, off and light"
       }
     },
@@ -91,8 +91,8 @@ export default {
       ],
       "explain": "As soon as several devices work together, they need the same idea of time: for schedules, for the time stamps of alarms and for comparing the records of the PLC with those of the HMI. Reading the clock once per scan into a data block makes the time available to the whole program as ordinary numbers.",
       "figure": {
-        "src": "/images/slides/15-system-integration/PLC___Slide__007.png",
-        "caption": "RD_SYS_T in OB1 writing the system time to the tag Current_Time of Data_block_1"
+        "src": "/images/diagrams/lad-rd-sys-t.svg",
+        "caption": "RD_SYS_T writes the clock of the CPU to a DTL tag in a data block"
       }
     },
     {
@@ -106,7 +106,7 @@ export default {
       ],
       "explain": "A schedule turns out to be nothing more than two comparisons and a set or reset. The same pattern serves for the start of a shift, a nightly cleaning cycle or a weekly report. Because the comparison is true for a whole minute, set and reset instructions are used; a plain coil would switch the lamp on for that one minute only.",
       "figure": {
-        "src": "/images/slides/15-system-integration/PLC___Slide__004.png",
+        "src": "/images/diagrams/lad-schedule-on.svg",
         "caption": "Network comparing HOUR with 19 and MINUTE with 30 to set the output %Q0.0"
       }
     },
@@ -129,7 +129,7 @@ export default {
       "kind": "diagram",
       "title": "Inside the Function: Set and Reset with Local Tags",
       "figure": {
-        "src": "/images/slides/15-system-integration/PLC___Slide__015.png",
+        "src": "/images/diagrams/lad-sr-local-tags.svg",
         "caption": "Network of the function: #ON sets and #OFF resets a flip-flop that drives #MOTOR"
       },
       "explain": "The names with the number sign are local tags of the function. Nothing in this network says which input or output is meant; that is decided at the call in OB1. The same network therefore serves every motor or lamp to which the function is applied."
