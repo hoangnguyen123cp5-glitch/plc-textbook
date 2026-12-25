@@ -27,7 +27,7 @@ export const NAV_HEIGHT = 60;
 const LINKS = [
   { href: '/', label: 'Home', isActive: (p: string) => p === '/' },
   { href: '/lessons', label: 'Curriculum', isActive: (p: string) => p.startsWith('/lessons') },
-  { href: '/simulator', label: 'Simulator', isActive: (p: string) => p.startsWith('/simulator') },
+  { href: '/simulator', label: 'PLC Compiler', isActive: (p: string) => p.startsWith('/simulator') },
 ];
 
 export type SiteNavProps = {

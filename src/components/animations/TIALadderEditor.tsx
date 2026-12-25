@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import {
   type ContactKind,
   type CoilKind,
@@ -48,6 +48,9 @@ import {
   maxProjectNodeId,
 } from './ladderCore';
 import LadderTasks from './LadderTasks';
+import { compileProject, type CompileMessage } from './ladderCompile';
+import TrafficPlantView from './TrafficPlantView';
+import { LAMPS, TRAFFIC_SWITCHES, TRAFFIC_TAGS, TRAFFIC_TIMES, initTraffic, stepTraffic, trafficProgram, type TrafficState } from './trafficPlant';
 
 /* Ladder editor and simulator styled after the TIA Portal project view.
    Model: Project -> Tags + Blocks (M1: Main [OB1]).
@@ -65,6 +68,13 @@ const WIRE_Y = 44;
 const UI = '"Segoe UI", Tahoma, Arial, sans-serif';
 
 type ActiveView = 'block' | 'tags';
+type PlantId = 'none' | 'traffic';
+/* The PLC and the machine it controls advance together, scan by scan. */
+type World = Sim & { plant?: TrafficState };
+const SCAN_MS = 100;
+const IDLE_TRAFFIC = initTraffic();
+/* After a pause (hidden tab, slow machine) catch up at most this many scans. */
+const MAX_CATCH_UP = 20;
 
 function rewireNetworks(nets: Network[], fromAddr: string, toAddr: string, type: TagType): Network[] {
   return nets.map(n => ({
@@ -92,6 +102,29 @@ function rewireNetworks(nets: Network[], fromAddr: string, toAddr: string, type:
       ? n.coils.map(c => (normAddr(c.tag) === fromAddr ? { ...c, tag: toAddr } : c))
       : n.coils,
   }));
+}
+
+/* Draws a network again only when something shown in it changed. `deps` must hold
+   everything the drawing and its event handlers read; `signals` is the live state. */
+const NetworkView = memo(
+  function NetworkView({ draw }: { deps: readonly unknown[]; signals: string; draw: () => React.ReactNode }) {
+    return <>{draw()}</>;
+  },
+  (a, b) => a.signals === b.signals && a.deps.length === b.deps.length && a.deps.every((d, i) => Object.is(d, b.deps[i])),
+);
+
+/* The signal states and values a network displays, as one comparable string. */
+function networkSignals(n: Network, vals: Vals, st: Sim['st'], words: Words): string {
+  let key = '';
+  for (const c of n.blocks.flat(2)) {
+    key += isNum(c.kind)
+      ? `${numVal(c.a, words)},${numVal(c.b, words)},${numVal(c.out, words)},${st[c.id]?.q ? 1 : 0};`
+      : isBox(c.kind)
+        ? `${st[c.id]?.q ? 1 : 0},${st[c.id]?.et ?? 0},${st[c.id]?.cv ?? 0};`
+        : `${vals[normAddr(c.tag)] ? 1 : 0}${st[c.id]?.q ? 1 : 0};`;
+  }
+  for (const c of n.coils) key += vals[normAddr(c.tag)] ? '1' : '0';
+  return key;
 }
 
 function TreeFolderIcon() {
@@ -145,7 +178,7 @@ function TreeTagIcon() {
   );
 }
 
-export default function TIALadderEditor() {
+export default function TIALadderEditor({ withPlant = false }: { withPlant?: boolean }) {
   const [project, setProject] = useState<Project>(defaultProject);
   const [activeView, setActiveView] = useState<ActiveView>('block');
   const [activeBlockId, setActiveBlockId] = useState<string>('OB1');
@@ -154,7 +187,7 @@ export default function TIALadderEditor() {
   const [blocksOpen, setBlocksOpen] = useState(true);
   const [statusMsg, setStatusMsg] = useState<string>('');
 
-  const [sim, setSim] = useState<Sim>({ vals: {}, st: {} });
+  const [sim, setSim] = useState<World>({ vals: {}, st: {} });
   const vals = sim.vals;
   const st = sim.st;
   const setVals = (fn: (v: Vals) => Vals) => setSim(s0 => ({ ...s0, vals: fn(s0.vals) }));
@@ -165,6 +198,9 @@ export default function TIALadderEditor() {
   const [running, setRunning] = useState(false);
   const [sel, setSel] = useState<Sel | null>(null);
   const [locked, setLocked] = useState(false);
+  const [plantId, setPlantId] = useState<PlantId>('none');
+  const [backup, setBackup] = useState<Project | null>(null);
+  const [showCompile, setShowCompile] = useState(false);
 
   const nextId = useRef(100);
   const newId = () => { nextId.current += 1; return nextId.current; };
@@ -300,11 +336,39 @@ export default function TIALadderEditor() {
 
   /* PLC scan cycle runs OB1 networks every 100 ms. */
   const ob1Nets = ob1.networks;
+  const compiled = useMemo(() => compileProject(project), [project]);
+  /* The CPU runs the last program that compiled: an unfinished edit does not reach it. */
+  const downloaded = useRef<Network[]>(ob1Nets);
+  useEffect(() => {
+    if (compiled.errors === 0) downloaded.current = ob1Nets;
+  }, [compiled, ob1Nets]);
+
+  /* Scans follow real time, so a slow machine that drops ticks still gets correct timers. */
+  const plantOn = withPlant && plantId === 'traffic' && !locked;
   useEffect(() => {
     if (!running) return;
-    const t = setInterval(() => setSim(s0 => scan(s0, ob1Nets, 100)), 100);
+    let last = performance.now();
+    let owed = 0;
+    const t = setInterval(() => {
+      const now = performance.now();
+      owed += now - last;
+      last = now;
+      const due = Math.floor((owed + SCAN_MS / 4) / SCAN_MS);
+      if (due < 1) return;
+      owed -= due * SCAN_MS;
+      const nets1 = downloaded.current;
+      const count = Math.min(due, MAX_CATCH_UP);
+      setSim(s0 => {
+        let w = s0;
+        for (let i = 0; i < count; i++) {
+          const plc = scan(w, nets1, SCAN_MS);
+          w = plantOn ? { ...plc, plant: stepTraffic(w.plant ?? initTraffic(), plc.vals, SCAN_MS) } : plc;
+        }
+        return w;
+      });
+    }, SCAN_MS);
     return () => clearInterval(t);
-  }, [running, ob1Nets]);
+  }, [running, plantOn]);
 
   const applyLoadedProject = (proj: Project, msg = '') => {
     setRunning(false);
@@ -498,7 +562,9 @@ export default function TIALadderEditor() {
   };
 
   const setSelNum = (key: 'pt' | 'pv', val: number) => edit(d => {
-    if (selContact) d[sel!.net].blocks[sel!.block!][sel!.branch!][sel!.el!][key] = Math.max(1, Math.min(999, Math.round(val) || 1));
+    if (selContact) d[sel!.net].blocks[sel!.block!][sel!.branch!][sel!.el!][key] = key === 'pt'
+      ? Math.max(0.1, Math.min(999, Math.round(val * 10) / 10 || 0.1))
+      : Math.max(1, Math.min(999, Math.round(val) || 1));
   });
 
   const setSelKind = (k: string) => edit(d => {
@@ -506,7 +572,38 @@ export default function TIALadderEditor() {
     if (selCoil) d[sel!.net].coils[sel!.coil!].kind = k as CoilKind;
   });
 
+  const goTo = (m: CompileMessage) => {
+    if (!m.blockId || !m.sel) { setActiveView('tags'); return; }
+    const net = m.sel.net;
+    setActiveBlockId(m.blockId);
+    setActiveView('block');
+    setSel(m.sel);
+    window.requestAnimationFrame(() => document.getElementById(`lad-net-${net}`)?.scrollIntoView({ block: 'center' }));
+  };
+
+  /* Put the tags of the virtual machine in the tag table, with an empty or a finished program. */
+  const setUpPlant = (nets1: Network[], msg: string) => {
+    setBackup(b => b ?? project);
+    applyLoadedProject({
+      name: 'Traffic_Light',
+      tags: TRAFFIC_TAGS.map(t => ({ ...t })),
+      blocks: project.blocks.map(b => (b.id === ob1.id ? { ...b, networks: nets1 } : b)),
+    }, msg);
+    setActiveView('block');
+  };
+  const restoreBackup = () => {
+    if (!backup) return;
+    applyLoadedProject(backup, 'Your own program is back.');
+    setBackup(null);
+  };
+
   const toggleRun = () => {
+    if (!running) {
+      setShowCompile(true);
+      if (compiled.errors > 0) return;
+      /* A fresh start of the machine: vehicles back at their places, fault list empty. */
+      setSim(s0 => ({ ...s0, plant: undefined }));
+    }
     if (running) {
       setSim(s0 => {
         const o = { ...s0.vals };
@@ -514,7 +611,7 @@ export default function TIALadderEditor() {
           if (/^Q\d+\.[0-7]$/.test(normAddr(key))) o[key] = false;
         }
         outputTags.forEach(t => { o[t.address] = false; });
-        return { vals: o, st: {} };
+        return { vals: o, st: {}, plant: s0.plant };
       });
     }
     setRunning(r => !r);
@@ -1032,6 +1129,7 @@ export default function TIALadderEditor() {
                 <button style={uiBtn} title="Download project as a .json file" onClick={downloadProjectJson}>Export .json</button>
                 {!locked && <button style={uiBtn} title="Upload a project .json file" onClick={() => importInputRef.current?.click()}>Import .json</button>}
                 <span style={{ flex: 1 }} />
+                <button type="button" style={{ ...uiBtn, fontWeight: 600 }} title="Check the program for errors without running it" onClick={() => setShowCompile(true)}>Compile</button>
                 <button onClick={toggleRun} style={{ ...uiBtn, fontWeight: 700, color: '#fff', border: 'none', padding: '5px 14px', background: running ? '#c0392b' : '#1f8f2e' }}>
                   {running ? '■ STOP' : '▶ Download and RUN'}
                 </button>
@@ -1137,7 +1235,7 @@ export default function TIALadderEditor() {
                       {selContact && TIMERS.includes(selContact.kind) && (
                         <label>
                           PT (s)&nbsp;
-                          <input type="number" min={1} max={999} value={selContact.pt ?? 3} onChange={e => setSelNum('pt', Number(e.target.value))} style={{ width: 60 }} />
+                          <input type="number" min={0.1} max={999} step={0.1} value={selContact.pt ?? 3} onChange={e => setSelNum('pt', Number(e.target.value))} style={{ width: 60 }} />
                         </label>
                       )}
                       {selContact?.kind === 'CTUD' && (
@@ -1164,13 +1262,18 @@ export default function TIALadderEditor() {
               </div>
 
               {/* Ladder Networks */}
-              <div style={{ flex: 1, minWidth: 0, background: '#fff' }}>
-                {nets.map((n, ni) => {
+              <div style={{ flex: 1, minWidth: 0, background: '#fff', ...(plantOn ? { maxHeight: 'max(260px, 48vh)', overflowY: 'auto' as const } : null) }}>
+                {nets.map((n, ni) => (
+                  <NetworkView
+                    key={n.id}
+                    deps={[project, nets, currentBlock.id, ni, sel, drag, hint, running]}
+                    signals={running ? networkSignals(n, vals, st, words) : ''}
+                    draw={() => {
                   const rlo = netRlo(n, vals, st);
                   let pin = true;
                   return (
                     <div
-                      key={n.id}
+                      id={`lad-net-${ni}`}
                       style={{ borderBottom: '1px solid #cfd6dd', boxShadow: hint === `n:${ni}` ? `inset 0 0 0 2px ${BAR}` : undefined }}
                       {...dropZone('any', () => ({ t: { net: ni }, key: `n:${ni}` }))}
                     >
@@ -1296,7 +1399,7 @@ export default function TIALadderEditor() {
                                           const timer = TIMERS.includes(c.kind);
                                           const t1 = fmtAddr(c.tag);
                                           const t2 = fmtAddr(c.tag2 || 'I0.2');
-                                          const line3 = c.kind === 'TONR' ? `R ${t1}  PT ${c.pt ?? 3}s` : timer ? `PT T#${c.pt ?? 3}s` : c.kind === 'CTD' ? `LD ${t1}` : c.kind === 'CTUD' ? `CD ${t2}  R ${t1}` : `R ${t1}`;
+                                          const line3 = c.kind === 'TONR' ? `R ${t1}  PT ${c.pt ?? 3}s` : timer ? `PT T#${(c.pt ?? 3) % 1 ? `${Math.round((c.pt ?? 3) * 1000)}ms` : `${c.pt ?? 3}s`}` : c.kind === 'CTD' ? `LD ${t1}` : c.kind === 'CTUD' ? `CD ${t2}  R ${t1}` : `R ${t1}`;
                                           return (
                                             <div key={c.id} {...wrap}>
                                               <svg width={132} height={ROW} style={{ display: 'block' }} onClick={pick}>
@@ -1380,7 +1483,9 @@ export default function TIALadderEditor() {
                       </div>
                     </div>
                   );
-                })}
+                    }}
+                  />
+                ))}
                 {nets.length === 0 && <div style={{ padding: 20, color: '#5b6875' }}>The block is empty. Click “+ Network” to start.</div>}
               </div>
             </>
@@ -1404,6 +1509,7 @@ export default function TIALadderEditor() {
                 <button type="button" style={uiBtn} title="Download project as a .json file" onClick={downloadProjectJson}>Export .json</button>
                 {!locked && <button type="button" style={uiBtn} title="Upload a project .json file" onClick={() => importInputRef.current?.click()}>Import .json</button>}
                 <span style={{ flex: 1 }} />
+                <button type="button" style={{ ...uiBtn, fontWeight: 600 }} title="Check the program for errors without running it" onClick={() => setShowCompile(true)}>Compile</button>
                 <button onClick={toggleRun} style={{ ...uiBtn, fontWeight: 700, color: '#fff', border: 'none', padding: '5px 14px', background: running ? '#c0392b' : '#1f8f2e' }}>
                   {running ? '■ STOP' : '▶ Download and RUN'}
                 </button>
@@ -1657,6 +1763,78 @@ export default function TIALadderEditor() {
         </div>
       </div>
 
+      {showCompile && (
+        <section aria-label="Compile result" style={{ borderTop: '1px solid #8b99a8', background: '#fff' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8, padding: '4px 10px', background: '#dfe6ee', borderBottom: '1px solid #b8c2cc' }}>
+            <strong>Compile</strong>
+            <span role="status" style={{ color: compiled.errors ? '#a4262c' : '#17692a', fontWeight: 600 }}>
+              Compiling finished (errors: {compiled.errors}; warnings: {compiled.warnings})
+            </span>
+            {running && compiled.errors > 0 && <span style={{ color: '#a4262c' }}>The CPU still runs the last program without errors.</span>}
+            <span style={{ flex: 1 }} />
+            <button type="button" style={{ ...uiBtn, padding: '1px 8px' }} onClick={() => setShowCompile(false)}>Close</button>
+          </div>
+          {compiled.messages.length > 0 && (
+            <ul style={{ listStyle: 'none', margin: 0, padding: 0, maxHeight: 190, overflowY: 'auto' }}>
+              {compiled.messages.map((m, i) => (
+                <li key={i} style={{ display: 'flex', gap: 10, alignItems: 'baseline', padding: '4px 10px', borderBottom: '1px solid #e6eaee', userSelect: 'text' }}>
+                  <strong style={{ flexShrink: 0, width: 54, color: m.severity === 'error' ? '#a4262c' : '#8a5a00' }}>{m.severity === 'error' ? 'Error' : 'Warning'}</strong>
+                  <span style={{ flex: 1, minWidth: 0 }}><span style={{ color: '#4a5a6a' }}>{m.path}:</span> {m.text}</span>
+                  <button type="button" style={{ ...uiBtn, flexShrink: 0, padding: '1px 8px' }} onClick={() => goTo(m)}>Go to</button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      )}
+
+      {withPlant && !locked && (
+        <section aria-label="Virtual machine" style={{ borderTop: '1px solid #8b99a8', background: '#fff', padding: '8px 10px' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
+            <label><strong>Virtual machine</strong>&nbsp;
+              <select value={plantId} onChange={e => setPlantId(e.target.value as PlantId)} style={{ ...uiBtn }}>
+                <option value="none">None (buttons and lamps only)</option>
+                <option value="traffic">Traffic lights at a crossroads</option>
+              </select>
+            </label>
+            {plantOn && <button type="button" style={uiBtn} onClick={() => setUpPlant([{ id: 1, title: '', blocks: [], coils: [] }], 'Tags are ready. Write your own program.')}>Start my own program</button>}
+            {plantOn && <button type="button" style={uiBtn} onClick={() => setUpPlant(trafficProgram(), 'Loaded the sample traffic-light program.')}>Load sample program</button>}
+            {backup && <button type="button" style={uiBtn} onClick={restoreBackup}>Back to my previous program</button>}
+          </div>
+          {plantOn && (
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px 18px', marginTop: 8, alignItems: 'flex-start' }}>
+              <div style={{ flex: '1 1 260px', maxWidth: 360 }}>
+                <TrafficPlantView state={sim.plant ?? IDLE_TRAFFIC} vals={vals} />
+              </div>
+              <div style={{ flex: '1 1 260px', lineHeight: 1.55, userSelect: 'text' }}>
+                <p style={{ margin: '0 0 6px' }}>
+                  <strong>Task.</strong> With Auto_On, road A gets green for {TRAFFIC_TIMES.green} s and yellow for {TRAFFIC_TIMES.yellow} s, then both roads are red for {TRAFFIC_TIMES.allRed} s; road B follows in the same way, and the cycle repeats. With Auto_On off or Night_Mode on, finish the current road, wait for all red, then flash yellow on both roads.
+                </p>
+                <table style={{ borderCollapse: 'collapse', fontSize: 12 }}>
+                  <thead><tr><th style={th}>Lamp</th><th style={th}>Road A</th><th style={th}>Road B</th></tr></thead>
+                  <tbody>
+                    {(['red', 'yellow', 'green'] as const).map(c => (
+                      <tr key={c}>
+                        <td style={td}>{c[0].toUpperCase() + c.slice(1)}</td>
+                        {(['A', 'B'] as const).map(rd => (
+                          <td key={rd} style={{ ...td, fontFamily: 'Consolas, monospace', fontWeight: vals[LAMPS[rd][c]] ? 700 : 400, color: vals[LAMPS[rd][c]] ? GREEN : INK }}>{fmtAddr(LAMPS[rd][c])} = {vals[LAMPS[rd][c]] ? 1 : 0}</td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+                <p style={{ margin: '8px 0 0' }}>Time {((sim.plant?.t ?? 0) / 1000).toFixed(0)} s. Vehicles through the junction: {sim.plant?.passed ?? 0}.</p>
+                {sim.plant && (sim.plant.faults.length > 0 ? (
+                  <ul role="alert" style={{ margin: '6px 0 0', paddingLeft: 18, color: '#a4262c' }}>
+                    {sim.plant.faults.map(f => <li key={f.key}>{f.text} (at {(f.at / 1000).toFixed(1)} s)</li>)}
+                  </ul>
+                ) : <p style={{ margin: '4px 0 0', color: '#17692a' }}>No unsafe light change so far.</p>)}
+              </div>
+            </div>
+          )}
+        </section>
+      )}
+
       {/* Simulator I/O & Memory bar (driven dynamically by project.tags) */}
       <div style={{ borderTop: '1px solid #8b99a8', background: '#e8edf2', padding: '8px 10px', display: 'flex', flexWrap: 'wrap', gap: '10px 18px', alignItems: 'center' }}>
         <strong>Simulator</strong>
@@ -1664,7 +1842,7 @@ export default function TIALadderEditor() {
           <span style={{ color: '#5b6875' }}>Inputs</span>
           {inputTags.length > 0 ? (
             inputTags.map(t => {
-              const mom = MOMENTARY.includes(t.address);
+              const mom = MOMENTARY.includes(t.address) && !(plantOn && TRAFFIC_SWITCHES.includes(t.address));
               const handlers = mom
                 ? { onPointerDown: () => setInput(t.address, true), onPointerUp: () => setInput(t.address, false), onPointerLeave: () => setInput(t.address, false) }
                 : { onClick: () => setInput(t.address, !vals[t.address]) };
@@ -1726,10 +1904,10 @@ export default function TIALadderEditor() {
       </div>
 
       {/* Exercises guide */}
-      <div style={{ borderTop: '1px solid #cfd6dd', background: '#fff', padding: '8px 12px', lineHeight: 1.6, userSelect: 'text' }}>
+      {!plantOn && <div style={{ borderTop: '1px solid #cfd6dd', background: '#fff', padding: '8px 12px', lineHeight: 1.6, userSelect: 'text' }}>
         <strong>Drag and drop:</strong> drag an instruction to move it within a network or to another network; drag a toolbar button onto a rung to insert it there. Open <strong>PLC tags</strong> in the project tree to add, rename or remove %I, %Q, %M and %MW tags. <br />
         <strong>Try it:</strong> 1) Run the example and press Start_PB, then Stop_PB. &nbsp;2) Add a network that lights Alarm_Lamp while the motor is <em>not</em> running. &nbsp;3) Let Sensor_1 start the motor as well: add a parallel branch. &nbsp;4) Rebuild network 1 with a Set coil and a Reset coil. &nbsp;5) Put a TON with PT 3 s in front of Run_Lamp. &nbsp;6) Count presses of Start_PB with a CTU and light Alarm_Lamp at 3; reset with Switch_1. &nbsp;7) Use a TONR to total the running time of the motor. &nbsp;8) Load “Count with ADD”, then remove the P contact and watch Count run away: ADD executes on every scan while its input is on.
-      </div>
+      </div>}
     </div>
   );
 }
