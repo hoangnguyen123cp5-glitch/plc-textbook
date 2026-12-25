@@ -1,6 +1,10 @@
 import Link from 'next/link';
 import ApplicationExplorer from './ApplicationExplorer';
+import { CAR_SHOPS } from './carShops';
+import { INDUSTRY_APPS } from './industryApps';
 import MachineStates from './MachineStates';
+import PlantLine from './PlantLine';
+import { PLANT_PROBLEMS } from './plantProblems';
 import { STANDARDS } from './standards';
 import css from './industry.module.css';
 
@@ -16,6 +20,9 @@ export default function IndustryChapter() {
       <nav className={css.toc}>
         <a href="#standards">Standards for PLC programs</a>
         <a href="#organise">How a program is organised</a>
+        <a href="#many-plcs">Many PLCs in one plant</a>
+        <a href="#car-factory">Inside a car factory</a>
+        <a href="#problems">Problems in real plants</a>
         <a href="#industries">PLCs in seven industries</a>
       </nav>
 
@@ -201,10 +208,141 @@ END_IF;`}</pre>
           </tbody>
         </table>
       </section>
+      <section id="many-plcs">
+        <h2>Many PLCs in one plant</h2>
+        <p>
+          A factory is not run by one large PLC. Each machine or group of machines has its own, and a line PLC above them coordinates. The
+          difficult part is what happens between the machines. Choose a situation and follow it along the line.
+        </p>
+        <PlantLine />
+        <div className={css.two}>
+          <div>
+            <h3>Handing over a part</h3>
+            <p>Neighbouring machines agree on each part with a handshake. It works with a few wires and also over a network.</p>
+            <ol className={css.steps}>
+              <li>
+                The first machine sets <b>Part ready</b>.
+              </li>
+              <li>
+                The second machine is empty and sets <b>Free to receive</b>.
+              </li>
+              <li>
+                The part moves. The second machine sees it with its own sensor and sets <b>Part received</b>.
+              </li>
+              <li>The first machine resets its signal, then the second one does. Only now may the next part follow.</li>
+            </ol>
+            <p>Each step waits for a signal, never only for a time, and a timer raises an alarm if the answer does not come.</p>
+          </div>
+          <div>
+            <h3>Is the other PLC still alive?</h3>
+            <p>Each PLC counts up a number in the data that it sends. The receiver checks that the number keeps changing.</p>
+            <pre>{`// TRUE as long as the counter of the capper changes
+#lifeTimer(IN := #capper.lifeSign = #statLastSign,
+           PT := T#1s);
+#statLastSign := #capper.lifeSign;
+#capperOk := NOT #lifeTimer.Q;`}</pre>
+            <p>
+              Use <code>#capperOk</code> in every condition that reads a signal of the capper.
+            </p>
+          </div>
+        </div>
+        <h3>How the PLCs talk to each other</h3>
+        <table className={css.stack}>
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>Suitable for</th>
+              <th>Take care</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>PROFINET, I-Device</td>
+              <td>Fast exchange in every cycle, such as a handshake. To the line PLC, the other PLC looks like an I/O device.</td>
+              <td>Works inside one subnet. Between two separate networks, a PN/PN coupler is needed.</td>
+            </tr>
+            <tr>
+              <td>TSEND_C and TRCV_C</td>
+              <td>Larger blocks of data, such as recipes, also to PLCs of other makes.</td>
+              <td>Both sides need a program. A broken connection is reported only after some time.</td>
+            </tr>
+            <tr>
+              <td>S7 communication, GET and PUT</td>
+              <td>A few values between SIMATIC controllers, programmed on one side only.</td>
+              <td>
+                No protection, fewer than 160 bytes per job, and only data blocks without optimized access. The partner has to allow it in its
+                settings.
+              </td>
+            </tr>
+            <tr>
+              <td>Modbus TCP</td>
+              <td>Devices of many makes, such as energy meters.</td>
+              <td>No encryption. Both makers must agree on the meaning of each register.</td>
+            </tr>
+            <tr>
+              <td>OPC UA</td>
+              <td>Data to HMI, production system and controllers of other makes, with names and types, and with encryption.</td>
+              <td>Limit what others may read and write. By default much more is open than necessary.</td>
+            </tr>
+            <tr>
+              <td>Fail-safe communication</td>
+              <td>Emergency stop and guard signals between two fail-safe CPUs.</td>
+              <td>If the connection fails, safe substitute values apply until someone acknowledges the fault.</td>
+            </tr>
+          </tbody>
+        </table>
+        <p className={css.small}>
+          Sources: Siemens,{' '}
+          <a href="https://assets.new.siemens.com/siemens/assets/api/uuid:85b62bc4-1e36-417f-8d40-314954f3aab3/siemens-plc-to-plc-comms-webinar-25june2020.pdf">
+            PLC to PLC communication, 2020
+          </a>
+          , <a href="https://support.industry.siemens.com/cs/attachments/109478798/109478798_config_idevice_safety_DOC_V22_en.pdf">I-Device with safety data</a>{' '}
+          and <a href="https://cache.industry.siemens.com/dl/files/964/109768964/att_995871/v1/109768964_Flexible_F-Link_DOC_V10_en.pdf">Flexible F-Link</a>.
+        </p>
+      </section>
+      <section id="car-factory">
+        <h2>Inside a car factory</h2>
+        <p>
+          A car passes through four shops, and each one is difficult for a different reason: force and speed in the press shop, many robots in the
+          body shop, air in the paint shop, and variety in final assembly. Between the shops there are stores of bodies, so that a short stop in one
+          shop does not stop the others.
+        </p>
+        <ApplicationExplorer apps={CAR_SHOPS} label="Shop of the car factory" />
+      </section>
+      <section id="problems">
+        <h2>Problems in real plants</h2>
+        <p>Many stops have nothing to do with a wrong contact in the ladder diagram. Problems with a link are documented cases or products. The others are typical situations.</p>
+        <table className={`${css.stack} ${css.problems}`}>
+          <thead>
+            <tr>
+              <th>Problem</th>
+              <th>What happened or can happen</th>
+              <th>What engineers do</th>
+            </tr>
+          </thead>
+          <tbody>
+            {PLANT_PROBLEMS.map((p) => (
+              <tr key={p.name}>
+                <td>{p.name}</td>
+                <td>
+                  {p.what}
+                  {p.source && (
+                    <>
+                      {' '}
+                      (<a href={p.source[1]}>{p.source[0]}</a>)
+                    </>
+                  )}
+                </td>
+                <td>{p.action}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
       <section id="industries">
         <h2>PLCs in seven industries</h2>
         <p>Choose a system, then a situation, and see which inputs the controller reads and what it switches.</p>
-        <ApplicationExplorer />
+        <ApplicationExplorer apps={INDUSTRY_APPS} label="Application" />
       </section>
       <section>
         <h2>The size of the plant decides the controller</h2>

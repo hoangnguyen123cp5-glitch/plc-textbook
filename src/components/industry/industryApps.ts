@@ -2,8 +2,8 @@
    The drawings are SVG strings built only from the constants in this file. */
 
 /** State of a drawing: levels and counts are numbers, on/off signals are 1 or missing. */
-type State = Record<string, number>;
-type Flag = number | boolean | undefined;
+export type State = Record<string, number>;
+export type Flag = number | boolean | undefined;
 
 export interface Situation {
   label: string;
@@ -27,30 +27,30 @@ export interface IndustryApp {
   machine?: string;
 }
 
-const INK = '#17191b',
+export const INK = '#17191b',
   ST = '#c3c9ce',
   DK = '#7d868e',
   ON = '#22b14c',
   BAD = '#c0271a',
   W = '#4a90c8';
-const t = (x: number, y: number, s: string, a = 'middle', c = INK, w = 400) =>
+export const t = (x: number, y: number, s: string, a = 'middle', c = INK, w = 400) =>
   `<text x="${x}" y="${y}" text-anchor="${a}" fill="${c}" font-weight="${w}" font-size="14" font-family="Segoe UI,Arial,sans-serif">${s}</text>`;
-const pipe = (d: string, on: Flag, c = W, w = 12) =>
+export const pipe = (d: string, on: Flag, c = W, w = 12) =>
   `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${w + 3}"/><path d="${d}" fill="none" stroke="${on ? c : '#e8ebed'}" stroke-width="${w}"/>${on ? `<path class="flow" d="${d}" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2.5"/>` : ''}`;
-const cross = (x: number, y: number, r = 22) =>
+export const cross = (x: number, y: number, r = 22) =>
   `<path d="M${x - r} ${y - r}L${x + r} ${y + r}M${x + r} ${y - r}L${x - r} ${y + r}" stroke="${BAD}" stroke-width="5"/>`;
 // pump seen from the side: volute, discharge upwards, finned motor on the left
 const pump = (x: number, y: number, on: Flag, n: string, bad?: Flag) =>
   `<g stroke="${INK}" stroke-width="1.5"><path d="M${x - 78} ${y + 34}H${x + 30}V${y + 26}H${x - 78}Z" fill="${DK}"/><rect x="${x - 76}" y="${y - 19}" width="50" height="38" rx="4" fill="${on ? ON : ST}"/><path d="M${x - 68} ${y - 10}H${x - 34}M${x - 68} ${y - 2}H${x - 34}M${x - 68} ${y + 6}H${x - 34}" stroke-width="1"/><rect x="${x - 26}" y="${y - 5}" width="12" height="10" fill="${DK}"/><circle cx="${x + 4}" cy="${y}" r="24" fill="${ST}"/><circle cx="${x + 4}" cy="${y}" r="9" fill="#fff"/></g>${bad ? cross(x - 50, y) : ''}${t(x - 50, y - 28, n)}`;
 const valve = (x: number, y: number, on: Flag, n: string, dy = 30) =>
   `<g stroke="${INK}" stroke-width="1.5"><path d="M${x - 15} ${y - 11}L${x + 15} ${y + 11}V${y - 11}L${x - 15} ${y + 11}Z" fill="${on ? ON : '#fff'}"/><path d="M${x} ${y}V${y - 18}"/><path d="M${x - 13} ${y - 18}a13 11 0 0 1 26 0Z" fill="${DK}"/></g>${t(x, y + dy, n)}`;
-const sens = (x: number, y: number, n: string, al?: Flag) =>
+export const sens = (x: number, y: number, n: string, al?: Flag) =>
   `<circle cx="${x}" cy="${y}" r="17" fill="#fff" stroke="${al ? BAD : INK}" stroke-width="${al ? 3.5 : 1.5}"/>${t(x, y + 5, n, 'middle', al ? BAD : INK, 600)}`;
-const fan = (x: number, y: number, r: number, on: Flag) =>
+export const fan = (x: number, y: number, r: number, on: Flag) =>
   `<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="${INK}" stroke-width="2"/><g class="${on ? 'spin' : ''}"><circle cx="${x}" cy="${y}" r="${r - 3}" fill="none"/>${[0, 90, 180, 270].map((a) => `<path transform="rotate(${a} ${x} ${y})" d="M${x} ${y}q${r * 0.55} ${-r * 0.2} ${r * 0.35} ${-r * 0.8}q${-r * 0.4} ${-r * 0.05} ${-r * 0.35} ${r * 0.8}" fill="${on ? ON : ST}" stroke="${INK}"/>`).join('')}</g><circle cx="${x}" cy="${y}" r="${r * 0.16}" fill="${DK}" stroke="${INK}"/>`;
-const lamp = (x: number, y: number, c: string, r = 8) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${INK}" stroke-width="1.5"/>`;
-const svg = (l: string, b: string) => `<svg viewBox="0 0 900 360" role="img" aria-label="${l}">${b}</svg>`;
-const ground = (y: number) => `<path d="M0 ${y}H900V360H0Z" fill="#dfe3e6"/><path d="M0 ${y}H900" stroke="${INK}" stroke-width="1.5"/>`;
+export const lamp = (x: number, y: number, c: string, r = 8) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" stroke="${INK}" stroke-width="1.5"/>`;
+export const svg = (l: string, b: string) => `<svg viewBox="0 0 900 360" role="img" aria-label="${l}">${b}</svg>`;
+export const ground = (y: number) => `<path d="M0 ${y}H900V360H0Z" fill="#dfe3e6"/><path d="M0 ${y}H900" stroke="${INK}" stroke-width="1.5"/>`;
 
 export const INDUSTRY_APPS: IndustryApp[] = [
   {

@@ -2,19 +2,25 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { INDUSTRY_APPS } from './industryApps';
+import type { IndustryApp } from './industryApps';
 import css from './industry.module.css';
 
-export default function ApplicationExplorer() {
+interface Props {
+  apps: IndustryApp[];
+  /** Accessible name of the row of tabs. */
+  label: string;
+}
+
+export default function ApplicationExplorer({ apps, label }: Props) {
   const [appIndex, setAppIndex] = useState(0);
   const [caseIndex, setCaseIndex] = useState(1);
-  const app = INDUSTRY_APPS[appIndex];
+  const app = apps[appIndex];
   const now = app.situations[caseIndex];
 
   return (
     <>
-      <div className={css.apps} role="group" aria-label="Application">
-        {INDUSTRY_APPS.map((a, i) => (
+      <div className={css.apps} role="group" aria-label={label}>
+        {apps.map((a, i) => (
           <button
             key={a.name}
             type="button"
@@ -28,7 +34,7 @@ export default function ApplicationExplorer() {
           </button>
         ))}
       </div>
-      {/* The SVG comes only from constants in industryApps.ts. */}
+      {/* The SVG comes only from constants in industryApps.ts and carShops.ts. */}
       <div className={css.picture} dangerouslySetInnerHTML={{ __html: app.draw(now.state) }} />
       <div className={css.cases} role="group" aria-label="Situation">
         {app.situations.map((s, i) => (
