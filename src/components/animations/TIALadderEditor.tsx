@@ -50,6 +50,7 @@ import {
 import LadderTasks from './LadderTasks';
 import { compileProject, type CompileMessage } from './ladderCompile';
 import { MACHINES, type Machine } from './machines';
+import { acknowledgeAll, trackAlarms, type AlarmEntry } from './hmi';
 import type { MachineBase } from './machineModels';
 
 /* Ladder editor and simulator styled after the TIA Portal project view.
@@ -69,16 +70,21 @@ const UI = '"Segoe UI", Tahoma, Arial, sans-serif';
 
 type ActiveView = 'block' | 'tags';
 /* The PLC and the machine it controls advance together, scan by scan. */
-type World = Sim & { plant?: MachineBase };
+type World = Sim & { plant?: MachineBase; alarms?: AlarmEntry[]; /** Buttons let go since the last scan. */ released?: Vals };
 const SCAN_MS = 100;
 
 /* One scan of the station: read the sensors, run the program, move the machine. */
 function stationScan(w: World, nets: Network[], m: Machine | null): World {
-  if (!m) return scan(w, nets, SCAN_MS);
+  /* A released button takes effect after this scan, so even a very short tap is seen once. */
+  const letGo = w.released;
+  const finish = (next: World): World => (letGo ? { ...next, vals: { ...next.vals, ...letGo } } : next);
+  if (!m) return finish(scan(w, nets, SCAN_MS));
   const before = w.plant ?? m.init();
   const { bits, words } = m.read(before);
   const plc = scan({ ...w, vals: { ...w.vals, ...bits }, words: { ...w.words, ...words } }, nets, SCAN_MS);
-  return { ...plc, plant: m.step(before, plc.vals, SCAN_MS) };
+  const plant = m.step(before, plc.vals, SCAN_MS);
+  const alarms = m.alarms ? trackAlarms(w.alarms ?? [], m.alarms, plc.vals, plant.t) : undefined;
+  return finish({ ...plc, plant, alarms });
 }
 /* After a pause (hidden tab, slow machine) catch up at most this many scans. */
 const MAX_CATCH_UP = 20;
@@ -618,8 +624,8 @@ export default function TIALadderEditor({ withPlant = false }: { withPlant?: boo
       setShowCompile(true);
       if (compiled.errors > 0) return;
       /* A fresh start of the machine; buttons wired normally closed give 1 at rest. */
-      const rest = Object.fromEntries((machine?.closed ?? []).map(a => [a, true]));
-      setSim(s0 => ({ ...s0, vals: { ...s0.vals, ...rest }, plant: undefined }));
+      const rest = Object.fromEntries([...(machine?.closed ?? []), ...(machine?.latched ?? [])].map(a => [a, true]));
+      setSim(s0 => ({ ...s0, vals: { ...s0.vals, ...rest }, plant: undefined, alarms: undefined, released: undefined }));
     }
     if (running) {
       setSim(s0 => {
@@ -628,13 +634,24 @@ export default function TIALadderEditor({ withPlant = false }: { withPlant?: boo
           if (/^Q\d+\.[0-7]$/.test(normAddr(key))) o[key] = false;
         }
         outputTags.forEach(t => { o[t.address] = false; });
-        return { vals: o, st: {}, plant: s0.plant };
+        return { vals: o, st: {}, plant: s0.plant, alarms: s0.alarms };
       });
     }
     setRunning(r => !r);
   };
 
   const setInput = (tag: string, on: boolean) => setVals(v => ({ ...v, [normAddr(tag)]: on }));
+  /* Push buttons: pressing works at once, letting go waits for the next scan. */
+  const pushButton = (tag: string, down: boolean, closed = false) => {
+    const a = normAddr(tag);
+    if (down || !running) {
+      setSim(s0 => {
+        const released = { ...s0.released };
+        delete released[a];
+        return { ...s0, vals: { ...s0.vals, [a]: down !== closed }, released };
+      });
+    } else setSim(s0 => ({ ...s0, released: { ...s0.released, [a]: closed } }));
+  };
 
   /* Called by LadderTasks for exercises, timed tests and reviewing student result files. */
   const loadProgram = (program: Network[]) => {
@@ -1838,6 +1855,15 @@ export default function TIALadderEditor({ withPlant = false }: { withPlant?: boo
                   </div>
                 )}
               </div>
+              {machine.hmi && (
+                <div style={{ flex: '1 1 300px', minWidth: 0, maxWidth: 440 }}>
+                  {machine.hmi({
+                    online: running, vals, words, alarms: sim.alarms ?? [],
+                    press: (address, down) => pushButton(address, down),
+                    acknowledge: () => setSim(s0 => ({ ...s0, alarms: acknowledgeAll(s0.alarms ?? []) })),
+                  })}
+                </div>
+              )}
               <div style={{ flex: '1 1 280px', minWidth: 0, maxWidth: 640, lineHeight: 1.55, userSelect: 'text' }}>
                 <p style={{ margin: '0 0 6px' }}><strong>Task.</strong> {machine.task}</p>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(165px, 1fr))', gap: '0 12px', borderTop: '1px solid #b8c2cc' }}>
@@ -1881,7 +1907,7 @@ export default function TIALadderEditor({ withPlant = false }: { withPlant?: boo
               }
               const closed = !!machine?.closed.includes(t.address);
               const mom = machine ? closed || machine.push.includes(t.address) : MOMENTARY.includes(t.address);
-              const press = (down: boolean) => { if (!closed || running) setInput(t.address, down !== closed); };
+              const press = (down: boolean) => { if (!closed || running) pushButton(t.address, down, closed); };
               const handlers = mom
                 ? { onPointerDown: () => press(true), onPointerUp: () => press(false), onPointerLeave: () => press(false) }
                 : { onClick: () => setInput(t.address, !vals[t.address]) };
@@ -1893,7 +1919,7 @@ export default function TIALadderEditor({ withPlant = false }: { withPlant?: boo
                   title={closed ? 'Push button, normally closed: 1 at rest, 0 while pressed' : mom ? 'Push button: on while pressed' : 'Switch: click to toggle'}
                   style={{ ...uiBtn, minWidth: 86, background: vals[t.address] ? '#d9f5dc' : '#fdfdfd', borderColor: vals[t.address] ? GREEN : '#b8c2cc', touchAction: 'none' }}
                 >
-                  <div style={{ fontSize: 10.5, color: '#0a4fb3' }}>{fmtAddr(t.address)} {closed ? '(push, NC)' : mom ? '(push)' : '(switch)'}</div>
+                  <div style={{ fontSize: 10.5, color: '#0a4fb3' }}>{fmtAddr(t.address)} {closed ? '(push, NC)' : machine?.latched?.includes(t.address) ? '(latching, NC)' : mom ? '(push)' : '(switch)'}</div>
                   <div style={{ fontWeight: 600 }}>{t.name || t.address}</div>
                 </button>
               );

@@ -7,6 +7,10 @@ import {
   FEEDER_TAGS, FIRE_TAGS, MIXER_TAGS, feederProgram, fireProgram, initFeeder, initFire, initMixer, mixerProgram,
   readFeeder, readFire, readMixer, stepFeeder, stepFire, stepMixer, type MachineBase, type Signals,
 } from './machineModels';
+import type { AlarmTag, HmiIo } from './hmi';
+import LineHmi from './LineHmi';
+import LineView from './LineView';
+import { LINE_ALARMS, LINE_IO, LINE_TAGS, initLine, lineProgram, readLine, stepLine } from './lineModel';
 import { FeederView, FireView, MixerView } from './MachineViews';
 
 /** What the editor knows about a virtual machine. The state itself stays opaque to it. */
@@ -20,9 +24,14 @@ export interface Machine {
   push: string[];
   /** Push buttons wired normally closed: 1 at rest, 0 while pressed. */
   closed: string[];
+  /** Latching switches wired normally closed, such as an emergency stop: 1 at rest. */
+  latched?: string[];
   /** Inputs driven by the machine, not by the user. */
   sensors: string[];
   program: () => Network[];
+  /** Operator panel and the bits it reports as alarms. */
+  hmi?: (io: HmiIo) => React.ReactNode;
+  alarms?: AlarmTag[];
   init: () => MachineBase;
   read: (s: MachineBase) => Signals;
   step: (s: MachineBase, vals: Vals, dt: number) => MachineBase;
@@ -91,5 +100,21 @@ export const MACHINES: Machine[] = [
     ],
     view: s => <FeederView s={s} />,
     status: s => `Parts delivered: ${s.done}. In the magazine: ${s.parts}.`,
+  }),
+  machine({
+    id: 'line', label: 'Conveyor line with interlocks and HMI', project: 'Conveyor_Line',
+    task: 'After Start, sound the horn for 3 s, then start against the flow: belt 2, belt 1, feeder, 2 s apart. Stop with the flow: feeder at once, then each belt when it has run empty. A machine may run only while the next one runs, so material never piles up. A motor without feedback for 2 s is a fault. After a fault or an emergency stop, only Reset leads back to Stopped.',
+    tags: LINE_TAGS, push: ['I0.0', 'I0.3'], closed: ['I0.1'], latched: ['I0.2'], sensors: ['I0.4', 'I0.5', 'I0.6', 'I0.7'],
+    program: lineProgram, init: initLine, read: readLine, step: stepLine,
+    hmi: io => <LineHmi io={io} />, alarms: LINE_ALARMS,
+    actions: [
+      ...(['belt2', 'belt1', 'feeder'] as const).map(m => ({
+        label: `Trip ${LINE_IO[m].name.toLowerCase()}`, on: (s: ReturnType<typeof initLine>) => s.trip[m],
+        act: (s: ReturnType<typeof initLine>) => ({ ...s, trip: { ...s.trip, [m]: !s.trip[m] } }),
+      })),
+      { label: 'Empty the silo', act: s => ({ ...s, silo: 20 }) },
+    ],
+    view: s => <LineView s={s} />,
+    status: s => `Silo ${s.silo.toFixed(0)} %.`,
   }),
 ];
