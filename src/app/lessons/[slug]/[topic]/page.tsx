@@ -32,14 +32,6 @@ export async function generateMetadata({
   };
 }
 
-function getCategoryColor(id: number) {
-  if (id <= 3) return '#1a3a6b';
-  if (id <= 7) return '#c9a227';
-  if (id <= 10) return '#dc2626';
-  if (id <= 14) return '#7c3aed';
-  return '#16a34a';
-}
-
 export default async function TopicPage({
   params,
 }: {
@@ -57,7 +49,7 @@ export default async function TopicPage({
   if (!topicContent) notFound();
 
   const lessonFile = getLesson(slug);
-  const color = getCategoryColor(lesson.id);
+  const color = lesson.color;
   const nextLessonObj = lessons.find((l) => l.id === lesson.id + 1);
   const currentModule = getModuleForLessonId(lesson.id);
   const moduleLessons = lessons

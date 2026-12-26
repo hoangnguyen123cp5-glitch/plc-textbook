@@ -9,7 +9,7 @@ export default {
   "session": 1,
   "lab": "—",
   "clo": "G1",
-  "module": 4,
+  "module": 6,
   "topicOrder": [
     "s7-300-overview",
     "s7-300-instructions",

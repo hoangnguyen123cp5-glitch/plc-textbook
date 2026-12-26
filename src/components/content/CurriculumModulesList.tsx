@@ -2,7 +2,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { COURSE_MODULES } from '@/lib/progress';
+import { COURSE_MODULES, getPartStartingAt } from '@/lib/progress';
 import { useProgress } from '@/hooks/useProgress';
 import type { LessonMeta } from '@/types/lesson';
 import { IconChevronRight } from '@/components/ui/TechnicalIcons';
@@ -126,11 +126,17 @@ export default function CurriculumModulesList({ lessons }: Props) {
             if (lDone) modDoneLessons += 1;
           }
 
+          const part = getPartStartingAt(mod.id);
           const isModuleComplete = modLessons.length > 0 && modDoneLessons >= modLessons.length;
           const modPct = modTopics > 0 ? Math.round((modDoneTopics / modTopics) * 100) : 0;
 
           return (
             <div key={mod.label}>
+              {part && (
+                <h2 style={{ fontSize: '1.25rem', fontWeight: 800, letterSpacing: '-0.02em', color: '#0a0a0a', margin: mod.id === 1 ? '0 0 14px' : '20px 0 14px' }}>
+                  {part.label} <span style={{ fontSize: '12px', fontWeight: 600, letterSpacing: 0, color: '#737373' }}>{part.course}</span>
+                </h2>
+              )}
               {/* Module header */}
               <div
                 style={{
@@ -214,7 +220,7 @@ export default function CurriculumModulesList({ lessons }: Props) {
                   const completedSlugs = lp?.completedTopics || [];
                   const doneTopics = lesson.topics.filter((t) => completedSlugs.includes(t.slug)).length;
                   const isLessonDone = !!(lp?.completed || (lesson.totalTopics > 0 && doneTopics >= lesson.totalTopics));
-                  const nextTopic = lesson.topics.find((t) => !completedSlugs.includes(t.slug)) || lesson.topics[0];
+                  const isResumeLesson = resumeTarget?.lesson.slug === lesson.slug;
 
                   return (
                     <div
@@ -267,7 +273,7 @@ export default function CurriculumModulesList({ lessons }: Props) {
                               {isLessonDone ? 'Done' : doneTopics > 0 ? `${doneTopics}/${lesson.totalTopics} done` : `${lesson.totalTopics} topics`}
                             </span>
                             <span style={{ fontSize: '11px', color: '#a3a3a3' }}>
-                              {lesson.durationMinutes} min · {lesson.lab}
+                              {lesson.durationMinutes} min{lesson.lab !== '—' && ` · ${lesson.lab}`}
                             </span>
                           </div>
                           <svg
@@ -285,11 +291,18 @@ export default function CurriculumModulesList({ lessons }: Props) {
 
                       {/* Topic list preview */}
                       {lesson.topics.length > 0 && (
-                        <div style={{ background: '#fafafa', borderTop: '1px solid #f0f0f0', padding: '8px 20px 10px 60px' }}>
-                          <div style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                            {lesson.topics.slice(0, 5).map((topic, ti) => {
+                        <details
+                          key={isResumeLesson ? 'open' : 'closed'}
+                          open={isResumeLesson}
+                          style={{ background: '#fafafa', borderTop: '1px solid #f0f0f0', padding: '0 20px 0 54px' }}
+                        >
+                          <summary style={{ cursor: 'pointer', padding: '8px 0', fontSize: '12px', fontWeight: 600, color: '#525252' }}>
+                            Topics {lesson.id}.1 to {lesson.id}.{lesson.topics.length}
+                          </summary>
+                          <div style={{ display: 'flex', flexDirection: 'column', gap: '2px', paddingBottom: '10px' }}>
+                            {lesson.topics.map((topic) => {
                               const tDone = completedSlugs.includes(topic.slug);
-                              const isNextUp = !isLessonDone && nextTopic?.slug === topic.slug;
+                              const isNextUp = isResumeLesson && resumeTarget?.topicSlug === topic.slug;
                               return (
                                 <Link
                                   key={topic.slug}
@@ -305,17 +318,6 @@ export default function CurriculumModulesList({ lessons }: Props) {
                                   }}
                                   className="topic-link"
                                 >
-                                  <span
-                                    style={{
-                                      fontSize: '10px',
-                                      color: '#a3a3a3',
-                                      minWidth: '16px',
-                                      fontVariantNumeric: 'tabular-nums',
-                                      fontWeight: 700,
-                                    }}
-                                  >
-                                    {String(ti + 1).padStart(2, '0')}
-                                  </span>
                                   <ProgressMark
                                     state={tDone ? 'done' : isNextUp ? 'current' : 'todo'}
                                     color={mod.color}
@@ -337,17 +339,8 @@ export default function CurriculumModulesList({ lessons }: Props) {
                                 </Link>
                               );
                             })}
-                            {lesson.topics.length > 5 && (
-                              <Link
-                                href={`/lessons/${lesson.slug}`}
-                                style={{ fontSize: '12px', color: mod.color, fontWeight: 600, padding: '5px 8px', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '2px' }}
-                              >
-                                {lesson.topics.length - 5} more topics
-                                <IconChevronRight size={12} strokeWidth={2.25} />
-                              </Link>
-                            )}
                           </div>
-                        </div>
+                        </details>
                       )}
                     </div>
                   );

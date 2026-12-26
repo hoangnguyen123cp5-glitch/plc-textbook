@@ -15,16 +15,29 @@ export function getProgress(): ProgressData {
   }
 }
 
+/** The course joins two school courses; each one is a part, with its own lab numbering. */
+export const COURSE_PARTS = [
+  { id: 'A', label: 'Part A: PLC Basics', course: 'AUT206', moduleIds: [1, 2, 3] },
+  { id: 'B', label: 'Part B: Advanced PLC', course: 'AUT207', moduleIds: [4, 5, 6] },
+] as const;
+
+/** Source of truth for the grouping. `module` in each src/content/<lesson>/_lesson.ts must match. */
 export const COURSE_MODULES = [
-  { id: 1, label: 'Module 1 — Foundation', shortLabel: 'Module 1', lessonIds: [1, 2, 3], color: '#1a3a6b', bg: '#f0f4ff' },
-  { id: 2, label: 'Module 2 — Programming', shortLabel: 'Module 2', lessonIds: [4, 5, 6, 7], color: '#c9a227', bg: '#fffbeb' },
-  { id: 3, label: 'Module 3 — Signals & Control', shortLabel: 'Module 3', lessonIds: [8, 9, 10], color: '#dc2626', bg: '#fff5f5' },
-  { id: 4, label: 'Module 4 — Networks & HMI', shortLabel: 'Module 4', lessonIds: [11, 12, 13, 14], color: '#7c3aed', bg: '#faf5ff' },
-  { id: 5, label: 'Module 5 — Capstone', shortLabel: 'Module 5', lessonIds: [15], color: '#16a34a', bg: '#f0fdf4' },
+  { id: 1, label: 'Module 1 — Getting Started', shortLabel: 'Module 1', lessonIds: [1, 2], color: '#1a3a6b', bg: '#f0f4ff' },
+  { id: 2, label: 'Module 2 — Ladder Programming', shortLabel: 'Module 2', lessonIds: [3, 4], color: '#c9a227', bg: '#fffbeb' },
+  { id: 3, label: 'Module 3 — Analog, Other PLCs & System Design', shortLabel: 'Module 3', lessonIds: [5, 6, 7], color: '#0f766e', bg: '#f0fdfa' },
+  { id: 4, label: 'Module 4 — Advanced Programming & Control', shortLabel: 'Module 4', lessonIds: [8, 9, 10], color: '#dc2626', bg: '#fff5f5' },
+  { id: 5, label: 'Module 5 — Communication & Diagnostics', shortLabel: 'Module 5', lessonIds: [11, 12], color: '#7c3aed', bg: '#faf5ff' },
+  { id: 6, label: 'Module 6 — Upgrade & Integration', shortLabel: 'Module 6', lessonIds: [13, 14, 15], color: '#16a34a', bg: '#f0fdf4' },
 ] as const;
 
 export function getModuleForLessonId(lessonId: number) {
   return COURSE_MODULES.find((m) => (m.lessonIds as readonly number[]).includes(lessonId)) || COURSE_MODULES[0];
+}
+
+/** The part that starts with this module, for printing a part heading above it. */
+export function getPartStartingAt(moduleId: number) {
+  return COURSE_PARTS.find((p) => p.moduleIds[0] === moduleId);
 }
 
 export const PROGRESS_UPDATED_EVENT = 'plc-progress-updated';

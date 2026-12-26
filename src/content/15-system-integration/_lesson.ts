@@ -9,7 +9,7 @@ export default {
   "session": 2,
   "lab": "Project",
   "clo": "G4",
-  "module": 5,
+  "module": 6,
   "topicOrder": [
     "automation-pyramid",
     "integration-walkthrough",

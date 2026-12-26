@@ -9,7 +9,7 @@ export default {
   "session": 1,
   "lab": "Lab 6",
   "clo": "G2",
-  "module": 4,
+  "module": 5,
   "topicOrder": [
     "point-to-point",
     "profinet-profibus"

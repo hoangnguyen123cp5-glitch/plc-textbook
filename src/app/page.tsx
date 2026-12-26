@@ -1,25 +1,10 @@
+import { Fragment } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import SiteNav from '@/components/layout/SiteNav';
 import { asset } from '@/lib/asset';
 import { lessons, totalTopics } from '@/lib/lessons';
-import { COURSE_MODULES } from '@/lib/progress';
-
-const categories = [
-  { label: 'Foundation',        color: '#1a3a6b' },
-  { label: 'Programming',       color: '#c9a227' },
-  { label: 'Signals & Control', color: '#dc2626' },
-  { label: 'Networks & HMI',    color: '#7c3aed' },
-  { label: 'Capstone',          color: '#16a34a' },
-];
-
-function getCategoryColor(id: number) {
-  if (id <= 3)  return '#1a3a6b';
-  if (id <= 7)  return '#c9a227';
-  if (id <= 10) return '#dc2626';
-  if (id <= 14) return '#7c3aed';
-  return '#16a34a';
-}
+import { COURSE_MODULES, getModuleForLessonId, getPartStartingAt } from '@/lib/progress';
 
 export default function Home() {
   return (
@@ -93,21 +78,23 @@ export default function Home() {
                 {lessons.length} lessons, {totalTopics} topics
               </h2>
             </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px', maxWidth: '340px', justifyContent: 'flex-end' }}>
-              {categories.map(c => (
-                <span key={c.label} className="tag" style={{ fontSize: '11px', padding: '3px 10px' }}>
-                  <span style={{ width: 5, height: 5, borderRadius: '50%', background: c.color, display: 'inline-block', flexShrink: 0 }} />
-                  {c.label}
-                </span>
-              ))}
-            </div>
           </div>
 
           <div style={{ background: '#fff', border: '1px solid #e5e5e5', borderRadius: '10px', overflow: 'hidden' }}>
             {lessons.map((lesson, i) => {
-              const color = getCategoryColor(lesson.id);
+              const color = lesson.color;
+              const mod = getModuleForLessonId(lesson.id);
+              const startsModule = mod.lessonIds[0] === lesson.id;
+              const part = startsModule ? getPartStartingAt(mod.id) : undefined;
               return (
-                <Link key={lesson.id} href={`/lessons/${lesson.slug}`} className="lesson-row"
+                <Fragment key={lesson.id}>
+                {part && (
+                  <div style={{ padding: '18px 20px 6px', fontSize: '16px', fontWeight: 800, letterSpacing: '-0.01em' }}>{part.label}</div>
+                )}
+                {startsModule && (
+                  <div style={{ padding: '10px 20px 8px', fontSize: '12.5px', fontWeight: 700, color, background: mod.bg }}>{mod.label}</div>
+                )}
+                <Link href={`/lessons/${lesson.slug}`} className="lesson-row"
                   style={{ borderBottom: i === lessons.length - 1 ? 'none' : '1px solid #f5f5f5' }}>
                   <span style={{ fontSize: '12px', fontWeight: 600, color: '#d4d4d4', minWidth: '22px', fontVariantNumeric: 'tabular-nums' }}>
                     {String(lesson.id).padStart(2, '0')}
@@ -123,6 +110,7 @@ export default function Home() {
                     </svg>
                   </span>
                 </Link>
+                </Fragment>
               );
             })}
           </div>

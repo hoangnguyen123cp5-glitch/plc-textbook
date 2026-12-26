@@ -9,7 +9,7 @@ export default {
   "session": 1,
   "lab": "Lab 2",
   "clo": "G2 — Write, download, and debug binary logic programs using ladder diagram, timers, and counters",
-  "module": 1,
+  "module": 2,
   "topicOrder": [
     "logic-links",
     "set-reset",

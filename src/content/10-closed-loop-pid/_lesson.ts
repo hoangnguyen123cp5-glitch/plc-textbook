@@ -9,7 +9,7 @@ export default {
   "session": 1,
   "lab": "Lab 5",
   "clo": "G3",
-  "module": 3,
+  "module": 4,
   "topicOrder": [
     "closed-loop-design",
     "pid-compact",

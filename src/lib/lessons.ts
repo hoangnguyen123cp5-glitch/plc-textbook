@@ -1,5 +1,6 @@
 import { LessonMeta, TopicMeta } from '@/types/lesson';
 import { getLessons, getTopic, topicNumber } from '@/content';
+import { getModuleForLessonId } from '@/lib/progress';
 
 /**
  * lib/lessons.ts — Nguồn dữ liệu bài học kết nối trực tiếp từ src/content/
@@ -7,7 +8,6 @@ import { getLessons, getTopic, topicNumber } from '@/content';
  * Topic có status 'draft' chỉ hiện khi dev, tự động ẩn khi build production.
  */
 
-const MODULE_COLORS = ['#1a3a6b', '#c9a227', '#dc2626', '#7c3aed', '#16a34a'];
 const MODULE_ICONS = ['🏭', '💻', '⚡', '🔢', '📊', '🌐', '📐', '⚙️', '⏱️', '🎛️', '📡', '🔍', '🗄️', '♻️', '🏆'];
 
 export const lessons: LessonMeta[] = getLessons().map((l) => {
@@ -35,7 +35,7 @@ export const lessons: LessonMeta[] = getLessons().map((l) => {
     session: l.session,
     lab: l.lab,
     clo: l.clo,
-    color: MODULE_COLORS[l.module - 1] || '#1a3a6b',
+    color: getModuleForLessonId(l.id).color,
     icon: MODULE_ICONS[l.id - 1] || '⚙️',
     topics,
     totalTopics: topics.length,

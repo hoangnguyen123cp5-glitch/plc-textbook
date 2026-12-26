@@ -96,7 +96,7 @@ export interface LessonContentFile {
   session: number;
   lab: string;
   clo: string;
-  module: 1 | 2 | 3 | 4 | 5;
+  module: 1 | 2 | 3 | 4 | 5 | 6;
   topicOrder: string[];         // Thứ tự slug topic — nguồn sự thật duy nhất
   overview: string;
   objectives: string[];

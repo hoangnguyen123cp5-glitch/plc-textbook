@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import SiteNav, { NAV_HEIGHT } from '@/components/layout/SiteNav';
 import { lessons } from '@/lib/lessons';
-import { COURSE_MODULES } from '@/lib/progress';
+import { COURSE_MODULES, getPartStartingAt } from '@/lib/progress';
 import IndustryLink from '@/components/industry/IndustryLink';
 import { useProgress } from '@/hooks/useProgress';
 
@@ -20,14 +20,6 @@ import ProgressMark from '@/components/content/ProgressMark';
  * Chiều cao nav được truyền xuống CSS qua biến --nav-h để sidebar bám theo,
  * lấy từ cùng một hằng số mà SiteNav dùng — không có con số 60 nào bị lặp lại.
  */
-
-function getCategoryColor(id: number) {
-  if (id <= 3)  return '#1a3a6b';
-  if (id <= 7)  return '#c9a227';
-  if (id <= 10) return '#dc2626';
-  if (id <= 14) return '#7c3aed';
-  return '#16a34a';
-}
 
 export default function LessonsLayout({ children }: { children: React.ReactNode }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -100,10 +92,16 @@ export default function LessonsLayout({ children }: { children: React.ReactNode 
                 const lp = progress.lessons[l.slug];
                 return !!(lp?.completed || (l.totalTopics > 0 && (lp?.completedTopics?.length || 0) >= l.totalTopics));
               }).length;
+              const part = getPartStartingAt(mod.id);
               const isModDone = modLessons.length > 0 && doneLessonsCount >= modLessons.length;
 
               return (
                 <div key={mod.id} style={{ marginBottom: '14px' }}>
+                  {part && (
+                    <div style={{ padding: '6px 10px', fontSize: '12px', fontWeight: 800, color: '#0a0a0a' }}>
+                      {part.label}
+                    </div>
+                  )}
                   {/* Module Header with Completion Status */}
                   <div
                     style={{
@@ -147,7 +145,7 @@ export default function LessonsLayout({ children }: { children: React.ReactNode 
                     const isActive =
                       pathname === `/lessons/${lesson.slug}` ||
                       pathname.startsWith(`/lessons/${lesson.slug}/`);
-                    const color = getCategoryColor(lesson.id);
+                    const color = lesson.color;
                     const lp = progress.lessons[lesson.slug];
                     const completedTopics = lp?.completedTopics || [];
                     const doneCount = lesson.topics.filter((t) => completedTopics.includes(t.slug)).length;

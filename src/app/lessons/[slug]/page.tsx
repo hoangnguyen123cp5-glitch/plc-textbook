@@ -11,14 +11,6 @@ import LessonAnimationWrapper from '@/components/animations/LessonAnimationWrapp
 import LessonPaginatedPresentation from '@/components/content/LessonPaginatedPresentation';
 import LessonTopicsTracker, { LessonHeroLaunchCard } from '@/components/content/LessonTopicsTracker';
 
-function getCategoryColor(id: number) {
-  if (id <= 3)  return '#1a3a6b';
-  if (id <= 7)  return '#c9a227';
-  if (id <= 10) return '#dc2626';
-  if (id <= 14) return '#7c3aed';
-  return '#16a34a';
-}
-
 export async function generateStaticParams() {
   return lessons.map((l) => ({ slug: l.slug }));
 }
@@ -28,7 +20,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
   const lesson = getLessonBySlug(slug);
   if (!lesson) notFound();
 
-  const color = getCategoryColor(lesson.id);
+  const color = lesson.color;
   const prevLesson = lessons.find(l => l.id === lesson.id - 1);
   const nextLesson = lessons.find(l => l.id === lesson.id + 1);
   const c = lessonContent[lesson.slug];
@@ -87,7 +79,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
         <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px' }}>
           <span style={{ width: 4, height: 28, borderRadius: 99, background: color, display: 'block' }} />
           <span style={{ fontSize: '12px', fontWeight: 800, color: color }}>
-            Lesson {String(lesson.id).padStart(2, '0')} · {lesson.lab}
+            Lesson {String(lesson.id).padStart(2, '0')}{lesson.lab !== '—' && ` · ${lesson.lab}`}
           </span>
         </div>
 
@@ -122,7 +114,7 @@ export default async function LessonPage({ params }: { params: Promise<{ slug: s
           {[
             { label: `${lesson.totalTopics} topics` },
             { label: `About ${lesson.durationMinutes} min` },
-            { label: `Format: ${lesson.lab}` },
+            ...(lesson.lab !== '—' ? [{ label: `Practice: ${lesson.lab}` }] : []),
             { label: lesson.session === 2 ? '2 sessions' : '1 session' },
           ].map(m => (
             <span key={m.label} style={{

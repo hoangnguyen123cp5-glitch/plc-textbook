@@ -255,8 +255,8 @@ export default function LessonTopicsTracker({
                 {isLessonDone && nextLesson
                   ? `Lesson ${pad2(nextLesson.id)}: ${nextLesson.title}`
                   : completedCount === 0
-                  ? 'Start topic 01'
-                  : `Continue topic ${pad2(nextTopicIndex + 1)}`}
+                  ? `Start topic ${lessonId}.1`
+                  : `Continue topic ${lessonId}.${nextTopicIndex + 1}`}
               </span>
               <IconChevronRight size={14} strokeWidth={2.5} />
             </Link>
@@ -313,16 +313,6 @@ export default function LessonTopicsTracker({
               <div>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px', gap: '8px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <span style={{
-                      fontSize: '11.5px',
-                      fontWeight: 700,
-                      color,
-                      background: `${color}14`,
-                      padding: '3px 8px',
-                      borderRadius: '6px',
-                    }}>
-                      Topic {pad2(i + 1)}
-                    </span>
                     {isUpNext && (
                       <span style={{ fontSize: '11.5px', fontWeight: 700, color }}>
                         Up next
@@ -402,7 +392,7 @@ export default function LessonTopicsTracker({
                 ? `All ${moduleLessons.length} lessons in ${moduleShortLabel} are done.`
                 : isLessonDone
                 ? `${moduleShortLabel}: ${modDoneLessons} of ${moduleLessons.length} lessons done.`
-                : `The lesson counts as done once topic ${pad2(totalCount)} is finished.`}
+                : `The lesson counts as done once topic ${lessonId}.${totalCount} is finished.`}
             </p>
           </div>
 

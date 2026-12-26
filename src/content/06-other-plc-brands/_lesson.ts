@@ -9,7 +9,7 @@ export default {
   "session": 1,
   "lab": "—",
   "clo": "G1",
-  "module": 2,
+  "module": 3,
   "topicOrder": [
     "omron-mitsubishi",
     "io-circuits",

@@ -9,7 +9,7 @@ export default {
   "session": 2,
   "lab": "Lab 4",
   "clo": "G3",
-  "module": 3,
+  "module": 4,
   "topicOrder": [
     "encoder-basics",
     "high-speed-counter",

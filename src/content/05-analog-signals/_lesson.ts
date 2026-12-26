@@ -9,7 +9,7 @@ export default {
   "session": 1,
   "lab": "Lab 5",
   "clo": "G3",
-  "module": 2,
+  "module": 3,
   "topicOrder": [
     "analog-signals",
     "analog-wiring",

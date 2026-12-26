@@ -9,7 +9,7 @@ export default {
   "session": 2,
   "lab": "—",
   "clo": "G4",
-  "module": 4,
+  "module": 6,
   "topicOrder": [
     "why-upgrade",
     "migration-paths",

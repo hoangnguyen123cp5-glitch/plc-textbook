@@ -9,7 +9,7 @@ export default {
   "session": 2,
   "lab": "Lab 6",
   "clo": "G4",
-  "module": 2,
+  "module": 3,
   "topicOrder": [
     "device-selection",
     "design-program",

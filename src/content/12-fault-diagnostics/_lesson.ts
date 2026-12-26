@@ -9,7 +9,7 @@ export default {
   "session": 1,
   "lab": "—",
   "clo": "G4",
-  "module": 4,
+  "module": 5,
   "topicOrder": [
     "diagnostic-overview",
     "diagnostic-buffer",

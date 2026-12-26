@@ -4,7 +4,7 @@ export default {
   "slug": "02-s7-1200-tia-portal",
   "id": 2,
   "title": "S7-1200 Hardware and TIA Portal",
-  "description": "S7-1200 device family, program processing, field wiring, TIA Portal installation and use",
+  "description": "S7-1200 device family, field wiring, installing and using TIA Portal, going online",
   "course": "AUT206",
   "session": 1,
   "lab": "Lab 1",
@@ -12,12 +12,12 @@ export default {
   "module": 1,
   "topicOrder": [
     "s7-1200-device",
-    "program-processing",
     "field-wiring",
-    "verify-wiring",
     "install-tia",
     "using-tia",
-    "comms-setup"
+    "program-processing",
+    "comms-setup",
+    "verify-wiring"
   ],
   "overview": "This lesson provides an exhaustive engineering walkthrough of the Siemens SIMATIC S7-1200 compact automation platform and the TIA Portal (Totally Integrated Automation Portal) engineering suite. Students will master the mechanical assembly and thermal clearance guidelines for TS35 DIN-rail mounting, 24VDC control power distribution, electrical topologies for sinking vs sourcing digital inputs (DI), solid-state transistor vs electromechanical relay digital outputs (DO), PROFINET industrial Ethernet network commissioning, and software workflows in STEP 7 V19 for hardware configuration, code compilation, and online diagnostics.",
   "objectives": [
